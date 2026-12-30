@@ -1,0 +1,35 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:alma",
+			"materials": {
+				"default": "entity_alphablend"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/alma"
+			},
+			"geometry": {
+				"default": "geometry.alma"
+			},
+			"animations": {
+				"flutuar": "animation.alma.flutuar"
+			},
+			"scripts": {
+				"initialize": [
+					"v.tam = 1;"
+				],
+				"pre_animation": [
+					"v.tam = q.life_time < 0.1 ? q.property('fox:tamanho') : v.tam + (q.property('fox:tamanho') - v.tam) * math.min(1, q.delta_time * 14);"
+				],
+				"scale": "v.tam",
+				"animate": [
+					"flutuar"
+				]
+			},
+			"render_controllers": [
+				"controller.render.alma"
+			]
+		}
+	}
+}

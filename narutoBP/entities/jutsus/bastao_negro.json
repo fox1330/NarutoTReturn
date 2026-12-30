@@ -1,0 +1,75 @@
+{
+	"format_version": "1.21.50",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "fox:bastao_negro",
+			"is_spawnable": false,
+			"is_summonable": true,
+			"is_experimental": false,
+			"properties": {
+				"fox:inclinacao": {
+					"type": "float",
+					"range": [
+						-90.0,
+						90.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"fox:cravada": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				}
+			}
+		},
+		"component_groups": {
+			"fox:despawn": {
+				"minecraft:instant_despawn": {}
+			}
+		},
+		"components": {
+			"minecraft:type_family": {
+				"family": [
+					"jutsu",
+					"inanimate"
+				]
+			},
+			"minecraft:collision_box": {
+				"width": 0.1,
+				"height": 0.1
+			},
+			"minecraft:damage_sensor": {
+				"triggers": [
+					{
+						"cause": "all",
+						"deals_damage": "no"
+					}
+				]
+			},
+			"minecraft:pushable": {
+				"is_pushable": false,
+				"is_pushable_by_piston": false
+			},
+			"minecraft:knockback_resistance": {
+				"value": 1
+			},
+			"minecraft:timer": {
+				"time": 60,
+				"looping": false,
+				"time_down_event": {
+					"event": "fox:despawn"
+				}
+			}
+		},
+		"events": {
+			"fox:despawn": {
+				"add": {
+					"component_groups": [
+						"fox:despawn"
+					]
+				}
+			}
+		}
+	}
+}

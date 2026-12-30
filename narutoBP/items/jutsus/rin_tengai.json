@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:rin_tengai",
+			"menu_category": {
+				"category": "none"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Tengai Shinsei"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "rin_tengai",
+			"minecraft:cooldown": {
+				"category": "rin_tengai",
+				"duration": 120
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

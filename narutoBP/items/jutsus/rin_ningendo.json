@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:rin_ningendo",
+			"menu_category": {
+				"category": "none"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Kyuukon no Jutsu (Ningendo)"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "rin_ningendo",
+			"minecraft:cooldown": {
+				"category": "rin_ningendo",
+				"duration": 15
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

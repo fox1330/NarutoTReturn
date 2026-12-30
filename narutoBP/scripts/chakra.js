@@ -7,6 +7,14 @@ import { isIntangible } from "./ninja/intangible.js"
 // Ids de quem não recupera chakra agachado agora: preso pelo dragão ou dentro do domo do Mokuton (jutsus/elements/wood.js)
 export const rechargeBlocked = new Set()
 
+
+// O mesmo, mas por um tempo: id -> tick em que volta a recuperar (bastões negros, em jutsus/sixPaths.js)
+const blockedUntil = new Map()
+export const blockRecharge = (player, ticks) => blockedUntil.set(player.id, Math.max(blockedUntil.get(player.id) ?? 0, mc.system.currentTick + ticks))
+export const freeRecharge = player => blockedUntil.delete(player.id)
+export const rechargeWait = player => Math.max(0, (blockedUntil.get(player.id) ?? 0) - mc.system.currentTick)
+mc.world.afterEvents.playerLeave.subscribe(({ playerId }) => blockedUntil.delete(playerId))
+
 console.warn("chakra.js loaded successfully")
 
 
@@ -29,7 +37,7 @@ function repeat() {
         let maxChakra = player.getProperty("fox:chakra_max")
         let chakra = player.getProperty("fox:chakra")
         // no susanoo perfeito, agachar serve para descer voando; e a intangibilidade gasta, não recupera
-        if (chakra < maxChakra && player.isSneaking && !isIntangible(player) && !rechargeBlocked.has(player.id) && player.getProperty("fox:modes") !== "susanoop") {
+        if (chakra < maxChakra && player.isSneaking && !isIntangible(player) && !rechargeBlocked.has(player.id) && !rechargeWait(player) && player.getProperty("fox:modes") !== "susanoop") {
             player.setProperty("fox:chakra", chakra + maxChakra * CHAKRA.recovery / 2000)
         } else if (chakra > maxChakra) {
             player.setProperty("fox:chakra", maxChakra)

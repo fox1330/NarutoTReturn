@@ -2,6 +2,7 @@ import * as mc from "@minecraft/server"
 import { absorbHit } from "./absorb.js"
 import { COMBAT, FORMS, JUTSU_BOOST, PER_LEVEL } from "./config.js"
 import { isIntangible } from "./intangible.js"
+import { currentLife, takeLifeShare } from "./lifeShare.js"
 import { blockHit } from "./shield.js"
 import { eyeBonus, levelOf } from "./playerData.js"
 
@@ -44,6 +45,13 @@ export function dealDamage(player, target, damage, jutsu) {
     if (target.typeId === "fox:boneco_treino") lastStrike.set(target.id, { player, jutsu, tick: mc.system.currentTick })
     const total = integer(player, target, jutsu, expectedDamage(player, damage, jutsu))
     try { if (total > 0) target.applyDamage(total, { cause: mc.EntityDamageCause.entityAttack, damagingEntity: player }) } catch { }
+}
+
+/** Tira uma parte da vida atual (percent), sem influência de atributo, olho ou modo (jutsus/sixPaths.js) */
+export function dealLifeShare(player, target, percent, jutsu) {
+    if (isIntangible(target) || absorbHit(target, jutsu, player) || blockHit(target, currentLife(target) * percent / 100)) return
+    if (target.typeId === "fox:boneco_treino") lastStrike.set(target.id, { player, jutsu, tick: mc.system.currentTick })
+    takeLifeShare(player, target, percent)
 }
 
 //-----------------REGENERAÇÃO------------------------//

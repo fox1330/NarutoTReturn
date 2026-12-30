@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:rin_bastoes",
+			"menu_category": {
+				"category": "none"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Kuroi Bou (Bastões Negros)"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "rin_bastoes",
+			"minecraft:cooldown": {
+				"category": "rin_bastoes",
+				"duration": 8
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

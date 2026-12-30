@@ -7,7 +7,7 @@ import { msg, t } from "./text.js"
 // Os itens ficam num segundo inventário: uma entidade invisível (fox:cofre) salva como estrutura do mundo.
 // Assim eles mantêm encantamentos, nomes e conteúdo, e sobrevivem a sair do mundo e fechar o jogo.
 // Nada sai da hotbar antes de o cofre salvo ser aberto e conferido.
-const PLACES = 8 // o slot 9 é do pergaminho
+export const PLACES = 8 // o slot 9 é do pergaminho
 const VAULT = "fox:cofre"
 const TAP = 9 // ticks entre uma agachada e outra
 const PROPERTY = "fox:hotbar_guardada"

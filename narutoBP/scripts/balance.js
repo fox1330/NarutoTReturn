@@ -21,6 +21,9 @@
 // - Mokuton, Houbi: cada golpe no domo custa chakra_per_blocked_hit + chakra_per_blocked_damage por ponto de dano que ele tiraria.
 // - Rinnegan, Caminho Preta: chakra_absorbed_percent é quanto do custo do jutsu absorvido vira chakra seu (100 = tudo). Rasengan, bijuudama e o Shukaku
 //   não têm custo: valem chakra_from_jutsus_without_cost.
+// - Rinnegan, Naraka: tap_current_health_damage_percent é a parte da vida ATUAL do alvo que o Rei do Inferno tira. Atributos, olhos, modos e armadura não mudam
+//   esse dano. chakra_cost vale no toque e no segurado; held_extra_chakra_cost é o que o segurado (restauração) cobra a mais.
+// - Rinnegan, Ningendo: damage_on_low_health vale quando o alvo está com low_health_percent da vida, ou menos.
 export default {
     "general": {
         "damage_multiplier": 1,
@@ -380,6 +383,46 @@ export default {
                 "radius": 4,
                 "chakra_absorbed_percent": 100,
                 "chakra_from_jutsus_without_cost": 40
+            },
+            "Kuroi Bou (Bastões Negros)": {
+                "chakra_cost": 25,
+                "cooldown_seconds": 8,
+                "damage_per_rod": 3,
+                "rod_count": 3,
+                "range": 40,
+                "speed": 2.2,
+                "pinned_seconds": 3,
+                "chakra_recharge_blocked_seconds": 6
+            },
+            "Kyuukon no Jutsu (Ningendo)": {
+                "chakra_cost": 35,
+                "cooldown_seconds": 15,
+                "damage": 6,
+                "damage_on_low_health": 20,
+                "low_health_percent": 35,
+                "range": 4
+            },
+            "Jigokudou (Naraka)": {
+                "chakra_cost": 60,
+                "cooldown_seconds": 120,
+                "tap_cooldown_seconds": 25,
+                "tap_range": 16,
+                "tap_current_health_damage_percent": 50,
+                "held_extra_chakra_cost": 120,
+                "held_range": 12,
+                "held_health_restored_percent": 100
+            },
+            "Tengai Shinsei": {
+                "chakra_cost": 200,
+                "cooldown_seconds": 120,
+                "damage": 20,
+                "edge_damage": 6,
+                "damage_radius": 22,
+                "meteor_size_blocks": 15,
+                "range": 60,
+                "fall_seconds": 3.5,
+                "crater_radius": 14,
+                "crater_depth": 6
             }
         },
         "mangekyou": {

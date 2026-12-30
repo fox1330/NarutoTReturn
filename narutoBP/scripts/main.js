@@ -16,6 +16,7 @@ import "./jutsus/elements/lightning.js"
 import "./jutsus/elements/wood.js"
 
 import "./jutsus/rinnegan.js"
+import "./jutsus/sixPaths.js"
 import "./jutsus/kcCloak.js"
 import "./jutsus/mangekyou.js"
 import "./ninja/hotbar.js"

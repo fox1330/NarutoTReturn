@@ -1,0 +1,29 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:bastao_negro",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/bastao_negro"
+			},
+			"geometry": {
+				"default": "geometry.bastao_negro"
+			},
+			"animations": {
+				"apontar": "animation.bastao_negro.apontar"
+			},
+			"scripts": {
+				"scale": "1",
+				"animate": [
+					"apontar"
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

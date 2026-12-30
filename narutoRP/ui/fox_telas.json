@@ -4215,11 +4215,11 @@
 								"type": "image",
 								"texture": "textures/ui/fox/aba_ativa",
 								"size": [
-									108,
+									84,
 									20
 								],
 								"offset": [
-									260,
+									234,
 									33
 								],
 								"anchor_from": "top_left",
@@ -4232,7 +4232,7 @@
 								"type": "collection_panel",
 								"collection_name": "form_buttons",
 								"size": [
-									108,
+									84,
 									20
 								],
 								"offset": [
@@ -4256,11 +4256,11 @@
 								"type": "collection_panel",
 								"collection_name": "form_buttons",
 								"size": [
-									108,
+									84,
 									20
 								],
 								"offset": [
-									260,
+									234,
 									33
 								],
 								"anchor_from": "top_left",
@@ -4270,6 +4270,30 @@
 									{
 										"dado@fox_telas.texto": {
 											"collection_index": 1
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_pagina": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									44,
+									20
+								],
+								"offset": [
+									324,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba_se_houver": {
+											"collection_index": 14
 										}
 									}
 								]

@@ -3,6 +3,7 @@ import { chakraDownRate } from "../chakra.js"
 import { tune } from "./loadBalance.js"
 import { SUSANOO_COLORS, FORMS } from "./config.js"
 import { up, effect, shove, hurt, frontOf, mountOf, normalize, canHurt, sound, addVec } from "../jutsus/elements/base.js"
+import { addLifeSource } from "./lifeShare.js"
 import { msg, t } from "./text.js"
 
 // O susanoo perfeito é uma entidade gigante (entities/susanoo/susanoo_perfeito.json) que o jogador monta, na altura da cabeça.
@@ -421,6 +422,11 @@ function hurtSusanoo(state, damage) {
     }
     state.quarter = quarter
 }
+
+addLifeSource(entity => {
+    const state = entity.typeId === TYPE && [...activeStates.values()].find(e => e.entity.id === entity.id)
+    return state ? { current: state.strength, hurt: damage => hurtSusanoo(state, damage) } : undefined
+})
 
 mc.world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage }) => {
     const health = hurtEntity.isValid() && hurtEntity.getComponent("minecraft:health")

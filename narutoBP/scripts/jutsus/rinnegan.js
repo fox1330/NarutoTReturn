@@ -291,7 +291,7 @@ function dustEdge(dim, ground, radius, t) {
 }
 
 // Poeira e pedaços de chão voando na borda da onda
-function waveFront(dim, ground, radius, t) {
+export function waveFront(dim, ground, radius, t) {
     const points = Math.min(12, 4 + radius / 8), yaw = t * 0.7
     for (let i = 0; i < points; i++) {
         const a = yaw + i / points * Math.PI * 2, outward = { x: Math.cos(a), y: 0, z: Math.sin(a) }

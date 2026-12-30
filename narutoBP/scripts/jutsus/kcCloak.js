@@ -81,7 +81,7 @@ function strike(player, target, damage, strengthened) {
 }
 const HURT_GAP = 10 // ticks entre dois danos no mesmo alvo: antes disso o jogo ignora o segundo
 
-function canGrab(target, maxHeight = 2.6) {
+export function canGrab(target, maxHeight = 2.6) {
     const height = target.getHeadLocation().y - target.location.y
     if (height > maxHeight || target.getComponent("minecraft:riding")) return false
     return !(target instanceof mc.Player) || (target.getGameMode() !== mc.GameMode.creative && target.getProperty("fox:modes") !== "susanoop")

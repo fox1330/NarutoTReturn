@@ -1,0 +1,29 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:meteoro",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/meteoro"
+			},
+			"geometry": {
+				"default": "geometry.meteoro"
+			},
+			"animations": {
+				"girar": "animation.meteoro.girar"
+			},
+			"scripts": {
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"girar"
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

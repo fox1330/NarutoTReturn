@@ -1,0 +1,497 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.rei_inferno.surgir": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"roda": {
+					"position": [
+						"math.sin(q.life_time * 2600) * 0.7 * (1 - v.alto)",
+						"-58 * (1 - v.alto)",
+						0
+					]
+				},
+				"cabeca": {
+					"position": [
+						"math.sin(q.life_time * 2600) * 0.7 * (1 - v.alto)",
+						"-58 * (1 - v.alto)",
+						0
+					]
+				},
+				"rei": {
+					"rotation": [
+						0,
+						0,
+						"math.sin(q.life_time * 1500) * 1.5 * (1 - v.alto)"
+					]
+				},
+				"chama0": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 420 + 0) * 0.17))",
+						1
+					]
+				},
+				"chama1": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 480 + 67) * 0.17))",
+						1
+					]
+				},
+				"chama2": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 540 + 134) * 0.17))",
+						1
+					]
+				},
+				"chama3": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 600 + 201) * 0.17))",
+						1
+					]
+				},
+				"chama4": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 660 + 268) * 0.17))",
+						1
+					]
+				},
+				"chama5": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 420 + 335) * 0.17))",
+						1
+					]
+				},
+				"chama6": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 480 + 42) * 0.17))",
+						1
+					]
+				},
+				"chama7": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 540 + 109) * 0.17))",
+						1
+					]
+				},
+				"chama8": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 600 + 176) * 0.17))",
+						1
+					]
+				},
+				"chama9": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 660 + 243) * 0.17))",
+						1
+					]
+				},
+				"chama10": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 420 + 310) * 0.17))",
+						1
+					]
+				},
+				"chama11": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 480 + 17) * 0.17))",
+						1
+					]
+				},
+				"chama12": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 540 + 84) * 0.17))",
+						1
+					]
+				},
+				"chama13": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 600 + 151) * 0.17))",
+						1
+					]
+				},
+				"chama14": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 660 + 218) * 0.17))",
+						1
+					]
+				},
+				"chama15": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 420 + 285) * 0.17))",
+						1
+					]
+				},
+				"chama16": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 480 + 352) * 0.17))",
+						1
+					]
+				},
+				"chama17": {
+					"scale": [
+						1,
+						"math.max(0.01, v.fogo * (0.95 + math.sin(q.life_time * 540 + 59) * 0.17))",
+						1
+					]
+				}
+			}
+		},
+		"animation.rei_inferno.vivo": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"cabeca": {
+					"rotation": [
+						"math.sin(q.life_time * 110) * 1.2",
+						0,
+						"math.sin(q.life_time * 80 + 40) * 0.9"
+					]
+				},
+				"lingua": {
+					"rotation": [
+						"math.sin(q.life_time * 260) * 4",
+						"math.sin(q.life_time * 190) * 5",
+						0
+					]
+				},
+				"pena0_e": {
+					"position": [
+						"math.sin(q.life_time * 150 - 0) * 0.01",
+						"math.cos(q.life_time * 130 - 0) * 0.00",
+						0
+					]
+				},
+				"pena1_e": {
+					"position": [
+						"math.sin(q.life_time * 150 - 9) * 0.04",
+						"math.cos(q.life_time * 130 - 9) * 0.01",
+						0
+					]
+				},
+				"pena2_e": {
+					"position": [
+						"math.sin(q.life_time * 150 - 18) * 0.08",
+						"math.cos(q.life_time * 130 - 18) * 0.03",
+						0
+					]
+				},
+				"pena3_e": {
+					"position": [
+						"math.sin(q.life_time * 150 - 27) * 0.15",
+						"math.cos(q.life_time * 130 - 27) * 0.05",
+						0
+					]
+				},
+				"pena4_e": {
+					"position": [
+						"math.sin(q.life_time * 150 - 36) * 0.23",
+						"math.cos(q.life_time * 130 - 36) * 0.08",
+						0
+					]
+				},
+				"pena5_e": {
+					"position": [
+						"math.sin(q.life_time * 150 - 45) * 0.33",
+						"math.cos(q.life_time * 130 - 45) * 0.12",
+						0
+					]
+				},
+				"pena6_e": {
+					"position": [
+						"math.sin(q.life_time * 150 - 54) * 0.45",
+						"math.cos(q.life_time * 130 - 54) * 0.16",
+						0
+					]
+				},
+				"pena7_e": {
+					"position": [
+						"math.sin(q.life_time * 150 - 63) * 0.59",
+						"math.cos(q.life_time * 130 - 63) * 0.21",
+						0
+					]
+				},
+				"pena8_e": {
+					"position": [
+						"math.sin(q.life_time * 150 - 72) * 0.74",
+						"math.cos(q.life_time * 130 - 72) * 0.26",
+						0
+					]
+				},
+				"pena9_e": {
+					"position": [
+						"math.sin(q.life_time * 150 - 81) * 0.92",
+						"math.cos(q.life_time * 130 - 81) * 0.32",
+						0
+					]
+				},
+				"pena10_e": {
+					"position": [
+						"math.sin(q.life_time * 150 - 90) * 1.11",
+						"math.cos(q.life_time * 130 - 90) * 0.39",
+						0
+					]
+				},
+				"pena11_e": {
+					"position": [
+						"math.sin(q.life_time * 150 - 99) * 1.32",
+						"math.cos(q.life_time * 130 - 99) * 0.46",
+						0
+					]
+				},
+				"pena12_e": {
+					"position": [
+						"math.sin(q.life_time * 150 - 108) * 1.55",
+						"math.cos(q.life_time * 130 - 108) * 0.54",
+						0
+					]
+				},
+				"pena13_e": {
+					"position": [
+						"math.sin(q.life_time * 150 - 117) * 1.8",
+						"math.cos(q.life_time * 130 - 117) * 0.63",
+						0
+					]
+				},
+				"pena0_d": {
+					"position": [
+						"math.sin(q.life_time * 150 - 70) * 0.01",
+						"math.cos(q.life_time * 130 - 0) * 0.00",
+						0
+					]
+				},
+				"pena1_d": {
+					"position": [
+						"math.sin(q.life_time * 150 - 79) * 0.04",
+						"math.cos(q.life_time * 130 - 9) * 0.01",
+						0
+					]
+				},
+				"pena2_d": {
+					"position": [
+						"math.sin(q.life_time * 150 - 88) * 0.08",
+						"math.cos(q.life_time * 130 - 18) * 0.03",
+						0
+					]
+				},
+				"pena3_d": {
+					"position": [
+						"math.sin(q.life_time * 150 - 97) * 0.15",
+						"math.cos(q.life_time * 130 - 27) * 0.05",
+						0
+					]
+				},
+				"pena4_d": {
+					"position": [
+						"math.sin(q.life_time * 150 - 106) * 0.23",
+						"math.cos(q.life_time * 130 - 36) * 0.08",
+						0
+					]
+				},
+				"pena5_d": {
+					"position": [
+						"math.sin(q.life_time * 150 - 115) * 0.33",
+						"math.cos(q.life_time * 130 - 45) * 0.12",
+						0
+					]
+				},
+				"pena6_d": {
+					"position": [
+						"math.sin(q.life_time * 150 - 124) * 0.45",
+						"math.cos(q.life_time * 130 - 54) * 0.16",
+						0
+					]
+				},
+				"pena7_d": {
+					"position": [
+						"math.sin(q.life_time * 150 - 133) * 0.59",
+						"math.cos(q.life_time * 130 - 63) * 0.21",
+						0
+					]
+				},
+				"pena8_d": {
+					"position": [
+						"math.sin(q.life_time * 150 - 142) * 0.74",
+						"math.cos(q.life_time * 130 - 72) * 0.26",
+						0
+					]
+				},
+				"pena9_d": {
+					"position": [
+						"math.sin(q.life_time * 150 - 151) * 0.92",
+						"math.cos(q.life_time * 130 - 81) * 0.32",
+						0
+					]
+				},
+				"pena10_d": {
+					"position": [
+						"math.sin(q.life_time * 150 - 160) * 1.11",
+						"math.cos(q.life_time * 130 - 90) * 0.39",
+						0
+					]
+				},
+				"pena11_d": {
+					"position": [
+						"math.sin(q.life_time * 150 - 169) * 1.32",
+						"math.cos(q.life_time * 130 - 99) * 0.46",
+						0
+					]
+				},
+				"pena12_d": {
+					"position": [
+						"math.sin(q.life_time * 150 - 178) * 1.55",
+						"math.cos(q.life_time * 130 - 108) * 0.54",
+						0
+					]
+				},
+				"pena13_d": {
+					"position": [
+						"math.sin(q.life_time * 150 - 187) * 1.8",
+						"math.cos(q.life_time * 130 - 117) * 0.63",
+						0
+					]
+				}
+			}
+		},
+		"animation.rei_inferno.boca": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"cabeca": {
+					"position": [
+						0,
+						"math.max(0, v.boca - 0.5) * 16 - math.max(0, 0.5 - v.boca) * 6",
+						0
+					],
+					"rotation": [
+						"math.max(0, v.boca - 0.5) * -16",
+						0,
+						0
+					]
+				},
+				"mandibula": {
+					"position": [
+						0,
+						"8 - 16 * v.boca + math.max(0, 0.5 - v.boca) * 7",
+						0
+					],
+					"rotation": [
+						"(1 - v.boca) * 0",
+						0,
+						0
+					]
+				},
+				"lingua": {
+					"position": [
+						0,
+						"math.max(0, 0.5 - v.boca) * -5",
+						"math.max(0, v.boca - 0.5) * -6 + math.max(0, 0.5 - v.boca) * 9"
+					],
+					"scale": [
+						"1",
+						"1 - math.max(0, 0.5 - v.boca) * 0.8",
+						"1"
+					]
+				}
+			}
+		},
+		"animation.bastao_negro.apontar": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"bastao": {
+					"rotation": [
+						"-q.property('fox:inclinacao')",
+						0,
+						"q.property('fox:cravada') ? 0 : q.life_time * 1100"
+					]
+				}
+			}
+		},
+		"animation.alma.flutuar": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"tronco": {
+					"rotation": [
+						"math.sin(q.life_time * 300) * 5",
+						0,
+						"math.sin(q.life_time * 230) * 6"
+					]
+				},
+				"cabeca": {
+					"rotation": [
+						"-14 + math.sin(q.life_time * 280) * 8",
+						0,
+						"math.sin(q.life_time * 200 + 60) * 8"
+					]
+				},
+				"braco_e": {
+					"rotation": [
+						"math.sin(q.life_time * 340) * 18",
+						0,
+						"-14 + math.sin(q.life_time * 260) * 10"
+					]
+				},
+				"braco_d": {
+					"rotation": [
+						"math.sin(q.life_time * 340 + 90) * 18",
+						0,
+						"14 - math.sin(q.life_time * 260 + 50) * 10"
+					]
+				},
+				"cauda1": {
+					"rotation": [
+						"math.sin(q.life_time * 380) * 7",
+						0,
+						"math.sin(q.life_time * 320) * 9"
+					]
+				},
+				"cauda2": {
+					"rotation": [
+						"math.sin(q.life_time * 380 - 60) * 11",
+						0,
+						"math.sin(q.life_time * 320 - 60) * 14"
+					]
+				},
+				"cauda3": {
+					"rotation": [
+						"math.sin(q.life_time * 380 - 120) * 15",
+						0,
+						"math.sin(q.life_time * 320 - 120) * 20"
+					]
+				}
+			}
+		},
+		"animation.meteoro.girar": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"meteoro": {
+					"rotation": [
+						"q.life_time * 26",
+						"q.life_time * 14",
+						0
+					]
+				}
+			}
+		}
+	}
+}

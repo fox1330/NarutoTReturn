@@ -1,0 +1,44 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:rei_inferno",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/rei_inferno"
+			},
+			"geometry": {
+				"default": "geometry.rei_inferno"
+			},
+			"animations": {
+				"surgir": "animation.rei_inferno.surgir",
+				"vivo": "animation.rei_inferno.vivo",
+				"boca": "animation.rei_inferno.boca"
+			},
+			"scripts": {
+				"initialize": [
+					"v.sobe = 0;",
+					"v.fogo = 0;",
+					"v.boca = 1;"
+				],
+				"pre_animation": [
+					"v.sobe = math.clamp(v.sobe + (q.property('fox:saindo') ? -1.9 : 1.9) * q.delta_time, 0, 1);",
+					"v.alto = v.sobe * v.sobe * (3 - 2 * v.sobe);",
+					"v.fogo = math.clamp(v.fogo + (q.property('fox:saindo') ? -1.6 : 4) * q.delta_time, 0, 1);",
+					"v.boca = v.boca + (q.property('fox:boca') - v.boca) * math.min(1, q.delta_time * (q.property('fox:boca') < 0.5 ? 24 : 9));"
+				],
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"surgir",
+					"vivo",
+					"boca"
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

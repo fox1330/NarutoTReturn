@@ -1,7 +1,7 @@
 import * as mc from "@minecraft/server"
 import { chakraDownRate } from "../../chakra.js"
 import { absorb, absorberNear, isAbsorbing, rememberCost } from "../../ninja/absorb.js"
-import { dealDamage, expectedDamage } from "../../ninja/combat.js"
+import { dealDamage, dealLifeShare, expectedDamage } from "../../ninja/combat.js"
 import { isHidden, isIntangible } from "../../ninja/intangible.js"
 import { isShielded } from "../../ninja/shield.js"
 import { isOwnWood } from "../../ninja/woodLife.js"
@@ -112,6 +112,11 @@ export const damageOf = (player, damage) => expectedDamage(player, damage, curre
 // jutsu: id do que feriu, só para quem não passa por register
 export function hurt(player, target, damage, jutsu = current.jutsu) {
     if (current === NONE || !isAbsorbed(target)) dealDamage(player, target, damage, jutsu)
+}
+
+/** Tira uma parte da vida atual do alvo, em %. Nada aumenta nem diminui */
+export function hurtShare(player, target, percent, jutsu = current.jutsu) {
+    if (current === NONE || !isAbsorbed(target)) dealLifeShare(player, target, percent, jutsu)
 }
 
 export function ignite(target, seconds) {

@@ -21,6 +21,7 @@ const isAlive = target => target.isValid() && target.getComponent("minecraft:hea
 // Chamas negras que água, chuva e leite não apagam. burn: segundos queimando, 0 = até o alvo morrer. every: segundos entre as queimadas
 const BLACK_FIRE = { damage: 10, burn: 15, every: 1, reach: 40, spread: 0.985 }
 const burning = new Map() // id do alvo -> { target, player, until, next }
+export const putOutBlackFire = target => burning.delete(target.id)
 
 // O alvo na mira, ou o mais perto dela
 function targetInSight(player, reach, spread) {

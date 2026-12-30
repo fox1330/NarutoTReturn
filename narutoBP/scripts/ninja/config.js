@@ -140,6 +140,10 @@ export const JUTSUS = [
     { id: "rin_shinra", element: "rinnegan", name: "Shinra Tensei", icon: "rin_shinra", legendary: true },
     { id: "rin_chibaku", element: "rinnegan", name: "Chibaku Tensei", icon: "rin_chibaku", legendary: true },
     { id: "rin_preta", element: "rinnegan", name: "Fuujutsu Kyuuin (Preta)", icon: "rin_preta" },
+    { id: "rin_bastoes", element: "rinnegan", name: "Kuroi Bou (Bastões Negros)", icon: "rin_bastoes" },
+    { id: "rin_ningendo", element: "rinnegan", name: "Kyuukon no Jutsu (Ningendo)", icon: "rin_ningendo" },
+    { id: "rin_naraka", element: "rinnegan", name: "Jigokudou (Naraka)", icon: "rin_naraka" },
+    { id: "rin_tengai", element: "rinnegan", name: "Tengai Shinsei", icon: "rin_tengai" },
 ]
 
 // Entram sozinhos na segunda hotbar, sem escolher no pergaminho, enquanto a forma está ativa (forms: valores de fox:modes)

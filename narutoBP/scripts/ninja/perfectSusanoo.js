@@ -4,6 +4,8 @@ import { tune } from "./loadBalance.js"
 import { SUSANOO_COLORS, FORMS } from "./config.js"
 import { up, effect, shove, hurt, frontOf, mountOf, normalize, canHurt, sound, addVec } from "../jutsus/elements/base.js"
 import { addLifeSource } from "./lifeShare.js"
+import { isHeld, setBody } from "./strength.js"
+import { lockMovement } from "./inputLock.js"
 import { msg, t } from "./text.js"
 
 // O susanoo perfeito é uma entidade gigante (entities/susanoo/susanoo_perfeito.json) que o jogador monta, na altura da cabeça.
@@ -283,6 +285,10 @@ function display(entity, name, value) {
 
 function fly(state) {
     const { player, entity } = state, mounted = mountOf(player) === entity.id
+    if (isHeld(entity)) { // preso: não decola, e no ar fica parado
+        if (state.flight) state.flight.velocity = { x: 0, y: 0, z: 0 }
+        return entity.clearVelocity()
+    }
     const jumps = mounted && pressedJump(player)
     if (!state.flight) {
         if (jumps && !state.wasJumping) takeOff(state)
@@ -423,9 +429,34 @@ function hurtSusanoo(state, damage) {
     state.quarter = quarter
 }
 
+// Preso, puxado ou arremessado por um jutsu (ninja/strength.js). No ar, quem move é o voo; no chão, um impulso
+const stateOf = entity => [...activeStates.values()].find(state => state.entity.id === entity.id)
+setBody(TYPE, {
+    hold(entity) {
+        const state = stateOf(entity)
+        if (!state || state.t <= ENTRANCE) return
+        lockMovement(state.player, 3)
+        entity.clearVelocity()
+    },
+    launch(entity, velocity) {
+        const state = stateOf(entity)
+        if (!state || state.t <= ENTRANCE) return
+        if (state.flight) return state.flight.velocity = velocity
+        entity.clearVelocity()
+        entity.applyImpulse(velocity)
+    },
+    move(entity, spot) { // se o jogador cair do assento, buildText o põe de volta
+        const state = stateOf(entity)
+        if (!state || state.t <= ENTRANCE) return
+        lockMovement(state.player, 3)
+        if (state.flight) state.flight.velocity = { x: 0, y: 0, z: 0 }
+        entity.teleport(spot, { keepVelocity: false })
+    },
+})
+
 addLifeSource(entity => {
     const state = entity.typeId === TYPE && [...activeStates.values()].find(e => e.entity.id === entity.id)
-    return state ? { current: state.strength, hurt: damage => hurtSusanoo(state, damage) } : undefined
+    return state ? { current: state.strength, max: BODY.strength, hurt: damage => hurtSusanoo(state, damage) } : undefined
 })
 
 mc.world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage }) => {

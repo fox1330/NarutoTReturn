@@ -3,7 +3,7 @@ import * as mc from "@minecraft/server"
 // Dano que é uma parte da vida atual do alvo: armadura, resistência, atributos e olhos não mudam nada.
 // O Susanoo Perfeito e as peças do Mokuton contam a própria vida nos arquivos deles, e se registram aqui.
 const sources = []
-/** find(entity): devolve { current, hurt(damage) } se a vida desta entidade é contada por fora do jogo */
+/** find(entity): devolve { current, max, hurt(damage) } se a vida desta entidade é contada por fora do jogo */
 export const addLifeSource = find => sources.push(find)
 
 const healthOf = entity => entity.getComponent("minecraft:health")
@@ -14,6 +14,7 @@ const ownSource = target => {
     }
 }
 export const currentLife = target => ownSource(target)?.current ?? healthOf(target)?.currentValue ?? 0
+export const maxLife = target => ownSource(target)?.max ?? healthOf(target)?.effectiveMax ?? 0
 export const lifeFraction = target => {
     const health = healthOf(target)
     return health ? health.currentValue / (health.effectiveMax || 1) : 1

@@ -1,12 +1,13 @@
 import * as mc from "@minecraft/server"
-import { chakraDownRate } from "../../chakra.js"
+import { chakraDownRate, chakraLeft } from "../../chakra.js"
 import { absorb, absorberNear, isAbsorbing, rememberCost } from "../../ninja/absorb.js"
 import { dealDamage, dealLifeShare, expectedDamage } from "../../ninja/combat.js"
 import { isHidden, isIntangible } from "../../ninja/intangible.js"
 import { isShielded } from "../../ninja/shield.js"
 import { isOwnWood } from "../../ninja/woodLife.js"
+import { bodyOf, canBeHeld, extraPercent, launch, mountOn } from "../../ninja/strength.js"
 import { tuneJutsu } from "../../ninja/loadBalance.js"
-import { msg, t } from "../../ninja/text.js"
+import { fail, msg, t } from "../../ninja/text.js"
 
 // Base dos jutsus de fogo, vento, terra e água. Cada jutsu é uma função geradora:
 // "yield 5" espera 5 ticks, e o jutsu para sozinho se o jogador morrer ou sair.
@@ -53,7 +54,7 @@ export function shakeCamera(player, strength, seconds) {
 }
 
 // Id do que o jogador está montando (o susanoo perfeito dele não é alvo)
-export const mountOf = player => player.getComponent("minecraft:riding")?.entityRidingOn?.id
+export const mountOf = player => mountOn(player)?.id
 
 // O que os próprios jutsus criam (família "jutsu") não é alvo: as lanças do Doryuusou se empurravam para o alto
 const madeByJutsu = target => !!target.getComponent("minecraft:type_family")?.hasTypeFamily("jutsu")
@@ -106,6 +107,41 @@ export function spendMore(player, chakra) {
     if (current !== NONE) current.spent += chakra
 }
 
+//-----------------INIMIGOS FORTES------------------------//
+// Quanto mais forte o alvo, mais chakra custa prendê-lo ou movê-lo (ninja/strength.js)
+const strongCost = (cost, target, bySize) => Math.round(cost * extraPercent(target, bySize) / 100)
+
+/** Para o prepare de um jutsu de um alvo só: { extra } a cobrar com spendMore, ou { error } se falta chakra */
+export function priceAgainst(player, cost, target, bySize = true) {
+    const extra = strongCost(cost, target, bySize)
+    return player.getProperty("fox:chakra") < cost + extra ? fail("low_chakra", cost + extra) : { extra }
+}
+
+/** true se este jutsu pode prender ou mover o alvo. Cobra uma vez por alvo; sem chakra para isso, só o dano sai */
+export function overpower(player, target) {
+    const body = bodyOf(target)
+    if (!canBeHeld(body)) return false
+    const extra = current === NONE ? 0 : strongCost(current.cost, body)
+    if (extra <= 0) return true
+    const paid = current.paid ??= new Map()
+    if (!paid.has(body.id)) {
+        const enough = chakraLeft(player) >= extra
+        paid.set(body.id, enough)
+        if (enough) spendMore(player, extra)
+        else player.onScreenDisplay.setActionBar(msg("§c", t("strong.no_chakra", extra)))
+    }
+    return paid.get(body.id)
+}
+
+/** Empurrão que move qualquer um, para os jutsus feitos para puxar ou arremessar */
+export function force(player, target, dir, strength, height) {
+    if (isShielded(target) || isAbsorbed(target)) return
+    const body = bodyOf(target)
+    if (extraPercent(body) > 0 && !overpower(player, body)) return
+    try { if (launch(body, dir, strength, height)) return } catch { return }
+    shove(target, dir, strength, height)
+}
+
 // Quanto o jutsu vai tirar, já com os atributos, os olhos e a forma do jogador (ninja/combat.js)
 export const damageOf = (player, damage) => expectedDamage(player, damage, current.jutsu)
 
@@ -147,6 +183,18 @@ export function aimPoint(player, reach) {
     return addVec(eyes, dir, Math.min(entity?.distance ?? reach, toBlock))
 }
 
+// Quem está na mira: o que o olhar toca ou, sem ninguém nele, o mais perto do ponto. Dentro do Susanoo Perfeito, é ele
+export function aimedTarget(player, reach, radius, accept = () => true) {
+    const eyes = player.getHeadLocation(), dir = player.getViewDirection(), dim = player.dimension
+    const wall = dim.getBlockFromRay(eyes, dir, { maxDistance: reach, includePassableBlocks: false })
+    const free = wall ? distanceBetween(eyes, addVec(wall.block.location, { x: 0.5, y: 0.5, z: 0.5 })) : reach
+    const touched = dim.getEntitiesFromRay(eyes, dir, { maxDistance: reach }).find(r => r.distance <= free && canHurt(r.entity, player) && accept(r.entity))?.entity
+    if (touched) return bodyOf(touched)
+    const aim = aimPoint(player, reach)
+    const near = targetsIn(player, dim, aim, radius).filter(accept).sort((a, b) => distanceBetween(a.location, aim) - distanceBetween(b.location, aim))[0]
+    return near && bodyOf(near)
+}
+
 // Esfera que voa em linha reta até bater em alguém, em um bloco ou no alcance máximo
 export function* projectileJutsu(player, { dim, pos, dir, speed, reach, radius, onFly, onHit }) {
     for (let traveled = 0, t = 0; traveled < reach; traveled += speed, t++) {
@@ -167,7 +215,7 @@ const isAlive = player => player.isValid() && player.getComponent("minecraft:hea
 
 function runJutsu(player, { item: name, cost }, jutsu, onFinish) {
     let wait = 0
-    const ownRun = { jutsu: name, player, spent: cost, absorbed: false }
+    const ownRun = { jutsu: name, player, cost, spent: cost, absorbed: false }
     const interval = mc.system.runInterval(() => {
         if (wait-- > 0 && player.isValid() && !ownRun.absorbed) return
         let ended = true

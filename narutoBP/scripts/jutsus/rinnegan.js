@@ -1,15 +1,17 @@
 import * as mc from "@minecraft/server"
 import { chakraDownRate } from "../chakra.js"
-import { digUpBlock, devastate, throwDebris, flyTo } from "./destruction.js"
-import { targetsIn, groundAt, up, distanceBetween, effect, shove, hurt, frontOf, slow, normalize, canHurt, aimPoint, register, sound, addVec, shakeCamera, spendMore } from "./elements/base.js"
+import { digUpBlock, devastate, dustBlast, throwDebris, flyTo } from "./destruction.js"
+import { targetsIn, groundAt, up, distanceBetween, effect, force, shove, hurt, frontOf, slow, normalize, canHurt, aimPoint, register, sound, addVec, shakeCamera, spendMore, overpower } from "./elements/base.js"
 import { jutsuInfo, startAbsorbing, stopAbsorbing } from "../ninja/absorb.js"
 import { hasRinnegan } from "../ninja/playerData.js"
+import { bodyOf, carry, heightOf, isGiant, launch, widthOf } from "../ninja/strength.js"
 import { fail, msg, t as text } from "../ninja/text.js"
 
 // Caminho Deva: atração, repulsão e núcleo gravitacional. Só funcionam com o rinnegan ativo.
 const NO_RINNEGAN = fail("no_rinnegan")
 const scaleUp = (v, n) => ({ x: v.x * n, y: v.y * n, z: v.z * n })
-const chestOf = target => up(target.location, 0.9)
+const middleOf = target => isGiant(target) ? heightOf(target) / 2 : 0.9
+const chestOf = target => up(target.location, middleOf(target))
 
 // Itens caídos e projéteis não têm vida e são movidos por impulso
 function boost(entity, v) {
@@ -19,12 +21,14 @@ function boost(entity, v) {
     } catch { }
 }
 
-// Puxa na direção de um ponto. Quem resiste a empurrões, como os chefes, não sai do lugar
-export function pull(target, toward, strength, climb = 0.12) {
+// Puxa na direção de um ponto. Com push = shove, quem resiste a empurrões não sai do lugar (é o do Kamui)
+export function pull(target, toward, strength, climb = 0.12, push = shove) {
     const d = addVec(toward, target.location, -1), farAway = Math.hypot(d.x, d.z)
     const straight = farAway > 0.05 ? { x: d.x / farAway, z: d.z / farAway } : { x: 0, z: 0 }
-    shove(target, straight, Math.min(strength, farAway * 0.35), Math.max(-0.6, Math.min(0.9, d.y * climb)))
+    push(target, straight, Math.min(strength, farAway * 0.35), Math.max(-0.6, Math.min(0.9, d.y * climb)))
 }
+// O dos jutsus do Rinnegan: ninguém resiste, e os fortes cobram mais chakra
+const drag = (player, target, toward, strength, climb) => pull(target, toward, strength, climb, (...push) => force(player, ...push))
 
 //-----------------BANSHOU TEN'IN------------------------//
 const PULL = { damage: 2, reach: 28, spread: 0.93, targets: 6, ticks: 34 }
@@ -33,7 +37,12 @@ const PULL = { damage: 2, reach: 28, spread: 0.93, targets: 6, ticks: 34 }
 function inSight(player) {
     const eyes = player.getHeadLocation(), aim = player.getViewDirection(), dim = player.dimension
     return targetsIn(player, dim, eyes, PULL.reach).map(target => {
-        const d = addVec(chestOf(target), eyes, -1), farAway = Math.hypot(d.x, d.y, d.z), dir = normalize(d)
+        const d = addVec(chestOf(target), eyes, -1)
+        if (isGiant(target)) { // vale mirar em qualquer altura do corpo
+            const feet = target.location.y - eyes.y
+            d.y = Math.max(feet + 0.5, Math.min(feet + heightOf(target), aim.y / (Math.hypot(aim.x, aim.z) || 1) * Math.hypot(d.x, d.z)))
+        }
+        const farAway = Math.hypot(d.x, d.y, d.z), dir = normalize(d)
         return { target, farAway, dir, center: dir.x * aim.x + dir.y * aim.y + dir.z * aim.z }
     }).filter(({ center, farAway, dir }) => center > PULL.spread
         && !dim.getBlockFromRay(eyes, dir, { maxDistance: Math.max(0.1, farAway - 0.8), includePassableBlocks: false }))
@@ -65,7 +74,8 @@ register({
                 if (!canHurt(target, player)) { incoming.delete(target); continue }
                 const bodyPos = chestOf(target)
                 effect(dim, "fox:rin_traco", bodyPos, 1, normalize(addVec(hand, bodyPos, -1)))
-                if (distanceBetween(bodyPos, hand) > 2.4) { pull(target, addVec(hand, { x: 0, y: -0.9, z: 0 }), 2.2); continue }
+                // um gigante para com o corpo encostado em quem puxou
+                if (Math.hypot(bodyPos.x - hand.x, bodyPos.z - hand.z, isGiant(target) ? 0 : bodyPos.y - hand.y) > (isGiant(target) ? widthOf(target) / 2 + 2 : 2.4)) { drag(player, target, isGiant(target) ? { ...hand, y: target.location.y } : addVec(hand, { x: 0, y: -0.9, z: 0 }), 2.2); continue }
                 incoming.delete(target)
                 hurt(player, target, PULL.damage)
                 slow(target, 40, 3)
@@ -168,7 +178,7 @@ function* repulsion(player) {
             hitTargets.add(target.id)
             const { outward, near } = awayFrom(player, target, center, REPULSION.radius)
             hurt(player, target, REPULSION.edgeDamage + (REPULSION.damage - REPULSION.edgeDamage) * near)
-            shove(target, outward, REPULSION.strength * (0.5 + 0.5 * near), 0.6 + 0.4 * near)
+            force(player, target, outward, REPULSION.strength * (0.5 + 0.5 * near), 0.6 + 0.4 * near)
         }
         reflectProjectiles(dim, center, radius, hitTargets)
         yield 1
@@ -262,7 +272,7 @@ function* devastation(player, pressed) {
                 hitTargets.add(target.id)
                 const { outward, near } = awayFrom(player, target, ground, radius)
                 hurt(player, target, (fresh ? damage : damage * 0.1) * (0.5 + 0.5 * near))
-                shove(target, outward, 5, 0.9)
+                force(player, target, outward, 5, 0.9)
             }
             reflectProjectiles(dim, ground, Math.min(30, reach), hitTargets)
             t++
@@ -291,13 +301,13 @@ function dustEdge(dim, ground, radius, t) {
 }
 
 // Poeira e pedaços de chão voando na borda da onda
-export function waveFront(dim, ground, radius, t) {
+export function waveFront(dim, ground, radius, t, debris = true) {
     const points = Math.min(12, 4 + radius / 8), yaw = t * 0.7
     for (let i = 0; i < points; i++) {
         const a = yaw + i / points * Math.PI * 2, outward = { x: Math.cos(a), y: 0, z: Math.sin(a) }
         const pos = up(addVec(ground, outward, radius), 1)
         effect(dim, "fox:rin_muralha", pos, 2 + radius / 25)
-        if (i === 0 && t % 4 === 0) throwDebris(dim, up(pos, 2), { x: outward.x * 0.9, y: 0.8, z: outward.z * 0.9 }, t % 8 ? 1 : 2)
+        if (debris && i === 0 && t % 4 === 0) throwDebris(dim, up(pos, 2), { x: outward.x * 0.9, y: 0.8, z: outward.z * 0.9 }, t % 8 ? 1 : 2)
     }
 }
 
@@ -307,11 +317,11 @@ const CORE = {
     reach: 40, height: 40, rise: 36, minValue: 60, maxValue: 320, chakra: 5, extra: 20, // ticks, chakra por segundo e a mais ao segurar
     mass: 130, flight: 40, every: 2, chunk: 2, // pedaços até ficar cheio, ticks de voo, intervalo entre um e outro, e raio em blocos de cada um
     suctionRadius: [12, 36], digRadius: [5, 27], trapRadius: [2, 9.5], trappedDamage: 0.6, // [começo, cheio]
-    finalDamage: [4, 12], explosion: [8, 30], crater: [4, 13],
+    finalDamage: [4, 12], explosion: [16, 60], crater: [4, 13], craterRadius: [6.4, 24],
 }
 
 // Toque rápido: um orbe pequeno e baixo, que junta, cai e estoura em uns 2 segundos
-const QUICK_CORE = { height: 12, radius: 13, gather: 30, chunks: 14, flight: 15, damage: 5, explosion: 6, caught: 6, cooldown: 12 }
+const QUICK_CORE = { height: 12, radius: 13, gather: 30, chunks: 14, flight: 15, damage: 5, explosion: 12, caught: 6, cooldown: 12 }
 
 function* quickCore(player, ground) {
     const dim = player.dimension, high = up(ground, QUICK_CORE.height), flying = new Set()
@@ -338,12 +348,12 @@ function* quickCore(player, ground) {
                 if (chunk.blockEntity.isValid()) chunk.blockEntity.remove()
                 orbEntity.setProperty("fox:massa", ++mass)
             }
-            if (t % 2 === 0) for (const target of targetsIn(player, dim, high, QUICK_CORE.radius)) pull(target, up(high, -2.5), 1.6, 0.12)
+            if (t % 2 === 0) for (const target of targetsIn(player, dim, high, QUICK_CORE.radius)) drag(player, target, up(high, -2.5), 1.6, 0.12)
             yield 1
         }
         // a rocha cai mais rápido que eles: quem está preso nela desce junto
         const trapped = targetsIn(player, dim, high, QUICK_CORE.caught)
-        for (const target of trapped) target.applyKnockback(0, 0, 0, -1.8)
+        for (const target of trapped) if (!launch(target, { x: 0, z: 0 }, 0, -1.8)) target.applyKnockback(0, 0, 0, -1.8)
         for (let y = high.y, fall = 0.6; y > ground.y + 1; fall += 0.3) {
             y = Math.max(ground.y + 1, y - fall)
             orbEntity.teleport({ ...high, y })
@@ -359,6 +369,7 @@ function* quickCore(player, ground) {
             hurt(player, target, QUICK_CORE.damage)
             shove(target, awayFrom(player, target, ground, QUICK_CORE.explosion).outward, 1.4, 0.5)
         }
+        dustBlast(dim, ground, QUICK_CORE.explosion)
     } finally {
         for (const { blockEntity } of flying) if (blockEntity.isValid()) blockEntity.remove()
         if (orbEntity.isValid()) orbEntity.remove()
@@ -369,10 +380,11 @@ register({
     item: "rin_chibaku", cost: 30, cooldown: 40, // recarga de quando é segurado
     settings: {
         range: [CORE, "reach", { min: 5, max: 60 }],
-        tap_cooldown_seconds: [QUICK_CORE, "cooldown", { max: 3600 }], tap_damage: [QUICK_CORE, "damage"], tap_explosion_radius: [QUICK_CORE, "explosion", { min: 2, max: 30 }],
+        tap_cooldown_seconds: [QUICK_CORE, "cooldown", { max: 3600 }], tap_damage: [QUICK_CORE, "damage"], tap_explosion_radius: [QUICK_CORE, "explosion", { min: 2, max: 60 }],
         held_extra_chakra_cost: [CORE, "extra"], held_chakra_cost_per_second: [CORE, "chakra"], held_trapped_damage_per_second: [CORE, "trappedDamage"],
         held_min_charge_damage: [CORE.finalDamage, 0], held_full_charge_damage: [CORE.finalDamage, 1],
-        held_min_charge_radius: [CORE.explosion, 0, { min: 3, max: 40 }], held_full_charge_radius: [CORE.explosion, 1, { min: 3, max: 40 }],
+        held_min_charge_radius: [CORE.explosion, 0, { min: 3, max: 120 }], held_full_charge_radius: [CORE.explosion, 1, { min: 3, max: 120 }],
+        held_min_charge_crater_radius: [CORE.craterRadius, 0, { max: 60 }], held_full_charge_crater_radius: [CORE.craterRadius, 1, { max: 60 }],
     },
     gesture: "nucleo", holdable: true,
     prepare(player) {
@@ -470,8 +482,8 @@ register({
             const trapRadius = lerp(CORE.trapRadius, charge)
             if (t % 2 === 0) for (const target of targetsIn(player, dim, high, lerp(CORE.suctionRadius, charge) + height * 0.8)) {
                 if (trapped.has(target)) continue
-                if (distanceBetween(chestOf(target), high) > trapRadius + 1) { pull(target, up(high, -0.9), 2.2, 0.09); continue }
-                if (target.matches({ families: ["bijuus"] })) continue // grande demais para caber
+                if (distanceBetween(chestOf(target), high) > trapRadius + 1) { drag(player, target, up(high, -middleOf(target)), 2.2, 0.09); continue }
+                if (bodyOf(target).id !== target.id || !overpower(player, target)) continue // sem chakra para um inimigo forte
                 trapped.set(target, normalize(addVec(chestOf(target), high, -1)))
             }
             holdTrapped(high)
@@ -482,7 +494,7 @@ register({
             for (const [target, dir] of trapped) {
                 if (!canHurt(target, player)) { trapped.delete(target); continue }
                 const spot = addVec(center, dir, 1.2)
-                try { target.teleport({ ...spot, y: Math.max(minValue, spot.y - 0.9) }) } catch { trapped.delete(target) }
+                try { carry(target, { ...spot, y: Math.max(minValue, spot.y - middleOf(target)) }) } catch { trapped.delete(target) }
             }
         }
 
@@ -498,12 +510,8 @@ register({
                 shove(target, awayFrom(player, target, ground, radius).outward, 2.2 + charge * 2, 0.9)
             }
             orbEntity.remove()
-            const material = 1 + Math.round(Math.random())
-            for (let i = 0, n = 6 + charge * 14; i < n; i++) {
-                const a = i / n * Math.PI * 2, strong = randomBetween(0.4, 1)
-                throwDebris(dim, up(ground, 2 + (i % 3)), { x: Math.cos(a) * strong, y: randomBetween(0.5, 1), z: Math.sin(a) * strong }, material)
-            }
-            for (const _ of devastate(dim, ground, radius * 0.8, lerp(CORE.crater, charge), 2)) yield 1
+            dustBlast(dim, ground, radius)
+            for (const _ of devastate(dim, ground, lerp(CORE.craterRadius, charge), lerp(CORE.crater, charge), 2)) yield 1
         }
     },
 })

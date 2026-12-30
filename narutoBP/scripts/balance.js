@@ -24,12 +24,22 @@
 // - Rinnegan, Naraka: tap_current_health_damage_percent é a parte da vida ATUAL do alvo que o Rei do Inferno tira. Atributos, olhos, modos e armadura não mudam
 //   esse dano. chakra_cost vale no toque e no segurado; held_extra_chakra_cost é o que o segurado (restauração) cobra a mais.
 // - Rinnegan, Ningendo: damage_on_low_health vale quando o alvo está com low_health_percent da vida, ou menos.
+// - strong_enemies: os jutsus que prendem, puxam ou arremessam funcionam em qualquer inimigo (menos o Kamui), e os fortes cobram chakra a mais.
+//   A força é a vida máxima: até counts_above_max_health não cobra nada; acima, + extra_chakra_percent_per_100_health do custo a cada 100 de vida.
+//   Mokuryuu e Suirou também crescem com o inimigo: + extra_chakra_percent_per_block_of_size por bloco acima de 2. O total para em max_extra_chakra_percent.
+// - Rinnegan, Tengai Shinsei: damage é no centro, embaixo do meteoro, e cai até edge_damage na borda de damage_radius. ninjutsu_increases_damage: 0 = sai exatamente esse número; 1 = ninjutsu e olhos aumentam.
 export default {
     "general": {
         "damage_multiplier": 1,
         "punch_damage": 1,
         "regeneration_pause_after_hit_seconds": 10,
         "health_bar_above_players": 1
+    },
+    "strong_enemies": {
+        "counts_above_max_health": 100,
+        "extra_chakra_percent_per_100_health": 25,
+        "extra_chakra_percent_per_block_of_size": 5,
+        "max_extra_chakra_percent": 400
     },
     "attributes": {
         "health_per_level": 4,
@@ -367,14 +377,16 @@ export default {
                 "range": 40,
                 "tap_cooldown_seconds": 12,
                 "tap_damage": 5,
-                "tap_explosion_radius": 6,
+                "tap_explosion_radius": 12,
                 "held_extra_chakra_cost": 20,
                 "held_chakra_cost_per_second": 5,
                 "held_trapped_damage_per_second": 0.6,
                 "held_min_charge_damage": 4,
                 "held_full_charge_damage": 12,
-                "held_min_charge_radius": 8,
-                "held_full_charge_radius": 30
+                "held_min_charge_radius": 16,
+                "held_full_charge_radius": 60,
+                "held_min_charge_crater_radius": 6.4,
+                "held_full_charge_crater_radius": 24
             },
             "Fuujutsu Kyuuin (Preta)": {
                 "chakra_cost": 20,
@@ -415,14 +427,15 @@ export default {
             "Tengai Shinsei": {
                 "chakra_cost": 200,
                 "cooldown_seconds": 120,
-                "damage": 20,
-                "edge_damage": 6,
-                "damage_radius": 22,
+                "damage": 200,
+                "edge_damage": 60,
+                "damage_radius": 45,
                 "meteor_size_blocks": 15,
                 "range": 60,
-                "fall_seconds": 3.5,
+                "fall_seconds": 8,
                 "crater_radius": 14,
-                "crater_depth": 6
+                "crater_depth": 6,
+                "ninjutsu_increases_damage": 0
             }
         },
         "mangekyou": {
@@ -511,7 +524,6 @@ export default {
                 "grab_radius": 1.3,
                 "slam_distance": 5,
                 "slam_height": 4.5,
-                "max_target_height": 2.6,
                 "ninjutsu_increases_damage": 1
             }
         },

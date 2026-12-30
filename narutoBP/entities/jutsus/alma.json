@@ -11,7 +11,7 @@
 					"type": "float",
 					"range": [
 						0.0,
-						4.0
+						10.0
 					],
 					"default": 1.0,
 					"client_sync": true

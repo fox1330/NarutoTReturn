@@ -1,7 +1,8 @@
 import * as mc from "@minecraft/server"
-import { targetsIn, groundAt, up, distanceBetween, effect, shove, hurt, damageOf, frontOf, yawOf, normalize, aimPoint, register, sound, addVec, shakeCamera } from "./elements/base.js"
+import { aimedTarget, force, overpower, targetsIn, groundAt, up, distanceBetween, effect, shove, hurt, damageOf, frontOf, yawOf, normalize, aimPoint, register, sound, addVec, shakeCamera } from "./elements/base.js"
 import { COMBAT, FORMS, FORM_JUTSUS } from "../ninja/config.js"
 import { lockMovement } from "../ninja/inputLock.js"
+import { bodyOf, canBeHeld, carry, heightOf, isGiant, widthOf } from "../ninja/strength.js"
 import { fail, t } from "../ninja/text.js"
 
 // Ataques dos mantos: o golpe de garras, os braços, as mãos, a rajada de vento e o agarrão. Em que formas eles aparecem fica em FORM_JUTSUS (config.js).
@@ -81,17 +82,12 @@ function strike(player, target, damage, strengthened) {
 }
 const HURT_GAP = 10 // ticks entre dois danos no mesmo alvo: antes disso o jogo ignora o segundo
 
-export function canGrab(target, maxHeight = 2.6) {
-    const height = target.getHeadLocation().y - target.location.y
-    if (height > maxHeight || target.getComponent("minecraft:riding")) return false
-    return !(target instanceof mc.Player) || (target.getGameMode() !== mc.GameMode.creative && target.getProperty("fox:modes") !== "susanoop")
-}
 const nearest = (targets, pos) => targets.sort((a, b) => distanceBetween(a.location, pos) - distanceBetween(b.location, pos))[0]
 const isAlive = (target, dim) => !!target?.isValid() && target.dimension.id === dim.id && target.getComponent("minecraft:health").currentValue > 0
-const halfHeight = target => (target.getHeadLocation().y - target.location.y) / 2 + 0.1
+const halfHeight = target => isGiant(target) ? heightOf(target) / 2 : (target.getHeadLocation().y - target.location.y) / 2 + 0.1
 // Segura o alvo num ponto. A queda lenta evita que o vaivém vire dano de queda
 function holdAt(target, pos) {
-    target.teleport(pos, { keepVelocity: false })
+    carry(target, pos)
     try { target.addEffect("slow_falling", 12, { showParticles: false }) } catch { }
 }
 const place = (entity, properties) => { for (const [name, value] of Object.entries(properties)) entity.setProperty(`fox:${name}`, value) }
@@ -108,7 +104,7 @@ function handsHitGround(player, dim, pos) {
 }
 
 // Dois braços: o chakra corre por baixo da terra e brota um braço de cada lado do alvo, que se fecham, seguram, apertam e arremessam.
-// Os alvos grandes só levam o dano.
+// Em volta de um gigante, os braços têm o tamanho dele.
 const ARMS = { reach: 32, step: 1.6, radius: 2.8, damage: 3, squeeze: 4, squeezes: 1, hold: 40, knockback: 2.2, strengthened: 1,
     side: 1.75, palm: 1.55, closeTick: 8, releaseTicks: 16 }
 
@@ -125,7 +121,7 @@ register({
         if (missing) return missing
         const { dimension: dim } = player
         const aim = addVec(aimPoint(player, ARMS.reach), player.getViewDirection(), -0.6) // sai da frente da parede, não de dentro
-        const target = nearest(targetsIn(player, dim, aim, 3.5), aim), where = target?.location ?? aim
+        const target = aimedTarget(player, ARMS.reach, 3.5), where = target?.location ?? aim
         const y = groundAt(dim, where, 1.5, 14)
         return y === undefined ? fail("aim_ground") : { target, destination: { ...where, y } }
     },
@@ -161,10 +157,11 @@ register({
             yield 1
         }
         pos = destination
+        const size = isAlive(target, dim) && isGiant(target) ? Math.min(8, Math.max(1, widthOf(target) / 2.8)) : 1
         const front = normalize({ ...addVec(pos, player.location, -1), y: 0 }), side = { x: -front.z, y: 0, z: front.x }
         // cada braço nasce na altura do chão dele, se não houver um degrau grande
         const bases = [-1, 1].map(s => {
-            const base = addVec(pos, side, s * ARMS.side), y = groundAt(dim, base, 1.5, 3)
+            const base = addVec(pos, side, s * ARMS.side * size), y = groundAt(dim, base, 1.5, 3)
             return { ...base, y: y !== undefined && Math.abs(y - pos.y) <= 1 ? y : pos.y }
         })
         for (const base of bases) {
@@ -180,10 +177,10 @@ register({
             bases.forEach((base, i) => {
                 const arm = dim.spawnEntity("fox:braco_manto", base)
                 arms.push(arm)
-                place(arm, { lado: i ? 0 : 1 }) // a da direita é a mão direita
+                place(arm, { lado: i ? 0 : 1, tamanho: size }) // a da direita é a mão direita
                 arm.teleport(base, { rotation: { x: 0, y: yawOf({ x: side.x * (i ? -1 : 1), z: side.z * (i ? -1 : 1) }) } })
-                crack(dim, base, 1.8)
-                effect(dim, "fox:ma_jorro", base, 1.8)
+                crack(dim, base, 1.8 * Math.min(3, size))
+                effect(dim, "fox:ma_jorro", base, 1.8 * Math.min(3, size))
             })
             effect(dim, "fox:ma_onda", up(pos, 0.15), 4.5)
             sound(dim, "random.explode", pos, 1.6, 1.3)
@@ -191,7 +188,7 @@ register({
             shakeCamera(player, 0.9, 0.5)
             yield 2
             const reached = () => targetsIn(player, dim, up(pos, 1.2), ARMS.radius)
-            const caught = nearest(reached().filter(target => canGrab(target)), pos)
+            const chosen = nearest(reached().map(bodyOf).filter(canBeHeld), pos), caught = chosen && overpower(player, chosen) ? chosen : undefined
             // dentro da garra, sem enfiar o alvo no teto
             const ceiling = dim.getBlockFromRay(up(pos, 0.5), { x: 0, y: 1, z: 0 }, { maxDistance: 6, includePassableBlocks: false })
             const lift = caught ? Math.max(0, Math.min(ARMS.palm - halfHeight(caught), ceiling ? ceiling.block.location.y - pos.y - halfHeight(caught) * 2 - 0.2 : 9)) : 0
@@ -236,7 +233,7 @@ register({
 
             // solta e afunda
             for (const arm of arms) if (arm.isValid()) place(arm, { fase: 2 })
-            if (isAlive(caught, dim)) shove(caught, front, ARMS.knockback, 0.7)
+            if (isAlive(caught, dim)) force(player, caught, front, ARMS.knockback, 0.7)
             sound(dim, "mob.phantom.swoop", pos, 1.6, 0.7)
             yield ARMS.releaseTicks
         } finally {
@@ -288,7 +285,7 @@ register({
                 if (hitTargets.has(target.id) || (aligned < BREATH.spread && !(aligned > 0 && distanceBetween(body, eyes) < 2.5))) continue
                 hitTargets.add(target.id)
                 strike(player, target, BREATH.damage, BREATH.strengthened)
-                shove(target, frontOf(player), BREATH.knockback, BREATH.lift)
+                force(player, target, frontOf(player), BREATH.knockback, BREATH.lift)
                 effect(dim, "fox:ma_vento_anel", body, 1.2, dir)
                 effect(dim, "fox:ma_vento", body, 1, dir)
                 sound(dim, "mob.enderdragon.hit", body, 1.4, 0.8)
@@ -365,14 +362,14 @@ register({
 })
 
 // Agarrão: o braço se estica até a mira. Se pegar alguém, bate a pessoa no chão de um lado para o outro.
-const GRAB = { damage: 10, slams: 4, slamTicks: 12, reach: 18, speed: 2.4, radius: 1.3, distance: 5, height: 4.5, maxHeight: 2.6, strengthened: 1 }
+const GRAB = { damage: 10, slams: 4, slamTicks: 12, reach: 18, speed: 2.4, radius: 1.3, distance: 5, height: 4.5, strengthened: 1 }
 const MAX_ARM = 27 // comprimento do modelo (geometry.braco_esticado)
 register({
     item: "manto_agarrao",
     settings: {
         damage_per_slam: [GRAB, "damage"], slams: [GRAB, "slams", { min: 1, max: 30, integer: true }], seconds_per_slam: [GRAB, "slamTicks", { min: 0.5, max: 5, x: 20 }],
         range: [GRAB, "reach", { min: 3, max: 25 }], arm_blocks_per_second: [GRAB, "speed", { min: 5, max: 200, x: 0.05, decimal: true }], grab_radius: [GRAB, "radius", { min: 0.5, max: 5 }],
-        slam_distance: [GRAB, "distance", { min: 3, max: 12 }], slam_height: [GRAB, "height", { min: 1, max: 12 }], max_target_height: [GRAB, "maxHeight", { min: 1, max: 10 }],
+        slam_distance: [GRAB, "distance", { min: 3, max: 12 }], slam_height: [GRAB, "height", { min: 1, max: 12 }],
         ninjutsu_increases_damage: [GRAB, "strengthened", BONUS],
     },
     cost: 50, cooldown: 12, cooldownAtEnd: true,
@@ -389,7 +386,7 @@ register({
         yield 4
 
         const eyes = player.getHeadLocation(), view = player.getViewDirection()
-        const sighted = nearest(targetsIn(player, dim, aimPoint(player, GRAB.reach), 2), eyes)
+        const sighted = aimedTarget(player, GRAB.reach, 2)
         let hand = shoulder(), goal = aimPoint(player, GRAB.reach)
         const arm = dim.spawnEntity("fox:braco_esticado", hand)
         const reachHand = grip => { // aponta e estica o braço do ombro até a mão
@@ -415,7 +412,7 @@ register({
                     const step = Math.min(0.8, travel - done)
                     hand = addVec(hand, dir, step)
                     done += step
-                    caught = nearest(targetsIn(player, dim, hand, GRAB.radius), hand)
+                    caught = nearest(targetsIn(player, dim, hand, GRAB.radius).map(bodyOf), hand)
                 }
                 reachHand(0)
                 effect(dim, "fox:ma_farrapo", hand, 0.6, view)
@@ -429,7 +426,7 @@ register({
                 tear(dim, chest, [35, -35], 1)
                 effect(dim, "fox:ma_jorro", chest, 1)
                 sound(dim, "mob.ravager.bite", chest, 1.8, 0.7)
-                if (!canGrab(caught, GRAB.maxHeight)) { // grande demais para erguer: leva uma pancada
+                if (!overpower(player, caught)) { // no criativo, ou sem chakra para erguer alguém tão forte: leva uma pancada
                     strike(player, caught, GRAB.damage, GRAB.strengthened)
                     sound(dim, "mob.irongolem.crack", chest, 1.6, 0.7)
                     shakeCamera(player, 0.5, 0.3)
@@ -456,19 +453,21 @@ register({
 
 const mix = (a, b, x) => ({ x: a.x + (b.x - a.x) * x, y: a.y + (b.y - a.y) * x, z: a.z + (b.z - a.z) * x })
 function* slamAround(player, dim, caught, inForm, moveHand) {
-    const middle = halfHeight(caught)
+    // um gigante balança mais longe, para não cair em cima de quem o segura, e o braço o pega pela parte de baixo
+    const giant = isGiant(caught), middle = giant ? Math.min(6, halfHeight(caught)) : halfHeight(caught)
+    const distance = giant ? Math.max(GRAB.distance, widthOf(caught) / 2 + 5) : GRAB.distance, height = giant ? Math.max(GRAB.height, heightOf(caught) * 0.35) : GRAB.height, size = giant ? Math.min(4, widthOf(caught) / 3) : 1
     let feet = { ...caught.location }
     for (let n = 0; n < GRAB.slams; n++) {
         // alterna os lados, sempre na frente de onde o jogador olha agora
         const turn = (n % 2 ? 1 : -1) * 38 * Math.PI / 180, look = frontOf(player), from = player.location
         const dir = { x: look.x * Math.cos(turn) - look.z * Math.sin(turn), y: 0, z: look.x * Math.sin(turn) + look.z * Math.cos(turn) }
-        const wall = dim.getBlockFromRay(up(from, 1.2), dir, { maxDistance: GRAB.distance + 1, includePassableBlocks: false })
-        const room = wall ? Math.hypot(wall.block.location.x + 0.5 - from.x, wall.block.location.z + 0.5 - from.z) - 1.3 : GRAB.distance
-        const floor = addVec(from, dir, Math.max(1.5, Math.min(GRAB.distance, room)))
+        const wall = dim.getBlockFromRay(up(from, 1.2), dir, { maxDistance: distance + 1, includePassableBlocks: false })
+        const room = wall ? Math.hypot(wall.block.location.x + 0.5 - from.x, wall.block.location.z + 0.5 - from.z) - 1.3 : distance
+        const floor = addVec(from, dir, Math.max(1.5, Math.min(distance, room)))
         floor.y = groundAt(dim, floor, 1.2, 6) ?? from.y
         const ceiling = dim.getBlockFromRay(up(floor, 0.5), { x: 0, y: 1, z: 0 }, { maxDistance: 20, includePassableBlocks: false })
-        const top = addVec(from, look, GRAB.distance * 0.7)
-        top.y = Math.max(floor.y + 0.5, Math.min(floor.y + GRAB.height, ceiling ? ceiling.block.location.y - middle * 2 - 0.3 : Infinity))
+        const top = addVec(from, look, distance * 0.7)
+        top.y = Math.max(floor.y + 0.5, Math.min(floor.y + height, ceiling ? ceiling.block.location.y - middle * 2 - 0.3 : Infinity))
 
         // sobe na primeira metade, desce até 3/4 e fica um instante no chão
         const start = feet, impact = Math.round(GRAB.slamTicks * 0.75), rise = Math.round(GRAB.slamTicks * 0.5)
@@ -482,8 +481,8 @@ function* slamAround(player, dim, caught, inForm, moveHand) {
             if (t === rise) sound(dim, "mob.phantom.swoop", feet, 1.8, 0.6)
             if (t === impact) {
                 strike(player, caught, GRAB.damage, GRAB.strengthened)
-                crack(dim, floor, 1.7)
-                effect(dim, "fox:ma_onda", up(floor, 0.15), 3)
+                crack(dim, floor, 1.7 * size)
+                effect(dim, "fox:ma_onda", up(floor, 0.15), 3 * size)
                 effect(dim, "fox:ma_jorro", floor, 1.3)
                 effect(dim, "fox:ma_brilho", up(floor, 0.5), 2)
                 sound(dim, "random.explode", floor, 1.3, 1.4)
@@ -493,7 +492,7 @@ function* slamAround(player, dim, caught, inForm, moveHand) {
             yield 1
         }
     }
-    if (isAlive(caught, dim)) shove(caught, frontOf(player), 0.8, 0.4)
+    if (isAlive(caught, dim)) force(player, caught, frontOf(player), 0.8, 0.4)
 }
 
 // Chão rachado em placas. A luz usa o mesmo desenho e o mesmo giro das fendas; giros de 90 graus mantêm os pixels alinhados aos blocos

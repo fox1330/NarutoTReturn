@@ -1,17 +1,17 @@
 import * as mc from "@minecraft/server"
-import { addVec, aimPoint, canHurt, distanceBetween, effect, frontOf, groundAt, hurt, normalize, projectileJutsu, register, shakeCamera, shove, slow, sound, targetsIn, up, yawOf, isAbsorbed } from "./base.js"
+import { addVec, aimedTarget, aimPoint, canHurt, distanceBetween, effect, frontOf, groundAt, hurt, normalize, projectileJutsu, register, shakeCamera, shove, slow, sound, targetsIn, up, yawOf, isAbsorbed, overpower, priceAgainst, spendMore } from "./base.js"
 import { chakraDownRate, rechargeBlocked } from "../../chakra.js"
 import { lockMovement } from "../../ninja/inputLock.js"
 import { blockHit, isShielded, lowerShield, raiseShield } from "../../ninja/shield.js"
 import { forgetWood, isBroken, trackWood } from "../../ninja/woodLife.js"
 import { isHidden } from "../../ninja/intangible.js"
 import { inSusanoo } from "../../ninja/perfectSusanoo.js"
+import { heightOf, holdStill, isGiant, stun, widthOf } from "../../ninja/strength.js"
 import { fail, msg, t as text } from "../../ninja/text.js"
 
 // Mokuton: elemento raro da roleta (a chance está em ninja/birth.js).
 
 const SUSANOO = "fox:susanoo_perfeito"
-const BOSSES = ["fox:shukaku", "fox:kurama", "minecraft:ender_dragon", "minecraft:wither", "minecraft:warden"]
 const isPlayer = entity => entity instanceof mc.Player
 const pitchOf = dir => Math.asin(Math.max(-1, Math.min(1, dir.y))) * 180 / Math.PI
 const isFree = (dim, pos) => { try { const block = dim.getBlock(pos); return !block || block.isAir || block.isLiquid } catch { return true } }
@@ -22,12 +22,14 @@ function chips(dim, pos, size = 1) {
 
 //-----------------MOKURYUU: O DRAGÃO QUE PRENDE E DRENA------------------------//
 // flightTicks: por quanto tempo ele persegue. speed em blocos por tick. As distâncias de COIL são as da animação
-// "enrolar" (animations/jutsus/mokuton.animation.json): cabeça 1,75 bloco à frente do alvo e 1,1 acima dos pés.
+// "enrolar" (animations/jutsus/mokuton.animation.json), no tamanho 1: cabeça 1,75 bloco à frente do alvo e 1,1 acima dos pés.
 const DRAGON = {
     bite: 4, life: 20, holdTicks: 160, flightTicks: 120, speed: 0.75, reach: 32,
     drain: 40, transformedPercent: 200, mobDamage: 2, mobChakra: 10,
 }
 const COIL = { ahead: 1.75, above: 1.125, height: 1.8 }
+// O dragão tem o tamanho de quem ele prende. Nos gigantes, enrola 60% da altura, ou mais se a largura pedir
+const dragonSize = target => Math.min(18, isGiant(target) ? Math.max(heightOf(target) * 0.6, widthOf(target) * 1.25) / COIL.height : Math.max(0.7, heightOf(target) / COIL.height))
 register({
     item: "mokuton_dragao",
     settings: {
@@ -38,14 +40,16 @@ register({
     },
     cost: 60, cooldown: 25, gesture: "chao",
     prepare(player) {
-        const aim = aimPoint(player, DRAGON.reach)
-        const target = targetsIn(player, player.dimension, aim, 3).filter(near => near.typeId !== "fox:dragao_madeira" && near.typeId !== "fox:arvore_flor")
-            .sort((a, b) => distanceBetween(a.location, aim) - distanceBetween(b.location, aim))[0]
+        const target = aimedTarget(player, DRAGON.reach, 3, near => near.typeId !== "fox:dragao_madeira" && near.typeId !== "fox:arvore_flor")
         if (!target) return fail("aim_target", DRAGON.reach)
-        return BOSSES.includes(target.typeId) ? fail("too_strong") : target
+        const { extra, error } = priceAgainst(player, this.cost, target)
+        return error ? { error } : { target, extra }
     },
-    *execute(player, target) {
+    *execute(player, { target, extra }) {
+        if (extra) spendMore(player, extra)
         yield 6
+        if (!target.isValid()) return
+        const size = dragonSize(target)
         const dim = player.dimension, front = frontOf(player)
         const start = up(addVec(player.location, front, 2), 0.3)
         effect(dim, "fox:te_pedras", start, 1.4)
@@ -61,12 +65,12 @@ register({
             sound(dim, "dig.wood", dragon.location, 2, 0.8)
         })
         try {
-            if (yield* chase(player, dragon, target, front)) yield* squeeze(player, dragon, target)
+            if (yield* chase(player, dragon, target, front, size)) yield* squeeze(player, dragon, target, size)
         } finally {
             forgetWood(id)
             if (dragon.isValid()) {
                 const pos = dragon.location, back = yawVector(dragon)
-                for (let i = 0; i < 6; i++) chips(dim, addVec(up(pos, 0.6), back, i * 1.1), 1.2)
+                for (let i = 0; i < 6; i++) chips(dim, addVec(up(pos, 0.6 * size), back, i * 1.1 * size), 1.2 * Math.min(3, size))
                 sound(dim, "mob.zombie.woodbreak", pos, 1, 0.8)
                 dragon.remove()
             }
@@ -74,17 +78,19 @@ register({
     },
 })
 const yawVector = entity => { const a = entity.getRotation().y * Math.PI / 180; return { x: -Math.sin(a), y: 0, z: Math.cos(a) } }
-const centerOf = target => target.typeId === SUSANOO ? up(target.location, 9) : up(target.location, (target.getHeadLocation().y - target.location.y) * 0.65)
+const centerOf = target => up(target.location, isGiant(target) ? heightOf(target) / 2 : (target.getHeadLocation().y - target.location.y) * 0.65)
 
 // Persegue o alvo; contorna paredes por cima, e desiste se não achar caminho. Devolve true se alcançou
-function* chase(player, dragon, target, front) {
+function* chase(player, dragon, target, front, size) {
     const dim = dragon.dimension
     let pos = up(dragon.location, 0.5), dir = normalize({ x: front.x, y: 1.4, z: front.z }), stuck = 0
+    const near = isGiant(target) ? Math.max(5, widthOf(target) / 2) : 1.8
     for (let t = 0; t < DRAGON.flightTicks; t++) {
+        const grown = 1 + (size - 1) * Math.min(1, t / 24) // sai do chão pequeno e cresce no caminho
         if (isBroken(dragon) || !target.isValid() || target.dimension.id !== dim.id || player.dimension.id !== dim.id) return false
         const reachable = canHurt(target, player) // intangível: segue reto até ele voltar
         const toward = addVec(centerOf(target), pos, -1), distance = Math.hypot(toward.x, toward.y, toward.z)
-        if (reachable && distance < (target.typeId === SUSANOO ? 5 : 1.8)) return true
+        if (reachable && distance < near) return true
         // vira cada vez mais depressa, para não ficar dando voltas em torno do alvo
         if (reachable) dir = normalize(addVec(dir, normalize(toward), Math.min(1.2, 0.1 + t * 0.012)))
         const wall = dim.getBlockFromRay(pos, dir, { maxDistance: DRAGON.speed + 0.8, includePassableBlocks: false })
@@ -96,7 +102,8 @@ function* chase(player, dragon, target, front) {
         } else stuck = 0
         pos = addVec(pos, dir, Math.min(DRAGON.speed, reachable ? distance : DRAGON.speed))
         dragon.setProperty("fox:inclinacao", pitchOf(dir))
-        dragon.teleport(up(pos, -0.5), { rotation: { x: 0, y: yawOf(dir) } })
+        if (t <= 24) dragon.setProperty("fox:tamanho", grown)
+        dragon.teleport(up(pos, -0.5 * grown), { rotation: { x: 0, y: yawOf(dir) } })
         if (t % 5 === 0) effect(dim, "fox:mo_lascas", addVec(pos, dir, -2), 0.5)
         if (t % 12 === 0) sound(dim, "step.wood", pos, 2, 0.6)
         yield 1
@@ -105,12 +112,11 @@ function* chase(player, dragon, target, front) {
 }
 
 // Enrolado: segura o alvo no lugar e passa o chakra dele para quem usou, até acabar o tempo ou alguém quebrar a cabeça
-function* squeeze(player, dragon, target) {
-    const dim = dragon.dimension, giant = target.typeId === SUSANOO
-    const victim = giant ? target.getComponent("minecraft:rideable")?.getRiders?.()[0] : target
-    const size = giant ? 6 : Math.max(0.7, Math.min(3, (target.getHeadLocation().y - target.location.y + 0.2) / COIL.height))
+function* squeeze(player, dragon, target, size) {
+    const dim = dragon.dimension, giant = isGiant(target)
+    const victim = target.typeId === SUSANOO ? target.getComponent("minecraft:rideable")?.getRiders?.()[0] : target
     if (isAbsorbed(target) || blockHit(target, DRAGON.bite)) return // o domo aguenta o bote
-    const caught = { ...target.location }, base = up(caught, giant ? 5 : 0)
+    const caught = { ...target.location }, base = up(caught, giant ? heightOf(target) * 0.28 : 0)
     const headAt = side => up(addVec(base, side, COIL.ahead * size), COIL.above * size)
     // a cabeça fica onde o alvo consegue ver e bater: na frente dele, ou no primeiro lado sem parede
     const angle = Math.atan2(yawVector(target).z, yawVector(target).x)
@@ -122,8 +128,8 @@ function* squeeze(player, dragon, target) {
     dragon.setProperty("fox:enrolado", true)
     place()
     hurt(player, target, DRAGON.bite)
-    chips(dim, up(base, 1), 1.2 * Math.min(2, size))
-    effect(dim, "fox:mo_fumaca", base, 2 * Math.min(2, size))
+    for (let i = 0; i < Math.min(4, Math.ceil(size / 3)); i++) chips(dim, up(base, 1 + i * size * 0.4), 1.2 * Math.min(3, size))
+    effect(dim, "fox:mo_fumaca", base, 2 * Math.min(4, size))
     sound(dim, "mob.enderdragon.growl", caught, 1, 1.7)
     sound(dim, "dig.wood", caught, 3, 0.6)
     const drained = isPlayer(victim) ? victim : undefined
@@ -131,10 +137,7 @@ function* squeeze(player, dragon, target) {
     try {
         for (let t = 0; t < DRAGON.holdTicks; t++) {
             if (isBroken(dragon) || !canHurt(target, player) || target.dimension.id !== dim.id || player.dimension.id !== dim.id) return
-            if (!giant) {
-                target.teleport(caught, { keepVelocity: false })
-                if (drained) lockMovement(drained, 3)
-            }
+            holdStill(target, caught)
             place()
             if (t % 5 === 0 && drained) {
                 const have = Number(drained.getProperty("fox:chakra")), transformed = drained.getProperty("fox:modes") !== "none"
@@ -249,12 +252,13 @@ function pollen(dim, center, trees, t) {
 function breathe(player, dim, center, breath, immune) {
     const inside = new Set(), now = mc.system.currentTick
     for (const target of dim.getEntities({ location: center, maxDistance: FOREST.radius + FOREST.height })) {
-        if (!canHurt(target, player) || target.typeId === "fox:arvore_flor" || target.typeId === "fox:dragao_madeira" || BOSSES.includes(target.typeId)) continue
+        if (!canHurt(target, player) || target.typeId === "fox:arvore_flor" || target.typeId === "fox:dragao_madeira") continue
         const { x, z } = target.location, y = target.typeId === SUSANOO ? center.y : target.location.y
         if (Math.hypot(x - center.x, z - center.z) > FOREST.radius || y < center.y - 4 || y > center.y + FOREST.height) continue
         const victim = target.typeId === SUSANOO ? target.getComponent("minecraft:rideable")?.getRiders?.()[0] : target
         if (!victim || victim.id === player.id || inside.has(victim.id) || now < (immune.get(victim.id) ?? 0)) continue
         if (isAbsorbed(victim)) return // Caminho Preta
+        if (!overpower(player, target)) continue // os fortes também desmaiam, por mais chakra
         inside.add(victim.id)
         const level = (breath.get(victim.id) ?? 0) + 5, part = level / FOREST.faintAfter
         breath.set(victim.id, level)
@@ -276,6 +280,7 @@ function breathe(player, dim, center, breath, immune) {
 function faint(victim) {
     const ticks = FOREST.faintTicks
     if (ticks <= 0) return
+    stun(victim, ticks)
     try {
         victim.addEffect("blindness", ticks + 20, { showParticles: false })
         victim.addEffect("weakness", ticks, { amplifier: 20, showParticles: false })

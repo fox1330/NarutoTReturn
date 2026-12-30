@@ -6,7 +6,7 @@ import { addLifeSource } from "./lifeShare.js"
 const pieces = new Map() // id da entidade -> { owner, life, onHit }
 
 export function trackWood(entity, player, life, onHit) {
-    pieces.set(entity.id, { owner: player.id, life, onHit })
+    pieces.set(entity.id, { owner: player.id, life, max: life, onHit })
 }
 export const forgetWood = id => pieces.delete(id)
 export const isOwnWood = (entity, player) => pieces.get(entity.id)?.owner === player.id
@@ -15,7 +15,7 @@ export const isBroken = entity => !entity.isValid() || (pieces.get(entity.id)?.l
 addLifeSource(entity => {
     const piece = pieces.get(entity.id)
     return piece && {
-        current: piece.life,
+        current: piece.life, max: piece.max,
         hurt(damage) {
             piece.life -= damage
             piece.onHit?.()

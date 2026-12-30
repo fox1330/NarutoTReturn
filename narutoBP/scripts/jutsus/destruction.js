@@ -1,6 +1,6 @@
 import * as mc from "@minecraft/server"
 import { DESTROY_BLOCKS } from "../ninja/config.js"
-import { groundAt, addVec } from "./elements/base.js"
+import { groundAt, addVec, effect, up } from "./elements/base.js"
 
 // Destruição do cenário pelos jutsus lendários. Tudo é feito aos poucos, sem passar de alguns milésimos por tick.
 const MS_PER_TICK = 14 // ms: acima disso a onda espera o próximo tick em vez de travar o jogo
@@ -43,6 +43,29 @@ export function* devastate(dim, center, radius, depth, speed) {
         }
         yield r
     }
+}
+
+//-----------------EXPLOSÃO DE POEIRA------------------------//
+// Quando algo enorme bate no chão: uma parede de poeira corre até a borda da área, uma coluna sobe no meio e uma
+// nuvem fica no ar por alguns segundos. Corre sozinha, sem segurar o jutsu
+const BLAST_TICKS = 44
+export function dustBlast(dim, ground, radius) {
+    let t = 0
+    const id = mc.system.runInterval(() => {
+        blastStep(dim, ground, radius, t)
+        if (++t >= BLAST_TICKS) mc.system.clearRun(id)
+    })
+}
+function blastStep(dim, ground, radius, t) {
+    const spot = (a, r, y) => up(addVec(ground, { x: Math.cos(a), y: 0, z: Math.sin(a) }, r), y), size = Math.max(1, Math.min(4, radius / 12))
+    if (t === 0) effect(dim, "fox:im_estouro", up(ground, 1), radius)
+    if (t % 2 === 0) {
+        const front = radius * Math.min(1, 1 - (1 - (t + 2) / 34) ** 2), points = Math.min(14, 6 + Math.round(front / 5))
+        if (t <= 32) for (let i = 0; i < points; i++) effect(dim, "fox:im_rolo", spot(t * 0.9 + i / points * Math.PI * 2, front, 0.4), size)
+    }
+    if (t % 3 === 0 && t < 27) effect(dim, "fox:im_coluna", up(ground, 0.5), radius)
+    if (t % 3 === 1) for (let i = 0; i < 4; i++) effect(dim, "fox:im_nuvem", spot(Math.random() * Math.PI * 2, Math.sqrt(Math.random()) * radius * 0.85, 1), size)
+    if (t < 6) effect(dim, "fox:im_lascas", up(ground, 0.8), radius)
 }
 
 //-----------------AGLOMERADOS DE BLOCOS------------------------//

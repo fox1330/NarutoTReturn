@@ -1,4 +1,4 @@
-import { targetsIn, groundAt, up, distanceBetween, effect, shove, hurt, frontOf, slow, normalize, aimPoint, projectileJutsu, register, sound, addVec, shakeCamera } from "./base.js"
+import { targetsIn, groundAt, up, distanceBetween, effect, force, shove, hurt, frontOf, slow, normalize, aimPoint, projectileJutsu, register, sound, addVec, shakeCamera } from "./base.js"
 
 // Daitoppa: um sopro que varre tudo na frente. Pouco dano, muito empurrão.
 const GUST = { damage: 2, reach: 14, knockback: 5, spread: 0.6 } // spread: 1 = só em linha reta, 0 = meia volta
@@ -26,7 +26,7 @@ register({
                 if (hitTargets.has(target.id) || (aligned < GUST.spread && distanceBetween(target.location, mouth) > 2.5)) continue
                 hitTargets.add(target.id)
                 hurt(player, target, GUST.damage)
-                shove(target, normalize({ x: dir.x, y: 0, z: dir.z }), GUST.knockback, 0.6)
+                force(player, target, normalize({ x: dir.x, y: 0, z: dir.z }), GUST.knockback, 0.6)
             }
             yield 1
         }
@@ -64,7 +64,7 @@ register({
             }
             for (const target of trapped) {
                 if (!target.isValid()) continue
-                if (t % 5 === 0) shove(target, normalize({ ...addVec(pos, target.location, -1), y: 0 }), 0.5, 0.22)
+                if (t % 5 === 0) force(player, target, normalize({ ...addVec(pos, target.location, -1), y: 0 }), 0.5, 0.22)
                 if (t % 10 !== 0) continue
                 hurt(player, target, WEASEL.damage)
                 effect(dim, "fox:ve_corte", up(target.location, 1), 1.3)

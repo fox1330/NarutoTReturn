@@ -5,6 +5,7 @@ import { tune } from "../ninja/loadBalance.js"
 import { msg, t as text } from "../ninja/text.js"
 import { absorb, absorberNear, absorbHit } from "../ninja/absorb.js"
 import { blockHit } from "../ninja/shield.js"
+import { isHeld, isStunned } from "../ninja/strength.js"
 
 // Luta contra o Shukaku. O JSON da entidade só cuida de andar e escolher alvo;
 // quem decide, anima e aplica os ataques é este arquivo.
@@ -490,7 +491,7 @@ const COMBOS = {
 }
 
 function setSpeed(boss, value) {
-    boss.getComponent("minecraft:movement")?.setCurrentValue(value)
+    boss.getComponent("minecraft:movement")?.setCurrentValue(isHeld(boss) || isStunned(boss) ? 0 : value) // preso por um jutsu, ele não anda
 }
 
 function findTarget(boss) {
@@ -548,6 +549,11 @@ function chase({ boss, target, phase }) {
 
 function update(fight) {
     const { boss } = fight
+    if (isHeld(boss)) setSpeed(boss, 0) // continua atacando quem estiver perto
+    if (isStunned(boss)) {
+        if (fight.attack) finishAttack(fight)
+        return setSpeed(boss, 0)
+    }
     const phase = currentPhase(boss)
     if (phase > fight.phase) {
         fight.phase = phase

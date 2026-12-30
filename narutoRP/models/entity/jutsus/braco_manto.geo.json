@@ -6,8 +6,8 @@
 				"identifier": "geometry.braco_manto",
 				"texture_width": 128,
 				"texture_height": 128,
-				"visible_bounds_width": 10,
-				"visible_bounds_height": 12,
+				"visible_bounds_width": 50,
+				"visible_bounds_height": 50,
 				"visible_bounds_offset": [
 					0,
 					2,
@@ -624,8 +624,8 @@
 				"identifier": "geometry.braco_manto_contorno",
 				"texture_width": 128,
 				"texture_height": 128,
-				"visible_bounds_width": 10,
-				"visible_bounds_height": 12,
+				"visible_bounds_width": 50,
+				"visible_bounds_height": 50,
 				"visible_bounds_offset": [
 					0,
 					2,
@@ -1248,8 +1248,8 @@
 				"identifier": "geometry.braco_manto_esq",
 				"texture_width": 128,
 				"texture_height": 128,
-				"visible_bounds_width": 10,
-				"visible_bounds_height": 12,
+				"visible_bounds_width": 50,
+				"visible_bounds_height": 50,
 				"visible_bounds_offset": [
 					0,
 					2,
@@ -1866,8 +1866,8 @@
 				"identifier": "geometry.braco_manto_esq_contorno",
 				"texture_width": 128,
 				"texture_height": 128,
-				"visible_bounds_width": 10,
-				"visible_bounds_height": 12,
+				"visible_bounds_width": 50,
+				"visible_bounds_height": 50,
 				"visible_bounds_offset": [
 					0,
 					2,

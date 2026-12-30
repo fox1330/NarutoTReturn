@@ -47,10 +47,18 @@ function repeat() {
 
 
 
+// A propriedade só muda no tick seguinte: sem isto, dois gastos seguidos contariam como um
+const spentNow = new Map() // id do jogador -> { tick, shown, left }: shown é o que a propriedade ainda mostra
+export function chakraLeft(player) {
+    const chakra = player.getProperty("fox:chakra"), spent = spentNow.get(player.id)
+    return spent && mc.system.currentTick - spent.tick <= 1 && spent.shown === chakra ? spent.left : chakra
+}
+mc.world.afterEvents.playerLeave.subscribe(({ playerId }) => spentNow.delete(playerId))
+
 export function chakraDownRate(player, value) {
 
-    if (player.getProperty("fox:chakra") > 0) {
-        let i = player.getProperty("fox:chakra")
+    if (chakraLeft(player) > 0) {
+        let i = chakraLeft(player)
 
 
         if (i <= value) {
@@ -58,6 +66,7 @@ export function chakraDownRate(player, value) {
         } else {
             i -= value
         }
+        spentNow.set(player.id, { tick: mc.system.currentTick, shown: player.getProperty("fox:chakra"), left: i })
 
         player.setProperty("fox:chakra", i)
     }

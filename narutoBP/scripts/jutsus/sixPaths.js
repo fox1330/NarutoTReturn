@@ -1,14 +1,15 @@
 import * as mc from "@minecraft/server"
 import { blockRecharge, freeRecharge, rechargeWait } from "../chakra.js"
-import { addVec, aimPoint, canHurt, distanceBetween, effect, endedAbsorbed, frontOf, groundAt, hurt, hurtShare, isAbsorbed, normalize, projectileJutsu, register, shakeCamera, shove, sound, spendMore, targetsIn, up, yawOf } from "./elements/base.js"
-import { devastate, throwDebris } from "./destruction.js"
-import { canGrab } from "./kcCloak.js"
+import { addVec, aimPoint, canHurt, damageOf, distanceBetween, effect, endedAbsorbed, frontOf, groundAt, hurt, hurtShare, isAbsorbed, normalize, projectileJutsu, register, shakeCamera, shove, sound, spendMore, targetsIn, up, yawOf, overpower } from "./elements/base.js"
+import { devastate, dustBlast } from "./destruction.js"
 import { putOutBlackFire } from "./mangekyou.js"
 import { waveFront } from "./rinnegan.js"
+import { COMBAT } from "../ninja/config.js"
 import { lockMovement } from "../ninja/inputLock.js"
 import { isIntangible } from "../ninja/intangible.js"
 import { lifeFraction } from "../ninja/lifeShare.js"
 import { hasRinnegan } from "../ninja/playerData.js"
+import { bodyOf, heightOf, holdStill, isGiant } from "../ninja/strength.js"
 import { isShielded, lowerShield, raiseShield } from "../ninja/shield.js"
 import { fail, msg, t as text } from "../ninja/text.js"
 
@@ -20,18 +21,12 @@ const PURPLE = { red: 0.45, green: 0.2, blue: 0.85 }
 const MAGENTA = { red: 0.85, green: 0.12, blue: 0.75 }
 const SOUL = { red: 0.7, green: 0.88, blue: 1 }
 const isPlayer = entity => entity instanceof mc.Player
-const heightOf = target => target.getHeadLocation().y - target.location.y
-const chestOf = target => up(target.location, heightOf(target) * 0.6)
+const eyesOf = target => target.getHeadLocation().y - target.location.y // a altura dos olhos, dentro da caixa que a mira toca
+const chestOf = target => up(target.location, eyesOf(target) * 0.6)
 const pitchOf = dir => Math.asin(Math.max(-1, Math.min(1, dir.y))) * 180 / Math.PI
 const remove = entity => { try { if (entity?.isValid()) entity.remove() } catch { } }
 const giveChakra = (player, chakra) => player.setProperty("fox:chakra", Math.min(player.getProperty("fox:chakra_max"), player.getProperty("fox:chakra") + chakra))
 const isHere = (target, player, dim) => canHurt(target, player) && target.dimension.id === dim.id
-
-// Dentro do Susanoo Perfeito, quem leva o golpe é ele, e não o jogador na cabeça
-function bodyOf(target) {
-    const mount = target.getComponent("minecraft:riding")?.entityRidingOn
-    return mount?.typeId === "fox:susanoo_perfeito" ? mount : target
-}
 
 // Quem está na mira: o que o olhar toca ou, se não tocar em ninguém, o mais perto do centro da tela
 function aimedAt(player, reach, accept = () => true) {
@@ -47,12 +42,6 @@ function aimedAt(player, reach, accept = () => true) {
         const dir = normalize(addVec(chestOf(target), eyes, -1))
         return { target, center: dir.x * aim.x + dir.y * aim.y + dir.z * aim.z }
     }).filter(({ target, center }) => center > 0.94 && isVisible(target)).sort((a, b) => b.center - a.center)[0]?.target
-}
-
-// Prende por mais um tick. Jogador fica sem andar, mas continua mirando; os outros ficam no lugar
-function holdStill(target, spot) {
-    if (isPlayer(target)) lockMovement(target, 3)
-    if (!isPlayer(target) || distanceBetween(target.location, spot) > 0.4) target.teleport(spot, { keepVelocity: false })
 }
 
 //-----------------BASTÕES NEGROS------------------------//
@@ -79,7 +68,7 @@ register({
                 }
                 for (const [id, { target, spot, until }] of pinned) {
                     if (mc.system.currentTick >= until || !isHere(target, player, dim)) { pinned.delete(id); continue }
-                    if (canGrab(target)) holdStill(target, spot)
+                    holdStill(target, spot)
                     const wait = isPlayer(target) && t % 10 === 0 && rechargeWait(target)
                     if (wait) target.onScreenDisplay.setActionBar(msg("§5", text("rods.sealed", Math.ceil(wait / 20))))
                 }
@@ -113,7 +102,8 @@ function throwRod(player, dim, index, pinned) {
         },
         onHit(p, target) {
             const wall = !target && dim.getBlockFromRay(p, dir, { maxDistance: RODS.speed + 1, includePassableBlocks: false })
-            end = target ? addVec(chestOf(target), dir, -0.35)
+            const body = target && bodyOf(target)
+            end = target ? isGiant(body) ? p : addVec(chestOf(target), dir, -0.35)
                 : wall ? addVec(p, dir, Math.max(0, distanceBetween(p, addVec(wall.block.location, { x: 0.5, y: 0.5, z: 0.5 })) - 1)) : p
             left = target ? Math.max(20, RODS.pin) : wall ? 40 : 0
             point(end)
@@ -126,8 +116,8 @@ function throwRod(player, dim, index, pinned) {
             if (!free) return left = 0 // o domo desvia
             host = target
             relative = addVec(end, target.location, -1)
-            if (RODS.pin > 0) pinned.set(target.id, { target, spot: pinned.get(target.id)?.spot ?? { ...target.location }, until: mc.system.currentTick + RODS.pin })
-            const victim = isPlayer(target) ? target : target.getComponent("minecraft:rideable")?.getRiders?.()[0]
+            if (RODS.pin > 0 && overpower(player, body)) pinned.set(body.id, { target: body, spot: pinned.get(body.id)?.spot ?? { ...body.location }, until: mc.system.currentTick + RODS.pin })
+            const victim = isPlayer(target) ? target : body.getComponent("minecraft:rideable")?.getRiders?.()[0]
             if (RODS.seal > 0 && victim && isPlayer(victim)) blockRecharge(victim, RODS.seal)
         },
     })
@@ -161,14 +151,15 @@ register({
         return aimed ? { target: bodyOf(aimed) } : fail("aim_target", HUMAN.reach)
     },
     *execute(player, { target }) {
-        const dim = player.dimension, small = canGrab(target) && !isShielded(target), size = Math.min(3, Math.max(0.5, heightOf(target) / 1.62))
+        const dim = player.dimension, holds = !isShielded(target) && overpower(player, target)
+        const size = isGiant(target) ? Math.min(10, heightOf(target) / 2.4) : Math.max(0.5, eyesOf(target) / 1.62)
         const hand = () => addVec(up(player.location, 1.35), frontOf(player), 0.9)
         const spot = { ...target.location }
         /** @type {mc.Entity | undefined} */
         let soul
         const hold = () => {
             lockMovement(player, 3)
-            if (small) holdStill(target, spot)
+            if (holds) holdStill(target, spot)
         }
         try {
             sound(dim, "mob.warden.sonic_charge", player.location, 0.8, 1.7)
@@ -318,12 +309,12 @@ const footing = (dim, target) => {
 }
 
 function* judge(player, dim, target) {
-    const small = canGrab(target) && !isShielded(target), place = small ? footing(dim, target) : { ...target.location }
+    const holds = !isShielded(target) && overpower(player, target), place = holds && !isGiant(target) ? footing(dim, target) : { ...target.location }
     yield* summonKing(dim, place, flat(addVec(player.location, place, -1)), {
-        size: Math.min(3, Math.max(1, heightOf(target) / 2.2)), closed: 10,
+        size: Math.min(3, Math.max(1, eyesOf(target) / 2.2)), closed: 10,
         hold() {
             if (!isHere(target, player, dim) || isAbsorbed(target)) return false
-            if (small) holdStill(target, place)
+            if (holds) holdStill(target, place)
             return true
         },
         bite: () => hurtShare(player, target, JUDGE.percent),
@@ -365,15 +356,16 @@ function heal(patient) {
 }
 
 //-----------------TENGAI SHINSEI: O METEORO------------------------//
+// strengthened = 0: o dano é exatamente este, só a armadura desconta. 1: ninjutsu e olhos aumentam, como nos outros
 // height: de onde ele cai. fall: ticks até o chão. size: largura em blocos. MODEL: largura do modelo no tamanho 1
-const METEOR = { damage: 20, edgeDamage: 6, radius: 22, size: 15, height: 70, fall: 70, reach: 60, crater: 14, depth: 6 }
+const METEOR = { damage: 200, edgeDamage: 60, radius: 45, size: 15, height: 70, fall: 160, reach: 60, crater: 14, depth: 6, strengthened: 0 }
 const MODEL = 2
 register({
     item: "rin_tengai",
     settings: {
-        damage: [METEOR, "damage"], edge_damage: [METEOR, "edgeDamage"], damage_radius: [METEOR, "radius", { min: 3, max: 60 }], meteor_size_blocks: [METEOR, "size", { min: 3, max: 30 }],
-        range: [METEOR, "reach", { min: 5, max: 100 }], fall_seconds: [METEOR, "fall", { min: 1, max: 15, x: 20 }],
-        crater_radius: [METEOR, "crater", { max: 40 }], crater_depth: [METEOR, "depth", { max: 20 }],
+        damage: [METEOR, "damage"], edge_damage: [METEOR, "edgeDamage"], damage_radius: [METEOR, "radius", { min: 3, max: 120 }], meteor_size_blocks: [METEOR, "size", { min: 3, max: 30 }],
+        range: [METEOR, "reach", { min: 5, max: 100 }], fall_seconds: [METEOR, "fall", { min: 1, max: 30, x: 20 }],
+        crater_radius: [METEOR, "crater", { max: 40 }], crater_depth: [METEOR, "depth", { max: 20 }], ninjutsu_increases_damage: [METEOR, "strengthened", { max: 1, integer: true }],
     },
     cost: 200, cooldown: 120, gesture: "invocar",
     prepare(player) {
@@ -401,9 +393,9 @@ register({
                 if (!meteor.isValid()) return
                 meteor.teleport(pos)
                 if (t % 2 === 0) effect(dim, "fox:ts_rastro", up(pos, half * 0.6), half)
-                if (t % 6 === 0) effect(dim, "fox:rin_rochas", up(ground, 0.3), 6)
+                if (t % 10 === 0) effect(dim, "fox:rin_rochas", up(ground, 0.3), 6)
                 if (t % 8 === 0) effect(dim, "fox:rin_poeira", up(ground, 0.2), 2 + f * 8)
-                if (t % 10 === 0) {
+                if (t % 14 === 0) {
                     sound(dim, "mob.enderdragon.flap", ground, 4, 0.4 + f * 0.3)
                     sound(dim, "random.explode", pos, 3, 0.3)
                 }
@@ -425,26 +417,24 @@ function impact(player, dim, ground) {
     sound(dim, "random.explode", center, 8, 0.4)
     sound(dim, "mob.warden.sonic_boom", center, 6, 0.4)
     sound(dim, "mob.irongolem.crack", center, 5, 0.4)
-    try { player.runCommand("camerashake add @a[r=80] 2.5 1.4 positional") } catch { }
+    try { player.runCommand("camerashake add @a[r=120] 3 2 positional") } catch { }
     effect(dim, "fox:rin_anel", up(ground, 0.3), METEOR.radius)
     effect(dim, "fox:rin_poeira", up(ground, 0.3), METEOR.radius * 0.9)
     effect(dim, "fox:fx_pedras", up(ground, 0.5), 6)
     for (const target of targetsIn(player, dim, center, METEOR.radius)) {
         const d = addVec(target.location, ground, -1), near = 1 - Math.min(1, Math.max(0, Math.hypot(d.x, d.z) - METEOR.size / 2) / Math.max(1, METEOR.radius - METEOR.size / 2))
-        hurt(player, target, METEOR.edgeDamage + (METEOR.damage - METEOR.edgeDamage) * near)
+        const damage = METEOR.edgeDamage + (METEOR.damage - METEOR.edgeDamage) * near
+        hurt(player, target, METEOR.strengthened ? damage : damage * COMBAT.global / (damageOf(player, 1) || 1))
         shove(target, flat(d), 2 + near * 2.5, 0.5 + near * 0.5)
-    }
-    for (let i = 0; i < 16; i++) {
-        const a = i / 16 * Math.PI * 2, strong = 0.5 + Math.random() * 0.6
-        throwDebris(dim, up(ground, 2 + i % 3), { x: Math.cos(a) * strong, y: 0.6 + Math.random() * 0.5, z: Math.sin(a) * strong }, 1 + i % 2)
     }
 }
 
 // A cratera se abre enquanto a poeira corre para fora
 function* breakGround(dim, ground) {
+    dustBlast(dim, ground, METEOR.radius)
     let t = 0
     for (const reach of METEOR.crater > 0 && METEOR.depth > 0 ? devastate(dim, ground, METEOR.crater, METEOR.depth, 1.2) : []) {
-        waveFront(dim, ground, reach * METEOR.radius / METEOR.crater, t++)
+        waveFront(dim, ground, reach * METEOR.radius / METEOR.crater, t++, false)
         yield 1
     }
     yield 6

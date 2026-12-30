@@ -1,5 +1,6 @@
-import { targetsIn, up, distanceBetween, effect, shove, hurt, slow, normalize, canHurt, aimPoint, projectileJutsu, register, sound, addVec, shakeCamera } from "./base.js"
+import { aimedTarget, priceAgainst, spendMore, targetsIn, up, distanceBetween, effect, shove, hurt, slow, normalize, canHurt, aimPoint, projectileJutsu, register, sound, addVec, shakeCamera } from "./base.js"
 import { splash } from "./splash.js"
+import { heightOf, holdStill, isGiant, widthOf } from "../../ninja/strength.js"
 import { fail } from "../../ninja/text.js"
 
 // Teppōdama: três balas de água comprimida, uma atrás da outra.
@@ -47,40 +48,45 @@ function bullet(player) {
 }
 
 // Suirō: prende o alvo em uma esfera de água. Quebra se você se afastar demais.
-const PRISON = { damage: 1.1, reach: 16, ticks: 90, maxDistanceAway: 20, immune: ["fox:shukaku", "fox:kurama", "minecraft:ender_dragon", "minecraft:wither", "minecraft:warden"] }
+const PRISON = { damage: 1.1, reach: 16, ticks: 90, maxDistanceAway: 20 }
+// Raio da esfera, que tem o tamanho de quem está dentro: 1,7 para um jogador
+const sphereRadius = target => isGiant(target) ? Math.max(heightOf(target) * 0.6, widthOf(target) * 0.75) : 1.7 * Math.max(1, heightOf(target) / 1.85)
 register({
     item: "jutsu_suiro",
     settings: { damage_every_0_9_seconds: [PRISON, "damage"], duration_seconds: [PRISON, "ticks", { min: 0.5, max: 60, x: 20 }], range: [PRISON, "reach", { min: 2, max: 50 }] },
     cost: 50, cooldown: 15, gesture: "estender",
     prepare(player) {
-        const aim = aimPoint(player, PRISON.reach)
-        const target = targetsIn(player, player.dimension, aim, 2.5).sort((a, b) => distanceBetween(a.location, aim) - distanceBetween(b.location, aim))[0]
+        const target = aimedTarget(player, PRISON.reach, 2.5)
         if (!target) return fail("aim_target", PRISON.reach)
-        return PRISON.immune.includes(target.typeId) ? fail("too_strong") : target
+        const { extra, error } = priceAgainst(player, this.cost, target)
+        return error ? { error } : { target, extra }
     },
-    *execute(player, target) {
+    *execute(player, { target, extra }) {
+        if (extra) spendMore(player, extra)
         yield 6
         if (!target.isValid()) return
+        const radius = sphereRadius(target), size = radius / 1.7, giant = isGiant(target)
         const dim = target.dimension, caught = up(target.location, 0.4)
         sound(dim, "random.splash", caught, 2, 0.6)
         sound(dim, "mob.elderguardian.curse", caught, 0.5, 1.6)
-        splash(dim, target.location, 0.9)
+        splash(dim, target.location, 0.9 * Math.min(6, size))
         for (let t = 0; t < PRISON.ticks; t++) {
             if (!canHurt(target, player) || target.dimension.id !== dim.id || player.dimension.id !== dim.id) break
-            if (distanceBetween(player.location, caught) > PRISON.maxDistanceAway) break
-            target.teleport(caught, { keepVelocity: false })
-            const center = up(caught, 0.9)
-            if (t % 4 === 0) effect(dim, "fox:ag_esfera", center, 1.7)
-            if (t % 5 === 0) effect(dim, "fox:da_bolhas", caught, 0.35)
-            if (t % 3 === 0) effect(dim, "fox:da_gotas", up(caught, -0.4), 0.35)
-            if (t % 12 === 0) effect(dim, "fox:da_poca", up(caught, -0.3), 0.9)
+            if (distanceBetween(player.location, caught) > PRISON.maxDistanceAway + (giant ? radius : 0)) break
+            holdStill(target, caught)
+            const center = up(caught, giant ? heightOf(target) / 2 : 0.9 * size)
+            // em volta de um gigante, a esfera é uma casca de água correndo: uma partícula só, desse tamanho, taparia a tela
+            if (t % 4 === 0) effect(dim, giant ? "fox:ag_prisao" : "fox:ag_esfera", center, radius)
+            if (t % 5 === 0) effect(dim, "fox:da_bolhas", caught, 0.35 * size)
+            if (t % 3 === 0) effect(dim, "fox:da_gotas", up(caught, -0.4), 0.35 * size)
+            if (t % 12 === 0) effect(dim, "fox:da_poca", up(caught, -0.3), 0.9 * Math.min(6, size))
             if (t % 10 === 0) slow(target, 15, 6)
             if (t % 15 === 0) sound(dim, "random.swim", center, 1.5, 0.7)
             if (t % 18 === 9) hurt(player, target, PRISON.damage)
             yield 1
         }
-        effect(dim, "fox:da_espuma", up(caught, 1), 1.6)
-        splash(dim, caught, 1.3)
+        effect(dim, "fox:da_espuma", up(caught, size), 1.6 * Math.min(4, size))
+        splash(dim, caught, 1.3 * Math.min(6, size))
     },
 })
 

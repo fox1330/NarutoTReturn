@@ -8,6 +8,12 @@
 			"is_experimental": false,
 			"properties": {
 				"fox:lado": { "type": "int", "range": [0, 1], "default": 0, "client_sync": true },
+				"fox:tamanho": {
+					"type": "float",
+					"range": [1.0, 8.0],
+					"default": 1.0,
+					"client_sync": true
+				},
 				"fox:fase": {
 					"type": "int",
 					"range": [

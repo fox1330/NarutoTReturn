@@ -1,0 +1,93 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.dragon.particles": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"root": {
+					"position": {
+						"0.0": [0, 0, 0],
+						"1.0": [0, 0, -758]
+					}
+				}
+			},
+			"particle_effects": {
+				"0.0": [
+					{
+						"effect": "fire",
+						"locator": "locator"
+					},
+					{
+						"effect": "fire ",
+						"locator": "locator2"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator3"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator4"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator5"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator6"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator7"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator8"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator10"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator11"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator2"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator12"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator13"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator14"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator15"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator16"
+					},
+					{
+						"effect": "fire",
+						"locator": "locator9"
+					}
+				]
+			}
+		}
+	}
+}

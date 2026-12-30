@@ -1,0 +1,116 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.susanoo_perfeito": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Array.cores[variable.cor]"
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"head": "!variable.por_dentro"
+				}
+			],
+			"arrays": {
+				"textures": {
+					"Array.cores": [
+						"Texture.azul",
+						"Texture.ciano",
+						"Texture.roxo"
+					]
+				}
+			}
+		},
+		"controller.render.susanoo_perfeito.contorno": {
+			"geometry": "Geometry.contorno",
+			"materials": [
+				{
+					"*": "Material.contorno"
+				}
+			],
+			"textures": [
+				"Texture.contorno"
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"head": "!variable.por_dentro"
+				}
+			]
+		},
+		"controller.render.susanoo_perfeito.katana": {
+			"geometry": "Geometry.katana",
+			"materials": [
+				{
+					"*": "Material.katana"
+				}
+			],
+			"textures": [
+				"Texture.espada"
+			],
+			"ignore_lighting": true,
+			"uv_anim": {
+				"offset": [
+					"math.mod(math.floor(query.life_time * 12), 12) / 12",
+					0
+				],
+				"scale": [
+					1,
+					1
+				]
+			},
+			"overlay_color": {
+				"r": "variable.energia_r * (1.3 + 0.12 * math.sin(query.life_time * 400))",
+				"g": "variable.energia_g * (1.3 + 0.12 * math.sin(query.life_time * 400))",
+				"b": "variable.energia_b * (1.3 + 0.12 * math.sin(query.life_time * 400))",
+				"a": 0.5
+			}
+		},
+		"controller.render.susanoo_perfeito.corte": {
+			"geometry": "Geometry.corte",
+			"materials": [
+				{
+					"*": "Material.katana"
+				}
+			],
+			"textures": [
+				"Texture.corte"
+			],
+			"part_visibility": [
+				{
+					"corte1": "variable.corte == 0"
+				},
+				{
+					"corte2": "variable.corte == 1"
+				}
+			],
+			"ignore_lighting": true,
+			"uv_anim": {
+				"offset": [
+					"math.clamp(math.floor((variable.golpe_t - 0.26) / 0.032), 0, 9) / 10",
+					0
+				],
+				"scale": [
+					1,
+					1
+				]
+			},
+			"overlay_color": {
+				"r": "variable.energia_r * 1.4",
+				"g": "variable.energia_g * 1.4",
+				"b": "variable.energia_b * 1.4",
+				"a": 0.45
+			}
+		}
+	}
+}

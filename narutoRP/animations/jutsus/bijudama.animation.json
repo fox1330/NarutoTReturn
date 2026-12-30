@@ -1,0 +1,51 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.bijudama.giro": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"rotation": [
+						"query.life_time * 210",
+						"query.life_time * -540",
+						0
+					],
+					"scale": "(0.55 + 0.45 * math.min(1, query.life_time * 8)) * (1 + 0.05 * math.sin(query.life_time * 1400))"
+				}
+			}
+		},
+		"animation.bijudama.voo": {
+			"loop": true,
+			"animation_length": 0.2,
+			"particle_effects": {
+				"0.0": [
+					{
+						"effect": "bj_rastro",
+						"locator": "centro"
+					},
+					{
+						"effect": "bj_rastro_luz",
+						"locator": "centro"
+					},
+					{
+						"effect": "bj_voo_arco",
+						"locator": "centro"
+					}
+				]
+			}
+		},
+		"animation.bijudama.carga": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"rotation": [
+						"query.life_time * 260",
+						"query.life_time * -620",
+						0
+					],
+					"scale": "v.tam * (1 + 0.04 * math.sin(query.life_time * 1400))"
+				}
+			}
+		}
+	}
+}

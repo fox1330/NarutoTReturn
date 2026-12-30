@@ -1,0 +1,24 @@
+{
+	"format_version": "1.10.0",
+	"render_controllers": {
+		"controller.render.rasengan": {
+			"arrays": {
+				"textures": {
+					"Array.cores": [
+						"Texture.rasengan",
+						"Texture.rasengan_manto"
+					]
+				}
+			},
+			"geometry": "Geometry.rasengan",
+			"materials": [
+				{
+					"*": "Material.translucido"
+				}
+			],
+			"textures": [
+				"Array.cores[variable.AnyMantos ? 1 : 0]"
+			]
+		}
+	}
+}

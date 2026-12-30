@@ -1,0 +1,7944 @@
+{
+	"namespace": "fox_telas",
+	"girar": {
+		"anim_type": "offset",
+		"easing": "out_cubic",
+		"duration": 4.5,
+		"from": [
+			496,
+			0
+		],
+		"to": [
+			-464,
+			0
+		]
+	},
+	"esperar": {
+		"anim_type": "alpha",
+		"easing": "linear",
+		"duration": 4.6,
+		"from": 0,
+		"to": 0,
+		"next": "@fox_telas.surgir"
+	},
+	"surgir": {
+		"anim_type": "alpha",
+		"easing": "linear",
+		"duration": 0.4,
+		"from": 0,
+		"to": 1
+	},
+	"pulsar": {
+		"anim_type": "alpha",
+		"easing": "linear",
+		"duration": 1.6,
+		"from": 0.45,
+		"to": 0.95,
+		"next": "@fox_telas.pulsar_volta"
+	},
+	"pulsar_volta": {
+		"anim_type": "alpha",
+		"easing": "linear",
+		"duration": 1.6,
+		"from": 0.95,
+		"to": 0.45,
+		"next": "@fox_telas.pulsar"
+	},
+	"texto": {
+		"type": "label",
+		"$alinha|default": "center",
+		"$cor|default": [
+			1,
+			1,
+			1
+		],
+		"text": "#form_button_text",
+		"text_alignment": "$alinha",
+		"color": "$cor",
+		"shadow": true,
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 1,
+		"bindings": [
+			{
+				"binding_name": "#form_button_text",
+				"binding_type": "collection",
+				"binding_collection_name": "form_buttons"
+			}
+		]
+	},
+	"imagem": {
+		"type": "image",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 1,
+		"bindings": [
+			{
+				"binding_name": "#form_button_texture",
+				"binding_name_override": "#texture",
+				"binding_type": "collection",
+				"binding_collection_name": "form_buttons"
+			},
+			{
+				"binding_name": "#form_button_texture_file_system",
+				"binding_name_override": "#texture_file_system",
+				"binding_type": "collection",
+				"binding_collection_name": "form_buttons"
+			}
+		]
+	},
+	"face": {
+		"type": "image",
+		"texture": "$textura",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 1,
+		"controls": [
+			{
+				"rotulo": {
+					"type": "label",
+					"text": "#form_button_text",
+					"text_alignment": "center",
+					"shadow": true,
+					"color": "$cor",
+					"offset": "$desce",
+					"layer": 2,
+					"bindings": [
+						{
+							"binding_name": "#form_button_text",
+							"binding_type": "collection",
+							"binding_collection_name": "form_buttons"
+						}
+					]
+				}
+			}
+		]
+	},
+	"botao@common.button": {
+		"size": [
+			"100%",
+			"100%"
+		],
+		"$pressed_button_name": "button.form_button_click",
+		"bindings": [
+			{
+				"binding_type": "collection_details",
+				"binding_collection_name": "form_buttons"
+			}
+		],
+		"controls": [
+			{
+				"default@fox_telas.face": {
+					"$textura": "textures/ui/fox/botao",
+					"$cor": [
+						1,
+						0.95,
+						0.85
+					],
+					"$desce": [
+						0,
+						0
+					]
+				}
+			},
+			{
+				"hover@fox_telas.face_cravada": {
+					"$textura": "textures/ui/fox/botao_sobre",
+					"$cor": [
+						1,
+						1,
+						0.75
+					],
+					"$desce": [
+						0,
+						0
+					],
+					"$crava": [
+						9,
+						0
+					]
+				}
+			},
+			{
+				"pressed@fox_telas.face_cravada": {
+					"$textura": "textures/ui/fox/botao_apertado",
+					"$cor": [
+						0.85,
+						0.8,
+						0.7
+					],
+					"$desce": [
+						0,
+						1
+					],
+					"$crava": [
+						13,
+						1
+					]
+				}
+			}
+		]
+	},
+	"face_item": {
+		"type": "image",
+		"texture": "$textura",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 1,
+		"controls": [
+			{
+				"figura@fox_telas.imagem": {
+					"size": [
+						32,
+						32
+					],
+					"offset": [
+						20,
+						5
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2
+				}
+			},
+			{
+				"escrito": {
+					"type": "label",
+					"text": "#form_button_text",
+					"text_alignment": "center",
+					"shadow": true,
+					"color": [
+						1,
+						1,
+						1
+					],
+					"size": [
+						66,
+						10
+					],
+					"offset": [
+						3,
+						39
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2,
+					"bindings": [
+						{
+							"binding_name": "#form_button_text",
+							"binding_type": "collection",
+							"binding_collection_name": "form_buttons"
+						}
+					]
+				}
+			}
+		]
+	},
+	"item@common.button": {
+		"size": [
+			"100%",
+			"100%"
+		],
+		"$pressed_button_name": "button.form_button_click",
+		"bindings": [
+			{
+				"binding_type": "collection_details",
+				"binding_collection_name": "form_buttons"
+			}
+		],
+		"controls": [
+			{
+				"default@fox_telas.face_item": {
+					"$textura": "textures/ui/fox/forma"
+				}
+			},
+			{
+				"hover@fox_telas.face_item": {
+					"$textura": "textures/ui/fox/forma_sobre"
+				}
+			},
+			{
+				"pressed@fox_telas.face_item": {
+					"$textura": "textures/ui/fox/forma_apertada"
+				}
+			}
+		]
+	},
+	"face_forma": {
+		"type": "image",
+		"texture": "$textura",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 1,
+		"controls": [
+			{
+				"figura@fox_telas.imagem": {
+					"size": [
+						21,
+						21
+					],
+					"offset": [
+						4,
+						3
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2
+				}
+			},
+			{
+				"escrito": {
+					"type": "label",
+					"text": "#form_button_text",
+					"text_alignment": "left",
+					"shadow": true,
+					"color": [
+						1,
+						1,
+						1
+					],
+					"size": [
+						70,
+						27
+					],
+					"offset": [
+						29,
+						0
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2,
+					"bindings": [
+						{
+							"binding_name": "#form_button_text",
+							"binding_type": "collection",
+							"binding_collection_name": "form_buttons"
+						}
+					]
+				}
+			}
+		]
+	},
+	"forma@common.button": {
+		"size": [
+			"100%",
+			"100%"
+		],
+		"$pressed_button_name": "button.form_button_click",
+		"bindings": [
+			{
+				"binding_type": "collection_details",
+				"binding_collection_name": "form_buttons"
+			}
+		],
+		"controls": [
+			{
+				"default@fox_telas.face_forma": {
+					"$textura": "textures/ui/fox/forma"
+				}
+			},
+			{
+				"hover@fox_telas.face_forma": {
+					"$textura": "textures/ui/fox/forma_sobre"
+				}
+			},
+			{
+				"pressed@fox_telas.face_forma": {
+					"$textura": "textures/ui/fox/forma_apertada"
+				}
+			}
+		]
+	},
+	"face_forma_larga": {
+		"type": "image",
+		"texture": "$textura",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 1,
+		"controls": [
+			{
+				"figura@fox_telas.imagem": {
+					"size": [
+						21,
+						21
+					],
+					"offset": [
+						4,
+						3
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2
+				}
+			},
+			{
+				"escrito": {
+					"type": "label",
+					"text": "#form_button_text",
+					"text_alignment": "left",
+					"shadow": true,
+					"color": [
+						1,
+						1,
+						1
+					],
+					"size": [
+						186,
+						27
+					],
+					"offset": [
+						30,
+						0
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2,
+					"bindings": [
+						{
+							"binding_name": "#form_button_text",
+							"binding_type": "collection",
+							"binding_collection_name": "form_buttons"
+						}
+					]
+				}
+			}
+		]
+	},
+	"forma_larga@common.button": {
+		"size": [
+			"100%",
+			"100%"
+		],
+		"$pressed_button_name": "button.form_button_click",
+		"bindings": [
+			{
+				"binding_type": "collection_details",
+				"binding_collection_name": "form_buttons"
+			}
+		],
+		"controls": [
+			{
+				"default@fox_telas.face_forma_larga": {
+					"$textura": "textures/ui/fox/forma"
+				}
+			},
+			{
+				"hover@fox_telas.face_forma_larga": {
+					"$textura": "textures/ui/fox/forma_sobre"
+				}
+			},
+			{
+				"pressed@fox_telas.face_forma_larga": {
+					"$textura": "textures/ui/fox/forma_apertada"
+				}
+			}
+		]
+	},
+	"face_forma_manto": {
+		"type": "image",
+		"texture": "$textura",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 1,
+		"controls": [
+			{
+				"figura@fox_telas.imagem": {
+					"size": [
+						30,
+						30
+					],
+					"offset": [
+						5,
+						10
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2
+				}
+			},
+			{
+				"escrito": {
+					"type": "label",
+					"text": "#form_button_text",
+					"text_alignment": "left",
+					"shadow": true,
+					"color": [
+						1,
+						1,
+						1
+					],
+					"size": [
+						66,
+						50
+					],
+					"offset": [
+						40,
+						0
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2,
+					"bindings": [
+						{
+							"binding_name": "#form_button_text",
+							"binding_type": "collection",
+							"binding_collection_name": "form_buttons"
+						}
+					]
+				}
+			}
+		]
+	},
+	"forma_manto@common.button": {
+		"size": [
+			"100%",
+			"100%"
+		],
+		"$pressed_button_name": "button.form_button_click",
+		"bindings": [
+			{
+				"binding_type": "collection_details",
+				"binding_collection_name": "form_buttons"
+			}
+		],
+		"controls": [
+			{
+				"default@fox_telas.face_forma_manto": {
+					"$textura": "textures/ui/fox/forma"
+				}
+			},
+			{
+				"hover@fox_telas.face_forma_manto": {
+					"$textura": "textures/ui/fox/forma_sobre"
+				}
+			},
+			{
+				"pressed@fox_telas.face_forma_manto": {
+					"$textura": "textures/ui/fox/forma_apertada"
+				}
+			}
+		]
+	},
+	"face_forma_olho": {
+		"type": "image",
+		"texture": "$textura",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 1,
+		"controls": [
+			{
+				"figura@fox_telas.imagem": {
+					"size": [
+						32,
+						32
+					],
+					"offset": [
+						6,
+						3
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2
+				}
+			},
+			{
+				"escrito": {
+					"type": "label",
+					"text": "#form_button_text",
+					"text_alignment": "left",
+					"shadow": true,
+					"color": [
+						1,
+						1,
+						1
+					],
+					"size": [
+						176,
+						38
+					],
+					"offset": [
+						44,
+						0
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2,
+					"bindings": [
+						{
+							"binding_name": "#form_button_text",
+							"binding_type": "collection",
+							"binding_collection_name": "form_buttons"
+						}
+					]
+				}
+			}
+		]
+	},
+	"forma_olho@common.button": {
+		"size": [
+			"100%",
+			"100%"
+		],
+		"$pressed_button_name": "button.form_button_click",
+		"bindings": [
+			{
+				"binding_type": "collection_details",
+				"binding_collection_name": "form_buttons"
+			}
+		],
+		"controls": [
+			{
+				"default@fox_telas.face_forma_olho": {
+					"$textura": "textures/ui/fox/forma"
+				}
+			},
+			{
+				"hover@fox_telas.face_forma_olho": {
+					"$textura": "textures/ui/fox/forma_sobre"
+				}
+			},
+			{
+				"pressed@fox_telas.face_forma_olho": {
+					"$textura": "textures/ui/fox/forma_apertada"
+				}
+			}
+		]
+	},
+	"face_forma_mangekyou": {
+		"type": "image",
+		"texture": "$textura",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 1,
+		"controls": [
+			{
+				"figura@fox_telas.imagem": {
+					"size": [
+						21,
+						21
+					],
+					"offset": [
+						3,
+						3
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2
+				}
+			},
+			{
+				"escrito": {
+					"type": "label",
+					"text": "#form_button_text",
+					"text_alignment": "left",
+					"shadow": true,
+					"color": [
+						1,
+						1,
+						1
+					],
+					"size": [
+						42,
+						28
+					],
+					"offset": [
+						27,
+						0
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2,
+					"bindings": [
+						{
+							"binding_name": "#form_button_text",
+							"binding_type": "collection",
+							"binding_collection_name": "form_buttons"
+						}
+					]
+				}
+			}
+		]
+	},
+	"forma_mangekyou@common.button": {
+		"size": [
+			"100%",
+			"100%"
+		],
+		"$pressed_button_name": "button.form_button_click",
+		"bindings": [
+			{
+				"binding_type": "collection_details",
+				"binding_collection_name": "form_buttons"
+			}
+		],
+		"controls": [
+			{
+				"default@fox_telas.face_forma_mangekyou": {
+					"$textura": "textures/ui/fox/forma"
+				}
+			},
+			{
+				"hover@fox_telas.face_forma_mangekyou": {
+					"$textura": "textures/ui/fox/forma_sobre"
+				}
+			},
+			{
+				"pressed@fox_telas.face_forma_mangekyou": {
+					"$textura": "textures/ui/fox/forma_apertada"
+				}
+			}
+		]
+	},
+	"face_forma_cabelo": {
+		"type": "image",
+		"texture": "$textura",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 1,
+		"controls": [
+			{
+				"figura@fox_telas.imagem": {
+					"size": [
+						36,
+						36
+					],
+					"offset": [
+						9,
+						2
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2
+				}
+			},
+			{
+				"escrito": {
+					"type": "label",
+					"text": "#form_button_text",
+					"text_alignment": "left",
+					"shadow": true,
+					"color": [
+						1,
+						1,
+						1
+					],
+					"size": [
+						1,
+						40
+					],
+					"offset": [
+						0,
+						0
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2,
+					"bindings": [
+						{
+							"binding_name": "#form_button_text",
+							"binding_type": "collection",
+							"binding_collection_name": "form_buttons"
+						}
+					]
+				}
+			}
+		]
+	},
+	"forma_cabelo@common.button": {
+		"size": [
+			"100%",
+			"100%"
+		],
+		"$pressed_button_name": "button.form_button_click",
+		"bindings": [
+			{
+				"binding_type": "collection_details",
+				"binding_collection_name": "form_buttons"
+			}
+		],
+		"controls": [
+			{
+				"default@fox_telas.face_forma_cabelo": {
+					"$textura": "textures/ui/fox/forma"
+				}
+			},
+			{
+				"hover@fox_telas.face_forma_cabelo": {
+					"$textura": "textures/ui/fox/forma_sobre"
+				}
+			},
+			{
+				"pressed@fox_telas.face_forma_cabelo": {
+					"$textura": "textures/ui/fox/forma_apertada"
+				}
+			}
+		]
+	},
+	"forma_cor@common.button": {
+		"size": [
+			"100%",
+			"100%"
+		],
+		"$pressed_button_name": "button.form_button_click",
+		"bindings": [
+			{
+				"binding_type": "collection_details",
+				"binding_collection_name": "form_buttons"
+			}
+		],
+		"controls": [
+			{
+				"default@fox_telas.imagem": {
+					"alpha": 1
+				}
+			},
+			{
+				"hover@fox_telas.imagem": {
+					"alpha": 0.8
+				}
+			},
+			{
+				"pressed@fox_telas.imagem": {
+					"alpha": 0.6
+				}
+			}
+		]
+	},
+	"aba@common.button": {
+		"size": [
+			"100%",
+			"100%"
+		],
+		"$pressed_button_name": "button.form_button_click",
+		"bindings": [
+			{
+				"binding_type": "collection_details",
+				"binding_collection_name": "form_buttons"
+			}
+		],
+		"controls": [
+			{
+				"default@fox_telas.face": {
+					"$textura": "textures/ui/fox/aba",
+					"$cor": [
+						1,
+						1,
+						1
+					],
+					"$desce": [
+						0,
+						0
+					]
+				}
+			},
+			{
+				"hover@fox_telas.face": {
+					"$textura": "textures/ui/fox/aba_sobre",
+					"$cor": [
+						1,
+						1,
+						1
+					],
+					"$desce": [
+						0,
+						0
+					]
+				}
+			},
+			{
+				"pressed@fox_telas.face": {
+					"$textura": "textures/ui/fox/aba_ativa",
+					"$cor": [
+						1,
+						1,
+						1
+					],
+					"$desce": [
+						0,
+						0
+					]
+				}
+			}
+		]
+	},
+	"aba_se_houver": {
+		"type": "panel",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"bindings": [
+			{
+				"binding_name": "#form_button_text",
+				"binding_type": "collection",
+				"binding_collection_name": "form_buttons"
+			},
+			{
+				"binding_type": "view",
+				"source_property_name": "(not (#form_button_text = ''))",
+				"target_property_name": "#visible"
+			}
+		],
+		"controls": [
+			{
+				"botao@fox_telas.aba": {}
+			}
+		]
+	},
+	"jogador": {
+		"type": "panel",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"controls": [
+			{
+				"img_21": {
+					"type": "image",
+					"texture": "textures/ui/fox/nicho_jogador",
+					"size": [
+						126,
+						168
+					],
+					"offset": [
+						12,
+						34
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 1
+				}
+			},
+			{
+				"img_22": {
+					"type": "image",
+					"texture": "textures/ui/fox/aura",
+					"size": [
+						116,
+						130
+					],
+					"offset": [
+						17,
+						38
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2,
+					"alpha": 1
+				}
+			},
+			{
+				"img_23": {
+					"type": "image",
+					"texture": "textures/ui/fox/selo",
+					"size": [
+						108,
+						34
+					],
+					"offset": [
+						21,
+						148
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 3
+				}
+			},
+			{
+				"modelo": {
+					"type": "panel",
+					"size": [
+						55,
+						55
+					],
+					"offset": [
+						47.5,
+						54
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 6,
+					"controls": [
+						{
+							"vivo": {
+								"type": "custom",
+								"renderer": "live_player_renderer",
+								"property_bag": {
+									"#look_at_cursor": true
+								},
+								"layer": 6,
+								"anchor_from": "center",
+								"anchor_to": "center"
+							}
+						}
+					]
+				}
+			},
+			{
+				"tema_15": {
+					"type": "image",
+					"texture": "textures/ui/fox/etiqueta",
+					"size": [
+						118,
+						21
+					],
+					"offset": [
+						16,
+						180
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 4
+				}
+			}
+		]
+	},
+	"raiz": {
+		"type": "panel",
+		"size": [
+			380,
+			212
+		],
+		"layer": 10,
+		"bindings": [
+			{
+				"binding_name": "#title_text"
+			},
+			{
+				"binding_type": "view",
+				"source_property_name": "((#title_text = 'fox:nascer0') or (#title_text = 'fox:nascer1') or (#title_text = 'fox:nascer2') or (#title_text = 'fox:atributos') or (#title_text = 'fox:jutsus0') or (#title_text = 'fox:jutsus1') or (#title_text = 'fox:formas0') or (#title_text = 'fox:formas1') or (#title_text = 'fox:formas2') or (#title_text = 'fox:visual0') or (#title_text = 'fox:visual1') or (#title_text = 'fox:visual2') or (#title_text = 'fox:visual3') or (#title_text = 'fox:susanoo'))",
+				"target_property_name": "#visible"
+			}
+		],
+		"controls": [
+			{
+				"fundo": {
+					"type": "image",
+					"texture": "textures/ui/fox/fundo",
+					"size": [
+						4000,
+						2400
+					],
+					"alpha": 0.72,
+					"layer": 0
+				}
+			},
+			{
+				"img_24": {
+					"type": "image",
+					"texture": "textures/ui/fox/rolo",
+					"size": [
+						400,
+						232
+					],
+					"offset": [
+						-10,
+						-10
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 1
+				}
+			},
+			{
+				"img_25": {
+					"type": "image",
+					"texture": "textures/ui/fox/divisor",
+					"size": [
+						240,
+						11
+					],
+					"offset": [
+						70,
+						21
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2
+				}
+			},
+			{
+				"jogador@fox_telas.jogador": {
+					"layer": 2
+				}
+			},
+			{
+				"nascimento": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(not ((#title_text = 'fox:atributos') or (#title_text = 'fox:jutsus0') or (#title_text = 'fox:jutsus1') or (#title_text = 'fox:formas0') or (#title_text = 'fox:formas1') or (#title_text = 'fox:formas2') or (#title_text = 'fox:visual0') or (#title_text = 'fox:visual1') or (#title_text = 'fox:visual2') or (#title_text = 'fox:visual3') or (#title_text = 'fox:susanoo')))",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"txt_26": {
+								"type": "label",
+								"text": "fox.ui.awakening",
+								"text_alignment": "center",
+								"shadow": false,
+								"size": [
+									340,
+									12
+								],
+								"offset": [
+									20,
+									10
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"font_type": "MinecraftTen",
+								"color": [
+									0.24,
+									0.1,
+									0.05
+								]
+							}
+						},
+						{
+							"slot_27": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									118,
+									10
+								],
+								"offset": [
+									16,
+									186
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 5
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"etapa0": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#title_text = 'fox:nascer0')",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"tema_0": {
+								"type": "image",
+								"texture": "textures/ui/fox/kunai_baixo",
+								"size": [
+									11,
+									24
+								],
+								"offset": [
+									251.5,
+									35
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 6
+							}
+						},
+						{
+							"tema_1": {
+								"type": "image",
+								"texture": "textures/ui/fox/kunai_baixo",
+								"size": [
+									11,
+									24
+								],
+								"offset": [
+									251.5,
+									107
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 6
+							}
+						},
+						{
+							"img_28": {
+								"type": "image",
+								"texture": "textures/ui/fox/cartao",
+								"size": [
+									222,
+									68
+								],
+								"offset": [
+									146,
+									34
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"txt_29": {
+								"type": "label",
+								"text": "fox.ui.clan",
+								"text_alignment": "left",
+								"shadow": true,
+								"size": [
+									70,
+									10
+								],
+								"offset": [
+									156,
+									40
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"color": [
+									0.97,
+									0.83,
+									0.49
+								]
+							}
+						},
+						{
+							"nome_30": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"controls": [
+									{
+										"slot_31": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												130,
+												10
+											],
+											"offset": [
+												228,
+												40
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.texto": {
+														"collection_index": 1,
+														"$alinha": "right"
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_32": {
+								"type": "image",
+								"texture": "textures/ui/fox/janela",
+								"size": [
+									212,
+									36
+								],
+								"offset": [
+									151,
+									51
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"janela_33": {
+								"type": "panel",
+								"clips_children": true,
+								"size": [
+									210,
+									32
+								],
+								"offset": [
+									152,
+									53
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2,
+								"controls": [
+									{
+										"fita_34": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												1280,
+												32
+											],
+											"layer": 1,
+											"offset": [
+												496,
+												0
+											],
+											"controls": [
+												{
+													"dado@fox_telas.imagem": {
+														"collection_index": 1
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_35": {
+								"type": "image",
+								"texture": "textures/ui/fox/sombra",
+								"size": [
+									210,
+									32
+								],
+								"offset": [
+									152,
+									53
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"img_36": {
+								"type": "image",
+								"texture": "textures/ui/fox/marcador",
+								"size": [
+									38,
+									38
+								],
+								"offset": [
+									238,
+									50
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 5
+							}
+						},
+						{
+							"desc_37": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"controls": [
+									{
+										"slot_38": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												206,
+												10
+											],
+											"offset": [
+												154,
+												89
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.texto": {
+														"collection_index": 2,
+														"$cor": [
+															0.86,
+															0.89,
+															1
+														]
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_39": {
+								"type": "image",
+								"texture": "textures/ui/fox/cartao",
+								"size": [
+									222,
+									68
+								],
+								"offset": [
+									146,
+									106
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"txt_40": {
+								"type": "label",
+								"text": "fox.ui.element",
+								"text_alignment": "left",
+								"shadow": true,
+								"size": [
+									70,
+									10
+								],
+								"offset": [
+									156,
+									112
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"color": [
+									0.97,
+									0.83,
+									0.49
+								]
+							}
+						},
+						{
+							"nome_41": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"controls": [
+									{
+										"slot_42": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												130,
+												10
+											],
+											"offset": [
+												228,
+												112
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.texto": {
+														"collection_index": 3,
+														"$alinha": "right"
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_43": {
+								"type": "image",
+								"texture": "textures/ui/fox/janela",
+								"size": [
+									212,
+									36
+								],
+								"offset": [
+									151,
+									123
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"janela_44": {
+								"type": "panel",
+								"clips_children": true,
+								"size": [
+									210,
+									32
+								],
+								"offset": [
+									152,
+									125
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2,
+								"controls": [
+									{
+										"fita_45": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												1280,
+												32
+											],
+											"layer": 1,
+											"offset": [
+												496,
+												0
+											],
+											"controls": [
+												{
+													"dado@fox_telas.imagem": {
+														"collection_index": 3
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_46": {
+								"type": "image",
+								"texture": "textures/ui/fox/sombra",
+								"size": [
+									210,
+									32
+								],
+								"offset": [
+									152,
+									125
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"img_47": {
+								"type": "image",
+								"texture": "textures/ui/fox/marcador",
+								"size": [
+									38,
+									38
+								],
+								"offset": [
+									238,
+									122
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 5
+							}
+						},
+						{
+							"desc_48": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"controls": [
+									{
+										"slot_49": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												206,
+												10
+											],
+											"offset": [
+												154,
+												161
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.texto": {
+														"collection_index": 4,
+														"$cor": [
+															0.86,
+															0.89,
+															1
+														]
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"acao": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"controls": [
+									{
+										"slot_50": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												160,
+												24
+											],
+											"offset": [
+												177,
+												179
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.botao": {
+														"collection_index": 0
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						}
+					],
+					"layer": 3
+				}
+			},
+			{
+				"etapa1": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#title_text = 'fox:nascer1')",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"tema_2": {
+								"type": "image",
+								"texture": "textures/ui/fox/kunai_baixo",
+								"size": [
+									11,
+									24
+								],
+								"offset": [
+									251.5,
+									35
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 6
+							}
+						},
+						{
+							"tema_3": {
+								"type": "image",
+								"texture": "textures/ui/fox/kunai_baixo",
+								"size": [
+									11,
+									24
+								],
+								"offset": [
+									251.5,
+									107
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 6
+							}
+						},
+						{
+							"img_51": {
+								"type": "image",
+								"texture": "textures/ui/fox/cartao",
+								"size": [
+									222,
+									68
+								],
+								"offset": [
+									146,
+									34
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"txt_52": {
+								"type": "label",
+								"text": "fox.ui.clan",
+								"text_alignment": "left",
+								"shadow": true,
+								"size": [
+									70,
+									10
+								],
+								"offset": [
+									156,
+									40
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"color": [
+									0.97,
+									0.83,
+									0.49
+								]
+							}
+						},
+						{
+							"nome_53": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"alpha": "@fox_telas.esperar",
+								"propagate_alpha": true,
+								"controls": [
+									{
+										"slot_54": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												130,
+												10
+											],
+											"offset": [
+												228,
+												40
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.texto": {
+														"collection_index": 1,
+														"$alinha": "right"
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_55": {
+								"type": "image",
+								"texture": "textures/ui/fox/janela",
+								"size": [
+									212,
+									36
+								],
+								"offset": [
+									151,
+									51
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"janela_56": {
+								"type": "panel",
+								"clips_children": true,
+								"size": [
+									210,
+									32
+								],
+								"offset": [
+									152,
+									53
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2,
+								"controls": [
+									{
+										"fita_57": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												1280,
+												32
+											],
+											"layer": 1,
+											"offset": "@fox_telas.girar",
+											"controls": [
+												{
+													"dado@fox_telas.imagem": {
+														"collection_index": 1
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_58": {
+								"type": "image",
+								"texture": "textures/ui/fox/sombra",
+								"size": [
+									210,
+									32
+								],
+								"offset": [
+									152,
+									53
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"img_59": {
+								"type": "image",
+								"texture": "textures/ui/fox/marcador",
+								"size": [
+									38,
+									38
+								],
+								"offset": [
+									238,
+									50
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 5
+							}
+						},
+						{
+							"desc_60": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"alpha": "@fox_telas.esperar",
+								"propagate_alpha": true,
+								"controls": [
+									{
+										"slot_61": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												206,
+												10
+											],
+											"offset": [
+												154,
+												89
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.texto": {
+														"collection_index": 2,
+														"$cor": [
+															0.86,
+															0.89,
+															1
+														]
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_62": {
+								"type": "image",
+								"texture": "textures/ui/fox/cartao",
+								"size": [
+									222,
+									68
+								],
+								"offset": [
+									146,
+									106
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"txt_63": {
+								"type": "label",
+								"text": "fox.ui.element",
+								"text_alignment": "left",
+								"shadow": true,
+								"size": [
+									70,
+									10
+								],
+								"offset": [
+									156,
+									112
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"color": [
+									0.97,
+									0.83,
+									0.49
+								]
+							}
+						},
+						{
+							"nome_64": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"controls": [
+									{
+										"slot_65": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												130,
+												10
+											],
+											"offset": [
+												228,
+												112
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.texto": {
+														"collection_index": 3,
+														"$alinha": "right"
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_66": {
+								"type": "image",
+								"texture": "textures/ui/fox/janela",
+								"size": [
+									212,
+									36
+								],
+								"offset": [
+									151,
+									123
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"janela_67": {
+								"type": "panel",
+								"clips_children": true,
+								"size": [
+									210,
+									32
+								],
+								"offset": [
+									152,
+									125
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2,
+								"controls": [
+									{
+										"fita_68": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												1280,
+												32
+											],
+											"layer": 1,
+											"offset": [
+												496,
+												0
+											],
+											"controls": [
+												{
+													"dado@fox_telas.imagem": {
+														"collection_index": 3
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_69": {
+								"type": "image",
+								"texture": "textures/ui/fox/sombra",
+								"size": [
+									210,
+									32
+								],
+								"offset": [
+									152,
+									125
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"img_70": {
+								"type": "image",
+								"texture": "textures/ui/fox/marcador",
+								"size": [
+									38,
+									38
+								],
+								"offset": [
+									238,
+									122
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 5
+							}
+						},
+						{
+							"desc_71": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"controls": [
+									{
+										"slot_72": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												206,
+												10
+											],
+											"offset": [
+												154,
+												161
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.texto": {
+														"collection_index": 4,
+														"$cor": [
+															0.86,
+															0.89,
+															1
+														]
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"acao": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"alpha": "@fox_telas.esperar",
+								"propagate_alpha": true,
+								"controls": [
+									{
+										"slot_73": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												160,
+												24
+											],
+											"offset": [
+												177,
+												179
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.botao": {
+														"collection_index": 0
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						}
+					],
+					"layer": 3
+				}
+			},
+			{
+				"etapa2": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#title_text = 'fox:nascer2')",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"tema_4": {
+								"type": "image",
+								"texture": "textures/ui/fox/kunai_baixo",
+								"size": [
+									11,
+									24
+								],
+								"offset": [
+									251.5,
+									35
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 6
+							}
+						},
+						{
+							"tema_5": {
+								"type": "image",
+								"texture": "textures/ui/fox/kunai_baixo",
+								"size": [
+									11,
+									24
+								],
+								"offset": [
+									251.5,
+									107
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 6
+							}
+						},
+						{
+							"img_74": {
+								"type": "image",
+								"texture": "textures/ui/fox/cartao",
+								"size": [
+									222,
+									68
+								],
+								"offset": [
+									146,
+									34
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"txt_75": {
+								"type": "label",
+								"text": "fox.ui.clan",
+								"text_alignment": "left",
+								"shadow": true,
+								"size": [
+									70,
+									10
+								],
+								"offset": [
+									156,
+									40
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"color": [
+									0.97,
+									0.83,
+									0.49
+								]
+							}
+						},
+						{
+							"nome_76": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"controls": [
+									{
+										"slot_77": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												130,
+												10
+											],
+											"offset": [
+												228,
+												40
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.texto": {
+														"collection_index": 1,
+														"$alinha": "right"
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_78": {
+								"type": "image",
+								"texture": "textures/ui/fox/janela",
+								"size": [
+									212,
+									36
+								],
+								"offset": [
+									151,
+									51
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"janela_79": {
+								"type": "panel",
+								"clips_children": true,
+								"size": [
+									210,
+									32
+								],
+								"offset": [
+									152,
+									53
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2,
+								"controls": [
+									{
+										"fita_80": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												1280,
+												32
+											],
+											"layer": 1,
+											"offset": [
+												-464,
+												0
+											],
+											"controls": [
+												{
+													"dado@fox_telas.imagem": {
+														"collection_index": 1
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_81": {
+								"type": "image",
+								"texture": "textures/ui/fox/sombra",
+								"size": [
+									210,
+									32
+								],
+								"offset": [
+									152,
+									53
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"img_82": {
+								"type": "image",
+								"texture": "textures/ui/fox/marcador",
+								"size": [
+									38,
+									38
+								],
+								"offset": [
+									238,
+									50
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 5
+							}
+						},
+						{
+							"desc_83": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"controls": [
+									{
+										"slot_84": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												206,
+												10
+											],
+											"offset": [
+												154,
+												89
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.texto": {
+														"collection_index": 2,
+														"$cor": [
+															0.86,
+															0.89,
+															1
+														]
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_85": {
+								"type": "image",
+								"texture": "textures/ui/fox/cartao",
+								"size": [
+									222,
+									68
+								],
+								"offset": [
+									146,
+									106
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"txt_86": {
+								"type": "label",
+								"text": "fox.ui.element",
+								"text_alignment": "left",
+								"shadow": true,
+								"size": [
+									70,
+									10
+								],
+								"offset": [
+									156,
+									112
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"color": [
+									0.97,
+									0.83,
+									0.49
+								]
+							}
+						},
+						{
+							"nome_87": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"alpha": "@fox_telas.esperar",
+								"propagate_alpha": true,
+								"controls": [
+									{
+										"slot_88": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												130,
+												10
+											],
+											"offset": [
+												228,
+												112
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.texto": {
+														"collection_index": 3,
+														"$alinha": "right"
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_89": {
+								"type": "image",
+								"texture": "textures/ui/fox/janela",
+								"size": [
+									212,
+									36
+								],
+								"offset": [
+									151,
+									123
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"janela_90": {
+								"type": "panel",
+								"clips_children": true,
+								"size": [
+									210,
+									32
+								],
+								"offset": [
+									152,
+									125
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2,
+								"controls": [
+									{
+										"fita_91": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												1280,
+												32
+											],
+											"layer": 1,
+											"offset": "@fox_telas.girar",
+											"controls": [
+												{
+													"dado@fox_telas.imagem": {
+														"collection_index": 3
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_92": {
+								"type": "image",
+								"texture": "textures/ui/fox/sombra",
+								"size": [
+									210,
+									32
+								],
+								"offset": [
+									152,
+									125
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"img_93": {
+								"type": "image",
+								"texture": "textures/ui/fox/marcador",
+								"size": [
+									38,
+									38
+								],
+								"offset": [
+									238,
+									122
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 5
+							}
+						},
+						{
+							"desc_94": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"alpha": "@fox_telas.esperar",
+								"propagate_alpha": true,
+								"controls": [
+									{
+										"slot_95": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												206,
+												10
+											],
+											"offset": [
+												154,
+												161
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.texto": {
+														"collection_index": 4,
+														"$cor": [
+															0.86,
+															0.89,
+															1
+														]
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						},
+						{
+							"acao": {
+								"type": "panel",
+								"size": [
+									"100%",
+									"100%"
+								],
+								"layer": 4,
+								"alpha": "@fox_telas.esperar",
+								"propagate_alpha": true,
+								"controls": [
+									{
+										"slot_96": {
+											"type": "collection_panel",
+											"collection_name": "form_buttons",
+											"size": [
+												160,
+												24
+											],
+											"offset": [
+												177,
+												179
+											],
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"layer": 4,
+											"controls": [
+												{
+													"dado@fox_telas.botao": {
+														"collection_index": 0
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						}
+					],
+					"layer": 3
+				}
+			},
+			{
+				"susanoo": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#title_text = 'fox:susanoo')",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"tema_6": {
+								"type": "image",
+								"texture": "textures/ui/fox/etiqueta",
+								"size": [
+									20,
+									20
+								],
+								"offset": [
+									354,
+									6
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2
+							}
+						},
+						{
+							"txt_97": {
+								"type": "label",
+								"text": "fox.ui.perfect_susanoo",
+								"text_alignment": "center",
+								"shadow": false,
+								"size": [
+									340,
+									12
+								],
+								"offset": [
+									20,
+									10
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"font_type": "MinecraftTen",
+								"color": [
+									0.24,
+									0.1,
+									0.05
+								]
+							}
+						},
+						{
+							"slot_98": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									118,
+									10
+								],
+								"offset": [
+									16,
+									186
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 2
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_99": {
+								"type": "image",
+								"texture": "textures/ui/fox/forma_susanoop",
+								"size": [
+									64,
+									64
+								],
+								"offset": [
+									225,
+									42
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 5
+							}
+						},
+						{
+							"txt_100": {
+								"type": "label",
+								"text": "fox.ui.back_to_normal",
+								"text_alignment": "center",
+								"shadow": false,
+								"size": [
+									214,
+									10
+								],
+								"offset": [
+									150,
+									112
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"color": [
+									0.24,
+									0.1,
+									0.05
+								]
+							}
+						},
+						{
+							"slot_101": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									190,
+									30
+								],
+								"offset": [
+									162,
+									126
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.botao": {
+											"collection_index": 0
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_102": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									190,
+									22
+								],
+								"offset": [
+									162,
+									164
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 1
+										}
+									}
+								]
+							}
+						},
+						{
+							"fechar_susanoo@common.light_close_button": {
+								"offset": [
+									-8,
+									8
+								],
+								"layer": 8,
+								"$close_button_visible_binding_type": "none"
+							}
+						}
+					]
+				}
+			},
+			{
+				"atributos": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#title_text = 'fox:atributos')",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"tema_7": {
+								"type": "image",
+								"texture": "textures/ui/fox/etiqueta",
+								"size": [
+									84,
+									16
+								],
+								"offset": [
+									14,
+									9
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2
+							}
+						},
+						{
+							"tema_8": {
+								"type": "image",
+								"texture": "textures/ui/fox/etiqueta",
+								"size": [
+									20,
+									20
+								],
+								"offset": [
+									354,
+									6
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2
+							}
+						},
+						{
+							"txt_103": {
+								"type": "label",
+								"text": "fox.ui.attributes",
+								"text_alignment": "center",
+								"shadow": false,
+								"size": [
+									340,
+									12
+								],
+								"offset": [
+									20,
+									10
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"font_type": "MinecraftTen",
+								"color": [
+									0.24,
+									0.1,
+									0.05
+								]
+							}
+						},
+						{
+							"slot_104": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									118,
+									9
+								],
+								"offset": [
+									16,
+									182
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 12
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_105": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									118,
+									9
+								],
+								"offset": [
+									16,
+									191
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 13
+										}
+									}
+								]
+							}
+						},
+						{
+							"at0_img_0": {
+								"type": "image",
+								"texture": "textures/ui/fox/cartao",
+								"size": [
+									222,
+									34
+								],
+								"offset": [
+									146,
+									34
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"at0_img_1": {
+								"type": "image",
+								"texture": "textures/ui/fox/nicho",
+								"size": [
+									26,
+									26
+								],
+								"offset": [
+									154,
+									38
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"at0_img_2": {
+								"type": "image",
+								"texture": "textures/ui/fox/icone_vida",
+								"size": [
+									24,
+									24
+								],
+								"offset": [
+									155,
+									39
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"at0_slot_3": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									124,
+									10
+								],
+								"offset": [
+									188,
+									37
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 4,
+											"$alinha": "left"
+										}
+									}
+								]
+							}
+						},
+						{
+							"at0_slot_4": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									124,
+									9
+								],
+								"offset": [
+									187,
+									47
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 0
+										}
+									}
+								]
+							}
+						},
+						{
+							"at0_slot_5": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									124,
+									10
+								],
+								"offset": [
+									188,
+									57
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 8,
+											"$alinha": "left"
+										}
+									}
+								]
+							}
+						},
+						{
+							"at0_slot_6": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									50,
+									24
+								],
+								"offset": [
+									313,
+									39
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.botao": {
+											"collection_index": 0
+										}
+									}
+								]
+							}
+						},
+						{
+							"at1_img_0": {
+								"type": "image",
+								"texture": "textures/ui/fox/cartao",
+								"size": [
+									222,
+									34
+								],
+								"offset": [
+									146,
+									69
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"at1_img_1": {
+								"type": "image",
+								"texture": "textures/ui/fox/nicho",
+								"size": [
+									26,
+									26
+								],
+								"offset": [
+									154,
+									73
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"at1_img_2": {
+								"type": "image",
+								"texture": "textures/ui/fox/icone_chakra",
+								"size": [
+									24,
+									24
+								],
+								"offset": [
+									155,
+									74
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"at1_slot_3": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									124,
+									10
+								],
+								"offset": [
+									188,
+									72
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 5,
+											"$alinha": "left"
+										}
+									}
+								]
+							}
+						},
+						{
+							"at1_slot_4": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									124,
+									9
+								],
+								"offset": [
+									187,
+									82
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 1
+										}
+									}
+								]
+							}
+						},
+						{
+							"at1_slot_5": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									124,
+									10
+								],
+								"offset": [
+									188,
+									92
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 9,
+											"$alinha": "left"
+										}
+									}
+								]
+							}
+						},
+						{
+							"at1_slot_6": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									50,
+									24
+								],
+								"offset": [
+									313,
+									74
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.botao": {
+											"collection_index": 1
+										}
+									}
+								]
+							}
+						},
+						{
+							"at2_img_0": {
+								"type": "image",
+								"texture": "textures/ui/fox/cartao",
+								"size": [
+									222,
+									34
+								],
+								"offset": [
+									146,
+									104
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"at2_img_1": {
+								"type": "image",
+								"texture": "textures/ui/fox/nicho",
+								"size": [
+									26,
+									26
+								],
+								"offset": [
+									154,
+									108
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"at2_img_2": {
+								"type": "image",
+								"texture": "textures/ui/fox/icone_forca",
+								"size": [
+									24,
+									24
+								],
+								"offset": [
+									155,
+									109
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"at2_slot_3": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									124,
+									10
+								],
+								"offset": [
+									188,
+									107
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 6,
+											"$alinha": "left"
+										}
+									}
+								]
+							}
+						},
+						{
+							"at2_slot_4": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									124,
+									9
+								],
+								"offset": [
+									187,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 2
+										}
+									}
+								]
+							}
+						},
+						{
+							"at2_slot_5": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									124,
+									10
+								],
+								"offset": [
+									188,
+									127
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 10,
+											"$alinha": "left"
+										}
+									}
+								]
+							}
+						},
+						{
+							"at2_slot_6": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									50,
+									24
+								],
+								"offset": [
+									313,
+									109
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.botao": {
+											"collection_index": 2
+										}
+									}
+								]
+							}
+						},
+						{
+							"at3_img_0": {
+								"type": "image",
+								"texture": "textures/ui/fox/cartao",
+								"size": [
+									222,
+									34
+								],
+								"offset": [
+									146,
+									139
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"at3_img_1": {
+								"type": "image",
+								"texture": "textures/ui/fox/nicho",
+								"size": [
+									26,
+									26
+								],
+								"offset": [
+									154,
+									143
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1
+							}
+						},
+						{
+							"at3_img_2": {
+								"type": "image",
+								"texture": "textures/ui/fox/icone_ninjutsu",
+								"size": [
+									24,
+									24
+								],
+								"offset": [
+									155,
+									144
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"at3_slot_3": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									124,
+									10
+								],
+								"offset": [
+									188,
+									142
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 7,
+											"$alinha": "left"
+										}
+									}
+								]
+							}
+						},
+						{
+							"at3_slot_4": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									124,
+									9
+								],
+								"offset": [
+									187,
+									152
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 3
+										}
+									}
+								]
+							}
+						},
+						{
+							"at3_slot_5": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									124,
+									10
+								],
+								"offset": [
+									188,
+									162
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 11,
+											"$alinha": "left"
+										}
+									}
+								]
+							}
+						},
+						{
+							"at3_slot_6": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									50,
+									24
+								],
+								"offset": [
+									313,
+									144
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.botao": {
+											"collection_index": 3
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_106": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									110,
+									10
+								],
+								"offset": [
+									18,
+									12
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 14,
+											"$alinha": "left"
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_107": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									62,
+									24
+								],
+								"offset": [
+									146,
+									178
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.botao": {
+											"collection_index": 17
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_108": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									62,
+									24
+								],
+								"offset": [
+									212,
+									178
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.botao": {
+											"collection_index": 15
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_109": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									90,
+									24
+								],
+								"offset": [
+									278,
+									178
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.botao": {
+											"collection_index": 16
+										}
+									}
+								]
+							}
+						},
+						{
+							"fechar@common.light_close_button": {
+								"offset": [
+									-8,
+									8
+								],
+								"layer": 8,
+								"$close_button_visible_binding_type": "none"
+							}
+						}
+					]
+				}
+			},
+			{
+				"jutsus": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((#title_text = 'fox:jutsus0') or (#title_text = 'fox:jutsus1'))",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"tema_9": {
+								"type": "image",
+								"texture": "textures/ui/fox/etiqueta",
+								"size": [
+									108,
+									23
+								],
+								"offset": [
+									146,
+									180
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2
+							}
+						},
+						{
+							"tema_10": {
+								"type": "image",
+								"texture": "textures/ui/fox/etiqueta",
+								"size": [
+									20,
+									20
+								],
+								"offset": [
+									354,
+									6
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2
+							}
+						},
+						{
+							"txt_110": {
+								"type": "label",
+								"text": "fox.ui.jutsus",
+								"text_alignment": "center",
+								"shadow": false,
+								"size": [
+									340,
+									12
+								],
+								"offset": [
+									20,
+									10
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"font_type": "MinecraftTen",
+								"color": [
+									0.24,
+									0.1,
+									0.05
+								]
+							}
+						},
+						{
+							"slot_111": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									118,
+									9
+								],
+								"offset": [
+									16,
+									182
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 3
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_112": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									118,
+									9
+								],
+								"offset": [
+									16,
+									191
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 4
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_113": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									104,
+									22
+								],
+								"offset": [
+									150,
+									181
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 5,
+											"$alinha": "left"
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_114": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									110,
+									23
+								],
+								"offset": [
+									258,
+									180
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.botao": {
+											"collection_index": 2
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_115": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									27
+								],
+								"offset": [
+									146,
+									58
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_larga": {
+											"collection_index": 6
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_116": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									27
+								],
+								"offset": [
+									146,
+									58
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 7,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_118": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									27
+								],
+								"offset": [
+									146,
+									88
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_larga": {
+											"collection_index": 8
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_119": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									27
+								],
+								"offset": [
+									146,
+									88
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 9,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_121": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									27
+								],
+								"offset": [
+									146,
+									118
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_larga": {
+											"collection_index": 10
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_122": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									27
+								],
+								"offset": [
+									146,
+									118
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 11,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_124": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									27
+								],
+								"offset": [
+									146,
+									148
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_larga": {
+											"collection_index": 12
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_125": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									27
+								],
+								"offset": [
+									146,
+									148
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 13,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"fechar_jutsus@common.light_close_button": {
+								"offset": [
+									-8,
+									8
+								],
+								"layer": 8,
+								"$close_button_visible_binding_type": "none"
+							}
+						}
+					]
+				}
+			},
+			{
+				"jutsus_aba0": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#title_text = 'fox:jutsus0')",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"img_127": {
+								"type": "image",
+								"texture": "textures/ui/fox/aba_ativa",
+								"size": [
+									108,
+									20
+								],
+								"offset": [
+									146,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"slot_128": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									108,
+									20
+								],
+								"offset": [
+									146,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 0
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_129": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									108,
+									20
+								],
+								"offset": [
+									260,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba_se_houver": {
+											"collection_index": 1
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"jutsus_aba1": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#title_text = 'fox:jutsus1')",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"img_130": {
+								"type": "image",
+								"texture": "textures/ui/fox/aba_ativa",
+								"size": [
+									108,
+									20
+								],
+								"offset": [
+									260,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"slot_131": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									108,
+									20
+								],
+								"offset": [
+									146,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 0
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_132": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									108,
+									20
+								],
+								"offset": [
+									260,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 1
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"visual": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((#title_text = 'fox:visual0') or (#title_text = 'fox:visual1') or (#title_text = 'fox:visual2') or (#title_text = 'fox:visual3'))",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"tema_11": {
+								"type": "image",
+								"texture": "textures/ui/fox/etiqueta",
+								"size": [
+									108,
+									23
+								],
+								"offset": [
+									146,
+									180
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2
+							}
+						},
+						{
+							"tema_12": {
+								"type": "image",
+								"texture": "textures/ui/fox/etiqueta",
+								"size": [
+									20,
+									20
+								],
+								"offset": [
+									354,
+									6
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2
+							}
+						},
+						{
+							"txt_133": {
+								"type": "label",
+								"text": "fox.ui.customize",
+								"text_alignment": "center",
+								"shadow": false,
+								"size": [
+									340,
+									12
+								],
+								"offset": [
+									20,
+									10
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"font_type": "MinecraftTen",
+								"color": [
+									0.24,
+									0.1,
+									0.05
+								]
+							}
+						},
+						{
+							"slot_134": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									118,
+									9
+								],
+								"offset": [
+									16,
+									182
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 5
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_135": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									118,
+									9
+								],
+								"offset": [
+									16,
+									191
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 6
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_136": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									104,
+									22
+								],
+								"offset": [
+									150,
+									181
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 7,
+											"$alinha": "left"
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_137": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									110,
+									23
+								],
+								"offset": [
+									258,
+									180
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.botao": {
+											"collection_index": 4
+										}
+									}
+								]
+							}
+						},
+						{
+							"fechar_visual@common.light_close_button": {
+								"offset": [
+									-8,
+									8
+								],
+								"layer": 8,
+								"$close_button_visible_binding_type": "none"
+							}
+						}
+					]
+				}
+			},
+			{
+				"visual_aba0": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#title_text = 'fox:visual0')",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"img_251": {
+								"type": "image",
+								"texture": "textures/ui/fox/aba_ativa",
+								"size": [
+									45,
+									20
+								],
+								"offset": [
+									146,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"slot_247": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									45,
+									20
+								],
+								"offset": [
+									146,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 0
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_248": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									68,
+									20
+								],
+								"offset": [
+									192,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 1
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_249": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									20
+								],
+								"offset": [
+									261,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 2
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_250": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									52,
+									20
+								],
+								"offset": [
+									316,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 3
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_142": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									146,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 8
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_143": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									146,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 9,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_144": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									221,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 10
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_145": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									221,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 11,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_146": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									296,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 12
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_147": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									296,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 13,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_148": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									146,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 14
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_149": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									146,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 15,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_150": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									221,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 16
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_151": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									221,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 17,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_152": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									296,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 18
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_153": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									296,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 19,
+											"layer": 9
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"visual_aba1": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#title_text = 'fox:visual1')",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"img_256": {
+								"type": "image",
+								"texture": "textures/ui/fox/aba_ativa",
+								"size": [
+									68,
+									20
+								],
+								"offset": [
+									192,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"slot_252": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									45,
+									20
+								],
+								"offset": [
+									146,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 0
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_253": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									68,
+									20
+								],
+								"offset": [
+									192,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 1
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_254": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									20
+								],
+								"offset": [
+									261,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 2
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_255": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									52,
+									20
+								],
+								"offset": [
+									316,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 3
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_158": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									146,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 8
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_159": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									146,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 9,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_160": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									221,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 10
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_161": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									221,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 11,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_162": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									296,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 12
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_163": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									296,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 13,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_164": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									146,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 14
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_165": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									146,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 15,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_166": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									221,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 16
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_167": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									221,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 17,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_168": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									296,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 18
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_169": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									296,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 19,
+											"layer": 9
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"visual_aba2": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#title_text = 'fox:visual2')",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"img_273": {
+								"type": "image",
+								"texture": "textures/ui/fox/aba_ativa",
+								"size": [
+									54,
+									20
+								],
+								"offset": [
+									261,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"slot_269": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									45,
+									20
+								],
+								"offset": [
+									146,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 0
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_270": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									68,
+									20
+								],
+								"offset": [
+									192,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 1
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_271": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									20
+								],
+								"offset": [
+									261,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 2
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_272": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									52,
+									20
+								],
+								"offset": [
+									316,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 3
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_257": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									146,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 8
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_258": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									146,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 9,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_259": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									221,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 10
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_260": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									221,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 11,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_261": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									296,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 12
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_262": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									296,
+									59
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 13,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_263": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									146,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 14
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_264": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									146,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 15,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_265": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									221,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 16
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_266": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									221,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 17,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_267": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									296,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.item": {
+											"collection_index": 18
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_268": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									54
+								],
+								"offset": [
+									296,
+									117
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 19,
+											"layer": 9
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"visual_aba3": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#title_text = 'fox:visual3')",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"img_278": {
+								"type": "image",
+								"texture": "textures/ui/fox/aba_ativa",
+								"size": [
+									52,
+									20
+								],
+								"offset": [
+									316,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"slot_274": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									45,
+									20
+								],
+								"offset": [
+									146,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 0
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_275": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									68,
+									20
+								],
+								"offset": [
+									192,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 1
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_276": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									20
+								],
+								"offset": [
+									261,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 2
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_277": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									52,
+									20
+								],
+								"offset": [
+									316,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 3
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_174": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									146,
+									57
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cabelo": {
+											"collection_index": 8
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_175": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									146,
+									57
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 9,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_176": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									202,
+									57
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cabelo": {
+											"collection_index": 10
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_177": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									202,
+									57
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 11,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_178": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									258,
+									57
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cabelo": {
+											"collection_index": 12
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_179": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									258,
+									57
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 13,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_180": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									314,
+									57
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cabelo": {
+											"collection_index": 14
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_181": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									314,
+									57
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 15,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_182": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									146,
+									99
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cabelo": {
+											"collection_index": 16
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_183": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									146,
+									99
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 17,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_184": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									202,
+									99
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cabelo": {
+											"collection_index": 18
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_185": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									202,
+									99
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 19,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_186": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									258,
+									99
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cabelo": {
+											"collection_index": 20
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_187": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									258,
+									99
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 21,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_188": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									314,
+									99
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cabelo": {
+											"collection_index": 22
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_189": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									54,
+									40
+								],
+								"offset": [
+									314,
+									99
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 23,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_190": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									146,
+									143
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 24
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_191": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									174,
+									143
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 25
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_192": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									202,
+									143
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 26
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_193": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									230,
+									143
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 27
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_194": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									258,
+									143
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 28
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_195": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									286,
+									143
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 29
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_196": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									314,
+									143
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 30
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_197": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									342,
+									143
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 31
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_198": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									146,
+									161
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 32
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_199": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									174,
+									161
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 33
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_200": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									202,
+									161
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 34
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_201": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									230,
+									161
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 35
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_202": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									258,
+									161
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 36
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_203": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									286,
+									161
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 37
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_204": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									314,
+									161
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 38
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_205": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									26,
+									16
+								],
+								"offset": [
+									342,
+									161
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_cor": {
+											"collection_index": 39
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"formas": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((#title_text = 'fox:formas0') or (#title_text = 'fox:formas1') or (#title_text = 'fox:formas2'))",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"tema_13": {
+								"type": "image",
+								"texture": "textures/ui/fox/etiqueta",
+								"size": [
+									108,
+									23
+								],
+								"offset": [
+									146,
+									180
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2
+							}
+						},
+						{
+							"tema_14": {
+								"type": "image",
+								"texture": "textures/ui/fox/etiqueta",
+								"size": [
+									20,
+									20
+								],
+								"offset": [
+									354,
+									6
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 2
+							}
+						},
+						{
+							"txt_206": {
+								"type": "label",
+								"text": "fox.ui.forms",
+								"text_alignment": "center",
+								"shadow": false,
+								"size": [
+									340,
+									12
+								],
+								"offset": [
+									20,
+									10
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"font_type": "MinecraftTen",
+								"color": [
+									0.24,
+									0.1,
+									0.05
+								]
+							}
+						},
+						{
+							"slot_207": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									118,
+									9
+								],
+								"offset": [
+									16,
+									182
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 4
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_208": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									118,
+									9
+								],
+								"offset": [
+									16,
+									191
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 5
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_209": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									104,
+									22
+								],
+								"offset": [
+									150,
+									181
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 6,
+											"$alinha": "left"
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_210": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									110,
+									23
+								],
+								"offset": [
+									258,
+									180
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.botao": {
+											"collection_index": 3
+										}
+									}
+								]
+							}
+						},
+						{
+							"fechar_formas@common.light_close_button": {
+								"offset": [
+									-8,
+									8
+								],
+								"layer": 8,
+								"$close_button_visible_binding_type": "none"
+							}
+						}
+					]
+				}
+			},
+			{
+				"aba0": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#title_text = 'fox:formas0')",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"img_219": {
+								"type": "image",
+								"texture": "textures/ui/fox/aba_ativa",
+								"size": [
+									72,
+									20
+								],
+								"offset": [
+									146,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"slot_220": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									20
+								],
+								"offset": [
+									146,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 0
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_221": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									20
+								],
+								"offset": [
+									221,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 1
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_222": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									20
+								],
+								"offset": [
+									296,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 2
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_211": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									108,
+									50
+								],
+								"offset": [
+									146,
+									63
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_manto": {
+											"collection_index": 7
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_212": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									108,
+									50
+								],
+								"offset": [
+									146,
+									63
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 8,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_213": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									108,
+									50
+								],
+								"offset": [
+									260,
+									63
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_manto": {
+											"collection_index": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_214": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									108,
+									50
+								],
+								"offset": [
+									260,
+									63
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 10,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_215": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									108,
+									50
+								],
+								"offset": [
+									146,
+									119
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_manto": {
+											"collection_index": 11
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_216": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									108,
+									50
+								],
+								"offset": [
+									146,
+									119
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 12,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_217": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									108,
+									50
+								],
+								"offset": [
+									260,
+									119
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_manto": {
+											"collection_index": 13
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_218": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									108,
+									50
+								],
+								"offset": [
+									260,
+									119
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 14,
+											"layer": 9
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"aba1": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#title_text = 'fox:formas1')",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"img_235": {
+								"type": "image",
+								"texture": "textures/ui/fox/aba_ativa",
+								"size": [
+									72,
+									20
+								],
+								"offset": [
+									221,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"slot_236": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									20
+								],
+								"offset": [
+									146,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 0
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_237": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									20
+								],
+								"offset": [
+									221,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 1
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_238": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									20
+								],
+								"offset": [
+									296,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 2
+										}
+									}
+								]
+							}
+						},
+						{
+							"txt_223": {
+								"type": "label",
+								"text": "fox.ui.susanoo",
+								"text_alignment": "left",
+								"shadow": false,
+								"size": [
+									120,
+									10
+								],
+								"offset": [
+									148,
+									56
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"color": [
+									0.24,
+									0.1,
+									0.05
+								]
+							}
+						},
+						{
+							"slot_224": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									100,
+									27
+								],
+								"offset": [
+									146,
+									67
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma": {
+											"collection_index": 7
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_225": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									100,
+									27
+								],
+								"offset": [
+									146,
+									67
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 8,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"img_226": {
+								"type": "image",
+								"texture": "textures/ui/fox/seta",
+								"size": [
+									20,
+									11
+								],
+								"offset": [
+									247,
+									75
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 5
+							}
+						},
+						{
+							"slot_227": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									100,
+									27
+								],
+								"offset": [
+									268,
+									67
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma": {
+											"collection_index": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_228": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									100,
+									27
+								],
+								"offset": [
+									268,
+									67
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 10,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"txt_229": {
+								"type": "label",
+								"text": "fox.ui.full_form",
+								"text_alignment": "left",
+								"shadow": false,
+								"size": [
+									120,
+									10
+								],
+								"offset": [
+									148,
+									97
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"color": [
+									0.24,
+									0.1,
+									0.05
+								]
+							}
+						},
+						{
+							"slot_230": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									27
+								],
+								"offset": [
+									146,
+									108
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_larga": {
+											"collection_index": 11
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_231": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									27
+								],
+								"offset": [
+									146,
+									108
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 12,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"txt_232": {
+								"type": "label",
+								"text": "fox.ui.bijuu",
+								"text_alignment": "left",
+								"shadow": false,
+								"size": [
+									120,
+									10
+								],
+								"offset": [
+									148,
+									138
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"color": [
+									0.24,
+									0.1,
+									0.05
+								]
+							}
+						},
+						{
+							"slot_233": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									27
+								],
+								"offset": [
+									146,
+									149
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_larga": {
+											"collection_index": 13
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_234": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									27
+								],
+								"offset": [
+									146,
+									149
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 14,
+											"layer": 9
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"aba2": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#title_text"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#title_text = 'fox:formas2')",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"img_243": {
+								"type": "image",
+								"texture": "textures/ui/fox/aba_ativa",
+								"size": [
+									72,
+									20
+								],
+								"offset": [
+									296,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 3
+							}
+						},
+						{
+							"slot_244": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									20
+								],
+								"offset": [
+									146,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 0
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_245": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									20
+								],
+								"offset": [
+									221,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.aba": {
+											"collection_index": 1
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_246": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									20
+								],
+								"offset": [
+									296,
+									33
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.texto": {
+											"collection_index": 2
+										}
+									}
+								]
+							}
+						},
+						{
+							"olho_0": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									38
+								],
+								"offset": [
+									146,
+									60
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_olho": {
+											"collection_index": 7
+										}
+									}
+								]
+							}
+						},
+						{
+							"olho_1": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									38
+								],
+								"offset": [
+									146,
+									60
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 8,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"olho_2": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									28
+								],
+								"offset": [
+									146,
+									102
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_mangekyou": {
+											"collection_index": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"olho_3": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									28
+								],
+								"offset": [
+									146,
+									102
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 10,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"olho_4": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									28
+								],
+								"offset": [
+									221,
+									102
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_mangekyou": {
+											"collection_index": 11
+										}
+									}
+								]
+							}
+						},
+						{
+							"olho_5": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									28
+								],
+								"offset": [
+									221,
+									102
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 12,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"olho_6": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									28
+								],
+								"offset": [
+									296,
+									102
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_mangekyou": {
+											"collection_index": 13
+										}
+									}
+								]
+							}
+						},
+						{
+							"olho_7": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									72,
+									28
+								],
+								"offset": [
+									296,
+									102
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 14,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"olho_8": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									38
+								],
+								"offset": [
+									146,
+									134
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_olho": {
+											"collection_index": 15
+										}
+									}
+								]
+							}
+						},
+						{
+							"olho_9": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									222,
+									38
+								],
+								"offset": [
+									146,
+									134
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 16,
+											"layer": 9
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			}
+		]
+	},
+	"face_cravada": {
+		"type": "panel",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"controls": [
+			{
+				"placa@fox_telas.face": {
+					"layer": 1
+				}
+			},
+			{
+				"kunai": {
+					"type": "image",
+					"texture": "textures/ui/fox/kunai",
+					"size": [
+						35,
+						11
+					],
+					"anchor_from": "left_middle",
+					"anchor_to": "right_middle",
+					"offset": "$crava",
+					"layer": 6
+				}
+			}
+		]
+	}
+}

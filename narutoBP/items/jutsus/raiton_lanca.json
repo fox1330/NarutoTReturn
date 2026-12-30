@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:raiton_lanca",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Raiton: Gian"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "raiton_lanca",
+			"minecraft:cooldown": {
+				"category": "raiton_lanca",
+				"duration": 8
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

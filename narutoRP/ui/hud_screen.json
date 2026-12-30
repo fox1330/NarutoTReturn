@@ -1,0 +1,63 @@
+{
+	"namespace": "hud",
+	"hud_player_renderer": {
+		"ignored": true
+	},
+	"centered_gui_elements": {
+		"modifications": [
+			{
+				"array_name": "controls",
+				"operation": "insert_back",
+				"value": [
+					{
+						"fox_painel@fox_hud.painel": {
+							"offset": [
+								3,
+								3
+							]
+						}
+					}
+				]
+			}
+		]
+	},
+	"not_centered_gui_elements": {
+		"modifications": [
+			{
+				"array_name": "controls",
+				"operation": "insert_back",
+				"value": [
+					{
+						"fox_painel@fox_hud.painel": {
+							"offset": [
+								3,
+								34
+							]
+						}
+					}
+				]
+			}
+		]
+	},
+	"hud_title_text": {
+		"bindings": [
+			{
+				"binding_name": "#hud_title_text_string",
+				"binding_type": "global",
+				"binding_condition": "always"
+			},
+			{
+				"binding_type": "view",
+				"source_property_name": "((#hud_title_text_string - 'fox:hud:') = #hud_title_text_string)",
+				"target_property_name": "#visible"
+			}
+		]
+	},
+	"root_panel/chat_stack/paper_doll_padding": {
+		"size": [
+			"100%",
+			64
+		],
+		"bindings": []
+	}
+}

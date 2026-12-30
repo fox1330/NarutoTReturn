@@ -1,0 +1,149 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.headLayer",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 3,
+				"visible_bounds_offset": [0, 1.5, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "waist",
+					"parent": "root",
+					"pivot": [0, 12, 0]
+				},
+				{
+					"name": "body",
+					"parent": "waist",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [0, 24, 0],
+					"cubes": [
+						{"origin": [-4, 24, -4], "size": [8, 8, 8], "inflate": 0.01, "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "hat",
+					"parent": "head",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "sharingan",
+					"parent": "head",
+					"pivot": [1.49436, 27.87494, -4.025],
+					"cubes": [
+						{
+							"origin": [0.99436, 27.36869, -4.025],
+							"size": [1, 1.15, 0],
+							"uv": {
+								"north": {"uv": [0.15, 31], "uv_size": [1, 1.15]}
+							}
+						},
+						{
+							"origin": [-1.99436, 27.36869, -4.025],
+							"size": [1, 1.15, 0],
+							"uv": {
+								"north": {"uv": [1.15, 31], "uv_size": [-1, 1.15]}
+							}
+						}
+					]
+				},
+				{
+					"name": "tomoe1",
+					"parent": "sharingan",
+					"pivot": [1.46936, 27.89369, -4.025],
+					"cubes": [
+						{
+							"origin": [1.26936, 28.11869, -4.025],
+							"size": [0.4, 0.4, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [1, 1.5]}
+							}
+						}
+					]
+				},
+				{
+					"name": "tomoe2",
+					"parent": "sharingan",
+					"pivot": [1.46936, 27.89369, -4.025],
+					"cubes": [
+						{
+							"origin": [1.26936, 28.11869, -4.025],
+							"size": [0.4, 0.4, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [1, 1.5]}
+							}
+						}
+					]
+				},
+				{
+					"name": "tomoe3",
+					"parent": "sharingan",
+					"pivot": [1.46936, 27.89369, -4.025],
+					"cubes": [
+						{
+							"origin": [1.26936, 28.11869, -4.025],
+							"size": [0.4, 0.4, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [1, 1.5]}
+							}
+						}
+					]
+				},
+				{
+					"name": "tomoe4",
+					"parent": "sharingan",
+					"pivot": [-1.46936, 27.89369, -4.025],
+					"cubes": [
+						{
+							"origin": [-1.66936, 28.11869, -4.025],
+							"size": [0.4, 0.4, 0],
+							"uv": {
+								"north": {"uv": [1, 0], "uv_size": [-1, 1.5]}
+							}
+						}
+					]
+				},
+				{
+					"name": "tomoe5",
+					"parent": "sharingan",
+					"pivot": [-1.46936, 27.89369, -4.025],
+					"cubes": [
+						{
+							"origin": [-1.66936, 28.11869, -4.025],
+							"size": [0.4, 0.4, 0],
+							"uv": {
+								"north": {"uv": [1, 0], "uv_size": [-1, 1.5]}
+							}
+						}
+					]
+				},
+				{
+					"name": "tomoe6",
+					"parent": "sharingan",
+					"pivot": [-1.46936, 27.89369, -4.025],
+					"cubes": [
+						{
+							"origin": [-1.66936, 28.11869, -4.025],
+							"size": [0.4, 0.4, 0],
+							"uv": {
+								"north": {"uv": [1, 0], "uv_size": [-1, 1.5]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,47 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:dragao_madeira",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/dragao_madeira"
+			},
+			"geometry": {
+				"default": "geometry.dragao_madeira"
+			},
+			"animations": {
+				"voar": "animation.dragao_madeira.voar",
+				"nadar": "animation.dragao_madeira.nadar",
+				"enrolar": "animation.dragao_madeira.enrolar"
+			},
+			"scripts": {
+				"initialize": [
+					"v.incl = 0;",
+					"v.volta = 0;",
+					"v.enrola = 0;"
+				],
+				"pre_animation": [
+					"v.incl = v.incl + (q.property('fox:inclinacao') - v.incl) * math.min(1, q.delta_time * 10);",
+					"v.volta = math.clamp(v.volta + (q.property('fox:enrolado') ? 2.6 : -2.6) * q.delta_time, 0, 1);",
+					"v.enrola = v.volta * v.volta * (3 - 2 * v.volta);"
+				],
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"voar",
+					{
+						"nadar": "1 - v.enrola"
+					},
+					{
+						"enrolar": "v.enrola"
+					}
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

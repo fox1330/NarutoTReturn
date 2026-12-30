@@ -1,0 +1,6 @@
+{
+	"ui_defs": [
+		"ui/fox_telas.json",
+		"ui/fox_hud.json"
+	]
+}

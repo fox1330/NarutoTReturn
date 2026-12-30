@@ -1,0 +1,459 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.dragao_agua.nadar": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"cabeca": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + 40) * -5",
+						"0 + math.sin(q.anim_time * 360 + 60) * -8",
+						0
+					]
+				},
+				"mandibula": {
+					"rotation": [
+						"4 + math.sin(q.anim_time * 720 + 0) * -5",
+						0,
+						0
+					]
+				},
+				"corpo1": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + 42) * -5.25",
+						"0 + math.sin(q.anim_time * 360 + -48) * -7",
+						0
+					]
+				},
+				"crista1": {
+					"rotation": [
+						0,
+						0,
+						"0 + math.sin(q.anim_time * 360 + -48) * 6"
+					]
+				},
+				"corpo2": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + -6) * -9.75",
+						"0 + math.sin(q.anim_time * 360 + -96) * -13",
+						0
+					]
+				},
+				"crista2": {
+					"rotation": [
+						0,
+						0,
+						"0 + math.sin(q.anim_time * 360 + -96) * 6"
+					]
+				},
+				"corpo3": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + -54) * -9.75",
+						"0 + math.sin(q.anim_time * 360 + -144) * -13",
+						0
+					]
+				},
+				"crista3": {
+					"rotation": [
+						0,
+						0,
+						"0 + math.sin(q.anim_time * 360 + -144) * 6"
+					]
+				},
+				"corpo4": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + -102) * -9.75",
+						"0 + math.sin(q.anim_time * 360 + -192) * -13",
+						0
+					]
+				},
+				"crista4": {
+					"rotation": [
+						0,
+						0,
+						"0 + math.sin(q.anim_time * 360 + -192) * 6"
+					]
+				},
+				"corpo5": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + -150) * -9.75",
+						"0 + math.sin(q.anim_time * 360 + -240) * -13",
+						0
+					]
+				},
+				"crista5": {
+					"rotation": [
+						0,
+						0,
+						"0 + math.sin(q.anim_time * 360 + -240) * 6"
+					]
+				},
+				"corpo6": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + -198) * -9.75",
+						"0 + math.sin(q.anim_time * 360 + -288) * -13",
+						0
+					]
+				},
+				"crista6": {
+					"rotation": [
+						0,
+						0,
+						"0 + math.sin(q.anim_time * 360 + -288) * 6"
+					]
+				},
+				"corpo7": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + -246) * -9.75",
+						"0 + math.sin(q.anim_time * 360 + -336) * -13",
+						0
+					]
+				},
+				"crista7": {
+					"rotation": [
+						0,
+						0,
+						"0 + math.sin(q.anim_time * 360 + -336) * 6"
+					]
+				},
+				"corpo8": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + -294) * -9.75",
+						"0 + math.sin(q.anim_time * 360 + -384) * -13",
+						0
+					]
+				},
+				"crista8": {
+					"rotation": [
+						0,
+						0,
+						"0 + math.sin(q.anim_time * 360 + -384) * 6"
+					]
+				},
+				"corpo9": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + -342) * -9.75",
+						"0 + math.sin(q.anim_time * 360 + -432) * -13",
+						0
+					]
+				},
+				"crista9": {
+					"rotation": [
+						0,
+						0,
+						"0 + math.sin(q.anim_time * 360 + -432) * 6"
+					]
+				},
+				"cauda": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + -400) * -10",
+						"0 + math.sin(q.anim_time * 360 + -480) * -16",
+						0
+					]
+				},
+				"bigode_esq_1": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + 30) * -8",
+						"0 + math.sin(q.anim_time * 360 + 0) * -8",
+						0
+					]
+				},
+				"bigode_esq_2": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + -40) * -14",
+						"0 + math.sin(q.anim_time * 360 + -60) * -12",
+						0
+					]
+				},
+				"orelha_esq": {
+					"rotation": [
+						0,
+						"0 + math.sin(q.anim_time * 720 + 0) * -10",
+						0
+					]
+				},
+				"braco_esq": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + 90) * -14",
+						0,
+						0
+					]
+				},
+				"perna_esq": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + -90) * -14",
+						0,
+						0
+					]
+				},
+				"bigode_dir_1": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + 30) * -8",
+						"0 + math.sin(q.anim_time * 360 + 0) * 8",
+						0
+					]
+				},
+				"bigode_dir_2": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + -40) * -14",
+						"0 + math.sin(q.anim_time * 360 + -60) * 12",
+						0
+					]
+				},
+				"orelha_dir": {
+					"rotation": [
+						0,
+						"0 + math.sin(q.anim_time * 720 + 0) * 10",
+						0
+					]
+				},
+				"braco_dir": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + -90) * -14",
+						0,
+						0
+					]
+				},
+				"perna_dir": {
+					"rotation": [
+						"0 + math.sin(q.anim_time * 360 + 90) * -14",
+						0,
+						0
+					]
+				}
+			}
+		},
+		"animation.dragao_agua.surgir": {
+			"loop": true,
+			"animation_length": 60,
+			"bones": {
+				"root": {
+					"rotation": [
+						-10.151,
+						"-(math.min(0, q.anim_time * 320 - 720))",
+						0
+					],
+					"position": [
+						"-40 * math.cos(math.min(0, q.anim_time * 320 - 720))",
+						"-45 + 90 * math.min(1, q.anim_time / 2.25)",
+						"-40 * math.sin(math.min(0, q.anim_time * 320 - 720))"
+					]
+				},
+				"corpo1": {
+					"rotation": [
+						0,
+						16.984,
+						3.041
+					]
+				},
+				"corpo2": {
+					"rotation": [
+						0,
+						16.984,
+						3.041
+					]
+				},
+				"corpo3": {
+					"rotation": [
+						0,
+						16.984,
+						3.041
+					]
+				},
+				"corpo4": {
+					"rotation": [
+						0,
+						16.984,
+						3.041
+					]
+				},
+				"corpo5": {
+					"rotation": [
+						0,
+						16.984,
+						3.041
+					]
+				},
+				"corpo6": {
+					"rotation": [
+						0,
+						16.984,
+						3.041
+					]
+				},
+				"corpo7": {
+					"rotation": [
+						0,
+						16.984,
+						3.041
+					]
+				},
+				"corpo8": {
+					"rotation": [
+						0,
+						16.984,
+						3.041
+					]
+				},
+				"corpo9": {
+					"rotation": [
+						0,
+						16.984,
+						3.041
+					]
+				},
+				"cauda": {
+					"rotation": [
+						0,
+						16.984,
+						3.041
+					]
+				}
+			}
+		},
+		"animation.dragao_agua.voar": {
+			"loop": true,
+			"animation_length": 60,
+			"bones": {
+				"root": {
+					"rotation": [
+						"-v.incl",
+						0,
+						"math.sin(q.anim_time * 500) * 10"
+					],
+					"scale": "1 + 0.4 * math.min(1, q.anim_time * 3)"
+				},
+				"mandibula": {
+					"rotation": [
+						18,
+						0,
+						0
+					]
+				},
+				"braco_esq": {
+					"rotation": [
+						45,
+						0,
+						0
+					]
+				},
+				"braco_dir": {
+					"rotation": [
+						45,
+						0,
+						0
+					]
+				},
+				"perna_esq": {
+					"rotation": [
+						45,
+						0,
+						0
+					]
+				},
+				"perna_dir": {
+					"rotation": [
+						45,
+						0,
+						0
+					]
+				}
+			}
+		},
+		"animation.dragao_agua.invocar": {
+			"animation_length": 3.1,
+			"override_previous_animation": false,
+			"bones": {
+				"rightArm": {
+					"rotation": {
+						"0.0": [
+							0,
+							0,
+							0
+						],
+						"0.25": [
+							-70,
+							-28,
+							0
+						],
+						"1.7": [
+							-70,
+							-28,
+							0
+						],
+						"2.0": [
+							-150,
+							0,
+							0
+						],
+						"2.25": [
+							-150,
+							0,
+							0
+						],
+						"2.4": [
+							-85,
+							0,
+							0
+						],
+						"2.8": [
+							-85,
+							0,
+							0
+						],
+						"3.1": [
+							0,
+							0,
+							0
+						]
+					}
+				},
+				"leftArm": {
+					"rotation": {
+						"0.0": [
+							0,
+							0,
+							0
+						],
+						"0.25": [
+							-70,
+							28,
+							0
+						],
+						"1.7": [
+							-70,
+							28,
+							0
+						],
+						"2.0": [
+							-150,
+							0,
+							0
+						],
+						"2.25": [
+							-150,
+							0,
+							0
+						],
+						"2.4": [
+							-85,
+							0,
+							0
+						],
+						"2.8": [
+							-85,
+							0,
+							0
+						],
+						"3.1": [
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,464 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "minecraft:player",
+			"materials": {
+				"default": "entity_alphatest",
+				"cape": "entity_alphatest",
+				"animated": "player_animated",
+				"translucido": "charged_creeper",
+				"susanoo": "brilhar",
+				"light": "enderman",
+				"alpha": "slime_outer",
+				"alpha_2":"entity_emissive_alpha"
+			},
+			"textures": {
+				"default": "textures/entity/steve",
+				//skills
+
+				"rasengan": "textures/entity/jutsus/rasengan",
+				"rasengan_manto": "textures/entity/jutsus/rasengan_manto",
+
+
+				//modes
+				"normal": "textures/entity/jogador/playerr",
+				"cape": "textures/entity/cape_invisible",
+				"angry": "textures/entity/jogador/humanoid_angry",
+				"angry2": "textures/entity/jogador/humanoid_angryCR",
+				"kc_cloak1": "textures/modos/mantos/kc_cloak1",
+				"kc_cloak4": "textures/modos/mantos/kc_cloak4",
+				"smode": "textures/modos/shukaku/shukaku_modo",
+				"sharingan": "textures/modos/sharingan/sharingan_olhos",
+				"rinnegan": "textures/modos/sharingan/rinnegan",
+				"mangekyou_sasuke": "textures/modos/sharingan/mangekyou_sasuke",
+				"mangekyou_obito": "textures/modos/sharingan/mangekyou_obito",
+				"mangekyou_madara": "textures/modos/sharingan/mangekyou_madara",
+				"piercings": "textures/personalizacao/piercings",
+				"mascara_guerra": "textures/personalizacao/mascaras/guerra",
+				"mascara_tobi": "textures/personalizacao/mascaras/tobi",
+				"mascara_obito": "textures/personalizacao/mascaras/obito",
+				"mascara_anbu": "textures/personalizacao/mascaras/anbu",
+				"roupa_jonin": "textures/personalizacao/roupas/jonin",
+				"roupa_akatsuki": "textures/personalizacao/roupas/akatsuki",
+				//cabelo: uma textura por cor, igual para todos os modelos
+				"cabelo_cor0": "textures/personalizacao/cabelo/cor0",
+				"cabelo_cor1": "textures/personalizacao/cabelo/cor1",
+				"cabelo_cor2": "textures/personalizacao/cabelo/cor2",
+				"cabelo_cor3": "textures/personalizacao/cabelo/cor3",
+				"cabelo_cor4": "textures/personalizacao/cabelo/cor4",
+				"cabelo_cor5": "textures/personalizacao/cabelo/cor5",
+				"cabelo_cor6": "textures/personalizacao/cabelo/cor6",
+				"cabelo_cor7": "textures/personalizacao/cabelo/cor7",
+				"cabelo_cor8": "textures/personalizacao/cabelo/cor8",
+				"cabelo_cor9": "textures/personalizacao/cabelo/cor9",
+				"cabelo_cor10": "textures/personalizacao/cabelo/cor10",
+				"cabelo_cor11": "textures/personalizacao/cabelo/cor11",
+				"cabelo_cor12": "textures/personalizacao/cabelo/cor12",
+				"cabelo_cor13": "textures/personalizacao/cabelo/cor13",
+				"cabelo_cor14": "textures/personalizacao/cabelo/cor14",
+				"cabelo_cor15": "textures/personalizacao/cabelo/cor15",
+				"susanoo_t1": "textures/modos/Susanoo/susanoo1",
+				"susanoo": "textures/modos/Susanoo/susanoo2"
+			},
+			"geometry": {
+				"default": "geometry.playerCustom",
+				"locators": "geometry.locators",
+				"cape": "geometry.cape",
+				"kc_cloak1": "geometry.kc_cloak1",
+				"kc_cloak2": "geometry.kc_cloak2",
+				"kc_cloak3": "geometry.kc_cloak3",
+				"kc_cloak4": "geometry.kc_cloak4",
+				"smode": "geometry.smode1",
+				"headLayer": "geometry.headLayer",
+				"mangekyou": "geometry.mangekyou",
+				"roupa_jonin": "geometry.roupa_jonin",
+				"mascara_guerra": "geometry.mascara_guerra",
+				"mascara_tobi": "geometry.mascara_tobi",
+				"mascara_obito": "geometry.mascara_obito",
+				"mascara_anbu": "geometry.mascara_anbu",
+				"roupa_akatsuki": "geometry.roupa_akatsuki",
+				//com máscara: o mesmo cabelo, sem a franja
+				"cabelo_espetado_mascara": "geometry.cabelo_espetado_mascara",
+				"cabelo_rebelde_mascara": "geometry.cabelo_rebelde_mascara",
+				"cabelo_inclinado_mascara": "geometry.cabelo_inclinado_mascara",
+				"cabelo_juba_mascara": "geometry.cabelo_juba_mascara",
+				"cabelo_liso_mascara": "geometry.cabelo_liso_mascara",
+				"cabelo_rabo_mascara": "geometry.cabelo_rabo_mascara",
+				"cabelo_curto_mascara": "geometry.cabelo_curto_mascara",
+				"cabelo_coques_mascara": "geometry.cabelo_coques_mascara",
+				"cabelo_espetado": "geometry.cabelo_espetado",
+				"cabelo_rebelde": "geometry.cabelo_rebelde",
+				"cabelo_inclinado": "geometry.cabelo_inclinado",
+				"cabelo_juba": "geometry.cabelo_juba",
+				"cabelo_liso": "geometry.cabelo_liso",
+				"cabelo_rabo": "geometry.cabelo_rabo",
+				"cabelo_curto": "geometry.cabelo_curto",
+				"cabelo_coques": "geometry.cabelo_coques",
+				"susanoo_t1": "geometry.susanoo_T1",
+				"susanoo": "geometry.susanoo",
+
+				// skills geometry
+				"rasengan": "geometry.rasengan"
+			},
+			"animations": {
+				//skills
+				"skills_controller": "controller.animation.skills",
+				"kamui_controller": "controller.animation.kamui",
+				"kamui_suga": "animation.kamui.suga",
+				"kamui_corpo": "animation.kamui.corpo",
+				"kamui_vortice_ida": "animation.kamui.vortice_ida",
+				"kamui_vortice_volta": "animation.kamui.vortice_volta",
+				"pose_jutsu": "controller.animation.pose_jutsu",
+				"cabelo_balanco": "animation.cabelo.balanco",
+				"manto_balanco": "animation.manto.balanco",
+				"pose_flutuar": "animation.jutsu.pose_flutuar",
+				"pose_estourar": "animation.jutsu.pose_estourar",
+				"pose_orbe": "animation.jutsu.pose_orbe",
+				"rasengan": "animation.skill.rasengan",
+				"rasenganparticle": "animation.particula.rasengan",
+				"rasenganparticle_manto": "animation.particula.rasengan_manto",
+				"garraparticle": "animation.particula.garra",
+
+
+
+				//modes
+				"susanoo_controller": "controller.animation.susanoo",
+				"susanoot1_controller": "controller.animation.susanoot1",
+				"shukaku_mode_controller": "controller.animation.smode",
+				"kc_cloak1_controller": "controller.animation.kc_cloak1",
+				"kc_cloak2_controller": "controller.animation.kc_cloak2",
+				"kc_cloak3_controller": "controller.animation.kc_cloak3",
+				"kc_cloak4_controller": "controller.animation.kc_cloak4",
+				"pkc_cloak4_controller": "controller.animation.pkc_cloak4",
+
+				
+				"susanooAwak": "animation.susanoo.awakening",
+				"susanooATK": "animation.susanoo.attack",
+				"susanooSetup": "animation.modo.susanooSetup",
+				"susanooPart": "animation.particula.susanoo",
+				"susanooPart2": "animation.particula.susanoot1",
+				"susanoo2_particula": "animation.particula.susanoot2",
+				"manto_particula": "animation.particula.bubs",
+				"manto_walk": "animation.kc_cloak1.walk",
+
+				//kc_cloak4
+				"manto_walk4": "animation.kc_cloak4.walk",
+				"mantoc4": "animation.kc_cloak4.caldasWalk",
+				"kc_cloak4air": "animation.kc_cloak4.air",
+				"smode_walk": "animation.smode.walk",
+				"pkc_cloak4": "animation.kc_cloak4.startTransform",
+				"smode_idle": "animation.smode.idle",
+				"manto_idle": "animation.kc_cloak1.idle",
+				"sharingan_tomoe1": "animation.headLayer.tomoe1",
+				"sharingan_tomoe2": "animation.headLayer.tomoe2",
+				"sharingan_tomoe3": "animation.headLayer.tomoe3",
+				"manto_idle4": "animation.kc_cloak4.idle",
+				"smode_cauda": "animation.smode.cauda1",
+				"smode_base": "animation.smode.base",
+				"smode_base_pernas": "animation.smode.base_pernas",
+				"cauda": "animation.kc_cloak1.cauda",
+				"cauda2": "animation.kc_cloak2.cauda",
+				"cauda3": "animation.kc_cloak3.cauda",
+				"cauda4": "animation.kc_cloak4.cauda",
+				"bijudama": "animation.kc_cloak4.bijudama",
+				"root": "controller.animation.player.root",
+				"base_controller": "controller.animation.player.base",
+				"hudplayer": "controller.animation.player.hudplayer",
+				"humanoid_base_pose": "animation.humanoid.base_pose",
+				"look_at_target": "controller.animation.humanoid.look_at_target",
+				"look_at_target_ui": "animation.player.look_at_target.ui",
+				"look_at_target_default": "animation.humanoid.look_at_target.default",
+				"look_at_target_gliding": "animation.humanoid.look_at_target.gliding",
+				"look_at_target_swimming": "animation.humanoid.look_at_target.swimming",
+				"look_at_target_inverted": "animation.player.look_at_target.inverted",
+				"cape": "animation.player.cape",
+				"riding.arms": "animation.player.riding.arms",
+				"riding.legs": "animation.player.riding.legs",
+				"holding": "animation.player.holding",
+				"brandish_spear": "animation.humanoid.brandish_spear",
+				"holding_spyglass": "animation.humanoid.holding_spyglass",
+				"charging": "animation.humanoid.charging",
+				"attack.positions": "animation.player.attack.positions",
+				"attack.rotations": "animation.player.attack.rotations",
+				"bob": "animation.player.bob",
+				"damage_nearby_mobs": "animation.humanoid.damage_nearby_mobs",
+				"bow_and_arrow": "animation.humanoid.bow_and_arrow",
+				"use_item_progress": "animation.humanoid.use_item_progress",
+				"skeleton_attack": "animation.skeleton.attack",
+				"sleeping": "animation.player.sleeping",
+				"first_person_base_pose": "animation.player.first_person.base_pose",
+				"first_person_empty_hand": "animation.player.first_person.empty_hand",
+				"first_person_swap_item": "animation.player.first_person.swap_item",
+				"first_person_shield_block": "animation.player.first_person.shield_block",
+				"first_person_attack_controller": "controller.animation.player.first_person_attack",
+				"first_person_attack_rotation": "animation.player.first_person.attack_rotation",
+				"first_person_vr_attack_rotation": "animation.player.first_person.vr_attack_rotation",
+				"first_person_walk": "animation.player.first_person.walk",
+				"first_person_map_controller": "controller.animation.player.first_person_map",
+				"first_person_map_hold": "animation.player.first_person.map_hold",
+				"first_person_map_hold_attack": "animation.player.first_person.map_hold_attack",
+				"first_person_map_hold_off_hand": "animation.player.first_person.map_hold_off_hand",
+				"first_person_map_hold_main_hand": "animation.player.first_person.map_hold_main_hand",
+				"first_person_crossbow_equipped": "animation.player.first_person.crossbow_equipped",
+				"third_person_crossbow_equipped": "animation.player.crossbow_equipped",
+				"third_person_bow_equipped": "animation.player.bow_equipped",
+				"crossbow_hold": "animation.player.crossbow_hold",
+				"crossbow_controller": "controller.animation.player.crossbow",
+				"shield_block_main_hand": "animation.player.shield_block_main_hand",
+				"shield_block_off_hand": "animation.player.shield_block_off_hand",
+				"blink": "controller.animation.persona.blink",
+				"tooting_goat_horn": "animation.humanoid.tooting_goat_horn"
+			},
+			"scripts": {
+				"scale": "variable.susanoop || variable.kamui_oculto ? 0.0 : 0.9375 * variable.kamui_tam",
+				"initialize": [
+					"variable.is_holding_right = 0.0;",
+					"variable.is_blinking = 0.0;",
+					"variable.last_blink_time = 0.0;",
+					"variable.hand_bob = 0.0;",
+					"variable.segura_jutsu = 0.0;",
+					"variable.susanoop = 0.0;",
+					"variable.kamui_oculto = 0.0;",
+					"variable.kamui_fase = 0.0;",
+					"variable.kamui_inicio = 0.0;",
+					"variable.kamui_t = 0.0;",
+					"variable.kamui_u = 0.0;",
+					"variable.kamui_tam = 1.0;",
+					"variable.kamui_giro = 0.0;",
+					"variable.rasengan_tam = 1.0;",
+					"variable.cast_speed = 1.0;",
+					"variable.mainhand_map_or_photo = 0.0;",
+					"variable.offhand_map_or_photo = 0.0;",
+					"variable.two_handed_map = 0.0;",
+					"variable.melee_spear_equipped = 0.0;"
+				],
+				"pre_animation": [
+					//em menus o jogo desenha o jogador sem entidade; ler propriedades ali gera erro a cada quadro
+					"variable.tem_jogador = query.life_time > 0.01 && query.is_alive;",
+					//kamui em si mesmo: 1 = o corpo entrando no olho, 2 = sumido, 3 = saindo do olho (não vale nas telas)
+					"variable.kamui_corpo = !variable.tem_jogador || query.is_in_ui ? 0 : ((query.property('fox:kamui_corpo')=='puxado') * 1 + (query.property('fox:kamui_corpo')=='oculto') * 2 + (query.property('fox:kamui_corpo')=='voltando') * 3);",
+					"variable.kamui_oculto = variable.kamui_corpo == 2;",
+					//relógio da animação: anda para a frente ao sumir e para trás ao voltar
+					"variable.kamui_inicio = query.is_in_ui || variable.kamui_fase == variable.kamui_corpo ? variable.kamui_inicio : query.life_time;",
+					"variable.kamui_fase = query.is_in_ui ? variable.kamui_fase : variable.kamui_corpo;",
+					"variable.kamui_t = variable.is_first_person ? 0.0 : (variable.kamui_corpo == 1 ? math.min(query.life_time - variable.kamui_inicio, 1.2) : (variable.kamui_corpo == 3 ? math.max(1.2 - query.life_time + variable.kamui_inicio, 0.0) : 0.0));",
+					//o corpo inteiro encolhe e gira em torno do olho (animation.kamui.corpo põe ele no lugar)
+					"variable.kamui_u = math.clamp((variable.kamui_t - 0.5) / 0.62, 0.0, 1.0);",
+					"variable.kamui_tam = variable.kamui_t > 1.17 ? 0.002 : math.exp(-2.4 * variable.kamui_u * variable.kamui_u * (3.0 - 2.0 * variable.kamui_u));",
+					"variable.kamui_giro = 360.0 * variable.kamui_u * variable.kamui_u;",
+					//variaveis que o Minecraft 1.26 espera do jogador
+					//jutsus são invisíveis na mão: em primeira pessoa aparece o braço
+					"variable.segura_jutsu = query.get_equipped_item_name(0, 1) == 'rin_preta' || query.get_equipped_item_name(0, 1) == 'mokuton_dragao' || query.get_equipped_item_name(0, 1) == 'mk_amaterasu' || query.get_equipped_item_name(0, 1) == 'mk_kamui' || query.get_equipped_item_name(0, 1) == 'manto_garras' || query.get_equipped_item_name(0, 1) == 'manto_braco' || query.get_equipped_item_name(0, 1) == 'manto_vento' || query.get_equipped_item_name(0, 1) == 'manto_maos' || query.get_equipped_item_name(0, 1) == 'manto_agarrao' || query.get_equipped_item_name(0, 1) == 'bijudama_item' || query.get_equipped_item_name(0, 1) == 'dragao_agua_item' || query.get_equipped_item_name(0, 1) == 'fireball_item' || query.get_equipped_item_name(0, 1) == 'goukamekkyaku_item' || query.get_equipped_item_name(0, 1) == 'hosenka_item' || query.get_equipped_item_name(0, 1) == 'jutsu_daitoppa' || query.get_equipped_item_name(0, 1) == 'jutsu_doryuheki' || query.get_equipped_item_name(0, 1) == 'jutsu_doryuso' || query.get_equipped_item_name(0, 1) == 'jutsu_kamaitachi' || query.get_equipped_item_name(0, 1) == 'jutsu_shinku' || query.get_equipped_item_name(0, 1) == 'jutsu_suijinheki' || query.get_equipped_item_name(0, 1) == 'jutsu_suiro' || query.get_equipped_item_name(0, 1) == 'jutsu_teppodama' || query.get_equipped_item_name(0, 1) == 'jutsu_yominuma' || query.get_equipped_item_name(0, 1) == 'rasengan' || query.get_equipped_item_name(0, 1) == 'rin_bansho' || query.get_equipped_item_name(0, 1) == 'rin_chibaku' || query.get_equipped_item_name(0, 1) == 'rin_shinra' || query.get_equipped_item_name(0, 1) == 'raiton_garra' || query.get_equipped_item_name(0, 1) == 'raiton_mare' || query.get_equipped_item_name(0, 1) == 'raiton_lanca' || query.get_equipped_item_name(0, 1) == 'raiton_serpente';",
+					"variable.mainhand_map_or_photo = query.get_equipped_item_name('main_hand') == 'filled_map' || query.get_equipped_item_name('main_hand') == 'photo_item';",
+					"variable.offhand_map_or_photo = query.get_equipped_item_name('off_hand') == 'filled_map' || query.get_equipped_item_name('off_hand') == 'photo_item';",
+					"variable.two_handed_map = variable.mainhand_map_or_photo && query.get_equipped_item_name('off_hand') == '';",
+					"variable.first_person_item_rotation_factor = math.sin((1 - variable.attack_time) * 180.0);",
+
+					//skills
+
+
+					"variable.rasengan = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:attacks')=='rasengan';",
+					"variable.garra = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:attacks')=='garra';",
+					"variable.bijudama = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:attacks')=='bijudama';",
+					"variable.cast_speed = variable.tem_jogador ? query.property('fox:cast_speed') : 1.0;",
+
+
+					//modes
+					"variable.smode = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='smode';",
+					"variable.susanoo_t1 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='susanoot1';",
+					"variable.susanoo = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='susanoo';",
+					"variable.susanooAwak = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='psusanoo';",
+					"variable.kc_cloak1 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kc_cloak1';",
+					"variable.kc_cloak2 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kc_cloak2';",
+					"variable.kc_cloak3 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kc_cloak3';",
+					//dentro do susanoo perfeito o jogador some, menos nas telas
+					"variable.susanoop = variable.tem_jogador && !variable.kamui_oculto && !query.is_in_ui && query.property('fox:modes')=='susanoop';",
+					"variable.kc_cloak4 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kc_cloak4';",
+					// "variable.kc_cloak5 = query.property('fox:modes')=='kc_cloak5';",
+					// "variable.kc_cloak6 = query.property('fox:modes')=='kc_cloak6';",
+					"variable.none = !variable.tem_jogador || variable.kamui_oculto || query.property('fox:modes')=='none';",
+					"variable.pm4 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='pm4';",
+					"variable.AnyMantos = variable.kc_cloak1||variable.kc_cloak2||variable.kc_cloak3||variable.kc_cloak4||variable.pm4;",
+					//rasengan nos mantos: vermelho e maior
+					"variable.rasengan_tam = variable.kc_cloak4 ? 1.7 : (variable.AnyMantos ? 1.4 : 1.0);",
+					//doujutsu: camada de olhos por cima de qualquer pele
+					"variable.sharingan1 = variable.tem_jogador && query.property('fox:doujutsu')=='sharingan1';",
+					"variable.sharingan2 = variable.tem_jogador && query.property('fox:doujutsu')=='sharingan2';",
+					"variable.sharingan3 = variable.tem_jogador && query.property('fox:doujutsu')=='sharingan3';",
+					"variable.rinnegan = variable.tem_jogador && query.property('fox:doujutsu')=='rinnegan';",
+					//mangekyou: 0 = nenhum; o número é a posição da textura em controller.render.mangekyou
+					"variable.mangekyou = !variable.tem_jogador ? 0 : ((query.property('fox:doujutsu')=='mangekyou_sasuke') * 1 + (query.property('fox:doujutsu')=='mangekyou_obito') * 2 + (query.property('fox:doujutsu')=='mangekyou_madara') * 3);",
+					//kamui sugando: a distorção em espiral no olho direito
+					"variable.kamui = variable.tem_jogador && query.property('fox:kamui');",
+					//personalização: uma variável por item
+					"variable.piercings = variable.tem_jogador && query.property('fox:rosto')=='piercings';",
+					"variable.roupa_jonin = variable.tem_jogador && query.property('fox:roupa')=='jonin';",
+					"variable.roupa_akatsuki = variable.tem_jogador && query.property('fox:manto')=='akatsuki';",
+					//máscara: 0 = nenhuma; o número é a posição do modelo e da textura em controller.render.mascara
+					"variable.mascara = !variable.tem_jogador ? 0 : ((query.property('fox:mascara')=='guerra') * 1 + (query.property('fox:mascara')=='tobi') * 2 + (query.property('fox:mascara')=='obito') * 3 + (query.property('fox:mascara')=='anbu') * 4);",
+					//cabelo: 0 = nenhum; o número é a posição do modelo em controller.render.cabelo
+					"variable.cabelo = !variable.tem_jogador ? 0 : ((query.property('fox:cabelo')=='espetado') * 1 + (query.property('fox:cabelo')=='rebelde') * 2 + (query.property('fox:cabelo')=='inclinado') * 3 + (query.property('fox:cabelo')=='juba') * 4 + (query.property('fox:cabelo')=='liso') * 5 + (query.property('fox:cabelo')=='rabo') * 6 + (query.property('fox:cabelo')=='curto') * 7 + (query.property('fox:cabelo')=='coques') * 8);",
+					"variable.cor_cabelo = variable.cabelo > 0 ? query.property('fox:cor_cabelo') : 0;",
+					"variable.is_third_person = !variable.is_first_person && !variable.map_face_icon;",
+					"variable.helmet_layer_visible = 1.0;",
+					"variable.leg_layer_visible = 1.0;",
+					"variable.boot_layer_visible = 1.0;",
+					"variable.chest_layer_visible = 1.0;",
+					"variable.attack_body_rot_y = Math.sin(360*Math.sqrt(variable.attack_time)) * 5.0;",
+					"variable.tcos0 = (math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
+					//saia do manto: abre o mesmo ângulo das pernas (graus), para elas não atravessarem o pano
+					"variable.manto_passo = query.is_swimming ? 18.0 : math.clamp(query.modified_move_speed / variable.gliding_speed_value * 80.2, 0.0, 72.0) * (0.3 + 0.7 * math.abs(math.cos(query.modified_distance_moved * 38.17)));",
+					"variable.manto_frente = query.is_riding ? 86.0 : variable.manto_passo;",
+					"variable.manto_tras = query.is_riding ? 4.0 : variable.manto_passo;",
+					"variable.manto_agachado = query.is_sneaking && !query.is_riding && !query.is_swimming && !query.is_gliding && !variable.is_first_person;",
+					"variable.first_person_rotation_factor = math.sin((1 - variable.attack_time) * 180.0);",
+					"variable.hand_bob = query.life_time < 0.01 ? 0.0 : variable.hand_bob + ((query.is_on_ground && query.is_alive ? math.clamp(math.sqrt(math.pow(query.position_delta(0), 2.0) + math.pow(query.position_delta(2), 2.0)), 0.0, 0.1) : 0.0) - variable.hand_bob) * 0.02;",
+					"variable.map_angle = math.clamp(1 - variable.player_x_rotation / 45.1, 0.0, 1.0);",
+					"variable.item_use_normalized = query.main_hand_item_use_duration / query.main_hand_item_max_duration;"
+				],
+				"animate": [
+					"root",
+					"skills_controller",
+					{
+						"pose_jutsu": "variable.tem_jogador"
+					},
+					{
+						"kamui_controller": "variable.tem_jogador"
+					},
+					{
+						"cabelo_balanco": "variable.cabelo > 0"
+					},
+					{
+						"manto_balanco": "variable.roupa_akatsuki && !variable.is_first_person"
+					},
+					{
+						//só em terceira pessoa: em primeira, estas poses balançariam a mão na tela
+						"smode_base": "variable.smode && !variable.is_first_person"
+					},
+					{
+						"smode_base_pernas": "variable.smode && !query.is_riding && !variable.is_first_person"
+					},
+					{
+						"shukaku_mode_controller": "variable.smode && !variable.is_first_person"
+					},
+					{
+						"smode_cauda": "variable.smode"
+					},
+					{
+						"kc_cloak1_controller": "variable.kc_cloak1"
+					},
+					{
+						"kc_cloak2_controller": "variable.kc_cloak2"
+					},
+					{
+						"kc_cloak3_controller": "variable.kc_cloak3||v.pm4"
+					},
+					{
+						"kc_cloak4_controller": "variable.kc_cloak4"
+					},
+					{
+						"sharingan_tomoe1": "variable.sharingan1"
+					},
+					{
+						"sharingan_tomoe2": "variable.sharingan2"
+					},
+					{
+						"sharingan_tomoe3": "variable.sharingan3"
+					},
+					"susanoo_controller",
+					{"susanoot1_controller": "v.susanoo_t1"},
+					{
+						"susanoo2_particula": "variable.susanoo || variable.susanooAwak"
+					},
+					"pkc_cloak4_controller",
+					{
+						"manto_particula": "variable.kc_cloak1 || variable.kc_cloak2 || variable.kc_cloak3"
+					}
+				]
+			},
+			"particle_effects": {
+				"bub": "fox:bubbles",
+				"ss": "fox:ss",
+				"st1": "fox:st1",
+				"st2": "fox:st2",
+				"ss2": "fox:ss2",
+				"vortex": "fox:vortex",
+				"mk_vortice": "fox:mk_vortice",
+				"mk_vortice_rosto": "fox:mk_vortice_rosto",
+				"mk_vortice_volta": "fox:mk_vortice_volta",
+				"ball": "fox:ball",
+				"rasengan": "fox:rasengan",
+				"vortex_manto": "fox:vortex_manto",
+				"rm_halo": "fox:rm_halo",
+				"ra_mao": "fox:ra_mao",
+				"ra_mao_luz": "fox:ra_mao_luz"
+			},
+			"render_controllers": [
+				"controller.render.locator",
+				{
+					"controller.render.player.first_person": "variable.is_first_person"
+				},
+				{
+					"controller.render.player.third_person": "!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.rinnegan": "variable.rinnegan&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.mangekyou": "variable.mangekyou > 0&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.olhos": "(variable.sharingan1||variable.sharingan2||variable.sharingan3)&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.roupa_jonin": "variable.roupa_jonin&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.roupa_jonin_braco": "variable.roupa_jonin&&variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.roupa_akatsuki": "variable.roupa_akatsuki&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.roupa_akatsuki_braco": "variable.roupa_akatsuki&&variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.piercings": "variable.piercings&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.mascara": "variable.mascara > 0&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.cabelo": "variable.cabelo > 0&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.player.map": "variable.map_face_icon"
+				},
+				{
+					"controller.render.kc_cloak1": "variable.kc_cloak1&&!variable.is_first_person"
+				},
+				{
+					"controller.render.kc_cloak2": "variable.kc_cloak2&&!variable.is_first_person"
+				},
+				{
+					"controller.render.kc_cloak3": "variable.kc_cloak3&&!variable.is_first_person||variable.pm4&&!variable.is_first_person"
+				},
+				{
+					"controller.render.kc_cloak4": "variable.kc_cloak4&&!variable.is_first_person"
+				},
+				{
+					"controller.render.smode": "variable.smode&&!variable.is_first_person"
+				},
+				{
+				"controller.render.susanoot1": "v.susanoo_t1&&!variable.is_first_person"
+				},
+				{
+				"controller.render.susanoo": "!v.is_first_person&&v.susanoo||v.susanooAwak"
+				},
+				{"controller.render.rasengan": "v.rasengan"}
+			],
+			"enable_attachables": true
+		}
+	}
+}

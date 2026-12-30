@@ -1,0 +1,83 @@
+{
+	"format_version": "1.16.0",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "fox:bijudama",
+			"is_spawnable": false,
+			"is_summonable": true,
+			"is_experimental": false,
+			"runtime_identifier": "minecraft:snowball"
+		},
+		"component_groups": {
+			"fox:despawn": {
+				"minecraft:instant_despawn": {}
+			},
+			"fox:explode": {
+				"minecraft:explode": {
+					"fuse_length": 0,
+					"fuse_lit": true,
+					"power": 25,
+					"fire_affected_by_griefing": true,
+					"destroy_affected_by_griefing": true
+				}
+			}
+		},
+		"components": {
+			// "minecraft:spawn_entity": {
+			// 	"entities": {
+			// 		"min_wait_time": 0,
+			// 		"max_wait_time": 0,
+			// 		"single_use": false,
+			// 		//"spawn_entity": "fox:explode",
+			// 		//"spawn_event": "minecraft:entity_spawned",
+			// 		"num_to_spawn": 1
+			// 	}
+			// },
+			"minecraft:damage_sensor": {
+				"triggers": {
+					"cause": "all",
+					"deals_damage": false
+				}
+			},
+			"minecraft:collision_box": {
+				"width": 1,
+				"height": 1
+			},
+			"minecraft:timer": {
+				"time": 3,
+				"looping": false,
+				"time_down_event": {
+					"event": "fox:despawn"
+				}
+			},
+			"minecraft:projectile": {
+				"on_hit": {
+					"impact_damage": {
+						"damage": 0,
+						"knockback": true,
+						"semi_random_diff_damage": false,
+						"destroy_on_hit": false
+					}
+				},
+				"anchor": 2,
+				"power": 1.5,
+				"gravity": 0
+			},
+			"minecraft:physics": {},
+			"minecraft:pushable": {
+				"is_pushable": false,
+				"is_pushable_by_piston": false
+			}
+		},
+		"events": {
+			"fox:despawn": {
+				"add": {
+					"component_groups": [
+						//"fox:explode",
+						"fox:despawn"
+					]
+				}
+			}
+		}
+	}
+}

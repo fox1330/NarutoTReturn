@@ -1,0 +1,36 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:domo_houbi",
+			"materials": {
+				"default": "entity_alphatest_one_sided"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/domo_houbi"
+			},
+			"geometry": {
+				"default": "geometry.domo_houbi"
+			},
+			"animations": {
+				"erguer": "animation.domo_houbi.erguer",
+				"abrir": "animation.domo_houbi.abrir",
+				"golpe": "animation.domo_houbi.golpe"
+			},
+			"scripts": {
+				"scale": "1.25",
+				"animate": [
+					{
+						"erguer": "!q.property('fox:aberto')"
+					},
+					{
+						"abrir": "q.property('fox:aberto')"
+					}
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

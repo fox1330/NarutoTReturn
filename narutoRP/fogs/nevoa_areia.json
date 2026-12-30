@@ -1,0 +1,22 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:fog_settings": {
+		"description": {
+			"identifier": "fox:nevoa_areia"
+		},
+		"distance": {
+			"air": {
+				"fog_start": 3,
+				"fog_end": 46,
+				"fog_color": "#c99a58",
+				"render_distance_type": "fixed"
+			},
+			"weather": {
+				"fog_start": 3,
+				"fog_end": 46,
+				"fog_color": "#c99a58",
+				"render_distance_type": "fixed"
+			}
+		}
+	}
+}

@@ -1,0 +1,58 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.cabelo": {
+			"arrays": {
+				"geometries": {
+					"Array.modelo": [
+						"Geometry.cabelo_espetado",
+						"Geometry.cabelo_rebelde",
+						"Geometry.cabelo_inclinado",
+						"Geometry.cabelo_juba",
+						"Geometry.cabelo_liso",
+						"Geometry.cabelo_rabo",
+						"Geometry.cabelo_curto",
+						"Geometry.cabelo_coques",
+						"Geometry.cabelo_espetado_mascara",
+						"Geometry.cabelo_rebelde_mascara",
+						"Geometry.cabelo_inclinado_mascara",
+						"Geometry.cabelo_juba_mascara",
+						"Geometry.cabelo_liso_mascara",
+						"Geometry.cabelo_rabo_mascara",
+						"Geometry.cabelo_curto_mascara",
+						"Geometry.cabelo_coques_mascara"
+					]
+				},
+				"textures": {
+					"Array.cor": [
+						"Texture.cabelo_cor0",
+						"Texture.cabelo_cor1",
+						"Texture.cabelo_cor2",
+						"Texture.cabelo_cor3",
+						"Texture.cabelo_cor4",
+						"Texture.cabelo_cor5",
+						"Texture.cabelo_cor6",
+						"Texture.cabelo_cor7",
+						"Texture.cabelo_cor8",
+						"Texture.cabelo_cor9",
+						"Texture.cabelo_cor10",
+						"Texture.cabelo_cor11",
+						"Texture.cabelo_cor12",
+						"Texture.cabelo_cor13",
+						"Texture.cabelo_cor14",
+						"Texture.cabelo_cor15"
+					]
+				}
+			},
+			"geometry": "Array.modelo[variable.cabelo - 1 + (variable.mascara > 0 ? 8 : 0)]",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Array.cor[variable.cor_cabelo]"
+			]
+		}
+	}
+}

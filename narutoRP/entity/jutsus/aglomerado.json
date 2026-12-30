@@ -1,0 +1,48 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:aglomerado",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/blocks/dirt",
+				"dirt": "textures/blocks/dirt",
+				"stone": "textures/blocks/stone",
+				"sand": "textures/blocks/sand",
+				"red_sand": "textures/blocks/red_sand",
+				"snow": "textures/blocks/snow",
+				"gravel": "textures/blocks/gravel",
+				"planks_oak": "textures/blocks/planks_oak",
+				"hardened_clay": "textures/blocks/hardened_clay",
+				"mud": "textures/blocks/mud",
+				"deepslate_deepslate": "textures/blocks/deepslate/deepslate",
+				"netherrack": "textures/blocks/netherrack",
+				"end_stone": "textures/blocks/end_stone",
+				"grass_carried": "textures/blocks/grass_carried"
+			},
+			"geometry": {
+				"default": "geometry.aglomerado"
+			},
+			"animations": {
+				"girar": "animation.aglomerado.girar"
+			},
+			"scripts": {
+				"initialize": [
+					"variable.vx = math.random(-110, 110);",
+					"variable.vy = math.random(-90, 90);",
+					"variable.tam = math.random(0.75, 1.1);"
+				],
+				"scale": "variable.tam * (query.property('fox:grande') ? 1.75 : 1)",
+				"animate": [
+					"girar"
+				]
+			},
+			"render_controllers": [
+				"controller.render.aglomerado.topo",
+				"controller.render.aglomerado.corpo"
+			]
+		}
+	}
+}

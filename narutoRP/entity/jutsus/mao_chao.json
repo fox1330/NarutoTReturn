@@ -1,0 +1,35 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:mao_chao",
+			"materials": {
+				"default": "entity_emissive_alpha",
+				"contorno": "brilhar"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/braco_manto",
+				"contorno": "textures/entity/jutsus/braco_manto_contorno"
+			},
+			"geometry": {
+				"default": "geometry.braco_manto",
+				"contorno": "geometry.braco_manto_contorno",
+				"default_esq": "geometry.braco_manto_esq",
+				"contorno_esq": "geometry.braco_manto_esq_contorno"
+			},
+			"animations": {
+				"brotar": "animation.mao_chao.brotar"
+			},
+			"scripts": {
+				"scale": "query.property('fox:tamanho')",
+				"animate": [
+					"brotar"
+				]
+			},
+			"render_controllers": [
+				"controller.render.braco_manto_par",
+				"controller.render.braco_manto_par.contorno"
+			]
+		}
+	}
+}

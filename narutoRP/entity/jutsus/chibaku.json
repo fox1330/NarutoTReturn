@@ -1,0 +1,52 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:chibaku",
+			"materials": {
+				"default": "entity_alphatest",
+				"nucleo": "entity_emissive_alpha"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/chibaku",
+				"dirt": "textures/blocks/dirt",
+				"stone": "textures/blocks/stone",
+				"sand": "textures/blocks/sand",
+				"red_sand": "textures/blocks/red_sand",
+				"snow": "textures/blocks/snow",
+				"gravel": "textures/blocks/gravel",
+				"planks_oak": "textures/blocks/planks_oak",
+				"hardened_clay": "textures/blocks/hardened_clay",
+				"mud": "textures/blocks/mud",
+				"deepslate_deepslate": "textures/blocks/deepslate/deepslate",
+				"netherrack": "textures/blocks/netherrack",
+				"end_stone": "textures/blocks/end_stone",
+				"grass_carried": "textures/blocks/grass_carried"
+			},
+			"geometry": {
+				"default": "geometry.chibaku"
+			},
+			"animations": {
+				"crescer": "animation.chibaku.crescer"
+			},
+			"scripts": {
+				"initialize": [
+					"variable.massa = 0;"
+				],
+				"pre_animation": [
+					"variable.massa = variable.massa + (query.property('fox:massa') - variable.massa) * math.min(1, query.delta_time * 5);"
+				],
+				"scale": "3.4 + variable.massa * 0.115",
+				"animate": [
+					"crescer"
+				]
+			},
+			"render_controllers": [
+				"controller.render.chibaku",
+				"controller.render.chibaku.a",
+				"controller.render.chibaku.b",
+				"controller.render.chibaku.c"
+			]
+		}
+	}
+}

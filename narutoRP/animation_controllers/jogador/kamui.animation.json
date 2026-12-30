@@ -1,0 +1,67 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.kamui": {
+			"initial_state": "none",
+			"states": {
+				"none": {
+					"transitions": [
+						{
+							"corpo": "variable.kamui_corpo == 1 && !variable.is_first_person"
+						},
+						{
+							"volta": "variable.kamui_corpo == 3 && !variable.is_first_person"
+						},
+						{
+							"suga": "variable.kamui && !variable.is_first_person"
+						}
+					]
+				},
+				"suga": {
+					"animations": [
+						"kamui_suga"
+					],
+					"transitions": [
+						{
+							"corpo": "variable.kamui_corpo == 1 && !variable.is_first_person"
+						},
+						{
+							"volta": "variable.kamui_corpo == 3 && !variable.is_first_person"
+						},
+						{
+							"none": "!(variable.kamui && !variable.is_first_person)"
+						}
+					]
+				},
+				"corpo": {
+					"animations": [
+						"kamui_corpo",
+						"kamui_vortice_ida"
+					],
+					"transitions": [
+						{
+							"volta": "variable.kamui_corpo == 3 && !variable.is_first_person"
+						},
+						{
+							"none": "variable.kamui_corpo == 0 || variable.is_first_person"
+						}
+					]
+				},
+				"volta": {
+					"animations": [
+						"kamui_corpo",
+						"kamui_vortice_volta"
+					],
+					"transitions": [
+						{
+							"corpo": "variable.kamui_corpo == 1 && !variable.is_first_person"
+						},
+						{
+							"none": "variable.kamui_corpo == 0 || variable.is_first_person"
+						}
+					]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:raiton_mare",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Raiton: Chidori Nagashi"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "raiton_mare",
+			"minecraft:cooldown": {
+				"category": "raiton_mare",
+				"duration": 10
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

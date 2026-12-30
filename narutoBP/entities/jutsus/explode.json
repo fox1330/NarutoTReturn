@@ -1,0 +1,40 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "fox:explode",
+			"is_summonable": true,
+			"is_spawnable": false
+		},
+		"component_groups": {
+			"fox:despawn": {
+				"minecraft:instant_despawn": {}
+			}
+		},
+		"components": {
+			"minecraft:explode": {
+				"fuse_length": 0.3,
+				"fuse_lit": true,
+				"power": 5,
+				"fire_affected_by_griefing": true,
+				"destroy_affected_by_griefing": true
+			},
+			"minecraft:timer": {
+				"time": 0.5,
+				"looping": false,
+				"time_down_event": {
+					"event": "fox:despawn"
+				}
+			}
+		},
+		"events": {
+			"fox:despawn": {
+				"add": {
+					"component_groups": [
+						"fox:despawn"
+					]
+				}
+			}
+		}
+	}
+}

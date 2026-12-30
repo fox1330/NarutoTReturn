@@ -1,0 +1,53 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "fox:ag_esfera",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particles/su_esfera"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 1
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.1
+			},
+			"minecraft:emitter_shape_point": {},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 0.34
+			},
+			"minecraft:particle_initial_speed": 0,
+			"minecraft:particle_motion_dynamic": {},
+			"minecraft:particle_appearance_billboard": {
+				"size": [
+					"variable.tam*(0.98+0.05*v.particle_random_2)",
+					"variable.tam*(0.98+0.05*v.particle_random_2)"
+				],
+				"facing_camera_mode": "lookat_xyz",
+				"uv": {
+					"texture_width": 64,
+					"texture_height": 384,
+					"uv": [
+						0,
+						"math.mod(math.floor(variable.t/4),6)*64"
+					],
+					"uv_size": [
+						64,
+						64
+					]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": [
+					1,
+					1,
+					1,
+					"math.min(1,math.min(5*(v.particle_age/v.particle_lifetime),4*(1-(v.particle_age/v.particle_lifetime))))"
+				]
+			}
+		}
+	}
+}

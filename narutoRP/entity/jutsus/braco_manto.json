@@ -1,0 +1,39 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:braco_manto",
+			"materials": {
+				"default": "entity_emissive_alpha",
+				"contorno": "brilhar"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/braco_manto",
+				"contorno": "textures/entity/jutsus/braco_manto_contorno"
+			},
+			"geometry": {
+				"default": "geometry.braco_manto",
+				"contorno": "geometry.braco_manto_contorno",
+				"default_esq": "geometry.braco_manto_esq",
+				"contorno_esq": "geometry.braco_manto_esq_contorno"
+			},
+			"animations": {
+				"surgir": "animation.braco_manto.surgir",
+				"segurar": "animation.braco_manto.segurar",
+				"apertar": "animation.braco_manto.apertar",
+				"soltar": "animation.braco_manto.soltar",
+				"controle": "controller.animation.braco_manto"
+			},
+			"scripts": {
+				"scale": "0.95",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.braco_manto_par",
+				"controller.render.braco_manto_par.contorno"
+			]
+		}
+	}
+}

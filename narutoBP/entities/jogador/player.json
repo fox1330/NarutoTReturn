@@ -1,0 +1,619 @@
+{
+	"format_version": "1.21.50",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "minecraft:player",
+			"is_spawnable": false,
+			"is_summonable": false,
+			"is_experimental": false,
+			"animations": {
+				"bijudama": "animation.bijudama",
+				"fireball": "animation.fireball",
+				"hosenka": "animation.hosenka",
+				"goukamekkyaku": "animation.goukamekkyaku",
+				"throwables_controller": "controller.animation.throwables",
+				"kc_cloak4": "animation.kc_cloak4",
+				"susanoo_golpe": "controller.animation.susanoo_golpe",
+				"root": "controller.animation.player"
+				
+			},
+			"scripts": {
+				"animate": [
+					"root",
+					"throwables_controller",
+					"susanoo_golpe"
+				]
+			},
+			"properties": {
+				"fox:chakra": {
+					"type": "float",
+					"range": [
+						0.0,
+						100000.0
+					],
+					"default": 100.0,
+					"client_sync": true
+				},
+				"fox:chakra_max": {
+					"type": "float",
+					"range": [
+						0.0,
+						100000.0
+					],
+					"default": 100.0,
+					"client_sync": true
+				},
+				"fox:statemultiplier": {
+					"type": "float",
+					"range": [
+						0.0,
+						64.0
+					],
+					"default": 1.0,
+					"client_sync": true
+				},
+				"fox:super_jump": {
+					"type": "bool",
+					"client_sync": false,
+					"default": false
+				},
+				"fox:kamui": {
+					"type": "bool",
+					"client_sync": true,
+					"default": false
+				},
+				"fox:kamui_corpo": {
+					"type": "enum",
+					"values": [
+						"none",
+						"puxado",
+						"oculto",
+						"voltando"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:intangivel": {
+					"type": "bool",
+					"client_sync": true,
+					"default": false
+				},
+				"fox:protegido": {
+					"type": "bool",
+					"client_sync": false,
+					"default": false
+				},
+				"fox:cast_speed": {
+					"type": "float",
+					"range": [0.1, 20.0],
+					"client_sync": true,
+					"default": 1.0
+				},
+				"fox:pre_modes": {
+					"type": "enum",
+					"values": [
+						"none",
+						"smode",
+						"kc_cloak1",
+						"kc_cloak2",
+						"kc_cloak3",
+						"kc_cloak4",
+						"susanoot1",
+						"susanoo",
+						"susanoop"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:modes": {
+					"type": "enum",
+					"values": [
+						"smode",
+						"kc_cloak1",
+						"kc_cloak2",
+						"kc_cloak3",
+						"pm4",
+						"kc_cloak4",
+						"susanoot1",
+						"psusanoo",
+						"susanoo",
+						"susanoop",
+						"none"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:doujutsu": {
+					"type": "enum",
+					"values": [
+						"none",
+						"sharingan1",
+						"sharingan2",
+						"sharingan3",
+						"mangekyou_sasuke",
+						"mangekyou_obito",
+						"mangekyou_madara",
+						"rinnegan"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:rosto": {
+					"type": "enum",
+					"values": [
+						"none",
+						"piercings"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:mascara": {
+					"type": "enum",
+					"values": [
+						"none",
+						"guerra",
+						"tobi",
+						"obito",
+						"anbu"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:roupa": {
+					"type": "enum",
+					"values": [
+						"none",
+						"jonin"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:manto": {
+					"type": "enum",
+					"values": [
+						"none",
+						"akatsuki"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:cabelo": {
+					"type": "enum",
+					"values": [
+						"none",
+						"espetado",
+						"rebelde",
+						"inclinado",
+						"juba",
+						"liso",
+						"rabo",
+						"curto",
+						"coques"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:cor_cabelo": {
+					"type": "int",
+					"range": [
+						0,
+						15
+					],
+					"client_sync": true,
+					"default": 0
+				},
+				"fox:pose": {
+					"type": "enum",
+					"values": [
+						"none",
+						"flutuar",
+						"estourar",
+						"orbe"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:attacks": {
+					"type": "enum",
+					"values": [
+						"none",
+						"rasengan",
+						"bijudama",
+						"fireball",
+						"garra"
+					],
+					"client_sync": true,
+					"default": "none"
+				}
+			}
+		},
+		"component_groups": {
+			"fox:static": {
+				"minecraft:movement": {
+					"value": 0
+				}
+			},
+			"fox:kc_cloak1": {
+				"minecraft:movement": {
+					"value": 0.16
+				}
+			},
+			"fox:kc_cloak2": {
+				"minecraft:movement": {
+					"value": 0.18
+				},
+				"minecraft:health": {
+					"value": 30,
+					"max": 30
+				}
+			},
+			"fox:kc_cloak3": {
+				"minecraft:movement": {
+					"value": 0.2
+				},
+				"minecraft:health": {
+					"value": 40,
+					"max": 40
+				}
+			},
+			"fox:kc_cloak4": {
+				"minecraft:movement": {
+					"value": 0.50
+				},
+				"minecraft:health": {
+					"value": 60,
+					"max": 60
+				}
+			},
+			"fox:normal": {
+				"minecraft:attack": {
+					"damage": 1
+				},
+				"minecraft:movement": {
+					"value": 0.1
+				},
+				"minecraft:mark_variant": {
+					"value": 0
+				},
+				"minecraft:health": {
+					"value": [
+						20,
+						20
+					]
+				}
+			},
+			"fox:bijudama_comp": {
+				"minecraft:spawn_entity": {
+					"entities": {
+						"min_wait_time": 0,
+						"max_wait_time": 0,
+						"single_use": true,
+						"spawn_entity": "fox:bijudama",
+						"num_to_spawn": 1
+					}
+				}
+			},
+
+			//jutsus-------------------------------------------------------------------------------//
+			"fox:fireball_comp": {
+				"minecraft:spawn_entity": {
+					"entities": {
+						"min_wait_time": 0,
+						"max_wait_time": 0,
+						"single_use": true,
+						"spawn_entity": "fox:fireball",
+						"num_to_spawn": 1
+					}
+				}
+			},
+			"fox:hosenka_comp": {
+				"minecraft:spawn_entity": {
+					"entities": {
+						"min_wait_time": 0,
+						"max_wait_time": 0,
+						"single_use": true,
+						"spawn_entity": "fox:hosenka_jutsu",
+						"num_to_spawn": 1
+					}
+				}
+			},
+			"fox:goukamekkyaku_comp": {
+				"minecraft:spawn_entity": {
+					"entities": {
+						"min_wait_time": 0,
+						"max_wait_time": 0,
+						"single_use": true,
+						"spawn_entity": "fox:goukamekkyaku",
+						"num_to_spawn": 1
+						
+					}
+				}
+			},
+			//----------------------------------------------------------------------------------------//
+			"fox:smode": {
+				"minecraft:movement": {
+					"value": 0.17
+				},
+				"minecraft:health": {
+					"value": 25
+				}
+			},
+			"minecraft:add_bad_omen": {
+				"minecraft:spell_effects": {
+					"add_effects": [
+						{
+							"effect": "bad_omen",
+							"duration": 6000,
+							"visible": false,
+							"display_on_screen_animation": true
+						}
+					]
+				},
+				"minecraft:timer": {
+					"time": [
+						0,
+						0
+					],
+					"looping": false,
+					"time_down_event": {
+						"event": "minecraft:clear_add_bad_omen",
+						"target": "self"
+					}
+				}
+			},
+			"minecraft:clear_bad_omen_spell_effect": {
+				"minecraft:spell_effects": {}
+			},
+			"minecraft:raid_trigger": {
+				"minecraft:raid_trigger": {
+					"triggered_event": {
+						"event": "minecraft:remove_raid_trigger",
+						"target": "self"
+					}
+				},
+				"minecraft:spell_effects": {
+					"remove_effects": "bad_omen"
+				}
+			}
+		},
+		"components": {
+			// dentro do susanoo perfeito quem se fere é ele (ninja/perfectSusanoo.js)
+			"minecraft:damage_sensor": {
+				"triggers": [
+					{ "cause": "void", "deals_damage": "yes" },
+					{ "cause": "override", "deals_damage": "yes" },
+					{ "cause": "self_destruct", "deals_damage": "yes" },
+					// intangível pelo Kamui: nada fere (ninja/intangible.js)
+					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:intangivel", "value": true } }, "deals_damage": "no" },
+					// dentro do domo do Mokuton: o golpe custa chakra em vez de vida (ninja/shield.js)
+					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:protegido", "value": true }, "event": "fox:golpe_bloqueado" }, "deals_damage": "no" },
+					// a queda do super pulo não machuca (ninja/superJump.js)
+					{ "cause": "fall", "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:super_jump", "value": true } }, "deals_damage": "no" },
+					{ "cause": "entity_attack", "on_damage": { "filters": { "test": "enum_property", "subject": "self", "domain": "fox:modes", "value": "susanoop" }, "event": "fox:cabeca_ferida" }, "deals_damage": "no" },
+					{ "cause": "projectile", "on_damage": { "filters": { "test": "enum_property", "subject": "self", "domain": "fox:modes", "value": "susanoop" }, "event": "fox:cabeca_ferida" }, "deals_damage": "no" },
+					{ "cause": "entity_explosion", "on_damage": { "filters": { "test": "enum_property", "subject": "self", "domain": "fox:modes", "value": "susanoop" }, "event": "fox:cabeca_ferida" }, "deals_damage": "no" },
+					{ "cause": "block_explosion", "on_damage": { "filters": { "test": "enum_property", "subject": "self", "domain": "fox:modes", "value": "susanoop" }, "event": "fox:cabeca_ferida" }, "deals_damage": "no" },
+					{ "cause": "sonic_boom", "on_damage": { "filters": { "test": "enum_property", "subject": "self", "domain": "fox:modes", "value": "susanoop" }, "event": "fox:cabeca_ferida" }, "deals_damage": "no" },
+					{ "on_damage": { "filters": { "test": "enum_property", "subject": "self", "domain": "fox:modes", "value": "susanoop" } }, "deals_damage": "no" }
+				]
+			},
+			"minecraft:experience_reward": {
+				"on_death": "math.min(query.player_level*7,100)"
+			},
+			"minecraft:type_family": {
+				"family": [
+					"player"
+				]
+			},
+			"minecraft:is_hidden_when_invisible": {},
+			"minecraft:loot": {
+				"table": "loot_tables/empty.json"
+			},
+			"minecraft:collision_box": {
+				"width": 0.6,
+				"height": 1.8
+			},
+			"minecraft:can_climb": {},
+			"minecraft:movement": {
+				"value": 0.1
+			},
+			"minecraft:hurt_on_condition": {
+				"damage_conditions": [
+					{
+						"filters": {
+							"test": "in_lava",
+							"subject": "self",
+							"operator": "==",
+							"value": true
+						},
+						"cause": "lava",
+						"damage_per_tick": 4
+					}
+				]
+			},
+			"minecraft:attack": {
+				"damage": 1
+			},
+			"minecraft:player.saturation": {
+				"value": 20
+			},
+			"minecraft:player.exhaustion": {
+				"value": 0,
+				"max": 4
+			},
+			"minecraft:player.level": {
+				"value": 0,
+				"max": 24791
+			},
+			"minecraft:player.experience": {
+				"value": 0,
+				"max": 1
+			},
+			"minecraft:breathable": {
+				"total_supply": 15,
+				"suffocate_time": -1,
+				"inhale_time": 3.75,
+				"generates_bubbles": false
+			},
+			"minecraft:nameable": {
+				"always_show": true,
+				"allow_name_tag_renaming": false
+			},
+			"minecraft:physics": {},
+			"minecraft:pushable": {
+				"is_pushable": false,
+				"is_pushable_by_piston": true
+			},
+			"minecraft:insomnia": {
+				"days_until_insomnia": 3
+			},
+			"minecraft:rideable": {
+				"seat_count": 2,
+				"family_types": [
+					"parrot_tame"
+				],
+				"pull_in_entities": true,
+				"seats": [
+					{
+						"position": [
+							0.4,
+							-0.2,
+							-0.1
+						],
+						"min_rider_count": 0,
+						"max_rider_count": 0,
+						"lock_rider_rotation": 0
+					},
+					{
+						"position": [
+							-0.4,
+							-0.2,
+							-0.1
+						],
+						"min_rider_count": 1,
+						"max_rider_count": 2,
+						"lock_rider_rotation": 0
+					}
+				]
+			},
+			"minecraft:conditional_bandwidth_optimization": {},
+			"minecraft:block_climber": {}
+		},
+		"events": {
+			"fox:golpe_bloqueado": {
+				"queue_command": {
+					"command": ["scriptevent fox:golpe_bloqueado"]
+				}
+			},
+			"fox:cabeca_ferida": {
+				"queue_command": {
+					"command": ["scriptevent fox:cabeca_ferida"]
+				}
+			},
+			"fox:attack_none": {
+				"set_property": {
+					"fox:attacks": "none"
+				}
+			},
+			"fox:test": {
+				"queue_command": {
+					"command": [
+						"say Hello World"
+					]
+				}
+			},
+			"fox:bijudama_state": {
+				"set_property": {
+					"fox:attacks": "bijudama"
+				}
+			},
+			"fox:smode_stats": {
+				"add": {
+					"component_groups": [
+						"fox:smode"
+					]
+				}
+			},
+			"fox:kc_cloak1_stats": {
+				"add": {
+					"component_groups": [
+						"fox:kc_cloak1"
+					]
+				}
+			},
+			"fox:kc_cloak2_stats": {
+				"add": {
+					"component_groups": [
+						"fox:kc_cloak2"
+					]
+				}
+			},
+			"fox:kc_cloak3_stats": {
+				"add": {
+					"component_groups": [
+						"fox:kc_cloak3"
+					]
+				}
+			},
+			"fox:kc_cloak4_property": {
+				"set_property": {
+					"fox:modes": "kc_cloak4"
+				}
+			},
+			"fox:kc_cloak4_stats": {
+				"add": {
+					"component_groups": [
+						"fox:kc_cloak4"
+					]
+				}
+			},
+			"fox:normal": {
+				"remove": {
+					"component_groups": [
+						"fox:kc_cloak1",
+						"fox:kc_cloak2",
+						"fox:kc_cloak3",
+						"fox:kc_cloak4",
+						"fox:smode"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"fox:normal"
+					]
+				},
+				"set_property": {
+					"fox:modes": "none"
+				}
+			},
+			"fox:bijudama_event": {
+				"add": {
+					"component_groups": [
+						"fox:bijudama_comp"
+					]
+				}
+			},
+			"fox:fireball_event": {
+				"add": {
+					"component_groups": [
+						"fox:fireball_comp"
+					]
+				}
+			},
+			"fox:hosenka_event": {
+				"add": {
+					"component_groups": [
+						"fox:hosenka_comp"
+					]
+				}
+			},
+			"fox:goukamekkyaku_event": {
+				"add": {
+					"component_groups": [
+						"fox:goukamekkyaku_comp"
+					]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,37 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.skills": {
+            "states": {
+                "default": {
+                    "transitions": [
+                        {"rasengan": "variable.rasengan"},
+                        {"garra": "variable.garra"}
+                    ]
+                },
+                "garra": {
+                    "animations": [
+                        "garraparticle"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!variable.garra"
+                        }
+                    ]
+                },
+                "rasengan": {
+                    "animations": [
+                        "rasengan",
+                        {"rasenganparticle": "!variable.AnyMantos"},
+                        {"rasenganparticle_manto": "variable.AnyMantos"}
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!variable.rasengan"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

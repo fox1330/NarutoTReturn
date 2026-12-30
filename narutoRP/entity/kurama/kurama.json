@@ -1,0 +1,48 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:kurama",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/kurama/kurama"
+			},
+			"geometry": {
+				"default": "geometry.kurama"
+			},
+			"render_controllers": [
+				"controller.render.kurama"
+			],
+			"spawn_egg": {
+				"texture": "kurama"
+			},
+			"animations": {
+				"parada": "animation.kurama.parada",
+				"andar": "animation.kurama.andar",
+				"caudas": "animation.kurama.caudas",
+				"olhar": "animation.kurama.olhar",
+				"corpo": "controller.animation.kurama.corpo"
+			},
+			"scripts": {
+				"initialize": [
+					"v.anda = 0;",
+					"v.giro = 0;",
+					"v.lado = q.body_y_rotation;"
+				],
+				"pre_animation": [
+					"v.anda = v.anda + (math.clamp(q.ground_speed / 3, 0, 1) - v.anda) * math.clamp(q.delta_time * 1.5, 0, 1);",
+					"t.vira = math.clamp(math.min_angle(q.body_y_rotation - v.lado) / math.max(q.delta_time, 0.005) / 60, -1.5, 1.5);",
+					"v.giro = v.giro + (t.vira - v.giro) * math.clamp(q.delta_time * 1.8, 0, 1);",
+					"v.lado = q.body_y_rotation;"
+				],
+				"animate": [
+					"corpo",
+					"caudas",
+					"olhar"
+				]
+			}
+		}
+	}
+}

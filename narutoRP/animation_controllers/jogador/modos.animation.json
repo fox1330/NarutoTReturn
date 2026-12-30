@@ -1,0 +1,335 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.smode": {
+			"initial_state": "idle",
+			"states": {
+				"idle": {
+					"animations": [
+						"smode_idle"
+					],
+					"transitions": [
+						{
+							"walk": "query.modified_move_speed > 0.2 && query.is_on_ground"
+						}
+					],
+					"blend_transition": 0.1,
+					"blend_via_shortest_path": true
+				},
+				"walk": {
+					"animations": [
+						"smode_walk"
+					],
+					"transitions": [
+						{
+							"idle": "query.modified_move_speed < 0.15"
+						}
+					],
+					"blend_transition": 0.1,
+					"blend_via_shortest_path": true
+				}
+			}
+		},
+		"controller.animation.kc_cloak1": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"idle": "(1.0)"
+						}
+					],
+					"blend_transition": 0.2
+				},
+				"idle": {
+					"animations": [
+						"manto_idle",
+						"cauda"
+					],
+					"transitions": [
+						{
+							"walk": "q.modified_move_speed>0.1&&q.is_on_ground"
+						}
+					],
+					"blend_transition": 0.1,
+					"blend_via_shortest_path": true
+				},
+				"walk": {
+					"animations": [
+						"mantoc4",
+						"manto_walk"
+					],
+					"transitions": [
+						{
+							"idle": "q.modified_move_speed<=0.1"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				}
+			}
+		},
+		"controller.animation.kc_cloak2": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"idle": "(1.0)"
+						}
+					],
+					"blend_transition": 0.2
+				},
+				"idle": {
+					"animations": [
+						"manto_idle",
+						"cauda2"
+					],
+					"transitions": [
+						{
+							"walk": "q.modified_move_speed>0.1&&q.is_on_ground"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				},
+				"walk": {
+					"animations": [
+						"manto_walk",
+						"cauda2"
+					],
+					"transitions": [
+						{
+							"idle": "q.modified_move_speed<=0.1"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				}
+			}
+		},
+		"controller.animation.kc_cloak3": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"idle": "(1.0)"
+						}
+					],
+					"blend_transition": 0.2
+				},
+				"idle": {
+					"animations": [
+						{
+							"manto_idle": "!v.pm4"
+						},
+						"cauda3"
+					],
+					"transitions": [
+						{
+							"walk": "q.modified_move_speed>0.1&&q.is_on_ground"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				},
+				"walk": {
+					"animations": [
+						"manto_walk",
+						"cauda3"
+					],
+					"transitions": [
+						{
+							"idle": "q.modified_move_speed<=0.1"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				}
+			}
+		},
+		"controller.animation.kc_cloak4": {
+			"initial_state": "idle",
+			"states": {
+				// "default": {
+				// 	"transitions": [
+				// 		{
+				// 			"idle": "(1.0)"
+				// 		}
+				// 	],
+				// 	"blend_transition": 0.2
+				// },
+				"idle": {
+					"animations": [
+						"manto_idle4",
+						"cauda4"
+					],
+					"transitions": [
+						{
+							"walk": "q.modified_move_speed>0.1&&q.is_on_ground"
+						},
+						{
+							"air": "!q.is_on_ground"
+						},
+						{
+							"bijudama": "variable.bijudama"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				},
+				"walk": {
+					"animations": [
+						"mantoc4",
+						"manto_walk4"
+					],
+					"transitions": [
+						{
+							"idle": "q.modified_move_speed<=0.1"
+						},
+						{
+							"air": "!q.is_on_ground"
+						},
+						{
+							"bijudama": "variable.bijudama"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				},
+				"air": {
+					"animations": [
+						"kc_cloak4air"
+					],
+					"transitions": [
+						{
+							"idle": "q.modified_move_speed<=0.1&&q.is_on_ground"
+						},
+						{
+							"walk": "q.modified_move_speed>0.1&&q.is_on_ground"
+						},
+						{
+							"bijudama": "variable.bijudama"
+						}
+					],
+					"blend_transition": 0.6,
+					"blend_via_shortest_path": true
+				},
+				"bijudama": {
+					"animations": [
+						"bijudama"
+					],
+					"transitions": [
+						{
+							"idle": "!variable.bijudama "
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				}
+			}
+		},
+		"controller.animation.pkc_cloak4": {
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"pkc_cloak4": "variable.pm4"
+						}
+					]
+				},
+				"pkc_cloak4": {
+					"animations": [
+						{
+							"pkc_cloak4": "variable.pm4"
+						}
+					],
+					"transitions": [
+						{
+							"default": "!variable.pm4"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.susanoo": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"animations": [
+						"susanooSetup"
+						// "susanooPart"
+					],
+					"transitions": [
+						{
+							"awakening": "variable.susanooAwak"
+						},
+						{
+							"idle": "variable.susanoo"
+						}
+					],
+					"on_exit": []
+				},
+				"awakening": {
+					"animations": [
+						"susanooAwak"
+						// "susanooPart"
+					],
+					"transitions": [
+						{
+							"idle": "variable.susanoo"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				},
+				"idle": {
+					"animations": [
+						"susanooSetup"
+						// "susanooPart"
+					],
+					"transitions": [
+						{
+							"default": "!v.susanoo&&!v.susanooAwak"
+						},
+						{
+							"attacking": "v.attack_time"
+						}
+					],
+					"blend_transition": 0.2
+				},
+				"attacking": {
+					"animations": [
+						"susanooATK"
+						// "susanooPart"
+					],
+					"transitions": [
+						{
+							"idle": "query.all_animations_finished"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				}
+			}
+		},
+		"controller.animation.susanoot1": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"idle": "variable.susanoo_t1"
+						}
+					]
+				},
+				"idle": {
+					"animations": [
+						"susanooPart2"
+					]
+				}
+			}
+		}
+	}
+}

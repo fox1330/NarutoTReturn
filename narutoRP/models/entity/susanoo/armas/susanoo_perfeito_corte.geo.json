@@ -1,0 +1,138 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.susanoo_perfeito_corte",
+				"texture_width": 960,
+				"texture_height": 192,
+				"visible_bounds_width": 16,
+				"visible_bounds_height": 14,
+				"visible_bounds_offset": [
+					0,
+					2,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "eixo",
+					"parent": "root",
+					"pivot": [
+						0,
+						32.84,
+						-2.78
+					]
+				},
+				{
+					"name": "corte1",
+					"parent": "eixo",
+					"pivot": [
+						-8.2989,
+						34.56,
+						-21.3089
+					],
+					"rotation": [
+						92.5297,
+						0,
+						42.5805
+					],
+					"cubes": [
+						{
+							"origin": [
+								-67.2989,
+								-24.44,
+								-21.3089
+							],
+							"size": [
+								118,
+								118,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										96,
+										96
+									]
+								},
+								"south": {
+									"uv": [
+										96,
+										0
+									],
+									"uv_size": [
+										-96,
+										96
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "corte2",
+					"parent": "eixo",
+					"pivot": [
+						-8.3468,
+						24.5392,
+						-33.3518
+					],
+					"rotation": [
+						91.1226,
+						0,
+						11.5346
+					],
+					"cubes": [
+						{
+							"origin": [
+								-67.3468,
+								-34.4608,
+								-33.3518
+							],
+							"size": [
+								118,
+								118,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										96
+									],
+									"uv_size": [
+										96,
+										96
+									]
+								},
+								"south": {
+									"uv": [
+										96,
+										96
+									],
+									"uv_size": [
+										-96,
+										96
+									]
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

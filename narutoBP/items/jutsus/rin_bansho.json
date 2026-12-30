@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:rin_bansho",
+			"menu_category": {
+				"category": "none"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Banshou Ten'in"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "rin_bansho",
+			"minecraft:cooldown": {
+				"category": "rin_bansho",
+				"duration": 4
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

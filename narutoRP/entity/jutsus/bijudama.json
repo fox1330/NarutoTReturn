@@ -1,0 +1,39 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:bijudama",
+			"materials": {
+				"default": "entity_alphatest",
+				"contorno": "brilhar"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/bijudama",
+				"contorno": "textures/entity/jutsus/bijudama_contorno"
+			},
+			"geometry": {
+				"default": "geometry.bijudama",
+				"contorno": "geometry.bijudama_contorno"
+			},
+			"render_controllers": [
+				"controller.render.bijudama",
+				"controller.render.bijudama.contorno"
+			],
+			"animations": {
+				"giro": "animation.bijudama.giro",
+				"voo": "animation.bijudama.voo"
+			},
+			"particle_effects": {
+				"bj_rastro": "fox:bj_rastro",
+				"bj_rastro_luz": "fox:bj_rastro_luz",
+				"bj_voo_arco": "fox:bj_voo_arco"
+			},
+			"scripts": {
+				"animate": [
+					"giro",
+					"voo"
+				]
+			}
+		}
+	}
+}

@@ -1,0 +1,75 @@
+{
+	"resource_pack_name": "nqruto",
+	"texture_name": "atlas.items",
+	"texture_data": {
+		"mokuton_dragao": { "textures": "textures/items/mokuton_dragao" },
+		"mokuton_floresta": { "textures": "textures/items/mokuton_floresta" },
+		"mokuton_estaca": { "textures": "textures/items/mokuton_estaca" },
+		"mokuton_domo": { "textures": "textures/items/mokuton_domo" },
+		"mk_amaterasu": { "textures": "textures/items/mk_amaterasu" },
+		"mk_kamui": { "textures": "textures/items/mk_kamui" },
+		"manto_garras": { "textures": "textures/items/manto_garras" },
+		"manto_braco": { "textures": "textures/items/manto_braco" },
+		"manto_vento": { "textures": "textures/items/manto_vento" },
+		"manto_maos": { "textures": "textures/items/manto_maos" },
+		"manto_agarrao": { "textures": "textures/items/manto_agarrao" },
+		"raiton_garra": { "textures": "textures/items/raiton_garra" },
+		"raiton_mare": { "textures": "textures/items/raiton_mare" },
+		"raiton_lanca": { "textures": "textures/items/raiton_lanca" },
+		"raiton_serpente": { "textures": "textures/items/raiton_serpente" },
+		"rin_chibaku": { "textures": "textures/items/rin_chibaku" },
+		"rin_preta": { "textures": "textures/items/rin_preta" },
+		"rin_shinra": { "textures": "textures/items/rin_shinra" },
+		"rin_bansho": { "textures": "textures/items/rin_bansho" },
+		"jutsu_mekkyaku": { "textures": "textures/items/jutsu_mekkyaku" },
+		"jutsu_housenka": { "textures": "textures/items/jutsu_housenka" },
+		"jutsu_goukakyuu": { "textures": "textures/items/jutsu_goukakyuu" },
+		"jutsu_suijinheki": { "textures": "textures/items/jutsu_suijinheki" },
+		"jutsu_suiro": { "textures": "textures/items/jutsu_suiro" },
+		"jutsu_teppodama": { "textures": "textures/items/jutsu_teppodama" },
+		"jutsu_yominuma": { "textures": "textures/items/jutsu_yominuma" },
+		"jutsu_doryuso": { "textures": "textures/items/jutsu_doryuso" },
+		"jutsu_doryuheki": { "textures": "textures/items/jutsu_doryuheki" },
+		"jutsu_shinku": { "textures": "textures/items/jutsu_shinku" },
+		"jutsu_kamaitachi": { "textures": "textures/items/jutsu_kamaitachi" },
+		"jutsu_daitoppa": { "textures": "textures/items/jutsu_daitoppa" },
+		"dragao_agua": { "textures": "textures/items/dragao_agua" },
+		"pergaminho": { "textures": "textures/items/pergaminho" },
+		"kc_cloak1-3": {
+			"textures": "textures/items/kc_cloak1-3"
+		},
+		"kc_cloak4-6": {
+			"textures": "textures/items/kc_cloak4-6"
+		},
+		"kurama": {
+			"textures": "textures/items/kurama"
+		},
+		"boneco_treino": {
+			"textures": "textures/items/boneco_treino"
+		},
+		"shukaku": {
+			"textures": "textures/items/shukaku"
+		},
+		"kunai_entity":{
+		    "textures": "textures/entity/jutsus/bijudama"
+		},
+		"transform":{
+		    "textures": "textures/items/transform"
+		},
+		"kunai_item":{
+		    "textures": "textures/items/kunai_item"
+		},
+		"bijuudama":{
+		    "textures": "textures/items/bijuudama"
+		},
+		"rasengan":{
+		    "textures": "textures/items/rasengan"
+		},
+		"fire_level1":{
+		    "textures": "textures/items/fireball"
+		},
+		"fire_level4":{
+		    "textures": "textures/items/fireLevel4"
+		}
+		}
+}

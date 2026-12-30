@@ -1,0 +1,28 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:rin_chibaku",
+			"menu_category": {
+				"category": "none"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Chibaku Tensei"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "rin_chibaku",
+			"minecraft:hand_equipped": false,
+			"minecraft:use_modifiers": {
+				"use_duration": 999999,
+				"movement_modifier": 0.5
+			},
+			"minecraft:food": {
+				"can_always_eat": true,
+				"nutrition": 0,
+				"saturation_modifier": 0
+			}
+		}
+	}
+}

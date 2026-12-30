@@ -1,0 +1,183 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.susanoo_perfeito": {
+			"initial_state": "inicio",
+			"states": {
+				"inicio": {
+					"transitions": [
+						{
+							"ativo": "query.property('fox:pronto')"
+						},
+						{
+							"entrada": "!query.property('fox:pronto') && variable.tem_cor"
+						}
+					]
+				},
+				"entrada": {
+					"animations": [
+						"entrada",
+						{
+							"surgir": "variable.cor == 0"
+						},
+						{
+							"surgir_c": "variable.cor == 1"
+						},
+						{
+							"surgir_p": "variable.cor == 2"
+						}
+					],
+					"transitions": [
+						{
+							"ativo": "query.property('fox:pronto')"
+						}
+					],
+					"blend_transition": 0.3
+				},
+				"ativo": {
+					"animations": [
+						"pose",
+						"olhar",
+						"respirar"
+					],
+					"transitions": [
+						{
+							"decolando": "query.property('fox:voando')"
+						}
+					],
+					"blend_transition": 0.3
+				},
+				"decolando": {
+					"animations": [
+						"voo",
+						"decolar",
+						"olhar",
+						{
+							"decolar_luz": "variable.cor == 0"
+						},
+						{
+							"decolar_luz_c": "variable.cor == 1"
+						},
+						{
+							"decolar_luz_p": "variable.cor == 2"
+						}
+					],
+					"transitions": [
+						{
+							"pousando": "!query.property('fox:voando')"
+						},
+						{
+							"voando": "query.state_time > 1.1"
+						}
+					],
+					"blend_transition": 0.2
+				},
+				"voando": {
+					"animations": [
+						"voo",
+						"olhar"
+					],
+					"transitions": [
+						{
+							"pousando": "!query.property('fox:voando')"
+						}
+					],
+					"blend_transition": 0.2
+				},
+				"pousando": {
+					"animations": [
+						"pose",
+						"olhar",
+						"respirar",
+						"pousar",
+						{
+							"pousar_luz": "variable.cor == 0"
+						},
+						{
+							"pousar_luz_c": "variable.cor == 1"
+						},
+						{
+							"pousar_luz_p": "variable.cor == 2"
+						}
+					],
+					"transitions": [
+						{
+							"decolando": "query.property('fox:voando')"
+						},
+						{
+							"ativo": "query.state_time > 0.9"
+						}
+					],
+					"blend_transition": 0.25
+				}
+			}
+		},
+		"controller.animation.susanoo_perfeito.pernas": {
+			"initial_state": "parado",
+			"states": {
+				"parado": {
+					"transitions": [
+						{
+							"andando": "query.property('fox:pronto') && query.modified_move_speed > 0.1 && !query.property('fox:voando')"
+						}
+					],
+					"blend_transition": 0.2
+				},
+				"andando": {
+					"animations": [
+						"andar"
+					],
+					"transitions": [
+						{
+							"parado": "query.modified_move_speed < 0.06 || query.property('fox:voando')"
+						}
+					],
+					"blend_transition": 0.25
+				}
+			}
+		},
+		"controller.animation.susanoo_perfeito.golpe": {
+			"initial_state": "livre",
+			"states": {
+				"livre": {
+					"transitions": [
+						{
+							"golpe": "query.property('fox:golpe') && variable.corte == 0"
+						},
+						{
+							"golpe2": "query.property('fox:golpe') && variable.corte == 1"
+						}
+					]
+				},
+				"golpe": {
+					"animations": [
+						"golpe",
+						{
+							"golpe_base": "variable.firme"
+						}
+					],
+					"transitions": [
+						{
+							"livre": "!query.property('fox:golpe')"
+						}
+					],
+					"blend_transition": 0.15
+				},
+				"golpe2": {
+					"animations": [
+						"golpe2",
+						{
+							"golpe2_base": "variable.firme"
+						}
+					],
+					"transitions": [
+						{
+							"livre": "!query.property('fox:golpe')"
+						}
+					],
+					"blend_transition": 0.15
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,28 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:kunai_entity",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/armas/kunai"
+			},
+			"geometry": {
+				"default": "geometry.kunai"
+			},
+			"render_controllers": [
+				"controller.render.default"
+			],
+			"animations": {
+				"root": "animation.weapons_projectile"
+			},
+			"scripts": {
+				"animate": [
+					"root"
+				]
+			}
+		}
+	}
+}

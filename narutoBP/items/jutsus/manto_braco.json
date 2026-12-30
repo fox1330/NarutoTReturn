@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:manto_braco",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Bijuu Chakura Aamu"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "manto_braco",
+			"minecraft:cooldown": {
+				"category": "manto_braco",
+				"duration": 8
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

@@ -1,0 +1,4 @@
+
+diagnostic.disable.resourcepack.anim_or_controller.missing=true
+diagnostic.disable.resourcepack.model.missing=true
+diagnostic.disable.resourcepack.particle.missing=true

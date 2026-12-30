@@ -1,0 +1,103 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.bijudama": {
+			"animation_length": 5.6,
+			"loop": false,
+			"timeline": {
+				"0.0": [
+					"/inputpermission set @s movement disabled",
+					"@s fox:bijudama_state"
+				],
+				"4.9": [
+					"@s fox:bijudama_event"
+				],
+				"5.5": [
+					"/inputpermission set @s movement enabled",
+					"@s fox:attack_none"
+				]
+			}
+		},
+		"animation.fireball": {
+			"animation_length": 5,
+			"loop": false,
+			"timeline": {
+				"0.1": [
+					"/scriptevent fox:gastar_chakra fox:fireball_item",
+					"/inputpermission set @s movement enabled",
+					"@s fox:fireball_event"
+				]
+			}
+		},
+		"animation.hosenka": {
+			"animation_length": 6,
+			"loop": false,
+			"timeline": {
+				"0.1": [
+					"/scriptevent fox:gastar_chakra fox:hosenka_item",
+					"/inputpermission set @s movement enabled",
+					"@s fox:hosenka_event"
+				],
+				"0.5": [
+					"/inputpermission set @s movement enabled",
+					"@s fox:hosenka_event"
+				],
+				"0.9": [
+					"@s fox:hosenka_event"
+				]
+			}
+		},
+		"animation.goukamekkyaku": {
+			"animation_length": 25,
+			"loop": false,
+			"timeline": {
+				"0.1": [
+					"/scriptevent fox:gastar_chakra fox:goukamekkyaku_item",
+					"/inputpermission set @s movement enabled",
+					"/camerashake add @s 1 5 positional",
+					"@s fox:goukamekkyaku_event"
+				],
+				"0.5": [
+					"/inputpermission set @s movement enabled",
+					"@s fox:goukamekkyaku_event"
+				],
+				"0.9": [
+					"@s fox:goukamekkyaku_event"
+				],
+				"1.3": [
+					"@s fox:goukamekkyaku_event"
+				],
+				"1.7": [
+					"@s fox:goukamekkyaku_event"
+				],
+				"2.1": [
+					"@s fox:goukamekkyaku_event"
+				],
+				"2.5": [
+					"@s fox:goukamekkyaku_event"
+				],
+				"2.9": [
+					"@s fox:goukamekkyaku_event"
+				],
+				"3.1": [
+					"@s fox:goukamekkyaku_event"
+				],
+				"3.4": [
+					"@s fox:goukamekkyaku_event"
+				],
+				"3.8": [
+					"@s fox:goukamekkyaku_event"
+				],
+				"4.2": [
+					"@s fox:goukamekkyaku_event"
+				],
+				"4.6": [
+					"@s fox:goukamekkyaku_event"
+				],
+				"5": [
+					"@s fox:goukamekkyaku_event"
+				]
+			}
+		}
+	}
+}

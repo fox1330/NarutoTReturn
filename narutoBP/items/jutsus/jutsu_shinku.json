@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:jutsu_shinku",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Fuuton: Shinkuu Taigyoku"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "jutsu_shinku",
+			"minecraft:cooldown": {
+				"category": "jutsu_shinku",
+				"duration": 7
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

@@ -1,0 +1,111 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.aglomerado.topo": {
+			"arrays": {
+				"textures": {
+					"Array.corpo": [
+						"Texture.dirt",
+						"Texture.dirt",
+						"Texture.stone",
+						"Texture.sand",
+						"Texture.red_sand",
+						"Texture.snow",
+						"Texture.gravel",
+						"Texture.planks_oak",
+						"Texture.hardened_clay",
+						"Texture.mud",
+						"Texture.deepslate_deepslate",
+						"Texture.netherrack",
+						"Texture.end_stone"
+					],
+					"Array.topo": [
+						"Texture.grass_carried",
+						"Texture.dirt",
+						"Texture.stone",
+						"Texture.sand",
+						"Texture.red_sand",
+						"Texture.snow",
+						"Texture.gravel",
+						"Texture.planks_oak",
+						"Texture.hardened_clay",
+						"Texture.mud",
+						"Texture.deepslate_deepslate",
+						"Texture.netherrack",
+						"Texture.end_stone"
+					]
+				}
+			},
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Array.topo[query.property('fox:bloco')]"
+			],
+			"part_visibility": [
+				{
+					"*": false
+				},
+				{
+					"topo": true
+				}
+			]
+		},
+		"controller.render.aglomerado.corpo": {
+			"arrays": {
+				"textures": {
+					"Array.corpo": [
+						"Texture.dirt",
+						"Texture.dirt",
+						"Texture.stone",
+						"Texture.sand",
+						"Texture.red_sand",
+						"Texture.snow",
+						"Texture.gravel",
+						"Texture.planks_oak",
+						"Texture.hardened_clay",
+						"Texture.mud",
+						"Texture.deepslate_deepslate",
+						"Texture.netherrack",
+						"Texture.end_stone"
+					],
+					"Array.topo": [
+						"Texture.grass_carried",
+						"Texture.dirt",
+						"Texture.stone",
+						"Texture.sand",
+						"Texture.red_sand",
+						"Texture.snow",
+						"Texture.gravel",
+						"Texture.planks_oak",
+						"Texture.hardened_clay",
+						"Texture.mud",
+						"Texture.deepslate_deepslate",
+						"Texture.netherrack",
+						"Texture.end_stone"
+					]
+				}
+			},
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Array.corpo[query.property('fox:bloco')]"
+			],
+			"part_visibility": [
+				{
+					"*": false
+				},
+				{
+					"corpo": true
+				}
+			]
+		}
+	}
+}

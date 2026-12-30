@@ -1,0 +1,76 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.headLayer.tomoe1": {
+			"loop": true,
+			"bones": {
+				"tomoe2": {
+					"rotation": [
+						0,
+						0,
+						0
+					]
+				},
+				"tomoe5": {
+					"rotation": [
+						0,
+						0,
+						0
+					]
+				}
+			}
+		},
+		"animation.headLayer.tomoe2": {
+			"loop": true,
+			"bones": {
+				"tomoe2": {
+					"rotation": [
+						0,
+						0,
+						180
+					]
+				},
+				"tomoe5": {
+					"rotation": [
+						0,
+						0,
+						180
+					]
+				}
+			}
+		},
+		"animation.headLayer.tomoe3": {
+			"loop": true,
+			"bones": {
+				"tomoe2": {
+					"rotation": [
+						0,
+						0,
+						212.5
+					]
+				},
+				"tomoe3": {
+					"rotation": [
+						0,
+						0,
+						120
+					]
+				},
+				"tomoe5": {
+					"rotation": [
+						0,
+						0,
+						232.5
+					]
+				},
+				"tomoe6": {
+					"rotation": [
+						0,
+						0,
+						-220
+					]
+				}
+			}
+		}
+	}
+}

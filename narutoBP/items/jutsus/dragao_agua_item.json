@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:dragao_agua_item",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Suiton: Suiryuudan no Jutsu"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "dragao_agua",
+			"minecraft:cooldown": {
+				"category": "dragao_agua",
+				"duration": 8
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

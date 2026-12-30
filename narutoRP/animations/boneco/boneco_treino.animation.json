@@ -1,0 +1,111 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.boneco_treino.parado": {
+			"loop": true,
+			"bones": {
+				"corpo": {
+					"rotation": [
+						"math.sin(q.life_time * 55) * 0.8",
+						0,
+						"math.sin(q.life_time * 70) * 1.2"
+					]
+				},
+				"no": {
+					"rotation": [
+						"math.sin(q.life_time * 110) * 5",
+						0,
+						0
+					]
+				}
+			}
+		},
+		"animation.boneco_treino.bater": {
+			"animation_length": 0.65,
+			"bones": {
+				"bracos": {
+					"rotation": {
+						"0.0": [
+							0,
+							0,
+							0
+						],
+						"0.1": [
+							0,
+							-35,
+							0
+						],
+						"0.25": [
+							0,
+							150,
+							0
+						],
+						"0.4": [
+							0,
+							340,
+							0
+						],
+						"0.5": [
+							0,
+							372,
+							0
+						],
+						"0.65": [
+							0,
+							360,
+							0
+						]
+					}
+				},
+				"corpo": {
+					"rotation": {
+						"0.0": [
+							0,
+							0,
+							0
+						],
+						"0.1": [
+							-5,
+							0,
+							0
+						],
+						"0.25": [
+							9,
+							0,
+							0
+						],
+						"0.45": [
+							3,
+							0,
+							0
+						],
+						"0.65": [
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		},
+		"animation.boneco_treino.levar": {
+			"animation_length": 0.7,
+			"bones": {
+				"corpo": {
+					"rotation": [
+						"-(math.sin(q.anim_time * 900) * 16 * math.max(0, 1 - q.anim_time / 0.7))",
+						0,
+						"math.sin(q.anim_time * 1100) * 4 * math.max(0, 1 - q.anim_time / 0.7)"
+					]
+				},
+				"cabeca": {
+					"rotation": [
+						"-(math.sin(q.anim_time * 900 - 60) * 12 * math.max(0, 1 - q.anim_time / 0.7)) * math.min(1, q.anim_time * 12)",
+						0,
+						0
+					]
+				}
+			}
+		}
+	}
+}

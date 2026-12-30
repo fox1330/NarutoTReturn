@@ -1,0 +1,27 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.susanoo_golpe": {
+			"initial_state": "livre",
+			"states": {
+				"livre": {
+					"transitions": [
+						{
+							"golpe": "query.property('fox:modes') == 'susanoop' && variable.attack_time > 0.0"
+						}
+					]
+				},
+				"golpe": {
+					"on_entry": [
+						"/scriptevent fox:golpe_susanoo"
+					],
+					"transitions": [
+						{
+							"livre": "query.property('fox:modes') != 'susanoop' || variable.attack_time <= 0.0"
+						}
+					]
+				}
+			}
+		}
+	}
+}

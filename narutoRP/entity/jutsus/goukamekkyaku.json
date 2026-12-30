@@ -1,0 +1,32 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:goukamekkyaku",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/items/fireball"
+			},
+			"geometry": {
+				"default": "geometry.locators"
+			},
+			"render_controllers": [
+				"controller.render.default"
+			],
+			"animations": {
+				"root": "animation.particula.fireball"
+			},
+			"particle_effects": {
+				"fireball": "fox:fire3",
+				"fireball2": "fox:fire3"
+			},
+			"scripts": {
+				"animate": [
+					"root"
+				]
+			}
+		}
+	}
+}

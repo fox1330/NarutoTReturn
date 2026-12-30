@@ -1,0 +1,105 @@
+{
+	"format_version": "1.21.50",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "fox:boneco_treino",
+			"is_spawnable": true,
+			"is_summonable": true,
+			"is_experimental": false
+		},
+		"component_groups": {
+			"fox:sumir": {
+				"minecraft:instant_despawn": {}
+			}
+		},
+		"components": {
+			"minecraft:type_family": {
+				"family": [
+					"boneco"
+				]
+			},
+			"minecraft:health": {
+				"value": 10000,
+				"max": 10000
+			},
+			"minecraft:collision_box": {
+				"width": 0.8,
+				"height": 2.1
+			},
+			"minecraft:knockback_resistance": {
+				"value": 1
+			},
+			"minecraft:movement": {
+				"value": 0
+			},
+			"minecraft:physics": {},
+			"minecraft:pushable": {
+				"is_pushable": false,
+				"is_pushable_by_piston": false
+			},
+			"minecraft:persistent": {},
+			"minecraft:nameable": {
+				"always_show": true,
+				"allow_name_tag_renaming": false
+			},
+			"minecraft:breathable": {
+				"breathes_water": true,
+				"breathes_air": true
+			},
+			"minecraft:damage_sensor": {
+				"triggers": [
+					{
+						"cause": "fall",
+						"deals_damage": "no"
+					},
+					{
+						"cause": "suffocation",
+						"deals_damage": "no"
+					},
+					{
+						"cause": "drowning",
+						"deals_damage": "no"
+					}
+				]
+			},
+			"minecraft:interact": {
+				"interactions": [
+					{
+						"on_interact": {
+							"filters": {
+								"all_of": [
+									{
+										"test": "has_equipment",
+										"subject": "other",
+										"domain": "hand",
+										"operator": "==",
+										"value": "stick"
+									},
+									{
+										"test": "is_sneaking",
+										"subject": "other",
+										"operator": "==",
+										"value": true
+									}
+								]
+							},
+							"event": "fox:remover",
+							"target": "self"
+						},
+						"interact_text": "action.interact.boneco_remover",
+						"swing": true
+					}
+				]
+			}
+		},
+		"events": {
+			"fox:remover": {
+				"add": {
+					"component_groups": [
+						"fox:sumir"
+					]
+				}
+			}
+		}
+	}
+}

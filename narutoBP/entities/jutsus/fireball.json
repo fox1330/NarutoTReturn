@@ -1,0 +1,63 @@
+{
+	"format_version": "1.16.0",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "fox:fireball",
+			"is_spawnable": false,
+			"is_summonable": true,
+			"is_experimental": false,
+			"runtime_identifier": "minecraft:snowball"
+		},
+		"component_groups": {
+			"fox:despawn": {
+				"minecraft:instant_despawn": {}
+			}
+		},
+		"components": {
+			"minecraft:timer": {
+				"time": 4,
+				"looping": false,
+				"time_down_event": {
+					"event": "fox:despawn"
+				}
+			},
+			"minecraft:collision_box": {
+				"width":5,
+				"height": 5
+			},
+			"minecraft:projectile": {
+				"on_hit": {
+					"impact_damage": {
+						"damage": 20,
+						"knockback": false
+					}
+				},
+				"anchor": 1,
+				"power": 3,
+				"gravity": 0,
+				"angle_offset": 0,
+				"offset": [
+					0,
+					-0.1,
+					0.5
+				]
+			},
+			"minecraft:physics": {
+				"has_gravity": false
+			},
+			"minecraft:pushable": {
+				"is_pushable": true,
+				"is_pushable_by_piston": true
+			}
+		},
+		"events": {
+			"fox:despawn": {
+				"add": {
+					"component_groups": [
+						"fox:despawn"
+					]
+				}
+			}
+		}
+	}
+}

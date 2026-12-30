@@ -1,0 +1,165 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:susanoo_perfeito",
+			"materials": {
+				"default": "entity_alphatest",
+				"contorno": "brilhar",
+				"katana": "susanoo_energia"
+			},
+			"textures": {
+				"azul": "textures/modos/Susanoo/Perfeito/susanoo_perfeitoDB",
+				"ciano": "textures/modos/Susanoo/Perfeito/susanoo_perfeitoC",
+				"roxo": "textures/modos/Susanoo/Perfeito/susanoo_perfeitoP",
+				"contorno": "textures/modos/Susanoo/Perfeito/susanoo_perfeito_contorno",
+				"espada": "textures/modos/Susanoo/armas/susanoo_espada",
+				"corte": "textures/modos/Susanoo/armas/susanoo_corte"
+			},
+			"geometry": {
+				"default": "geometry.susanoo_perfeito",
+				"contorno": "geometry.susanoo_perfeito_contorno",
+				"katana": "geometry.susanoo_perfeito_katana",
+				"corte": "geometry.susanoo_perfeito_corte"
+			},
+			"animations": {
+				"entrada": "animation.susanoo_perfeito.entrada",
+				"pose": "animation.susanoo_perfeito.pose",
+				"olhar": "animation.susanoo_perfeito.olhar",
+				"respirar": "animation.susanoo_perfeito.respirar",
+				"andar": "animation.susanoo_perfeito.andar",
+				"golpe": "animation.susanoo_perfeito.golpe",
+				"golpe_base": "animation.susanoo_perfeito.golpe_base",
+				"golpe2": "animation.susanoo_perfeito.golpe2",
+				"golpe2_base": "animation.susanoo_perfeito.golpe2_base",
+				"chakra": "animation.susanoo_perfeito.chakra",
+				"surgir": "animation.susanoo_perfeito.surgir",
+				"corpo": "controller.animation.susanoo_perfeito",
+				"pernas": "controller.animation.susanoo_perfeito.pernas",
+				"bater": "controller.animation.susanoo_perfeito.golpe",
+				"voo": "animation.susanoo_perfeito.voo",
+				"decolar": "animation.susanoo_perfeito.decolar",
+				"pousar": "animation.susanoo_perfeito.pousar",
+				"rastro": "animation.susanoo_perfeito.rastro",
+				"chakra_c": "animation.susanoo_perfeito.chakra_c",
+				"chakra_p": "animation.susanoo_perfeito.chakra_p",
+				"surgir_c": "animation.susanoo_perfeito.surgir_c",
+				"surgir_p": "animation.susanoo_perfeito.surgir_p",
+				"rastro_c": "animation.susanoo_perfeito.rastro_c",
+				"rastro_p": "animation.susanoo_perfeito.rastro_p",
+				"decolar_luz": "animation.susanoo_perfeito.decolar_luz",
+				"decolar_luz_c": "animation.susanoo_perfeito.decolar_luz_c",
+				"decolar_luz_p": "animation.susanoo_perfeito.decolar_luz_p",
+				"pousar_luz": "animation.susanoo_perfeito.pousar_luz",
+				"pousar_luz_c": "animation.susanoo_perfeito.pousar_luz_c",
+				"pousar_luz_p": "animation.susanoo_perfeito.pousar_luz_p",
+				"katana": "animation.susanoo_perfeito.katana",
+				"katana_c": "animation.susanoo_perfeito.katana_c",
+				"katana_p": "animation.susanoo_perfeito.katana_p"
+			},
+			"particle_effects": {
+				"chakra": "fox:sp_chakra",
+				"chakra_asa": "fox:sp_chakra_asa",
+				"coluna": "fox:sp_coluna",
+				"anel": "fox:sp_anel",
+				"rastro": "fox:sp_rastro",
+				"passo": "fox:sp_passo",
+				"chakra_c": "fox:sp_chakra_c",
+				"chakra_p": "fox:sp_chakra_p",
+				"chakra_asa_c": "fox:sp_chakra_asa_c",
+				"chakra_asa_p": "fox:sp_chakra_asa_p",
+				"coluna_c": "fox:sp_coluna_c",
+				"coluna_p": "fox:sp_coluna_p",
+				"anel_c": "fox:sp_anel_c",
+				"anel_p": "fox:sp_anel_p",
+				"rastro_c": "fox:sp_rastro_c",
+				"rastro_p": "fox:sp_rastro_p",
+				"chakra_lamina": "fox:sp_chakra_lamina",
+				"chakra_lamina_c": "fox:sp_chakra_lamina_c",
+				"chakra_lamina_p": "fox:sp_chakra_lamina_p"
+			},
+			"scripts": {
+				"initialize": [
+					"variable.cor = 0;",
+					"variable.tem_cor = 0;",
+					"variable.olhar_x = 0;",
+					"variable.por_dentro = 0;",
+					"variable.ritmo = 0;",
+					"variable.curva = 0;",
+					"variable.subida = 0;",
+					"variable.fase = 0;",
+					"variable.bater = 1;",
+					"variable.corte = 0;",
+					"variable.golpe_t = 0;",
+					"variable.firme = 1;",
+					"variable.energia_r = 1;",
+					"variable.energia_g = 1;",
+					"variable.energia_b = 1;"
+				],
+				"pre_animation": [
+					"variable.tem_cor = query.property('fox:cor') >= 0 || query.life_time > 0.5;",
+					"variable.cor = math.max(0, query.property('fox:cor'));",
+					"variable.energia_r = variable.cor == 0 ? 0.20 : (variable.cor == 1 ? 0.04 : 0.50);",
+					"variable.energia_g = variable.cor == 0 ? 0.36 : (variable.cor == 1 ? 0.74 : 0.17);",
+					"variable.energia_b = variable.cor == 0 ? 1.00 : (variable.cor == 1 ? 1.00 : 1.00);",
+					"variable.olhar_x = query.has_rider ? query.rider_head_x_rotation(0) : 0;",
+					"variable.corte = (!query.property('fox:golpe') && variable.golpe_t > 0) ? 1 - variable.corte : variable.corte;",
+					"variable.golpe_t = query.property('fox:golpe') ? variable.golpe_t + query.delta_time : 0;",
+					"variable.firme = variable.firme + ((query.modified_move_speed < 0.06 && !query.property('fox:voando') ? 1 : 0) - variable.firme) * math.min(1, query.delta_time * 8);",
+					"variable.por_dentro = query.has_rider && math.abs(query.distance_from_camera - 18) < 2.5 && math.abs(query.camera_rotation(0) - variable.olhar_x) < 4;",
+					"variable.ritmo = variable.ritmo + (query.property('fox:ritmo') - variable.ritmo) * math.min(1, query.delta_time * 3);",
+					"variable.curva = variable.curva + (query.property('fox:curva') - variable.curva) * math.min(1, query.delta_time * 4);",
+					"variable.subida = variable.subida + (query.property('fox:subida') - variable.subida) * math.min(1, query.delta_time * 4);",
+					"variable.bater = math.clamp(1 - variable.ritmo * 0.72 + variable.subida * 0.6, 0.25, 1.1);",
+					"variable.fase = variable.fase + query.delta_time * (230 - 50 * variable.ritmo + 130 * variable.subida);"
+				],
+				"animate": [
+					"corpo",
+					"pernas",
+					"bater",
+					{
+						"chakra": "variable.cor == 0"
+					},
+					{
+						"chakra_c": "variable.cor == 1"
+					},
+					{
+						"chakra_p": "variable.cor == 2"
+					},
+					{
+						"rastro": "variable.cor == 0 && query.property('fox:voando') && variable.ritmo > 0.45"
+					},
+					{
+						"rastro_c": "variable.cor == 1 && query.property('fox:voando') && variable.ritmo > 0.45"
+					},
+					{
+						"rastro_p": "variable.cor == 2 && query.property('fox:voando') && variable.ritmo > 0.45"
+					},
+					{
+						"katana": "variable.cor == 0 && query.property('fox:pronto')"
+					},
+					{
+						"katana_c": "variable.cor == 1 && query.property('fox:pronto')"
+					},
+					{
+						"katana_p": "variable.cor == 2 && query.property('fox:pronto')"
+					}
+				]
+			},
+			"render_controllers": [
+				{
+					"controller.render.susanoo_perfeito": "variable.tem_cor"
+				},
+				{
+					"controller.render.susanoo_perfeito.contorno": "variable.tem_cor"
+				},
+				{
+					"controller.render.susanoo_perfeito.katana": "variable.tem_cor && query.property('fox:pronto')"
+				},
+				{
+					"controller.render.susanoo_perfeito.corte": "variable.tem_cor && variable.golpe_t >= 0.26 && variable.golpe_t < 0.58"
+				}
+			]
+		}
+	}
+}

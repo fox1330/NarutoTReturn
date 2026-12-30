@@ -1,0 +1,20 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:attachable": {
+		"description": {
+			"identifier": "fox:bijudama_item",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/items/pergaminho"
+			},
+			"geometry": {
+				"default": "geometry.fox_vazio"
+			},
+			"render_controllers": [
+				"controller.render.item"
+			]
+		}
+	}
+}

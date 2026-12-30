@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:goukamekkyaku_item",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Katon: Gouka Mekkyaku"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "jutsu_mekkyaku",
+			"minecraft:cooldown": {
+				"category": "goukamekkyaku_item",
+				"duration": 18
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"format_version": "1.10.0",
+	"animations": {
+		"animation.kc_cloak4": {
+			"animation_length": 7.5,
+			"loop": false,
+			"timeline": {
+				"0.0": [
+					"/inputpermission set @s movement disabled"
+				],
+				"7.4": [
+					"/inputpermission set @s movement enabled",
+					"@s fox:kc_cloak4_stats",
+					"@s fox:kc_cloak4_property"
+				]
+			}
+		}
+	}
+}

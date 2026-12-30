@@ -1,0 +1,47 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:dragao_agua",
+			"materials": {
+				"default": "entity_alphatest",
+				"olhos": "breeze_eyes",
+				"agua": "breeze_wind"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/dragao_agua_v2",
+				"olhos": "textures/entity/jutsus/dragao_agua_v2_olhos",
+				"agua_lado": "textures/entity/jutsus/dragao_agua_v2_agua_lado",
+				"agua_topo": "textures/entity/jutsus/dragao_agua_v2_agua_topo"
+			},
+			"geometry": {
+				"default": "geometry.dragao_agua_v2",
+				"agua_lado": "geometry.dragao_agua_v2_lado",
+				"agua_topo": "geometry.dragao_agua_v2_topo"
+			},
+			"animations": {
+				"nadar": "animation.dragao_agua.nadar",
+				"surgir": "animation.dragao_agua.surgir",
+				"voar": "animation.dragao_agua.voar",
+				"controle": "controller.animation.dragao_agua"
+			},
+			"scripts": {
+				"initialize": [
+					"v.incl = 0;"
+				],
+				"pre_animation": [
+					"v.incl = v.incl + (q.property('fox:inclinacao') - v.incl) * math.min(1, q.delta_time * 10);"
+				],
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.dragao_agua",
+				"controller.render.dragao_agua_olhos",
+				"controller.render.dragao_agua_agua_lado",
+				"controller.render.dragao_agua_agua_topo"
+			]
+		}
+	}
+}

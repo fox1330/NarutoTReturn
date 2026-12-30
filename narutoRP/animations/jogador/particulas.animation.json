@@ -1,0 +1,129 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.particula.bubs": {
+			"loop": true,
+			"animation_length": 1,
+			"particle_effects": {
+				"0.0": {
+					"effect": "bub",
+					"locator": "body"
+				}
+			}
+		},
+		"animation.particula.garra": {
+			"loop": true,
+			"animation_length": 0.2,
+			"particle_effects": {
+				"0.0": [
+					{
+						"effect": "ra_mao",
+						"locator": "skilllocr"
+					},
+					{
+						"effect": "ra_mao_luz",
+						"locator": "skilllocr"
+					}
+				]
+			}
+		},
+		"animation.particula.rasengan": {
+			"loop": true,
+			"animation_length": 1,
+			"particle_effects": {
+				"0.0": [
+					{
+						"effect": "vortex",
+						"locator": "skilllocr"
+					}
+				]
+			}
+		},
+		"animation.particula.fireball": {
+			"loop": true,
+			"animation_length": 1,
+			"particle_effects": {
+				"0.0": [
+					{
+						"effect": "fireball",
+						"locator": "locator"
+					},
+					{
+						"effect": "fireball2",
+						"locator": "locator"
+					}
+				]
+			}
+		},
+		"animation.particula.susanoo": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"arm": {
+					"rotation": [
+						0,
+						0,
+						0
+					]
+				}
+			},
+			"particle_effects": {
+				"0.0": [
+					{
+						"effect": "ss2",
+						"locator": "particula"
+					},
+					{
+						"effect": "ss",
+						"locator": "particula"
+					}
+				]
+			}
+		},
+		"animation.particula.susanoot1": {
+			"loop": true,
+			"animation_length": 0.2,
+			"bones": {
+				"arm": {
+					"rotation": [
+						0,
+						0,
+						0
+					]
+				}
+			},
+			"particle_effects": {
+				"0.0": {
+					"effect": "st1",
+					"locator": "body"
+				}
+			}
+		},
+		"animation.particula.susanoot2": {
+			"loop": true,
+			"animation_length": 0.2,
+			"particle_effects": {
+				"0.0": {
+					"effect": "st2",
+					"locator": "body"
+				}
+			}
+		},
+		"animation.particula.rasengan_manto": {
+			"loop": true,
+			"animation_length": 1,
+			"particle_effects": {
+				"0.0": [
+					{
+						"effect": "vortex_manto",
+						"locator": "skilllocr"
+					},
+					{
+						"effect": "rm_halo",
+						"locator": "skilllocr"
+					}
+				]
+			}
+		}
+	}
+}

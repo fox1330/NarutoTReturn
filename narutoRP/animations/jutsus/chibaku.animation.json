@@ -1,0 +1,212 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.chibaku.crescer": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [
+						"query.life_time*7",
+						"query.life_time*13",
+						0
+					]
+				},
+				"nucleo": {
+					"scale": "math.min(1, query.life_time*1.6)"
+				},
+				"ra0": {
+					"scale": "math.clamp(variable.massa - 0, 0, 1)"
+				},
+				"rb1": {
+					"scale": "math.clamp(variable.massa - 1, 0, 1)"
+				},
+				"rc2": {
+					"scale": "math.clamp(variable.massa - 2, 0, 1)"
+				},
+				"ra3": {
+					"scale": "math.clamp(variable.massa - 3, 0, 1)"
+				},
+				"rb4": {
+					"scale": "math.clamp(variable.massa - 4, 0, 1)"
+				},
+				"rc5": {
+					"scale": "math.clamp(variable.massa - 5, 0, 1)"
+				},
+				"ra6": {
+					"scale": "math.clamp(variable.massa - 6, 0, 1)"
+				},
+				"rb7": {
+					"scale": "math.clamp(variable.massa - 7, 0, 1)"
+				},
+				"rc8": {
+					"scale": "math.clamp(variable.massa - 8, 0, 1)"
+				},
+				"ra9": {
+					"scale": "math.clamp(variable.massa - 9, 0, 1)"
+				},
+				"rb10": {
+					"scale": "math.clamp(variable.massa - 10, 0, 1)"
+				},
+				"rc11": {
+					"scale": "math.clamp(variable.massa - 11, 0, 1)"
+				},
+				"ra12": {
+					"scale": "math.clamp(variable.massa - 12, 0, 1)"
+				},
+				"rb13": {
+					"scale": "math.clamp(variable.massa - 13, 0, 1)"
+				},
+				"rc14": {
+					"scale": "math.clamp(variable.massa - 14, 0, 1)"
+				},
+				"ra15": {
+					"scale": "math.clamp(variable.massa - 15, 0, 1)"
+				},
+				"rb16": {
+					"scale": "math.clamp(variable.massa - 16, 0, 1)"
+				},
+				"rc17": {
+					"scale": "math.clamp(variable.massa - 17, 0, 1)"
+				},
+				"ra18": {
+					"scale": "math.clamp(variable.massa - 18, 0, 1)"
+				},
+				"rb19": {
+					"scale": "math.clamp(variable.massa - 19, 0, 1)"
+				},
+				"rc20": {
+					"scale": "math.clamp(variable.massa - 20, 0, 1)"
+				},
+				"ra21": {
+					"scale": "math.clamp(variable.massa - 21, 0, 1)"
+				},
+				"rb22": {
+					"scale": "math.clamp(variable.massa - 22, 0, 1)"
+				},
+				"rc23": {
+					"scale": "math.clamp(variable.massa - 23, 0, 1)"
+				},
+				"ra24": {
+					"scale": "math.clamp(variable.massa - 24, 0, 1)"
+				},
+				"rb25": {
+					"scale": "math.clamp(variable.massa - 25, 0, 1)"
+				},
+				"rc26": {
+					"scale": "math.clamp(variable.massa - 26, 0, 1)"
+				},
+				"ra27": {
+					"scale": "math.clamp(variable.massa - 27, 0, 1)"
+				},
+				"rb28": {
+					"scale": "math.clamp(variable.massa - 28, 0, 1)"
+				},
+				"rc29": {
+					"scale": "math.clamp(variable.massa - 29, 0, 1)"
+				},
+				"ra30": {
+					"scale": "math.clamp(variable.massa - 30, 0, 1)"
+				},
+				"rb31": {
+					"scale": "math.clamp(variable.massa - 31, 0, 1)"
+				},
+				"rc32": {
+					"scale": "math.clamp(variable.massa - 32, 0, 1)"
+				},
+				"ra33": {
+					"scale": "math.clamp(variable.massa - 33, 0, 1)"
+				},
+				"rb34": {
+					"scale": "math.clamp(variable.massa - 34, 0, 1)"
+				},
+				"rc35": {
+					"scale": "math.clamp(variable.massa - 35, 0, 1)"
+				},
+				"ra36": {
+					"scale": "math.clamp(variable.massa - 36, 0, 1)"
+				},
+				"rb37": {
+					"scale": "math.clamp(variable.massa - 37, 0, 1)"
+				},
+				"rc38": {
+					"scale": "math.clamp(variable.massa - 38, 0, 1)"
+				},
+				"ra39": {
+					"scale": "math.clamp(variable.massa - 39, 0, 1)"
+				},
+				"rb40": {
+					"scale": "math.clamp(variable.massa - 40, 0, 1)"
+				},
+				"rc41": {
+					"scale": "math.clamp(variable.massa - 41, 0, 1)"
+				},
+				"ra42": {
+					"scale": "math.clamp(variable.massa - 42, 0, 1)"
+				},
+				"rb43": {
+					"scale": "math.clamp(variable.massa - 43, 0, 1)"
+				},
+				"rc44": {
+					"scale": "math.clamp(variable.massa - 44, 0, 1)"
+				},
+				"ra45": {
+					"scale": "math.clamp(variable.massa - 45, 0, 1)"
+				},
+				"rb46": {
+					"scale": "math.clamp(variable.massa - 46, 0, 1)"
+				},
+				"rc47": {
+					"scale": "math.clamp(variable.massa - 47, 0, 1)"
+				},
+				"ra48": {
+					"scale": "math.clamp(variable.massa - 48, 0, 1)"
+				},
+				"rb49": {
+					"scale": "math.clamp(variable.massa - 49, 0, 1)"
+				},
+				"rc50": {
+					"scale": "math.clamp(variable.massa - 50, 0, 1)"
+				},
+				"ra51": {
+					"scale": "math.clamp(variable.massa - 51, 0, 1)"
+				},
+				"rb52": {
+					"scale": "math.clamp(variable.massa - 52, 0, 1)"
+				},
+				"rc53": {
+					"scale": "math.clamp(variable.massa - 53, 0, 1)"
+				},
+				"ra54": {
+					"scale": "math.clamp(variable.massa - 54, 0, 1)"
+				},
+				"rb55": {
+					"scale": "math.clamp(variable.massa - 55, 0, 1)"
+				},
+				"rc56": {
+					"scale": "math.clamp(variable.massa - 56, 0, 1)"
+				},
+				"ra57": {
+					"scale": "math.clamp(variable.massa - 57, 0, 1)"
+				},
+				"rb58": {
+					"scale": "math.clamp(variable.massa - 58, 0, 1)"
+				},
+				"rc59": {
+					"scale": "math.clamp(variable.massa - 59, 0, 1)"
+				}
+			}
+		},
+		"animation.aglomerado.girar": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [
+						"variable.vx*query.life_time",
+						"variable.vy*query.life_time",
+						0
+					]
+				}
+			}
+		}
+	}
+}

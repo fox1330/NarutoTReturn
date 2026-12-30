@@ -1,0 +1,72 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "fox:da_bolhas",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particles/su_bolha"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": "10*variable.tam"
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.1
+			},
+			"minecraft:emitter_shape_disc": {
+				"radius": "2.8*variable.tam",
+				"plane_normal": [
+					0,
+					1,
+					0
+				],
+				"surface_only": false,
+				"direction": [
+					0,
+					1,
+					0
+				]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "math.random(0.8,1.6)"
+			},
+			"minecraft:particle_initial_speed": "math.random(1,2.5)",
+			"minecraft:particle_motion_dynamic": {
+				"linear_acceleration": [
+					"math.sin(v.particle_age*400+v.particle_random_2*360)*4",
+					0.5,
+					0
+				]
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [
+					"(0.07+v.particle_random_1*0.13)*math.min(1,4*(1-(v.particle_age/v.particle_lifetime)))",
+					"(0.07+v.particle_random_1*0.13)*math.min(1,4*(1-(v.particle_age/v.particle_lifetime)))"
+				],
+				"facing_camera_mode": "lookat_xyz",
+				"uv": {
+					"texture_width": 32,
+					"texture_height": 32,
+					"uv": [
+						0,
+						0
+					],
+					"uv_size": [
+						32,
+						32
+					]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": [
+					1,
+					1,
+					1,
+					1
+				]
+			}
+		}
+	}
+}

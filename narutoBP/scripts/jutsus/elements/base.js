@@ -1,0 +1,342 @@
+import * as mc from "@minecraft/server"
+import { chakraDownRate } from "../../chakra.js"
+import { absorb, absorberNear, isAbsorbing, rememberCost } from "../../ninja/absorb.js"
+import { dealDamage, expectedDamage } from "../../ninja/combat.js"
+import { isHidden, isIntangible } from "../../ninja/intangible.js"
+import { isShielded } from "../../ninja/shield.js"
+import { isOwnWood } from "../../ninja/woodLife.js"
+import { tuneJutsu } from "../../ninja/loadBalance.js"
+import { msg, t } from "../../ninja/text.js"
+
+// Base dos jutsus de fogo, vento, terra e água. Cada jutsu é uma função geradora:
+// "yield 5" espera 5 ticks, e o jutsu para sozinho se o jogador morrer ou sair.
+
+export const addVec = (a, b, scale = 1) => ({ x: a.x + b.x * scale, y: a.y + b.y * scale, z: a.z + b.z * scale })
+export const up = (pos, y) => ({ x: pos.x, y: pos.y + y, z: pos.z })
+export const distanceBetween = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z)
+export const yawOf = dir => Math.atan2(-dir.x, dir.z) * 180 / Math.PI
+
+export function normalize(v) {
+    const scaleSize = Math.hypot(v.x, v.y, v.z) || 1
+    return { x: v.x / scaleSize, y: v.y / scaleSize, z: v.z / scaleSize }
+}
+
+// Direção da mira sem a altura; olhando reto para cima ou para baixo, usa o giro do corpo
+export function frontOf(player) {
+    const aim = player.getViewDirection()
+    if (Math.hypot(aim.x, aim.z) > 0.05) return normalize({ x: aim.x, y: 0, z: aim.z })
+    const yaw = player.getRotation().y * Math.PI / 180
+    return { x: -Math.sin(yaw), y: 0, z: Math.cos(yaw) }
+}
+
+export function effect(dim, name, pos, scaleSize = 1, dir, color = { red: 0.35, green: 0.75, blue: 1 }) {
+    const vars = new mc.MolangVariableMap()
+    vars.setFloat("variable.tam", scaleSize)
+    vars.setFloat("variable.t", mc.system.currentTick % 1200) // quadro das texturas animadas
+    vars.setColorRGB("variable.cor", color)
+    if (dir) {
+        vars.setFloat("variable.dx", dir.x)
+        vars.setFloat("variable.dy", dir.y)
+        vars.setFloat("variable.dz", dir.z)
+    }
+    // falha em chunk não carregado; é só visual
+    try { dim.spawnParticle(name, pos, vars) } catch { }
+    checkAbsorb(dim, pos)
+}
+
+export function sound(dim, name, pos, volume = 1.5, pitch = 1) {
+    try { dim.playSound(name, pos, { volume, pitch }) } catch { }
+}
+
+export function shakeCamera(player, strength, seconds) {
+    try { player.runCommand(`camerashake add @a[r=30] ${strength} ${seconds} positional`) } catch { }
+}
+
+// Id do que o jogador está montando (o susanoo perfeito dele não é alvo)
+export const mountOf = player => player.getComponent("minecraft:riding")?.entityRidingOn?.id
+
+// O que os próprios jutsus criam (família "jutsu") não é alvo: as lanças do Doryuusou se empurravam para o alto
+const madeByJutsu = target => !!target.getComponent("minecraft:type_family")?.hasTypeFamily("jutsu")
+
+export function canHurt(target, player) {
+    return target.isValid() && !isIntangible(target) && target.id !== player.id && target.id !== mountOf(player) && target.hasComponent("minecraft:health") && !madeByJutsu(target) && !isOwnWood(target, player)
+}
+
+// Distância até o corpo do alvo (dos pés à cabeça), e não só até os pés
+function bodyDistance(target, point) {
+    const feet = target.location, head = target.getHeadLocation().y
+    return distanceBetween({ ...feet, y: Math.max(feet.y, Math.min(head, point.y)) }, point)
+}
+
+export const targetsIn = (player, dim, center, radius) =>
+    dim.getEntities({ location: center, maxDistance: radius + 4 })
+        .filter(target => canHurt(target, player) && bodyDistance(target, center) <= radius)
+
+export function shove(target, dir, strength, height) {
+    if (isShielded(target) || isAbsorbed(target)) return
+    try { target.applyKnockback(dir.x, dir.z, strength, height) } catch { } // nem todo alvo aceita empurrão
+}
+
+let current = { jutsu: "" } // o jutsu que está rodando neste instante (ver runJutsu)
+const NONE = current
+
+//-----------------CAMINHO PRETA------------------------//
+// Um jutsu que chega perto de quem está absorvendo (ninja/absorb.js) acaba no próximo passo dele, e o que ainda faria
+// neste não vale mais. O "finally" dele roda como sempre e limpa o que ele criou.
+function takeAway(absorber, pos) {
+    current.absorbed = true
+    absorb(absorber, current, current.jutsu, current.spent, pos, current.player)
+}
+function checkAbsorb(dim, pos) {
+    if (current === NONE || current.absorbed || current.jutsu === "rin_preta") return
+    const absorber = absorberNear(dim, pos, current.player.id)
+    if (absorber) takeAway(absorber, pos)
+}
+/** true se este jutsu já foi absorvido, ou se acaba de ser, por ter chegado no alvo */
+export function isAbsorbed(target) {
+    if (current === NONE) return isAbsorbing(target) // empurrão que vem de fora de um jutsu
+    if (!current.absorbed && target.id !== current.player.id && isAbsorbing(target)) takeAway(target, up(target.location, 1))
+    return !!current.absorbed
+}
+/** Para o "finally" de um jutsu saber se ele acabou por ter sido absorvido */
+export const endedAbsorbed = () => !!current.absorbed
+/** Chakra que o jutsu cobra além do custo inicial: também vai para quem o absorver */
+export function spendMore(player, chakra) {
+    chakraDownRate(player, chakra)
+    if (current !== NONE) current.spent += chakra
+}
+
+// Quanto o jutsu vai tirar, já com os atributos, os olhos e a forma do jogador (ninja/combat.js)
+export const damageOf = (player, damage) => expectedDamage(player, damage, current.jutsu)
+
+// jutsu: id do que feriu, só para quem não passa por register
+export function hurt(player, target, damage, jutsu = current.jutsu) {
+    if (current === NONE || !isAbsorbed(target)) dealDamage(player, target, damage, jutsu)
+}
+
+export function ignite(target, seconds) {
+    if (isAbsorbed(target)) return
+    try { if (seconds > 0) target.setOnFire(seconds, true) } catch { } // nem todo alvo pega fogo
+}
+
+export function slow(target, ticks, level) {
+    if (isAbsorbed(target)) return
+    try { target.addEffect("slowness", ticks, { amplifier: level, showParticles: false }) } catch { }
+}
+
+// Altura do chão perto de um ponto: procura de cima para baixo. undefined = sem chão por perto
+export function groundAt(dim, pos, above = 3, below = 6) {
+    try {
+        const r = dim.getBlockFromRay(up(pos, above), { x: 0, y: -1, z: 0 }, { maxDistance: above + below, includePassableBlocks: false })
+        return r && r.block.location.y + 1
+    } catch { return undefined }
+}
+
+// Ponto que a mira está tocando (bloco ou entidade)
+export function aimPoint(player, reach) {
+    const eyes = player.getHeadLocation()
+    const dir = player.getViewDirection()
+    const entity = player.dimension.getEntitiesFromRay(eyes, dir, { maxDistance: reach }).find(r => canHurt(r.entity, player))
+    const blockEntity = player.dimension.getBlockFromRay(eyes, dir, { maxDistance: reach, includePassableBlocks: false })
+    const toBlock = blockEntity ? distanceBetween(eyes, addVec(blockEntity.block.location, { x: 0.5, y: 0.5, z: 0.5 })) : reach
+    return addVec(eyes, dir, Math.min(entity?.distance ?? reach, toBlock))
+}
+
+// Esfera que voa em linha reta até bater em alguém, em um bloco ou no alcance máximo
+export function* projectileJutsu(player, { dim, pos, dir, speed, reach, radius, onFly, onHit }) {
+    for (let traveled = 0, t = 0; traveled < reach; traveled += speed, t++) {
+        const impactHit = dim.getBlockFromRay(pos, dir, { maxDistance: speed + 0.3, includePassableBlocks: false })
+        // o raio acerta a caixa de colisão inteira (chefes largos); a esfera perdoa tiros de raspão
+        const free = impactHit ? distanceBetween(pos, addVec(impactHit.block.location, { x: 0.5, y: 0.5, z: 0.5 })) : speed
+        const target = dim.getEntitiesFromRay(pos, dir, { maxDistance: Math.min(speed, free) }).map(r => r.entity).find(e => canHurt(e, player))
+            ?? [0, 0.5, 1].filter(f => speed * f <= free).flatMap(f => targetsIn(player, dim, addVec(pos, dir, speed * f), radius))[0]
+        if (target || impactHit) return onHit(pos, target)
+        pos = addVec(pos, dir, speed)
+        onFly(pos, t)
+        yield 1
+    }
+    onHit(pos)
+}
+
+const isAlive = player => player.isValid() && player.getComponent("minecraft:health").currentValue > 0
+
+function runJutsu(player, { item: name, cost }, jutsu, onFinish) {
+    let wait = 0
+    const ownRun = { jutsu: name, player, spent: cost, absorbed: false }
+    const interval = mc.system.runInterval(() => {
+        if (wait-- > 0 && player.isValid() && !ownRun.absorbed) return
+        let ended = true
+        current = ownRun
+        try {
+            if (isAlive(player) && !ownRun.absorbed) {
+                const step = jutsu.next()
+                ended = step.done
+                wait = (step.value ?? 1) - 1
+            }
+        } catch (error) {
+            console.warn(`[${name}] ${error}`) // comum ao entrar em chunk não carregado
+        } finally {
+            current = NONE
+        }
+        if (!ended) return
+        mc.system.clearRun(interval)
+        current = ownRun
+        try {
+            jutsu.return() // executa o "finally" do jutsu, que limpa o que ele criou
+        } catch (error) {
+            console.warn(`[${name}] ${error}`)
+        } finally {
+            current = NONE
+            onFinish?.()
+        }
+    })
+}
+
+const JUTSUS = new Map()
+const ITEM_COOLDOWNS = new Map() // recarga original de cada jutsu, igual à do item
+const runningJutsus = new Set() // "id do jogador item" dos jutsus com cooldownAtEnd
+
+/**
+ * item: id do item, sem "fox:". cost: chakra. cooldown: segundos (igual à do item; os de segurar não têm no item).
+ * holdable (opcional): true para jutsus que carregam com o botão apertado; execute recebe também a carga (charge),
+ *   e charge.holding() diz se o botão continua apertado. A recarga começa quando o jutsu acaba.
+ *   Quem faz uma versão rápida no toque pode trocar a recarga em charge.cooldown.
+ * cooldownAtEnd (opcional): a recarga só começa quando o jutsu acaba.
+ * prepare (opcional): devolve o que o jutsu precisa, ou fail(...), que mostra o erro e não gasta chakra.
+ * sneakUse (opcional): o que o item faz agachado, no lugar do jutsu. sneakItem: o nome da recarga desse uso, posta com
+ *   startUseCooldown. O item não pode ter minecraft:cooldown, senão a recarga do jutsu barra também o uso agachado.
+ * ownCooldown (opcional): true quando o item não tem minecraft:cooldown, porque usar de novo faz outra coisa (a estaca do Mokuton).
+ * takeOver (opcional): chamado antes de tudo; true diz que o uso já foi resolvido (o Kamui, com o jogador sumido).
+ * settings (opcional): o que mais pode ser mudado no balance.js, além do custo e da recarga (ver tune em ninja/loadBalance.js).
+ */
+export function register(jutsu) {
+    JUTSUS.set(`fox:${jutsu.item}`, jutsu)
+    ITEM_COOLDOWNS.set(jutsu.item, jutsu.cooldown)
+    rememberCost(jutsu)
+    tuneJutsu(jutsu.item, { chakra_cost: [jutsu, "cost"], cooldown_seconds: [jutsu, "cooldown", { max: 3600 }], ...jutsu.settings })
+}
+
+// O item também traz uma recarga (minecraft:cooldown), que o jogo pode pôr por cima desta; por isso a que foi
+// mudada no balance.js é posta de novo no tick seguinte
+export function startCooldown(player, category, seconds, changed) {
+    const put = () => { if (player.isValid()) player.startItemCooldown(category, Math.round(seconds * 20)) }
+    put()
+    if (changed) mc.system.run(put)
+}
+const startJutsuCooldown = (player, jutsu) => startCooldown(player, jutsu.item, jutsu.cooldown, jutsu.cooldown !== ITEM_COOLDOWNS.get(jutsu.item))
+
+//-----------------BOTÃO SEGURADO------------------------//
+const charges = new Map() // id do jogador -> carga do jutsu que ele está usando
+
+function newCharge(player, item) {
+    const slot = player.selectedSlotIndex
+    const charge = {
+        item, letGo: false, hasStart: false, lastUse: mc.system.currentTick,
+        holding() {
+            if (charge.letGo || !player.isValid() || player.selectedSlotIndex !== slot) return false
+            // sem o evento de início, o botão apertado aparece como usos repetidos
+            return charge.hasStart || mc.system.currentTick - charge.lastUse < 8
+        },
+    }
+    return charge
+}
+
+// Itens de segurar não têm minecraft:cooldown: o jogo começaria a recarga sozinho no instante do aperto,
+// antes de o script rodar, e o jutsu seria barrado por ela (MCPE-182991). A recarga deles fica aqui.
+const cooldowns = new Map() // "id do jogador item" -> tick em que o jutsu volta
+export const cooldownOf = (player, item) => Math.max(0, (cooldowns.get(`${player.id} ${item}`) ?? 0) - mc.system.currentTick)
+
+export const startUseCooldown = (player, item, seconds) => cooldowns.set(`${player.id} ${item}`, mc.system.currentTick + Math.round(seconds * 20))
+const hasOwnCooldown = jutsu => jutsu.holdable || jutsu.sneakUse || jutsu.ownCooldown // os que não têm minecraft:cooldown no item
+
+// Com o botão apertado o jogo repete o uso: só o primeiro liga ou desliga
+const sneakPresses = new Map() // id do jogador -> tick do último uso agachado
+function useSneaking(player, jutsu) {
+    const now = mc.system.currentTick, repeated = now - (sneakPresses.get(player.id) ?? -100) < 8
+    sneakPresses.set(player.id, now)
+    if (repeated) return
+    const missing = cooldownOf(player, jutsu.sneakItem)
+    if (missing > 0) return player.onScreenDisplay.setActionBar(msg("§7", t("cooldown", Math.ceil(missing / 20))))
+    jutsu.sneakUse(player)
+}
+mc.world.afterEvents.playerLeave.subscribe(({ playerId }) => sneakPresses.delete(playerId))
+
+// /scriptevent fox:diagnostico liga e desliga: mostra no chat o que o jogo avisa ao usar um jutsu
+let diagnostics = false
+const report = (player, text) => { if (diagnostics) player.sendMessage(`§8[${mc.system.currentTick}] §7${text}`) }
+mc.system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
+    if (id !== "fox:diagnostico" || !(sourceEntity instanceof mc.Player)) return
+    diagnostics = !diagnostics
+    sourceEntity.sendMessage(msg("§b", t(diagnostics ? "diagnostics.on" : "diagnostics.off")))
+})
+
+function use(player, itemStack) {
+    const jutsu = JUTSUS.get(itemStack.typeId)
+    if (!jutsu || jutsu.takeOver?.(player) || isHidden(player)) return
+    if (jutsu.sneakUse && player.isSneaking) return useSneaking(player, jutsu)
+    const inUse = charges.get(player.id)
+    if (inUse && jutsu.holdable) { // o mesmo aperto ainda está valendo
+        if (inUse.item === jutsu.item) inUse.lastUse = mc.system.currentTick
+        return
+    }
+    const missing = hasOwnCooldown(jutsu) ? cooldownOf(player, jutsu.item) : player.getItemCooldown(jutsu.item)
+    if (missing > 0) {
+        report(player, `on cooldown: ${missing} ticks`)
+        if (hasOwnCooldown(jutsu)) player.onScreenDisplay.setActionBar(msg("§7", t("cooldown", Math.ceil(missing / 20))))
+        return
+    }
+    const key = `${player.id} ${jutsu.item}`
+    if (runningJutsus.has(key)) return
+    if (player.getProperty("fox:chakra") < jutsu.cost) {
+        player.sendMessage(msg("§c", t("error.low_chakra", jutsu.cost)))
+        return
+    }
+    const context = jutsu.prepare?.(player)
+    if (context?.error) {
+        player.sendMessage(msg("§c", context.error))
+        return
+    }
+    chakraDownRate(player, jutsu.cost)
+    if (jutsu.gesture) player.playAnimation(`animation.jutsu.${jutsu.gesture}`, { blendOutTime: 0.2 })
+    if (jutsu.cooldownAtEnd) {
+        runningJutsus.add(key)
+        runJutsu(player, jutsu, jutsu.execute(player, context), () => {
+            runningJutsus.delete(key)
+            if (player.isValid()) startJutsuCooldown(player, jutsu)
+        })
+        return
+    }
+    if (!jutsu.holdable) {
+        if (hasOwnCooldown(jutsu)) startUseCooldown(player, jutsu.item, jutsu.cooldown)
+        else startJutsuCooldown(player, jutsu)
+        runJutsu(player, jutsu, jutsu.execute(player, context))
+        return
+    }
+    const { id } = player, charge = newCharge(player, jutsu.item)
+    charges.set(id, charge)
+    runJutsu(player, jutsu, jutsu.execute(player, context, charge), () => {
+        charges.delete(id)
+        cooldowns.set(`${id} ${jutsu.item}`, mc.system.currentTick + (charge.cooldown ?? jutsu.cooldown) * 20)
+    })
+}
+
+mc.world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
+    if (JUTSUS.has(itemStack.typeId)) report(source, `itemUse ${itemStack.typeId}`)
+    use(source, itemStack)
+})
+mc.world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => {
+    if (!JUTSUS.get(itemStack.typeId)?.holdable) return
+    report(source, `itemStartUse ${itemStack.typeId}`)
+    const before = charges.get(source.id)
+    if (!before) use(source, itemStack) // os dois eventos podem chegar em qualquer ordem
+    const charge = charges.get(source.id)
+    if (charge && charge.item === itemStack.typeId.replace("fox:", "") && !charge.letGo) charge.hasStart = true
+})
+const release = event => ({ source }) => {
+    const charge = charges.get(source.id)
+    if (!charge) return
+    report(source, event)
+    charge.letGo = true
+}
+mc.world.afterEvents.itemStopUse.subscribe(release("itemStopUse"))
+mc.world.afterEvents.itemReleaseUse.subscribe(release("itemReleaseUse"))

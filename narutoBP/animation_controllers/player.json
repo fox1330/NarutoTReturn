@@ -1,0 +1,46 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.player": {
+			"initial_state": "normal",
+			"states": {
+				"normal": {
+					"on_entry": [
+						//"@s fox:normal",
+						//"/say normal"
+					],
+					"transitions": [
+						{
+							"pm4": "query.property('fox:modes') == 'pm4'"
+						}
+					]
+				},
+				"pm4": {
+					"animations": [
+						{
+							"kc_cloak4": "query.property('fox:modes')=='pm4'"
+						}
+					],
+					"transitions": [
+						{
+							"normal": "query.property('fox:modes') == 'none'"
+						},
+						{
+							"kc_cloak4": "query.property('fox:modes') == 'kc_cloak4'"
+						}
+					]
+				},
+				"kc_cloak4": {
+					"on_entry": [
+						
+					],
+					"transitions": [
+						{
+							"normal": "query.property('fox:modes') != 'kc_cloak4'"
+						}
+					]
+				}
+			}
+		}
+	}
+}

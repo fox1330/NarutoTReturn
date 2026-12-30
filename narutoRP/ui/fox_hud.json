@@ -1,0 +1,450 @@
+{
+	"namespace": "fox_hud",
+	"painel": {
+		"type": "panel",
+		"size": [
+			184,
+			58
+		],
+		"anchor_from": "top_left",
+		"anchor_to": "top_left",
+		"layer": 1,
+		"bindings": [
+			{
+				"binding_name": "#hud_title_text_string",
+				"binding_type": "global",
+				"binding_condition": "always"
+			},
+			{
+				"binding_type": "view",
+				"source_property_name": "(not ((#hud_title_text_string - 'fox:hud:') = #hud_title_text_string))",
+				"target_property_name": "#visible"
+			}
+		],
+		"controls": [
+			{
+				"fundo": {
+					"type": "image",
+					"texture": "textures/ui/fox/hud_fundo",
+					"size": [
+						184,
+						58
+					],
+					"offset": [
+						0,
+						0
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 1
+				}
+			},
+			{
+				"retrato": {
+					"type": "panel",
+					"clips_children": true,
+					"size": [
+						40,
+						46
+					],
+					"offset": [
+						4,
+						4
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 3,
+					"controls": [
+						{
+							"modelo": {
+								"type": "panel",
+								"size": [
+									20,
+									20
+								],
+								"offset": [
+									10,
+									1
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 1,
+								"controls": [
+									{
+										"vivo": {
+											"type": "custom",
+											"renderer": "live_player_renderer",
+											"property_bag": {
+												"#look_at_cursor": true
+											},
+											"layer": 2,
+											"anchor_from": "center",
+											"anchor_to": "center"
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"nivel_placa": {
+					"type": "image",
+					"texture": "textures/ui/fox/hud_nivel",
+					"size": [
+						44,
+						13
+					],
+					"offset": [
+						2,
+						44
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 24
+				}
+			},
+			{
+				"nivel_palavra": {
+					"type": "label",
+					"text": "fox.level",
+					"text_alignment": "right",
+					"color": [
+						1,
+						0.92,
+						0.6
+					],
+					"shadow": true,
+					"size": [
+						19,
+						9
+					],
+					"offset": [
+						2,
+						46
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 28
+				}
+			},
+			{
+				"nivel": {
+					"type": "label",
+					"text": "#text",
+					"text_alignment": "left",
+					"color": [
+						1,
+						0.92,
+						0.6
+					],
+					"shadow": true,
+					"localize": false,
+					"size": [
+						25,
+						9
+					],
+					"offset": [
+						21,
+						46
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 28,
+					"bindings": [
+						{
+							"binding_name": "#hud_title_text_string",
+							"binding_type": "global"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(('%.56s' * #hud_title_text_string) - ('%.48s' * #hud_title_text_string))",
+							"target_property_name": "#text"
+						}
+					]
+				}
+			},
+			{
+				"nome": {
+					"type": "label",
+					"text": "#text",
+					"text_alignment": "left",
+					"color": [
+						0.24,
+						0.1,
+						0.05
+					],
+					"shadow": false,
+					"localize": false,
+					"size": [
+						92,
+						10
+					],
+					"offset": [
+						52,
+						8
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 6,
+					"bindings": [
+						{
+							"binding_name": "#hud_title_text_string",
+							"binding_type": "global"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#hud_title_text_string - ('%.56s' * #hud_title_text_string))",
+							"target_property_name": "#text"
+						}
+					]
+				}
+			},
+			{
+				"cla": {
+					"type": "image",
+					"texture": "#texture",
+					"property_bag": {
+						"#texture": "textures/ui/fox/hud_e_n"
+					},
+					"size": [
+						11,
+						11
+					],
+					"offset": [
+						146,
+						7
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#hud_title_text_string",
+							"binding_type": "global"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "('textures/ui/fox/hud_e_' + (('%.15s' * #hud_title_text_string) - ('%.14s' * #hud_title_text_string)))",
+							"target_property_name": "#texture"
+						}
+					]
+				}
+			},
+			{
+				"elemento": {
+					"type": "image",
+					"texture": "#texture",
+					"property_bag": {
+						"#texture": "textures/ui/fox/hud_e_n"
+					},
+					"size": [
+						11,
+						11
+					],
+					"offset": [
+						159,
+						7
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#hud_title_text_string",
+							"binding_type": "global"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "('textures/ui/fox/hud_e_' + (('%.16s' * #hud_title_text_string) - ('%.15s' * #hud_title_text_string)))",
+							"target_property_name": "#texture"
+						}
+					]
+				}
+			},
+			{
+				"barra_vida": {
+					"type": "image",
+					"texture": "#texture",
+					"property_bag": {
+						"#texture": "textures/ui/fox/hud_vida_v50"
+					},
+					"size": [
+						124,
+						13
+					],
+					"offset": [
+						47,
+						19
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#hud_title_text_string",
+							"binding_type": "global"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "('textures/ui/fox/hud_vida_' + (('%.11s' * #hud_title_text_string) - ('%.8s' * #hud_title_text_string)))",
+							"target_property_name": "#texture"
+						}
+					]
+				}
+			},
+			{
+				"vida_palavra": {
+					"type": "label",
+					"text": "fox.hud.health",
+					"text_alignment": "right",
+					"color": [
+						1,
+						1,
+						1
+					],
+					"shadow": true,
+					"size": [
+						44,
+						9
+					],
+					"offset": [
+						49,
+						21
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 6
+				}
+			},
+			{
+				"vida": {
+					"type": "label",
+					"text": "#text",
+					"text_alignment": "left",
+					"color": [
+						1,
+						1,
+						1
+					],
+					"shadow": true,
+					"localize": false,
+					"size": [
+						74,
+						9
+					],
+					"offset": [
+						93,
+						21
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 6,
+					"bindings": [
+						{
+							"binding_name": "#hud_title_text_string",
+							"binding_type": "global"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(('%.32s' * #hud_title_text_string) - ('%.16s' * #hud_title_text_string))",
+							"target_property_name": "#text"
+						}
+					]
+				}
+			},
+			{
+				"barra_chakra": {
+					"type": "image",
+					"texture": "#texture",
+					"property_bag": {
+						"#texture": "textures/ui/fox/hud_chakra_v50"
+					},
+					"size": [
+						124,
+						13
+					],
+					"offset": [
+						45,
+						33
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 3,
+					"bindings": [
+						{
+							"binding_name": "#hud_title_text_string",
+							"binding_type": "global"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "('textures/ui/fox/hud_chakra_' + (('%.14s' * #hud_title_text_string) - ('%.11s' * #hud_title_text_string)))",
+							"target_property_name": "#texture"
+						}
+					]
+				}
+			},
+			{
+				"chakra_palavra": {
+					"type": "label",
+					"text": "fox.hud.chakra",
+					"text_alignment": "right",
+					"color": [
+						1,
+						1,
+						1
+					],
+					"shadow": true,
+					"size": [
+						44,
+						9
+					],
+					"offset": [
+						47,
+						35
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 6
+				}
+			},
+			{
+				"chakra": {
+					"type": "label",
+					"text": "#text",
+					"text_alignment": "left",
+					"color": [
+						1,
+						1,
+						1
+					],
+					"shadow": true,
+					"localize": false,
+					"size": [
+						74,
+						9
+					],
+					"offset": [
+						91,
+						35
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 6,
+					"bindings": [
+						{
+							"binding_name": "#hud_title_text_string",
+							"binding_type": "global"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(('%.48s' * #hud_title_text_string) - ('%.32s' * #hud_title_text_string))",
+							"target_property_name": "#text"
+						}
+					]
+				}
+			}
+		]
+	}
+}

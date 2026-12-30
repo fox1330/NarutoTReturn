@@ -1,0 +1,35 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.skill.rasengan": {
+			"loop": true,
+			"animation_length": 0.125,
+			"bones": {
+				"p1": {
+					"rotation": [
+						"360*math.sin(q.anim_time*360)",
+						"360*math.sin(q.anim_time*360)",
+						"360*math.sin(q.anim_time*360)"
+					],
+					"scale": "variable.rasengan_tam"
+				},
+				"p2": {
+					"rotation": [
+						"360*math.sin(q.anim_time*360)",
+						"360*math.sin(q.anim_time*-360)",
+						"360*math.sin(q.anim_time*360)"
+					],
+					"scale": "variable.rasengan_tam"
+				},
+				"p3": {
+					"rotation": [
+						"360*math.sin(q.anim_time*-360)",
+						"360*math.sin(q.anim_time*360)",
+						"360*math.sin(q.anim_time*-360)"
+					],
+					"scale": "variable.rasengan_tam"
+				}
+			}
+		}
+	}
+}

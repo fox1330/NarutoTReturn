@@ -1,0 +1,39 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:arvore_flor",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/arvore_flor"
+			},
+			"geometry": {
+				"default": "geometry.arvore_flor"
+			},
+			"animations": {
+				"crescer": "animation.arvore_flor.crescer",
+				"balancar": "animation.arvore_flor.balancar",
+				"murchar": "animation.arvore_flor.murchar"
+			},
+			"scripts": {
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					{
+						"crescer": "!q.property('fox:murcha')"
+					},
+					{
+						"balancar": "!q.property('fox:murcha')"
+					},
+					{
+						"murchar": "q.property('fox:murcha')"
+					}
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

@@ -1,0 +1,65 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.braco_manto": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.default"
+			]
+		},
+		"controller.render.braco_manto.contorno": {
+			"geometry": "Geometry.contorno",
+			"materials": [
+				{
+					"*": "Material.contorno"
+				}
+			],
+			"textures": [
+				"Texture.contorno"
+			]
+		},
+		"controller.render.braco_manto_par": {
+			"geometry": "Array.Mao[query.property('fox:lado')]",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.default"
+			],
+			"arrays": {
+				"geometries": {
+					"Array.Mao": [
+						"Geometry.default",
+						"Geometry.default_esq"
+					]
+				}
+			}
+		},
+		"controller.render.braco_manto_par.contorno": {
+			"geometry": "Array.Contorno[query.property('fox:lado')]",
+			"materials": [
+				{
+					"*": "Material.contorno"
+				}
+			],
+			"textures": [
+				"Texture.contorno"
+			],
+			"arrays": {
+				"geometries": {
+					"Array.Contorno": [
+						"Geometry.contorno",
+						"Geometry.contorno_esq"
+					]
+				}
+			}
+		}
+	}
+}

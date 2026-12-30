@@ -1,0 +1,77 @@
+{
+	"format_version": "1.19.0",
+	"animation_controllers": {
+		"controller.animation.shukaku": {
+			"states": {
+				"default": {
+					"animations": [
+						"look_at_target",
+						{
+							"idle": "query.modified_move_speed<0.1"
+						}
+					],
+					"transitions": [
+						{
+							"attack": "q.property('fox:ataque')!='none'"
+						},
+						{
+							"walk": "q.modified_move_speed>0.1"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				},
+				"attack": {
+					"animations": [
+						{
+							"atk1": "q.property('fox:ataque')=='garra'"
+						},
+						{
+							"atk2": "q.property('fox:ataque')=='esmagar'"
+						},
+						{
+							"cauda": "q.property('fox:ataque')=='cauda'"
+						},
+						{
+							"erupcao": "q.property('fox:ataque')=='erupcao'"
+						},
+						{
+							"rugido": "q.property('fox:ataque')=='rugido'"
+						},
+						{
+							"atordoado": "q.property('fox:ataque')=='atordoado'"
+						},
+						{
+							"vacuo": "q.property('fox:ataque')=='vacuo'||q.property('fox:ataque')=='rajada'"
+						},
+						{
+							"esfera": "q.property('fox:ataque')=='bijudama'"
+						}
+					],
+					"transitions": [
+						{
+							"default": "q.property('fox:ataque')=='none'"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				},
+				"walk": {
+					"animations": [
+						"walk"
+					],
+					"transitions": [
+						{
+							"default": "q.modified_move_speed<0.1"
+						},
+						{
+							"attack": "q.property('fox:ataque')!='none'"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				}
+			}
+		}
+	}
+}

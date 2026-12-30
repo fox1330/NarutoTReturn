@@ -1,0 +1,17 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.cabelo.balanco": {
+			"loop": true,
+			"bones": {
+				"cabelo_solto": {
+					"rotation": [
+						"(variable.cabelo == 4 || variable.cabelo == 5) ? math.clamp(-query.target_x_rotation * 0.85, -45, 70) + math.min(query.modified_move_speed, 1.2) * 24 + math.sin(query.life_time * 90) * 1.5 : math.sin(query.modified_distance_moved * 60) * math.min(query.modified_move_speed, 1) * 7",
+						0,
+						"math.cos(query.modified_distance_moved * 38.17) * math.min(query.modified_move_speed, 1) * 4"
+					]
+				}
+			}
+		}
+	}
+}

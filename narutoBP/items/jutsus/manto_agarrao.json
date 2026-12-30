@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:manto_agarrao",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "fox.item.grab_and_slam"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "manto_agarrao",
+			"minecraft:cooldown": {
+				"category": "manto_agarrao",
+				"duration": 12
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

@@ -1,0 +1,32 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:hosenka_jutsu",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/items/fireball"
+			},
+			"geometry": {
+				"default": "geometry.locators"
+			},
+			"render_controllers": [
+				"controller.render.default"
+			],
+			"animations": {
+				"root": "animation.particula.fireball"
+			},
+			"particle_effects": {
+				"fireball": "fox:hosenka1",
+				"fireball2": "fox:hosenka1"
+			},
+			"scripts": {
+				"animate": [
+					"root"
+				]
+			}
+		}
+	}
+}

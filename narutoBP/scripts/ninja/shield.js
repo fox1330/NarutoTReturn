@@ -1,0 +1,42 @@
+import * as mc from "@minecraft/server"
+
+// Quem está protegido por um domo: nenhum golpe fere, mas cada um avisa quem criou o escudo.
+// Os jutsus passam por blockHit (ninja/combat.js e boss/shukaku.js). O resto do jogo é barrado pelo damage_sensor do
+// entities/jogador/player.json, com a propriedade fox:protegido, e avisa por fox:golpe_bloqueado.
+const PROPERTY = "fox:protegido"
+const active = new Map() // id do jogador -> { onHit, readyAt }
+
+export const isShielded = entity => active.has(entity.id)
+
+/** onHit(damage): damage é 0 quando o golpe veio do próprio jogo, que não diz quanto ia tirar */
+export function raiseShield(player, onHit) {
+    active.set(player.id, { onHit, readyAt: 0 })
+    player.setProperty(PROPERTY, true)
+}
+
+export function lowerShield(player) {
+    if (!active.delete(player.id)) return
+    if (player.isValid()) player.setProperty(PROPERTY, false)
+}
+
+/** true se o golpe parou no escudo */
+export function blockHit(target, damage) {
+    const shield = active.get(target.id)
+    if (!shield) return false
+    shield.onHit(damage)
+    return true
+}
+
+mc.system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
+    const shield = id === "fox:golpe_bloqueado" && sourceEntity && active.get(sourceEntity.id)
+    if (!shield || mc.system.currentTick < shield.readyAt) return
+    shield.readyAt = mc.system.currentTick + 10 // fogo e multidões acertam a cada tick
+    shield.onHit(0)
+})
+
+// A propriedade fica salva: quem saiu do mundo dentro do domo voltaria sem levar dano
+mc.world.afterEvents.playerSpawn.subscribe(({ player }) => {
+    active.delete(player.id)
+    if (player.getProperty(PROPERTY)) player.setProperty(PROPERTY, false)
+})
+mc.world.afterEvents.playerLeave.subscribe(({ playerId }) => active.delete(playerId))

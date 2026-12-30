@@ -1,0 +1,34 @@
+{
+	"format_version": 2,
+	"metadata": {
+		"authors": [
+			"fox"
+		]
+	},
+	"header": {
+		"name": "ShukakuRun",
+		"description": "",
+		"min_engine_version": [
+			1,
+			20,
+			60
+		],
+		"uuid": "539e8142-4024-45ae-b5a5-9af13b6553f2",
+		"version": [
+			2,
+			0,
+			3
+		]
+	},
+	"modules": [
+		{
+			"type": "resources",
+			"uuid": "55beba62-091e-40d5-a97b-ead9d38e745c",
+			"version": [
+				2,
+				0,
+				0
+			]
+		}
+	]
+}

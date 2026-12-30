@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:raiton_serpente",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Raiton: Kirin"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "raiton_serpente",
+			"minecraft:cooldown": {
+				"category": "raiton_serpente",
+				"duration": 45
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

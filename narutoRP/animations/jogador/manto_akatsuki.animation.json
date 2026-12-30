@@ -1,0 +1,26 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.manto.balanco": {
+			"loop": true,
+			"bones": {
+				"manto_saia": {
+					"position": [0, "variable.manto_agachado * 2", 0],
+					"rotation": ["variable.manto_agachado * -28", 0, "math.sin(query.life_time * 70) * 0.4"]
+				},
+				"manto_f": {
+					"rotation": ["-variable.manto_frente + math.sin(query.life_time * 95) * 0.8", 0, 0]
+				},
+				"manto_fm": {
+					"rotation": ["variable.manto_frente * -0.5", 0, 0]
+				},
+				"manto_tm": {
+					"rotation": ["variable.manto_tras * 0.5", 0, 0]
+				},
+				"manto_t": {
+					"rotation": ["variable.manto_tras + math.sin(query.life_time * 95 + 80) * 0.9", 0, 0]
+				}
+			}
+		}
+	}
+}

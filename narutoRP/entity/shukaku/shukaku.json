@@ -1,0 +1,46 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:shukaku",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/shukaku/shukaku"
+			},
+			"geometry": {
+				"default": "geometry.shukaku"
+			},
+			"render_controllers": [
+				"controller.render.shukaku"
+			],
+			"spawn_egg": {
+				"texture": "shukaku"
+			},
+			"animations": {
+				"atk1": "animation.shukaku.atk1",
+				"atk2": "animation.shukaku.atk2",
+				"idle": "animation.shukaku.idle",
+				"walk": "animation.shukaku.walk",
+				"root": "controller.animation.shukaku",
+				"look_at_target": "animation.common.look_at_target",
+				"cauda": "animation.shukaku.cauda",
+				"vacuo": "animation.shukaku.vacuo",
+				"erupcao": "animation.shukaku.erupcao",
+				"esfera": "animation.shukaku.esfera",
+				"rugido": "animation.shukaku.rugido",
+				"atordoado": "animation.shukaku.atordoado"
+			},
+			"particle_effects": {
+				"pow": "fox:pow"
+			},
+			"scripts": {
+				"animate": [
+					"root",
+					"look_at_target"
+				]
+			}
+		}
+	}
+}

@@ -1,0 +1,26 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:bijudama_item",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:custom_components": [
+				"fox:bijudama_custom"
+			],
+			"minecraft:display_name": {
+				"value": "Bijuudama"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "bijuudama",
+			"minecraft:cooldown": {
+				"category": "bijudama",
+				"duration": 10
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

@@ -1,0 +1,33 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:estaca",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/estaca"
+			},
+			"geometry": {
+				"default": "geometry.estaca"
+			},
+			"animations": {
+				"apontar": "animation.estaca.apontar",
+				"cravada": "animation.estaca.cravada"
+			},
+			"scripts": {
+				"scale": "1.35",
+				"animate": [
+					"apontar",
+					{
+						"cravada": "q.property('fox:cravada')"
+					}
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

@@ -1,0 +1,53 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.braco_manto": {
+			"initial_state": "surgir",
+			"states": {
+				"surgir": {
+					"animations": [
+						"surgir"
+					],
+					"transitions": [
+						{
+							"segurar": "query.all_animations_finished"
+						}
+					]
+				},
+				"segurar": {
+					"animations": [
+						"segurar"
+					],
+					"transitions": [
+						{
+							"soltar": "query.property('fox:fase') == 2"
+						},
+						{
+							"apertar": "query.property('fox:fase') == 1"
+						}
+					],
+					"blend_transition": 0.1
+				},
+				"apertar": {
+					"animations": [
+						"apertar"
+					],
+					"transitions": [
+						{
+							"soltar": "query.property('fox:fase') == 2"
+						},
+						{
+							"segurar": "query.all_animations_finished && query.property('fox:fase') == 0"
+						}
+					],
+					"blend_transition": 0.05
+				},
+				"soltar": {
+					"animations": [
+						"soltar"
+					]
+				}
+			}
+		}
+	}
+}

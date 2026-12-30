@@ -1,0 +1,75 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.pose_jutsu": {
+			"initial_state": "none",
+			"states": {
+				"none": {
+					"transitions": [
+						{
+							"flutuar": "query.property('fox:pose')=='flutuar'"
+						},
+						{
+							"estourar": "query.property('fox:pose')=='estourar'"
+						},
+						{
+							"orbe": "query.property('fox:pose')=='orbe'"
+						}
+					],
+					"blend_transition": 0.35
+				},
+				"flutuar": {
+					"animations": [
+						"pose_flutuar"
+					],
+					"transitions": [
+						{
+							"none": "query.property('fox:pose')=='none'"
+						},
+						{
+							"estourar": "query.property('fox:pose')=='estourar'"
+						},
+						{
+							"orbe": "query.property('fox:pose')=='orbe'"
+						}
+					],
+					"blend_transition": 0.12
+				},
+				"estourar": {
+					"animations": [
+						"pose_estourar"
+					],
+					"transitions": [
+						{
+							"none": "query.property('fox:pose')=='none'"
+						},
+						{
+							"flutuar": "query.property('fox:pose')=='flutuar'"
+						},
+						{
+							"orbe": "query.property('fox:pose')=='orbe'"
+						}
+					],
+					"blend_transition": 0.35
+				},
+				"orbe": {
+					"animations": [
+						"pose_orbe"
+					],
+					"transitions": [
+						{
+							"none": "query.property('fox:pose')=='none'"
+						},
+						{
+							"flutuar": "query.property('fox:pose')=='flutuar'"
+						},
+						{
+							"estourar": "query.property('fox:pose')=='estourar'"
+						}
+					],
+					"blend_transition": 0.35
+				}
+			}
+		}
+	}
+}

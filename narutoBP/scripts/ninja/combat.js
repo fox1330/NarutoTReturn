@@ -1,0 +1,59 @@
+import * as mc from "@minecraft/server"
+import { absorbHit } from "./absorb.js"
+import { COMBAT, FORMS, JUTSU_BOOST, PER_LEVEL } from "./config.js"
+import { isIntangible } from "./intangible.js"
+import { blockHit } from "./shield.js"
+import { eyeBonus, levelOf } from "./playerData.js"
+
+// Quanto de dano um golpe causa, igual para jogador, bicho, chefe ou boneco de treino:
+//   jutsu:         dano base x ninjutsu x bônus dos olhos no ninjutsu x multiplicador geral
+//   corpo a corpo: dano base x taijutsu x bônus dos olhos no taijutsu x bônus da forma x multiplicador geral
+// O taijutsu e a forma só entram nos jutsus se o balance.js ligar (JUTSU_BOOST, em config.js).
+// Depois disso, só a armadura e a resistência do alvo diminuem o que chega nele.
+
+const MELEE = new Set(["punch", "susanoo_sword"]) // o resto é jutsu
+const plus = percent => 1 + percent / 100
+const taijutsuOf = player => player.getProperty("fox:statemultiplier") || 1
+
+// Quanto o ninjutsu multiplica qualquer jutsu, já com os olhos
+export const ninjutsuOf = player => plus(levelOf(player, "ninjutsu") * PER_LEVEL.ninjutsu) * plus(eyeBonus(player).ninjutsu)
+const formBonus = player => plus(FORMS.find(form => form.id === player.getProperty("fox:modes"))?.bonus ?? 0)
+const multiplierOf = (player, jutsu) => MELEE.has(jutsu)
+    ? taijutsuOf(player) * plus(eyeBonus(player).taijutsu) * formBonus(player)
+    : ninjutsuOf(player) * (JUTSU_BOOST.taijutsu ? taijutsuOf(player) : 1) * (JUTSU_BOOST.modes ? formBonus(player) : 1)
+
+// O dano sai sempre inteiro, e o que falta fica para o próximo acerto. Arredondar cada um sozinho
+// multiplicaria os jutsus de muitos acertos fracos em níveis baixos
+const leftovers = new Map() // id de quem ataca -> Map("id do alvo jutsu" -> sobra)
+function integer(player, target, jutsu, damage) {
+    let own = leftovers.get(player.id)
+    if (!own || own.size > 500) leftovers.set(player.id, own = new Map()) // não cresce sem fim com os bichos que já morreram
+    const key = `${target.id} ${jutsu}`, total = damage + (own.get(key) ?? 0.5), pullOut = Math.floor(total + 1e-6)
+    own.set(key, total - pullOut)
+    return pullOut
+}
+
+// Quem feriu o boneco de treino por último, e com o quê: parte do dano chega ao jogo sem dizer de quem é
+export const lastStrike = new Map() // id do boneco -> { jogador, jutsu, tick }
+
+export const expectedDamage = (player, damage, jutsu) => damage * multiplierOf(player, jutsu) * COMBAT.global
+
+/** Fere o alvo. jutsu: id do que causou o dano. Acertos muito fracos podem não tirar nada, e somam no próximo */
+export function dealDamage(player, target, damage, jutsu) {
+    if (isIntangible(target) || (!MELEE.has(jutsu) && absorbHit(target, jutsu, player)) || blockHit(target, expectedDamage(player, damage, jutsu))) return
+    if (target.typeId === "fox:boneco_treino") lastStrike.set(target.id, { player, jutsu, tick: mc.system.currentTick })
+    const total = integer(player, target, jutsu, expectedDamage(player, damage, jutsu))
+    try { if (total > 0) target.applyDamage(total, { cause: mc.EntityDamageCause.entityAttack, damagingEntity: player }) } catch { }
+}
+
+//-----------------REGENERAÇÃO------------------------//
+// Quem levou qualquer dano fica um tempo sem a regeneração das formas
+const wounded = new Map() // id do jogador -> tick em que volta a regenerar
+export const regenerationPaused = player => mc.system.currentTick < (wounded.get(player.id) ?? 0)
+mc.world.afterEvents.entityHurt.subscribe(({ hurtEntity, damage }) => {
+    if (damage > 0) wounded.set(hurtEntity.id, mc.system.currentTick + COMBAT.regenerationPause * 20)
+}, { entityTypes: ["minecraft:player"] })
+mc.world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+    wounded.delete(playerId)
+    leftovers.delete(playerId)
+})

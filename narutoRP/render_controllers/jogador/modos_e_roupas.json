@@ -1,0 +1,359 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.kc_cloak1": {
+			"geometry": "geometry.kc_cloak1",
+			"materials": [
+				{
+					"*": "material.translucido"
+				}
+			],
+			"textures": [
+				"texture.kc_cloak1"
+			]
+		},
+		"controller.render.kc_cloak2": {
+			"geometry": "geometry.kc_cloak2",
+			"materials": [
+				{
+					"*": "material.translucido"
+				}
+			],
+			"textures": [
+				"texture.kc_cloak1"
+			]
+		},
+		"controller.render.kc_cloak3": {
+			"geometry": "geometry.kc_cloak3",
+			"materials": [
+				{
+					"*": "material.translucido"
+				}
+			],
+			"textures": [
+				"texture.kc_cloak1"
+			]
+		},
+		"controller.render.kc_cloak4": {
+			"geometry": "geometry.kc_cloak4",
+			"materials": [
+				{ "*": "material.alpha_2" },
+				{
+					"head": "material.alpha_2"
+				},
+				{
+					"outline": "material.susanoo"
+				},
+				{
+					"outline2": "material.susanoo"
+				},
+				{
+					"outline3": "material.susanoo"
+				},
+				{
+					"outline4": "material.susanoo"
+				},
+				{
+					"outline5": "material.susanoo"
+				},
+				{
+					"outline6": "material.susanoo"
+				},
+				{
+					"outline7": "material.susanoo"
+				},
+				{
+					"outline8": "material.susanoo"
+				},
+				{
+					"outline9": "material.susanoo"
+				},
+				{
+					"outline10": "material.susanoo"
+				},
+				{
+					"outline11": "material.susanoo"
+				},
+				{
+					"outline12": "material.susanoo"
+				},
+				{
+					"outline13": "material.susanoo"
+				},
+				{
+					"outline14": "material.susanoo"
+				},
+				{
+					"outline15": "material.susanoo"
+				},
+				{
+					"outline16": "material.susanoo"
+				},
+				{
+					"outline17": "material.susanoo"
+				},
+				{
+					"outline18": "material.susanoo"
+				},
+				{
+					"outline19": "material.susanoo"
+				},
+				{
+					"outline20": "material.susanoo"
+				},
+				{
+					"outline21": "material.susanoo"
+				},
+				{
+					"outline22": "material.susanoo"
+				},
+				{
+					"outline23": "material.susanoo"
+				},
+				{
+					"outline24": "material.susanoo"
+				},
+				{
+					"outline25": "material.susanoo"
+				},
+				{
+					"outline26": "material.susanoo"
+				},
+				{
+					"outline27": "material.susanoo"
+				},
+				{
+					"outline28": "material.susanoo"
+				},
+				{
+					"outline29": "material.susanoo"
+				},
+				{
+					"outline30": "material.susanoo"
+				}
+			],
+			"textures": [
+				"texture.kc_cloak4"
+			]
+		},
+		"controller.render.olhos": {
+			"geometry": "geometry.headLayer",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"texture.sharingan"
+			]
+		},
+		"controller.render.rinnegan": {
+			"geometry": "geometry.headLayer",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"texture.rinnegan"
+			]
+		},
+		"controller.render.mangekyou": {
+			"arrays": {
+				"textures": {
+					"Array.olhos": [
+						"Texture.mangekyou_sasuke",
+						"Texture.mangekyou_obito",
+						"Texture.mangekyou_madara"
+					]
+				}
+			},
+			"geometry": "geometry.mangekyou",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"Array.olhos[math.max(0, variable.mangekyou - 1)]"
+			]
+		},
+		"controller.render.roupa_jonin": {
+			"geometry": "geometry.roupa_jonin",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"texture.roupa_jonin"
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"roupa_ombreiras": "!variable.roupa_akatsuki"
+				}
+			]
+		},
+		"controller.render.roupa_jonin_braco": {
+			"geometry": "geometry.roupa_jonin",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"texture.roupa_jonin"
+			],
+			"part_visibility": [
+				{
+					"*": false
+				},
+				{
+					"rightArm": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'pergaminho' || variable.segura_jutsu || v.mainhand_map_or_photo"
+				},
+				{
+					"leftArm": "v.two_handed_map || (!query.item_is_charged && (v.offhand_map_or_photo || (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)))"
+				}
+			]
+		},
+		"controller.render.roupa_akatsuki": {
+			"geometry": "geometry.roupa_akatsuki",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"texture.roupa_akatsuki"
+			]
+		},
+		"controller.render.roupa_akatsuki_braco": {
+			"geometry": "geometry.roupa_akatsuki",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"texture.roupa_akatsuki"
+			],
+			"part_visibility": [
+				{
+					"*": false
+				},
+				{
+					"rightArm": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'pergaminho' || variable.segura_jutsu || v.mainhand_map_or_photo"
+				},
+				{
+					"leftArm": "v.two_handed_map || (!query.item_is_charged && (v.offhand_map_or_photo || (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)))"
+				}
+			]
+		},
+		"controller.render.piercings": {
+			"geometry": "geometry.headLayer",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"texture.piercings"
+			]
+		},
+		"controller.render.smode": {
+			"geometry": "geometry.smode",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"texture.smode"
+			]
+		},
+		"controller.render.susanoo": {
+			"geometry": "geometry.susanoo",
+			"materials": [
+				
+				{ "*": "material.alpha_2" },
+				
+				{
+					"cabeca": "material.alpha_2"
+				},
+				{
+					"outline": "material.susanoo"
+				},
+				{
+					"outline2": "material.susanoo"
+				},
+				{
+					"outline3": "material.susanoo"
+				},
+				{
+					"outline4": "material.susanoo"
+				},
+				{
+					"outline5": "material.susanoo"
+				},
+				{
+					"outline6": "material.susanoo"
+				},
+				{
+					"outline7": "material.susanoo"
+				},
+				{
+					"outline8": "material.susanoo"
+				},
+				{
+					"outline9": "material.susanoo"
+				},
+				{
+					"outline10": "material.susanoo"
+				},
+				{
+					"outline11": "material.susanoo"
+				},
+				{
+					"outline12": "material.susanoo"
+				},
+				{
+					"outline13": "material.susanoo"
+				},
+				{
+					"outline14": "material.susanoo"
+				},
+				{
+					"outline15": "material.susanoo"
+				},
+				{
+					"outline16": "material.susanoo"
+				},
+				{
+					"outline17": "material.susanoo"
+				},
+				{
+					"outline18": "material.susanoo"
+				}
+				
+			],
+			"textures": [
+				"texture.susanoo"
+			]
+		},
+		"controller.render.susanoot1": {
+			"geometry": "geometry.susanoo_t1",
+			"materials": [
+				{ "*": "material.alpha_2" },
+				{"outline": "material.susanoo"},
+				{"outline2": "material.susanoo"},
+				{"outline3": "material.susanoo"}
+			],
+			"textures": [
+				"texture.susanoo_t1"
+			]
+		}
+	}
+}

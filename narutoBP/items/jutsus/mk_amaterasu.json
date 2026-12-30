@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:mk_amaterasu",
+			"menu_category": {
+				"category": "none"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Amaterasu"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "mk_amaterasu",
+			"minecraft:cooldown": {
+				"category": "mk_amaterasu",
+				"duration": 20
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

@@ -1,0 +1,40 @@
+{
+  "materials": {
+    "version": "1.0.0",
+    "power_transparent:entity_static": {
+      "+states": [
+        "Blending",
+        "DisableCulling",
+        //"DisableDepthWrite",
+        "DisableAlphaWrite"
+      ],
+      "depthFunc": "LessEqual"/*,
+      "blendSrc": "One",
+      "blendDst": "One"*/
+    },
+    "disableculling:entity_static": {
+      "+states": [
+        "DisableCulling"
+      ]
+    },
+    "disableculling2:entity_alphablend": {
+      "+states": [
+        "DisableCulling"
+      ]
+    },
+    "susanoo_energia:entity_alphatest": {
+      "+defines": [
+        "USE_UV_ANIM"
+      ]
+    },
+    "brilhar:entity_static": {
+      "+states": ["InvertCulling"],
+      "+defines": [
+        "USE_OVERLAY",
+        "ALPHA_TEST",
+        "USE_SKINNING",
+        "USE_EMISSIVE"
+      ]
+    }
+  }
+}

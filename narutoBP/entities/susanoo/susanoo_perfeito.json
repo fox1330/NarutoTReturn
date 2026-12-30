@@ -1,0 +1,229 @@
+{
+	"format_version": "1.21.90",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "fox:susanoo_perfeito",
+			"is_spawnable": false,
+			"is_summonable": true,
+			"properties": {
+				"fox:cor": {
+					"type": "int",
+					"range": [-1, 2],
+					"default": -1,
+					"client_sync": true
+				},
+				"fox:pronto": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"fox:golpe": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"fox:voando": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"fox:ritmo": {
+					"type": "float",
+					"range": [
+						0.0,
+						1.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"fox:curva": {
+					"type": "float",
+					"range": [
+						-1.0,
+						1.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"fox:subida": {
+					"type": "float",
+					"range": [
+						0.0,
+						1.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				}
+			}
+		},
+		"component_groups": {
+			"fox:assento": {
+				"minecraft:rideable": {
+					"seat_count": 1,
+					"crouching_skip_interact": true,
+					"pull_in_entities": false,
+					"family_types": [
+						"player"
+					],
+					"seats": [
+						{
+							"position": [
+								0,
+								16.4,
+								1.4
+							],
+							"third_person_camera_radius": 26,
+							"camera_relax_distance_smoothing": 6
+						}
+					]
+				}
+			},
+			"fox:assento_escalado": {
+				"minecraft:rideable": {
+					"seat_count": 1,
+					"crouching_skip_interact": true,
+					"pull_in_entities": false,
+					"family_types": [
+						"player"
+					],
+					"seats": [
+						{
+							"position": [
+								0,
+								2.05,
+								0.175
+							],
+							"third_person_camera_radius": 26,
+							"camera_relax_distance_smoothing": 6
+						}
+					]
+				}
+			},
+			"fox:terra": {
+				"minecraft:physics": {},
+				"minecraft:input_ground_controlled": {}
+			},
+			"fox:voo": {
+				"minecraft:physics": {
+					"has_gravity": false
+				}
+			}
+		},
+		"components": {
+			"minecraft:type_family": {
+				"family": [
+					"susanoo",
+					"inanimate"
+				]
+			},
+			"minecraft:scale": {
+				"value": 8
+			},
+			"minecraft:collision_box": {
+				"width": 0.3,
+				"height": 0.75
+			},
+			"minecraft:health": {
+				"value": 1000,
+				"max": 1000
+			},
+			"minecraft:knockback_resistance": {
+				"value": 1
+			},
+			"minecraft:fire_immune": {},
+			"minecraft:pushable": {
+				"is_pushable": false,
+				"is_pushable_by_piston": false
+			},
+			"minecraft:movement": {
+				"value": 0.24
+			},
+			"minecraft:movement.basic": {},
+			"minecraft:jump.static": {},
+			"minecraft:variable_max_auto_step": {
+				"base_value": 3.1,
+				"controlled_value": 3.1,
+				"jump_prevented_value": 3.1
+			},
+			"minecraft:breathable": {
+				"total_supply": 15,
+				"suffocate_time": 0,
+				"breathes_air": true,
+				"breathes_water": true
+			},
+			"minecraft:damage_sensor": {
+				"triggers": [
+					{
+						"cause": "fall",
+						"deals_damage": "no"
+					},
+					{
+						"cause": "suffocation",
+						"deals_damage": "no"
+					},
+					{
+						"cause": "lava",
+						"deals_damage": "no"
+					}
+				]
+			}
+		},
+		"events": {
+			"minecraft:entity_spawned": {
+				"add": {
+					"component_groups": [
+						"fox:terra"
+					]
+				}
+			},
+			"fox:voar": {
+				"remove": {
+					"component_groups": [
+						"fox:terra"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"fox:voo"
+					]
+				}
+			},
+			"fox:pousar": {
+				"remove": {
+					"component_groups": [
+						"fox:voo"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"fox:terra"
+					]
+				}
+			},
+			"fox:assento": {
+				"remove": {
+					"component_groups": [
+						"fox:assento_escalado"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"fox:assento"
+					]
+				}
+			},
+			"fox:assento_escalado": {
+				"remove": {
+					"component_groups": [
+						"fox:assento"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"fox:assento_escalado"
+					]
+				}
+			}
+		}
+	}
+}

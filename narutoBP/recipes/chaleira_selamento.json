@@ -1,0 +1,44 @@
+{
+	"format_version": "1.20.10",
+	"minecraft:recipe_shaped": {
+		"description": {
+			"identifier": "fox:chaleira_selamento"
+		},
+		"tags": [
+			"crafting_table"
+		],
+		"pattern": [
+			"PTP",
+			"DCD",
+			"PEP"
+		],
+		"key": {
+			"P": {
+				"item": "minecraft:paper"
+			},
+			"T": {
+				"item": "minecraft:totem_of_undying"
+			},
+			"D": {
+				"item": "minecraft:diamond_block"
+			},
+			"C": {
+				"item": "minecraft:cauldron"
+			},
+			"E": {
+				"item": "minecraft:ender_eye"
+			}
+		},
+		"unlock": [
+			{
+				"item": "minecraft:totem_of_undying"
+			},
+			{
+				"item": "minecraft:cauldron"
+			}
+		],
+		"result": {
+			"item": "fox:chaleira_selamento"
+		}
+	}
+}

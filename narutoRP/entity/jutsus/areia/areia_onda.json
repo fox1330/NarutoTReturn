@@ -1,0 +1,45 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:areia_onda",
+			"materials": {
+				"default": "entity_alphatest",
+				"corrente": "susanoo_energia"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/areia/areia_onda",
+				"corrente": "textures/entity/jutsus/areia/corrente"
+			},
+			"geometry": {
+				"default": "geometry.areia_onda",
+				"corrente": "geometry.areia_onda_corrente"
+			},
+			"animations": {
+				"surgir": "animation.areia_onda.surgir",
+				"vivo": "animation.areia_onda.vivo",
+				"golpe": "animation.areia_onda.golpe",
+				"sumir": "animation.areia_onda.sumir",
+				"controle": "controller.animation.areia"
+			},
+			"scripts": {
+				"initialize": [
+					"v.corre = 1.15;",
+					"v.areia = 1;",
+					"v.tam = 0.0;"
+				],
+				"pre_animation": [
+					"v.tam = v.tam < 0.01 ? q.property('fox:tamanho') : v.tam + (q.property('fox:tamanho') - v.tam) * math.min(1.0, q.delta_time * 16.0);"
+				],
+				"scale": "v.tam * 2.2",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.areia",
+				"controller.render.areia_corrente"
+			]
+		}
+	}
+}

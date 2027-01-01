@@ -1,0 +1,41 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.bandana": {
+			"arrays": {
+				"geometries": {
+					"Array.modelo": [
+						"Geometry.bandana",
+						"Geometry.bandana_espetado",
+						"Geometry.bandana_rebelde",
+						"Geometry.bandana_inclinado",
+						"Geometry.bandana_juba",
+						"Geometry.bandana_liso",
+						"Geometry.bandana_rabo",
+						"Geometry.bandana_curto",
+						"Geometry.bandana_coques",
+						"Geometry.bandana_obito"
+					]
+				},
+				"textures": {
+					"Array.textura": [
+						"Texture.bandana_konoha",
+						"Texture.bandana_suna",
+						"Texture.bandana_kiri",
+						"Texture.bandana_kumo",
+						"Texture.bandana_iwa"
+					]
+				}
+			},
+			"geometry": "Array.modelo[variable.cabelo]",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Array.textura[variable.bandana - 1]"
+			]
+		}
+	}
+}

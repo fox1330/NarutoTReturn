@@ -11,18 +11,92 @@
 					"type": "enum",
 					"values": [
 						"none",
-						"garra",
+						"garra_esq",
+						"garra_dir",
+						"varrida_esq",
+						"varrida_dir",
 						"esmagar",
-						"cauda",
-						"vacuo",
-						"erupcao",
+						"sopro",
+						"onda",
 						"bijudama",
-						"rajada",
 						"rugido",
-						"atordoado"
+						"atordoado",
+						"exausto",
+						"caido",
+						"levantar",
+						"morrendo",
+						"morto"
 					],
 					"default": "none",
 					"client_sync": true
+				},
+				"fox:exausto": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"fox:selavel": {
+					"type": "bool",
+					"default": true,
+					"client_sync": false
+				},
+				"fox:selo": {
+					"type": "float",
+					"range": [
+						0.0,
+						1.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				}
+			}
+		},
+		"component_groups": {
+			"fox:de_pe": {
+				"minecraft:behavior.look_at_target": {
+					"priority": 3,
+					"angle_of_view_horizontal": 359,
+					"angle_of_view_vertical": 359,
+					"look_distance": 50,
+					"look_time": [
+						10,
+						20
+					],
+					"probability": 0.02
+				},
+				"minecraft:behavior.random_stroll": {
+					"priority": 6
+				},
+				"minecraft:behavior.nearest_attackable_target": {
+					"reselect_targets": false,
+					"entity_types": [
+						{
+							"filters": {
+								"any_of": [
+									{
+										"test": "is_family",
+										"subject": "other",
+										"value": "player"
+									},
+									{
+										"test": "is_family",
+										"subject": "other",
+										"value": "monster"
+									}
+								]
+							},
+							"max_dist": 48
+						}
+					],
+					"must_see": false,
+					"priority": 1,
+					"set_persistent": true
+				},
+				"minecraft:behavior.melee_attack": {
+					"priority": 2,
+					"track_target": true,
+					"reach_multiplier": 0,
+					"speed_multiplier": 1
 				}
 			}
 		},
@@ -33,17 +107,6 @@
 			},
 			"minecraft:knockback_resistance": {
 				"value": 1
-			},
-			"minecraft:behavior.look_at_target": {
-				"priority": 3,
-				"angle_of_view_horizontal": 359,
-				"angle_of_view_vertical": 359,
-				"look_distance": 50,
-				"look_time": [
-					10,
-					20
-				],
-				"probability": 0.02
 			},
 			"minecraft:type_family": {
 				"family": [
@@ -65,34 +128,6 @@
 			"minecraft:physics": {},
 			"minecraft:attack": {
 				"damage": 5
-			},
-			"minecraft:behavior.random_stroll": {
-				"priority": 6
-			},
-			"minecraft:behavior.nearest_attackable_target": {
-				"reselect_targets": false,
-				"entity_types": [
-					{
-						"filters": {
-							"any_of": [
-								{
-									"test": "is_family",
-									"subject": "other",
-									"value": "player"
-								},
-								{
-									"test": "is_family",
-									"subject": "other",
-									"value": "monster"
-								}
-							]
-						},
-						"max_dist": 48
-					}
-				],
-				"must_see": false,
-				"priority": 1,
-				"set_persistent": true
 			},
 			"minecraft:collision_box": {
 				"width": 1.8,
@@ -119,22 +154,79 @@
 			"minecraft:damage_sensor": {
 				"triggers": [
 					{
+						"cause": "override",
+						"deals_damage": "yes"
+					},
+					{
+						"cause": "void",
+						"deals_damage": "yes"
+					},
+					{
+						"cause": "self_destruct",
+						"deals_damage": "yes"
+					},
+					{
 						"cause": "fall",
 						"deals_damage": "no"
 					},
 					{
 						"cause": "suffocation",
 						"deals_damage": "no"
+					},
+					{
+						"on_damage": {
+							"filters": {
+								"test": "bool_property",
+								"subject": "self",
+								"domain": "fox:exausto",
+								"value": true
+							}
+						},
+						"deals_damage": "no"
+					},
+					{
+						"on_damage": {
+							"filters": {
+								"test": "has_damage",
+								"subject": "self",
+								"value": "fatal"
+							},
+							"event": "fox:golpe_final"
+						},
+						"deals_damage": "no"
 					}
 				]
-			},
-			"minecraft:behavior.melee_attack": {
-				"priority": 2,
-				"track_target": true,
-				"reach_multiplier": 0,
-				"speed_multiplier": 1
 			}
 		},
-		"events": {}
+		"events": {
+			"minecraft:entity_spawned": {
+				"add": {
+					"component_groups": [
+						"fox:de_pe"
+					]
+				}
+			},
+			"fox:acordar": {
+				"add": {
+					"component_groups": [
+						"fox:de_pe"
+					]
+				}
+			},
+			"fox:parar": {
+				"remove": {
+					"component_groups": [
+						"fox:de_pe"
+					]
+				}
+			},
+			"fox:golpe_final": {
+				"queue_command": {
+					"command": [
+						"scriptevent fox:shukaku_golpe_final"
+					]
+				}
+			}
+		}
 	}
 }

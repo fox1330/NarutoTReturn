@@ -1,5 +1,5 @@
 import * as mc from "@minecraft/server"
-import { CHAKRA, CLANS, DOUJUTSU, ELEMENTS, FORMS, JUTSUS, MAX_LEVEL, PER_LEVEL } from "./config.js"
+import { CHAKRA, CLANS, DOUJUTSU, ELEMENTS, FORMS, JUTSUS, MAX_LEVEL, PER_LEVEL, UNSEALED } from "./config.js"
 import { onChange } from "./loadBalance.js"
 
 export const ATTRIBUTES = ["vida", "chakra", "forca", "ninjutsu"]
@@ -8,6 +8,14 @@ const MAX_DURATION = 20000000
 const findById = (list, id) => list.find(option => option.id === id)
 export const clanOf = player => findById(CLANS, player.getDynamicProperty("fox:cla"))
 export const elementOf = player => findById(ELEMENTS, player.getDynamicProperty("fox:elemento"))
+// Quem soltou o selo no portão (unseal.js): fica gravado, e o Kc_cloak 4 dele vale mais
+export const isUnsealed = player => player.getDynamicProperty("fox:selo_solto") === true
+export const markUnsealed = (player, active) => player.setDynamicProperty("fox:selo_solto", active || undefined)
+/** A forma ativa, com os números que valem para este jogador, ou undefined */
+export function activeForm(player) {
+    const id = player.getProperty("fox:modes")
+    return id === "kc_cloak4" && isUnsealed(player) ? UNSEALED : findById(FORMS, id)
+}
 export const isBorn = player => player.getDynamicProperty("fox:nasceu") === true
 
 // O inicial de todo mundo e o que foi evoluído, com o % a mais que o clã dá
@@ -83,11 +91,8 @@ onChange(() => {
 // A vida evoluída é um efeito (Vida Extra), para somar com a vida própria de cada forma.
 // Morrer apaga o efeito, e trocar de forma redefine a vida máxima: nesse caso o efeito continua no jogador, mas sem
 // valer nada. Por isso não basta ver se ele existe: a vida máxima de verdade é comparada com a que deveria ser.
-const formOf = player => {
-    const modeId = player.getProperty("fox:modes")
-    // "pm4" é a animação de entrada do manto 4, que usa a vida do manto 3
-    return FORMS.find(form => form.id === (modeId === "pm4" ? "kc_cloak3" : modeId))
-}
+// "pm4" é a animação de entrada do manto 4, que usa a vida do manto 3
+const formOf = player => player.getProperty("fox:modes") === "pm4" ? findById(FORMS, "kc_cloak3") : activeForm(player)
 // A Vida Extra dá 4 pontos por nível do efeito: os da vida evoluída, mais a diferença pedida para a forma no balance.js
 const healthSteps = player => {
     const form = formOf(player), extraHealth = form ? form.health - form.gameHealth : 0

@@ -1,5 +1,5 @@
 import * as mc from "@minecraft/server"
-import { addVec, aimedTarget, aimPoint, canHurt, distanceBetween, effect, frontOf, groundAt, hurt, normalize, projectileJutsu, register, shakeCamera, shove, slow, sound, targetsIn, up, yawOf, isAbsorbed, overpower, priceAgainst, spendMore } from "./base.js"
+import { addVec, aimedTarget, aimPoint, canHurt, distanceBetween, effect, frontOf, groundAt, hurt, normalize, projectileJutsu, register, shakeCamera, shove, paralyze, sound, targetsIn, up, yawOf, isAbsorbed, overpower, priceAgainst, spendMore } from "./base.js"
 import { chakraDownRate, rechargeBlocked } from "../../chakra.js"
 import { lockMovement } from "../../ninja/inputLock.js"
 import { blockHit, isShielded, lowerShield, raiseShield } from "../../ninja/shield.js"
@@ -115,7 +115,7 @@ function* chase(player, dragon, target, front, size) {
 function* squeeze(player, dragon, target, size) {
     const dim = dragon.dimension, giant = isGiant(target)
     const victim = target.typeId === SUSANOO ? target.getComponent("minecraft:rideable")?.getRiders?.()[0] : target
-    if (isAbsorbed(target) || blockHit(target, DRAGON.bite)) return // o domo aguenta o bote
+    if (isAbsorbed(target) || blockHit(target, DRAGON.bite, player)) return // o domo aguenta o bote
     const caught = { ...target.location }, base = up(caught, giant ? heightOf(target) * 0.28 : 0)
     const headAt = side => up(addVec(base, side, COIL.ahead * size), COIL.above * size)
     // a cabeça fica onde o alvo consegue ver e bater: na frente dele, ou no primeiro lado sem parede
@@ -268,7 +268,6 @@ function breathe(player, dim, center, breath, immune) {
             faint(victim)
             continue
         }
-        slow(victim, 15, part < 0.35 ? 0 : part < 0.7 ? 1 : 3)
         // a cegueira precisa durar mais do que o intervalo, senão pisca
         try { if (part > 0.45) victim.addEffect("blindness", 40, { showParticles: false }) } catch { }
         effect(dim, "fox:mo_polen", up(victim.location, 0.8), 0.6)
@@ -284,10 +283,9 @@ function faint(victim) {
     try {
         victim.addEffect("blindness", ticks + 20, { showParticles: false })
         victim.addEffect("weakness", ticks, { amplifier: 20, showParticles: false })
-        slow(victim, ticks, 9)
+        paralyze(victim, ticks)
         effect(victim.dimension, "fox:mo_petalas", up(victim.location, 1.6), 1)
         if (!isPlayer(victim)) return
-        lockMovement(victim, ticks)
         victim.onScreenDisplay.setActionBar(msg("§e", text("wood.fainted")))
         victim.camera.fade({ fadeColor: { red: 0, green: 0, blue: 0 }, fadeTime: { fadeInTime: 0.4, holdTime: Math.max(0, ticks / 20 - 0.9), fadeOutTime: 0.8 } })
     } catch { } // pode ter morrido neste instante
@@ -330,6 +328,7 @@ register({
             let host
             yield* projectileJutsu(player, {
                 dim, pos, dir, speed: STAKE.speed, reach: STAKE.reach, radius: 0.7,
+                onTurn: () => { if (stake.isValid()) stake.setProperty("fox:inclinacao", pitchOf(dir)) },
                 onFly(p, t) {
                     end = p
                     point(p, { rotation: { x: 0, y: yawOf(dir) } })

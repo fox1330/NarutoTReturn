@@ -1,6 +1,7 @@
 import * as mc from "@minecraft/server"
 import { aimedTarget, force, overpower, targetsIn, groundAt, up, distanceBetween, effect, shove, hurt, damageOf, frontOf, yawOf, normalize, aimPoint, register, sound, addVec, shakeCamera } from "./elements/base.js"
-import { COMBAT, FORMS, FORM_JUTSUS } from "../ninja/config.js"
+import { BEAST_CLOAKS, COMBAT, FORM_JUTSUS } from "../ninja/config.js"
+import { activeForm } from "../ninja/playerData.js"
 import { lockMovement } from "../ninja/inputLock.js"
 import { bodyOf, canBeHeld, carry, heightOf, isGiant, widthOf } from "../ninja/strength.js"
 import { fail, t } from "../ninja/text.js"
@@ -73,7 +74,7 @@ function tear(dim, pos, angles, scaleSize) {
 }
 
 //-----------------BRAÇOS E MÃOS DE CHAKRA------------------------//
-// Só no manto 4. Os tempos seguem as animações braco_manto, mao_chao, braco_esticado e kc_cloak4.* do resource pack.
+// Só nos mantos 4 a 6. Os tempos seguem as animações braco_manto, mao_chao, braco_esticado e kc_cloak4.* do resource pack.
 
 // strengthened = 1: o ninjutsu aumenta o dano, como nos outros jutsus. 0: sai exatamente o número do balance.js (só a armadura desconta)
 const BONUS = { max: 1, integer: true }
@@ -397,7 +398,7 @@ register({
             place(arm, { comprimento: Math.min(MAX_ARM, length), fecha: grip })
             if (length > 0.3) place(arm, { giro: yawOf(line), inclinacao: -Math.asin(line.y / length) * 180 / Math.PI })
         }
-        const inForm = () => formOf(player) === "kc_cloak4"
+        const inForm = () => BEAST_CLOAKS.includes(formOf(player))
         try {
             sound(dim, "mob.phantom.swoop", hand, 1.8, 0.8)
             sound(dim, "mob.ravager.roar", hand, 1.2, 1.3)
@@ -511,7 +512,7 @@ function crack(dim, pos, scaleSize) {
 // Rasengan nos mantos: vermelho e maior (entity/jogador/player.entity.json).
 // multiplier (rasenganBonus, em FORMS) só vale com JUTSU_BOOST.modes = 1 (config.js)
 export function formRasengan(player) {
-    const form = FORMS.find(form => form.id === formOf(player))
+    const form = activeForm(player)
     return { sizeOf: form?.rasengan ?? 1, multiplier: 1 + (form?.rasenganBonus ?? 0) / 100 }
 }
 

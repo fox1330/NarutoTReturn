@@ -1,0 +1,32 @@
+{
+	"format_version": "1.21.80",
+	"minecraft:block": {
+		"description": {
+			"identifier": "fox:portao_selo",
+			"menu_category": {
+				"category": "none",
+				"is_hidden_in_commands": false
+			}
+		},
+		"components": {
+			"minecraft:geometry": "minecraft:geometry.full_block",
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "fox_portao",
+					"render_method": "opaque"
+				},
+				"up": {
+					"texture": "fox_portao_topo",
+					"render_method": "opaque"
+				},
+				"down": {
+					"texture": "fox_portao_topo",
+					"render_method": "opaque"
+				}
+			},
+			"minecraft:destructible_by_mining": false,
+			"minecraft:destructible_by_explosion": false,
+			"minecraft:map_color": "#931b13"
+		}
+	}
+}

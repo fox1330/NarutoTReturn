@@ -1,0 +1,44 @@
+{
+	"format_version": "1.10.0",
+	"render_controllers": {
+		"controller.render.selo_barriga": {
+			"geometry": "Geometry.selo",
+			"materials": [
+				{
+					"*": "Material.selo"
+				}
+			],
+			"textures": [
+				"Texture.selo"
+			],
+			"ignore_lighting": true,
+			"uv_anim": {
+				"offset": [
+					"0.0",
+					"0.0"
+				],
+				"scale": [
+					1,
+					1
+				]
+			},
+			"color": {
+				"r": "1.0",
+				"g": "1.0",
+				"b": "1.0",
+				"a": "variable.selo * (0.8 + 0.2 * math.sin(query.life_time * 420))"
+			}
+		},
+		"controller.render.selo_kurama": {
+			"geometry": "Geometry.selo_kurama",
+			"materials": [
+				{
+					"*": "Material.selo_kurama"
+				}
+			],
+			"textures": [
+				"Texture.selo_kurama"
+			]
+		}
+	}
+}

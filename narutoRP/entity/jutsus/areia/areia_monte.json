@@ -1,0 +1,41 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:areia_monte",
+			"materials": {
+				"default": "entity_alphatest",
+				"corrente": "susanoo_energia"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/areia/areia_monte",
+				"corrente": "textures/entity/jutsus/areia/corrente"
+			},
+			"geometry": {
+				"default": "geometry.areia_monte",
+				"corrente": "geometry.areia_monte_corrente"
+			},
+			"animations": {
+				"surgir": "animation.areia_monte.surgir",
+				"vivo": "animation.areia_monte.vivo",
+				"golpe": "animation.areia_monte.golpe",
+				"sumir": "animation.areia_monte.sumir",
+				"controle": "controller.animation.areia"
+			},
+			"scripts": {
+				"initialize": [
+					"v.corre = 0.3;",
+					"v.areia = 1;"
+				],
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.areia",
+				"controller.render.areia_corrente"
+			]
+		}
+	}
+}

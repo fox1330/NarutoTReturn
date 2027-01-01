@@ -1,0 +1,638 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.corpo_selo.soltar": {
+			"animation_length": 6.1,
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"root": {
+					"position": {
+						"0.0000": {
+							"post": [
+								0,
+								0,
+								0
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.5000": {
+							"post": [
+								0,
+								-0.6,
+								0
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.8000": {
+							"post": [
+								0,
+								0.3,
+								0
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"2.5000": {
+							"post": [
+								0,
+								-1.2,
+								0
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"3.6000": {
+							"post": [
+								0,
+								-0.8,
+								0
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"4.6000": {
+							"post": [
+								0,
+								3.2,
+								0
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"5.4000": {
+							"post": [
+								0,
+								5.2,
+								0
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"6.1000": {
+							"post": [
+								0,
+								5.6,
+								0
+							],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"waist": {
+					"rotation": {
+						"0.0000": {
+							"post": [
+								"0.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2300.0)",
+								"0.000 + 0.960 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2470.0)",
+								"0.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2640.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"0.5000": {
+							"post": [
+								"7.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2300.0)",
+								"0.000 + 0.960 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2470.0)",
+								"0.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2640.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.4000": {
+							"post": [
+								"14.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2300.0)",
+								"3.000 + 0.960 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2470.0)",
+								"0.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2640.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.6800": {
+							"post": [
+								"17.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2300.0)",
+								"2.000 + 0.960 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2470.0)",
+								"0.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2640.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.8800": {
+							"post": [
+								"-14.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2300.0)",
+								"-3.000 + 0.960 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2470.0)",
+								"0.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2640.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"2.2000": {
+							"post": [
+								"-10.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2300.0)",
+								"0.000 + 0.960 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2470.0)",
+								"0.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2640.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"2.7000": {
+							"post": [
+								"19.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2300.0)",
+								"2.000 + 0.960 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2470.0)",
+								"1.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2640.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"3.6000": {
+							"post": [
+								"22.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2300.0)",
+								"-2.000 + 0.960 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2470.0)",
+								"-1.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2640.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"4.5000": {
+							"post": [
+								"5.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2300.0)",
+								"0.000 + 0.960 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2470.0)",
+								"0.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2640.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"5.2000": {
+							"post": [
+								"-12.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2300.0)",
+								"0.000 + 0.960 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2470.0)",
+								"0.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2640.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"6.1000": {
+							"post": [
+								"-15.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2300.0)",
+								"0.000 + 0.960 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2470.0)",
+								"0.000 + 1.600 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2640.0)"
+							],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"head": {
+					"rotation": {
+						"0.0000": {
+							"post": [
+								"0.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"0.000 + 1.440 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)",
+								"0.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2990.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"0.5000": {
+							"post": [
+								"12.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"0.000 + 1.440 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)",
+								"0.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2990.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.4000": {
+							"post": [
+								"19.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"-4.000 + 1.440 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)",
+								"0.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2990.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.6800": {
+							"post": [
+								"22.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"0.000 + 1.440 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)",
+								"0.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2990.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.8800": {
+							"post": [
+								"-30.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"3.000 + 1.440 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)",
+								"0.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2990.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"2.2000": {
+							"post": [
+								"-24.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"0.000 + 1.440 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)",
+								"0.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2990.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"2.7000": {
+							"post": [
+								"24.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"-3.000 + 1.440 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)",
+								"2.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2990.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"3.6000": {
+							"post": [
+								"28.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"4.000 + 1.440 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)",
+								"-2.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2990.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"4.5000": {
+							"post": [
+								"-6.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"0.000 + 1.440 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)",
+								"0.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2990.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"5.2000": {
+							"post": [
+								"-30.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"0.000 + 1.440 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)",
+								"0.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2990.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"6.1000": {
+							"post": [
+								"-34.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"0.000 + 1.440 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)",
+								"0.000 + 2.400 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2990.0)"
+							],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"rightArm": {
+					"rotation": {
+						"0.0000": {
+							"post": [
+								"0.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2480.0)",
+								"0.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"0.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"0.5000": {
+							"post": [
+								"-34.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2480.0)",
+								"-24.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"0.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.4000": {
+							"post": [
+								"-46.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2480.0)",
+								"-36.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"4.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.6800": {
+							"post": [
+								"-48.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2480.0)",
+								"-38.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"4.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.8800": {
+							"post": [
+								"22.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2480.0)",
+								"0.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"38.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"2.2000": {
+							"post": [
+								"14.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2480.0)",
+								"0.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"30.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"2.7000": {
+							"post": [
+								"-58.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2480.0)",
+								"-34.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"8.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"3.6000": {
+							"post": [
+								"-66.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2480.0)",
+								"-40.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"8.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"4.5000": {
+							"post": [
+								"-22.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2480.0)",
+								"-8.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"26.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"5.2000": {
+							"post": [
+								"16.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2480.0)",
+								"4.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"46.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"6.1000": {
+							"post": [
+								"20.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2480.0)",
+								"6.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2650.0)",
+								"52.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2820.0)"
+							],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"leftArm": {
+					"rotation": {
+						"0.0000": {
+							"post": [
+								"0.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2570.0)",
+								"0.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2740.0)",
+								"0.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2910.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"0.5000": {
+							"post": [
+								"-8.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2570.0)",
+								"4.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2740.0)",
+								"-4.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2910.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.4000": {
+							"post": [
+								"-18.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2570.0)",
+								"12.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2740.0)",
+								"-6.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2910.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.6800": {
+							"post": [
+								"-22.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2570.0)",
+								"16.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2740.0)",
+								"-6.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2910.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.8800": {
+							"post": [
+								"22.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2570.0)",
+								"0.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2740.0)",
+								"-38.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2910.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"2.2000": {
+							"post": [
+								"14.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2570.0)",
+								"0.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2740.0)",
+								"-30.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2910.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"2.7000": {
+							"post": [
+								"-54.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2570.0)",
+								"34.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2740.0)",
+								"-8.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2910.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"3.6000": {
+							"post": [
+								"-62.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2570.0)",
+								"40.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2740.0)",
+								"-8.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2910.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"4.5000": {
+							"post": [
+								"-22.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2570.0)",
+								"8.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2740.0)",
+								"-26.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2910.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"5.2000": {
+							"post": [
+								"16.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2570.0)",
+								"-4.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2740.0)",
+								"-46.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2910.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"6.1000": {
+							"post": [
+								"20.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2570.0)",
+								"-6.000 + 1.800 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2740.0)",
+								"-52.000 + 3.000 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2910.0)"
+							],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"rightLeg": {
+					"rotation": {
+						"0.0000": {
+							"post": [
+								"0.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2200.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2370.0)",
+								"0.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2540.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.4000": {
+							"post": [
+								"-4.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2200.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2370.0)",
+								"3.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2540.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.8800": {
+							"post": [
+								"4.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2200.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2370.0)",
+								"5.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2540.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"2.7000": {
+							"post": [
+								"-7.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2200.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2370.0)",
+								"5.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2540.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"3.6000": {
+							"post": [
+								"-8.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2200.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2370.0)",
+								"5.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2540.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"4.6000": {
+							"post": [
+								"4.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2200.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2370.0)",
+								"4.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2540.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"5.4000": {
+							"post": [
+								"12.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2200.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2370.0)",
+								"5.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2540.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"6.1000": {
+							"post": [
+								"14.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2200.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2370.0)",
+								"6.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2540.0)"
+							],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"leftLeg": {
+					"rotation": {
+						"0.0000": {
+							"post": [
+								"0.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2260.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2430.0)",
+								"0.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2600.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.4000": {
+							"post": [
+								"5.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2260.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2430.0)",
+								"-3.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2600.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"1.8800": {
+							"post": [
+								"-4.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2260.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2430.0)",
+								"-5.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2600.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"2.7000": {
+							"post": [
+								"9.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2260.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2430.0)",
+								"-5.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2600.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"3.6000": {
+							"post": [
+								"10.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2260.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2430.0)",
+								"-5.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2600.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"4.6000": {
+							"post": [
+								"2.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2260.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2430.0)",
+								"-4.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2600.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"5.4000": {
+							"post": [
+								"-3.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2260.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2430.0)",
+								"-5.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2600.0)"
+							],
+							"lerp_mode": "catmullrom"
+						},
+						"6.1000": {
+							"post": [
+								"-4.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2260.0)",
+								"0.000 + 0.660 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2430.0)",
+								"-6.000 + 1.100 * math.clamp(q.anim_time / 5.0, 0.12, 1.0) * math.sin(q.life_time * 2600.0)"
+							],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				}
+			}
+		},
+		"animation.corpo_selo.tensao": {
+			"loop": true,
+			"animation_length": 10,
+			"bones": {
+				"root": {
+					"position": [
+						0,
+						"5.600 + 0.5 * math.sin(q.life_time * 260.0)",
+						0
+					]
+				},
+				"waist": {
+					"rotation": [
+						"-15.000 + 1.600 * 1.0 * math.sin(q.life_time * 2300.0)",
+						"0.000 + 0.960 * 1.0 * math.sin(q.life_time * 2470.0)",
+						"0.000 + 1.600 * 1.0 * math.sin(q.life_time * 2640.0)"
+					]
+				},
+				"head": {
+					"rotation": [
+						"-34.000 + 2.400 * 1.0 * math.sin(q.life_time * 2650.0)",
+						"0.000 + 1.440 * 1.0 * math.sin(q.life_time * 2820.0)",
+						"0.000 + 2.400 * 1.0 * math.sin(q.life_time * 2990.0)"
+					]
+				},
+				"rightArm": {
+					"rotation": [
+						"20.000 + 3.000 * 1.0 * math.sin(q.life_time * 2480.0)",
+						"6.000 + 1.800 * 1.0 * math.sin(q.life_time * 2650.0)",
+						"52.000 + 3.000 * 1.0 * math.sin(q.life_time * 2820.0)"
+					]
+				},
+				"leftArm": {
+					"rotation": [
+						"20.000 + 3.000 * 1.0 * math.sin(q.life_time * 2570.0)",
+						"-6.000 + 1.800 * 1.0 * math.sin(q.life_time * 2740.0)",
+						"-52.000 + 3.000 * 1.0 * math.sin(q.life_time * 2910.0)"
+					]
+				},
+				"rightLeg": {
+					"rotation": [
+						"14.000 + 1.100 * 1.0 * math.sin(q.life_time * 2200.0)",
+						"0.000 + 0.660 * 1.0 * math.sin(q.life_time * 2370.0)",
+						"6.000 + 1.100 * 1.0 * math.sin(q.life_time * 2540.0)"
+					]
+				},
+				"leftLeg": {
+					"rotation": [
+						"-4.000 + 1.100 * 1.0 * math.sin(q.life_time * 2260.0)",
+						"0.000 + 0.660 * 1.0 * math.sin(q.life_time * 2430.0)",
+						"-6.000 + 1.100 * 1.0 * math.sin(q.life_time * 2600.0)"
+					]
+				}
+			}
+		}
+	}
+}

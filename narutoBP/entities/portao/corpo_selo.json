@@ -1,0 +1,185 @@
+{
+	"format_version": "1.21.50",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "fox:corpo_selo",
+			"is_spawnable": false,
+			"is_summonable": true,
+			"is_experimental": false,
+			"properties": {
+				"fox:modes": {
+					"type": "enum",
+					"values": [
+						"smode",
+						"kc_cloak1",
+						"kc_cloak2",
+						"kc_cloak3",
+						"pm4",
+						"kc_cloak4",
+						"kc_cloak5",
+						"kc_cloak6",
+						"susanoot1",
+						"psusanoo",
+						"susanoo",
+						"susanoop",
+						"none"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:doujutsu": {
+					"type": "enum",
+					"values": [
+						"none",
+						"sharingan1",
+						"sharingan2",
+						"sharingan3",
+						"mangekyou_sasuke",
+						"mangekyou_obito",
+						"mangekyou_madara",
+						"rinnegan"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:rosto": {
+					"type": "enum",
+					"values": [
+						"none",
+						"piercings"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:bandana": {
+					"type": "enum",
+					"values": [
+						"none",
+						"konoha",
+						"suna",
+						"kiri",
+						"kumo",
+						"iwa"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:mascara": {
+					"type": "enum",
+					"values": [
+						"none",
+						"guerra",
+						"tobi",
+						"obito",
+						"anbu"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:roupa": {
+					"type": "enum",
+					"values": [
+						"none",
+						"jonin",
+						"traje_obito"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:manto": {
+					"type": "enum",
+					"values": [
+						"none",
+						"akatsuki"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:cabelo": {
+					"type": "enum",
+					"values": [
+						"none",
+						"espetado",
+						"rebelde",
+						"inclinado",
+						"juba",
+						"liso",
+						"rabo",
+						"curto",
+						"coques",
+						"obito"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:cor_cabelo": {
+					"type": "int",
+					"range": [
+						0,
+						15
+					],
+					"client_sync": true,
+					"default": 0
+				},
+				"fox:selo_kurama": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"fox:soltando": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				}
+			}
+		},
+		"components": {
+			"minecraft:type_family": {
+				"family": [
+					"jutsu",
+					"inanimate",
+					"corpo_selo"
+				]
+			},
+			"minecraft:collision_box": {
+				"width": 0.6,
+				"height": 1.8
+			},
+			"minecraft:health": {
+				"value": 20,
+				"max": 20
+			},
+			"minecraft:damage_sensor": {
+				"triggers": [
+					{
+						"cause": "all",
+						"deals_damage": "no"
+					}
+				]
+			},
+			"minecraft:knockback_resistance": {
+				"value": 1
+			},
+			"minecraft:movement": {
+				"value": 0
+			},
+			"minecraft:physics": {},
+			"minecraft:pushable": {
+				"is_pushable": false,
+				"is_pushable_by_piston": false
+			},
+			"minecraft:persistent": {},
+			"minecraft:fire_immune": {},
+			"minecraft:nameable": {
+				"always_show": true,
+				"allow_name_tag_renaming": false
+			},
+			"minecraft:breathable": {
+				"breathes_water": true,
+				"breathes_air": true,
+				"breathes_lava": true,
+				"breathes_solids": true
+			}
+		}
+	}
+}

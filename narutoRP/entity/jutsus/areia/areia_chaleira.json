@@ -1,0 +1,36 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:areia_chaleira",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/areia/areia_chaleira"
+			},
+			"geometry": {
+				"default": "geometry.areia_chaleira"
+			},
+			"animations": {
+				"surgir": "animation.areia_chaleira.surgir",
+				"vivo": "animation.areia_chaleira.vivo",
+				"golpe": "animation.areia_chaleira.golpe",
+				"sumir": "animation.areia_chaleira.sumir",
+				"controle": "controller.animation.areia"
+			},
+			"scripts": {
+				"initialize": [
+					"v.areia = 1;"
+				],
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.areia"
+			]
+		}
+	}
+}

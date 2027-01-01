@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:areia_chuva",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Suna Shigure"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "areia_chuva",
+			"minecraft:hand_equipped": false,
+			"minecraft:cooldown": {
+				"category": "areia_chuva",
+				"duration": 14
+			}
+		}
+	}
+}

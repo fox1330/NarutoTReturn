@@ -1,0 +1,2105 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.bandana",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 4,
+				"visible_bounds_offset": [
+					0,
+					1.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "waist",
+					"parent": "root",
+					"pivot": [
+						0,
+						12,
+						0
+					]
+				},
+				{
+					"name": "body",
+					"parent": "waist",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "faixa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-4,
+								29.35,
+								-4
+							],
+							"size": [
+								8,
+								2,
+								8
+							],
+							"inflate": 0.5,
+							"uv": [
+								0,
+								12
+							]
+						}
+					]
+				},
+				{
+					"name": "placa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-3.5,
+								28.85,
+								-5
+							],
+							"size": [
+								7,
+								3,
+								1
+							],
+							"inflate": 0.05,
+							"uv": [
+								0,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "no",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						4.5
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								29.35,
+								4.15
+							],
+							"size": [
+								2,
+								2,
+								1
+							],
+							"inflate": 0.12,
+							"uv": [
+								16,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "bandana_pontas",
+					"parent": "head",
+					"pivot": [
+						0,
+						30.35,
+						4.7
+					]
+				},
+				{
+					"name": "pontaE",
+					"parent": "bandana_pontas",
+					"pivot": [
+						0.5,
+						30.150000000000002,
+						4.7
+					],
+					"cubes": [
+						{
+							"origin": [
+								-0.35,
+								25.150000000000002,
+								4.25
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.27,
+							"uv": [
+								22,
+								24
+							]
+						}
+					],
+					"rotation": [
+						6,
+						0,
+						-14
+					]
+				},
+				{
+					"name": "pontaD",
+					"parent": "bandana_pontas",
+					"pivot": [
+						-0.5,
+						30.150000000000002,
+						4.7
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1.65,
+								24.75,
+								4.3
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.31,
+							"uv": [
+								28,
+								24
+							]
+						}
+					],
+					"rotation": [
+						8,
+						0,
+						11
+					]
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.bandana_espetado",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 4,
+				"visible_bounds_offset": [
+					0,
+					1.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "waist",
+					"parent": "root",
+					"pivot": [
+						0,
+						12,
+						0
+					]
+				},
+				{
+					"name": "body",
+					"parent": "waist",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "faixa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5,
+								29.35,
+								-5
+							],
+							"size": [
+								10,
+								2,
+								10
+							],
+							"inflate": 0.2,
+							"uv": [
+								0,
+								0
+							]
+						}
+					]
+				},
+				{
+					"name": "placa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-3.5,
+								28.85,
+								-5.7
+							],
+							"size": [
+								7,
+								3,
+								1
+							],
+							"inflate": 0.05,
+							"uv": [
+								0,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "no",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						5.2
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								29.35,
+								4.8500000000000005
+							],
+							"size": [
+								2,
+								2,
+								1
+							],
+							"inflate": 0.12,
+							"uv": [
+								16,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "bandana_pontas",
+					"parent": "head",
+					"pivot": [
+						0,
+						30.35,
+						5.4
+					]
+				},
+				{
+					"name": "pontaE",
+					"parent": "bandana_pontas",
+					"pivot": [
+						0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-0.35,
+								25.150000000000002,
+								4.95
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.27,
+							"uv": [
+								22,
+								24
+							]
+						}
+					],
+					"rotation": [
+						20,
+						0,
+						-14
+					]
+				},
+				{
+					"name": "pontaD",
+					"parent": "bandana_pontas",
+					"pivot": [
+						-0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1.65,
+								24.75,
+								5
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.31,
+							"uv": [
+								28,
+								24
+							]
+						}
+					],
+					"rotation": [
+						22,
+						0,
+						11
+					]
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.bandana_rebelde",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 4,
+				"visible_bounds_offset": [
+					0,
+					1.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "waist",
+					"parent": "root",
+					"pivot": [
+						0,
+						12,
+						0
+					]
+				},
+				{
+					"name": "body",
+					"parent": "waist",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "faixa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5,
+								29.35,
+								-5
+							],
+							"size": [
+								10,
+								2,
+								10
+							],
+							"inflate": 0.2,
+							"uv": [
+								0,
+								0
+							]
+						}
+					]
+				},
+				{
+					"name": "placa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-3.5,
+								28.85,
+								-5.7
+							],
+							"size": [
+								7,
+								3,
+								1
+							],
+							"inflate": 0.05,
+							"uv": [
+								0,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "no",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						5.2
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								29.35,
+								4.8500000000000005
+							],
+							"size": [
+								2,
+								2,
+								1
+							],
+							"inflate": 0.12,
+							"uv": [
+								16,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "bandana_pontas",
+					"parent": "head",
+					"pivot": [
+						0,
+						30.35,
+						5.4
+					]
+				},
+				{
+					"name": "pontaE",
+					"parent": "bandana_pontas",
+					"pivot": [
+						0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-0.35,
+								25.150000000000002,
+								4.95
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.27,
+							"uv": [
+								22,
+								24
+							]
+						}
+					],
+					"rotation": [
+						38,
+						0,
+						-14
+					]
+				},
+				{
+					"name": "pontaD",
+					"parent": "bandana_pontas",
+					"pivot": [
+						-0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1.65,
+								24.75,
+								5
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.31,
+							"uv": [
+								28,
+								24
+							]
+						}
+					],
+					"rotation": [
+						40,
+						0,
+						11
+					]
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.bandana_inclinado",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 4,
+				"visible_bounds_offset": [
+					0,
+					1.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "waist",
+					"parent": "root",
+					"pivot": [
+						0,
+						12,
+						0
+					]
+				},
+				{
+					"name": "body",
+					"parent": "waist",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "faixa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5,
+								29.35,
+								-5
+							],
+							"size": [
+								10,
+								2,
+								10
+							],
+							"inflate": 0.2,
+							"uv": [
+								0,
+								0
+							]
+						}
+					]
+				},
+				{
+					"name": "placa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-3.5,
+								28.85,
+								-5.7
+							],
+							"size": [
+								7,
+								3,
+								1
+							],
+							"inflate": 0.05,
+							"uv": [
+								0,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "no",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						5.2
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								29.35,
+								4.8500000000000005
+							],
+							"size": [
+								2,
+								2,
+								1
+							],
+							"inflate": 0.12,
+							"uv": [
+								16,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "bandana_pontas",
+					"parent": "head",
+					"pivot": [
+						0,
+						30.35,
+						5.4
+					]
+				},
+				{
+					"name": "pontaE",
+					"parent": "bandana_pontas",
+					"pivot": [
+						0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-0.35,
+								25.150000000000002,
+								4.95
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.27,
+							"uv": [
+								22,
+								24
+							]
+						}
+					],
+					"rotation": [
+						5,
+						0,
+						-14
+					]
+				},
+				{
+					"name": "pontaD",
+					"parent": "bandana_pontas",
+					"pivot": [
+						-0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1.65,
+								24.75,
+								5
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.31,
+							"uv": [
+								28,
+								24
+							]
+						}
+					],
+					"rotation": [
+						7,
+						0,
+						11
+					]
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.bandana_juba",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 4,
+				"visible_bounds_offset": [
+					0,
+					1.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "waist",
+					"parent": "root",
+					"pivot": [
+						0,
+						12,
+						0
+					]
+				},
+				{
+					"name": "body",
+					"parent": "waist",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "faixa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5,
+								29.35,
+								-5
+							],
+							"size": [
+								10,
+								2,
+								10
+							],
+							"inflate": 0.2,
+							"uv": [
+								0,
+								0
+							]
+						}
+					]
+				},
+				{
+					"name": "placa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-3.5,
+								28.85,
+								-5.7
+							],
+							"size": [
+								7,
+								3,
+								1
+							],
+							"inflate": 0.05,
+							"uv": [
+								0,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "no",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						5.2
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								29.35,
+								4.8500000000000005
+							],
+							"size": [
+								2,
+								2,
+								1
+							],
+							"inflate": 0.12,
+							"uv": [
+								16,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "bandana_pontas",
+					"parent": "head",
+					"pivot": [
+						0,
+						30.35,
+						5.4
+					]
+				},
+				{
+					"name": "pontaE",
+					"parent": "bandana_pontas",
+					"pivot": [
+						0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-0.35,
+								25.150000000000002,
+								4.95
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.27,
+							"uv": [
+								22,
+								24
+							]
+						}
+					],
+					"rotation": [
+						20,
+						0,
+						-14
+					]
+				},
+				{
+					"name": "pontaD",
+					"parent": "bandana_pontas",
+					"pivot": [
+						-0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1.65,
+								24.75,
+								5
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.31,
+							"uv": [
+								28,
+								24
+							]
+						}
+					],
+					"rotation": [
+						22,
+						0,
+						11
+					]
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.bandana_liso",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 4,
+				"visible_bounds_offset": [
+					0,
+					1.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "waist",
+					"parent": "root",
+					"pivot": [
+						0,
+						12,
+						0
+					]
+				},
+				{
+					"name": "body",
+					"parent": "waist",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "faixa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5,
+								29.35,
+								-5
+							],
+							"size": [
+								10,
+								2,
+								10
+							],
+							"inflate": 0.2,
+							"uv": [
+								0,
+								0
+							]
+						}
+					]
+				},
+				{
+					"name": "placa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-3.5,
+								28.85,
+								-5.7
+							],
+							"size": [
+								7,
+								3,
+								1
+							],
+							"inflate": 0.05,
+							"uv": [
+								0,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "no",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						5.2
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								29.35,
+								4.8500000000000005
+							],
+							"size": [
+								2,
+								2,
+								1
+							],
+							"inflate": 0.12,
+							"uv": [
+								16,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "bandana_pontas",
+					"parent": "head",
+					"pivot": [
+						0,
+						30.35,
+						5.4
+					]
+				},
+				{
+					"name": "pontaE",
+					"parent": "bandana_pontas",
+					"pivot": [
+						0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-0.35,
+								25.150000000000002,
+								4.95
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.27,
+							"uv": [
+								22,
+								24
+							]
+						}
+					],
+					"rotation": [
+						4,
+						0,
+						-14
+					]
+				},
+				{
+					"name": "pontaD",
+					"parent": "bandana_pontas",
+					"pivot": [
+						-0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1.65,
+								24.75,
+								5
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.31,
+							"uv": [
+								28,
+								24
+							]
+						}
+					],
+					"rotation": [
+						6,
+						0,
+						11
+					]
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.bandana_rabo",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 4,
+				"visible_bounds_offset": [
+					0,
+					1.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "waist",
+					"parent": "root",
+					"pivot": [
+						0,
+						12,
+						0
+					]
+				},
+				{
+					"name": "body",
+					"parent": "waist",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "faixa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5,
+								29.35,
+								-5
+							],
+							"size": [
+								10,
+								2,
+								10
+							],
+							"inflate": 0.2,
+							"uv": [
+								0,
+								0
+							]
+						}
+					]
+				},
+				{
+					"name": "placa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-3.5,
+								28.85,
+								-5.7
+							],
+							"size": [
+								7,
+								3,
+								1
+							],
+							"inflate": 0.05,
+							"uv": [
+								0,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "no",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						5.2
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								29.35,
+								4.8500000000000005
+							],
+							"size": [
+								2,
+								2,
+								1
+							],
+							"inflate": 0.12,
+							"uv": [
+								16,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "bandana_pontas",
+					"parent": "head",
+					"pivot": [
+						0,
+						30.35,
+						5.4
+					]
+				},
+				{
+					"name": "pontaE",
+					"parent": "bandana_pontas",
+					"pivot": [
+						0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-0.35,
+								25.150000000000002,
+								4.95
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.27,
+							"uv": [
+								22,
+								24
+							]
+						}
+					],
+					"rotation": [
+						6,
+						0,
+						-14
+					]
+				},
+				{
+					"name": "pontaD",
+					"parent": "bandana_pontas",
+					"pivot": [
+						-0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1.65,
+								24.75,
+								5
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.31,
+							"uv": [
+								28,
+								24
+							]
+						}
+					],
+					"rotation": [
+						8,
+						0,
+						11
+					]
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.bandana_curto",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 4,
+				"visible_bounds_offset": [
+					0,
+					1.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "waist",
+					"parent": "root",
+					"pivot": [
+						0,
+						12,
+						0
+					]
+				},
+				{
+					"name": "body",
+					"parent": "waist",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "faixa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5,
+								29.35,
+								-5
+							],
+							"size": [
+								10,
+								2,
+								10
+							],
+							"inflate": 0.2,
+							"uv": [
+								0,
+								0
+							]
+						}
+					]
+				},
+				{
+					"name": "placa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-3.5,
+								28.85,
+								-5.7
+							],
+							"size": [
+								7,
+								3,
+								1
+							],
+							"inflate": 0.05,
+							"uv": [
+								0,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "no",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						5.2
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								29.35,
+								4.8500000000000005
+							],
+							"size": [
+								2,
+								2,
+								1
+							],
+							"inflate": 0.12,
+							"uv": [
+								16,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "bandana_pontas",
+					"parent": "head",
+					"pivot": [
+						0,
+						30.35,
+						5.4
+					]
+				},
+				{
+					"name": "pontaE",
+					"parent": "bandana_pontas",
+					"pivot": [
+						0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-0.35,
+								25.150000000000002,
+								4.95
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.27,
+							"uv": [
+								22,
+								24
+							]
+						}
+					],
+					"rotation": [
+						21,
+						0,
+						-14
+					]
+				},
+				{
+					"name": "pontaD",
+					"parent": "bandana_pontas",
+					"pivot": [
+						-0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1.65,
+								24.75,
+								5
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.31,
+							"uv": [
+								28,
+								24
+							]
+						}
+					],
+					"rotation": [
+						23,
+						0,
+						11
+					]
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.bandana_coques",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 4,
+				"visible_bounds_offset": [
+					0,
+					1.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "waist",
+					"parent": "root",
+					"pivot": [
+						0,
+						12,
+						0
+					]
+				},
+				{
+					"name": "body",
+					"parent": "waist",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "faixa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5,
+								29.35,
+								-5
+							],
+							"size": [
+								10,
+								2,
+								10
+							],
+							"inflate": 0.2,
+							"uv": [
+								0,
+								0
+							]
+						}
+					]
+				},
+				{
+					"name": "placa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-3.5,
+								28.85,
+								-5.7
+							],
+							"size": [
+								7,
+								3,
+								1
+							],
+							"inflate": 0.05,
+							"uv": [
+								0,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "no",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						5.2
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								29.35,
+								4.8500000000000005
+							],
+							"size": [
+								2,
+								2,
+								1
+							],
+							"inflate": 0.12,
+							"uv": [
+								16,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "bandana_pontas",
+					"parent": "head",
+					"pivot": [
+						0,
+						30.35,
+						5.4
+					]
+				},
+				{
+					"name": "pontaE",
+					"parent": "bandana_pontas",
+					"pivot": [
+						0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-0.35,
+								25.150000000000002,
+								4.95
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.27,
+							"uv": [
+								22,
+								24
+							]
+						}
+					],
+					"rotation": [
+						4,
+						0,
+						-14
+					]
+				},
+				{
+					"name": "pontaD",
+					"parent": "bandana_pontas",
+					"pivot": [
+						-0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1.65,
+								24.75,
+								5
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.31,
+							"uv": [
+								28,
+								24
+							]
+						}
+					],
+					"rotation": [
+						6,
+						0,
+						11
+					]
+				}
+			]
+		},
+		{
+			"description": {
+				"identifier": "geometry.bandana_obito",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 4,
+				"visible_bounds_offset": [
+					0,
+					1.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "waist",
+					"parent": "root",
+					"pivot": [
+						0,
+						12,
+						0
+					]
+				},
+				{
+					"name": "body",
+					"parent": "waist",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [
+						0,
+						24,
+						0
+					]
+				},
+				{
+					"name": "faixa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5,
+								29.35,
+								-5
+							],
+							"size": [
+								10,
+								2,
+								10
+							],
+							"inflate": 0.2,
+							"uv": [
+								0,
+								0
+							]
+						}
+					]
+				},
+				{
+					"name": "placa",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-3.5,
+								28.85,
+								-5.7
+							],
+							"size": [
+								7,
+								3,
+								1
+							],
+							"inflate": 0.05,
+							"uv": [
+								0,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "no",
+					"parent": "head",
+					"pivot": [
+						0,
+						30,
+						5.2
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								29.35,
+								4.8500000000000005
+							],
+							"size": [
+								2,
+								2,
+								1
+							],
+							"inflate": 0.12,
+							"uv": [
+								16,
+								24
+							]
+						}
+					]
+				},
+				{
+					"name": "bandana_pontas",
+					"parent": "head",
+					"pivot": [
+						0,
+						30.35,
+						5.4
+					]
+				},
+				{
+					"name": "pontaE",
+					"parent": "bandana_pontas",
+					"pivot": [
+						0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-0.35,
+								25.150000000000002,
+								4.95
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.27,
+							"uv": [
+								22,
+								24
+							]
+						}
+					],
+					"rotation": [
+						22,
+						0,
+						-14
+					]
+				},
+				{
+					"name": "pontaD",
+					"parent": "bandana_pontas",
+					"pivot": [
+						-0.5,
+						30.150000000000002,
+						5.4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1.65,
+								24.75,
+								5
+							],
+							"size": [
+								2,
+								5,
+								1
+							],
+							"inflate": -0.31,
+							"uv": [
+								28,
+								24
+							]
+						}
+					],
+					"rotation": [
+						24,
+						0,
+						11
+					]
+				}
+			]
+		}
+	]
+}

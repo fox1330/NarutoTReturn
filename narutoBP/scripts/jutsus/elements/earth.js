@@ -1,5 +1,5 @@
 import * as mc from "@minecraft/server"
-import { targetsIn, groundAt, up, effect, force, shove, hurt, frontOf, yawOf, slow, normalize, aimPoint, register, sound, addVec, shakeCamera, endedAbsorbed } from "./base.js"
+import { targetsIn, groundAt, up, effect, force, shove, hurt, frontOf, yawOf, paralyze, normalize, aimPoint, register, sound, addVec, shakeCamera, endedAbsorbed } from "./base.js"
 import { fail } from "../../ninja/text.js"
 
 // Doryūheki: muralha que sobe na frente do jogador e desmancha sozinha.
@@ -134,7 +134,7 @@ register({
             if (t % 25 === 0) sound(dim, "bubble.pop", center, 2, 0.5)
             if (t % 5 === 0) for (const target of targetsIn(player, dim, center, SWAMP.radius)) {
                 if (target.location.y > center.y + 1.5) continue // voando ou pulando por cima
-                slow(target, 15, 5)
+                paralyze(target, 10)
                 const inward = normalize({ ...addVec(center, target.location, -1), y: 0 })
                 force(player, target, inward, 0.25, -0.2)
                 if (t % 20 === 0) {

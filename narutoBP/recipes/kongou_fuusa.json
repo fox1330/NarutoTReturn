@@ -1,0 +1,44 @@
+{
+	"format_version": "1.20.10",
+	"minecraft:recipe_shaped": {
+		"description": {
+			"identifier": "fox:kongou_fuusa"
+		},
+		"tags": [
+			"crafting_table"
+		],
+		"pattern": [
+			"CGC",
+			"PTP",
+			"CNC"
+		],
+		"key": {
+			"C": {
+				"item": "minecraft:chain"
+			},
+			"G": {
+				"item": "minecraft:gold_block"
+			},
+			"P": {
+				"item": "minecraft:paper"
+			},
+			"T": {
+				"item": "minecraft:totem_of_undying"
+			},
+			"N": {
+				"item": "minecraft:nether_star"
+			}
+		},
+		"unlock": [
+			{
+				"item": "minecraft:totem_of_undying"
+			},
+			{
+				"item": "minecraft:nether_star"
+			}
+		],
+		"result": {
+			"item": "fox:kongou_fuusa"
+		}
+	}
+}

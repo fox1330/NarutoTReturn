@@ -1,0 +1,3008 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.liberacao_coluna",
+				"texture_width": 256,
+				"texture_height": 256,
+				"visible_bounds_width": 24,
+				"visible_bounds_height": 90,
+				"visible_bounds_offset": [
+					0,
+					30,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "tudo",
+					"pivot": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "coluna",
+					"parent": "tudo",
+					"pivot": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "base",
+					"parent": "coluna",
+					"pivot": [
+						0,
+						-10,
+						0
+					]
+				},
+				{
+					"name": "base0g",
+					"parent": "base",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "base0",
+					"parent": "base0g",
+					"pivot": [
+						0,
+						-10,
+						-52
+					],
+					"rotation": [
+						-23.75,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-18.25,
+								-10,
+								-52
+							],
+							"size": [
+								36.49,
+								54.63,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										256,
+										979.37
+									],
+									"uv_size": [
+										26.88,
+										54.63
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "base1g",
+					"parent": "base",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						36,
+						0
+					]
+				},
+				{
+					"name": "base1",
+					"parent": "base1g",
+					"pivot": [
+						0,
+						-10,
+						-52
+					],
+					"rotation": [
+						-23.75,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-18.25,
+								-10,
+								-52
+							],
+							"size": [
+								36.49,
+								54.63,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										230.4,
+										979.37
+									],
+									"uv_size": [
+										26.88,
+										54.63
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "base2g",
+					"parent": "base",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						72,
+						0
+					]
+				},
+				{
+					"name": "base2",
+					"parent": "base2g",
+					"pivot": [
+						0,
+						-10,
+						-52
+					],
+					"rotation": [
+						-23.75,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-18.25,
+								-10,
+								-52
+							],
+							"size": [
+								36.49,
+								54.63,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										204.8,
+										979.37
+									],
+									"uv_size": [
+										26.88,
+										54.63
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "base3g",
+					"parent": "base",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						108,
+						0
+					]
+				},
+				{
+					"name": "base3",
+					"parent": "base3g",
+					"pivot": [
+						0,
+						-10,
+						-52
+					],
+					"rotation": [
+						-23.75,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-18.25,
+								-10,
+								-52
+							],
+							"size": [
+								36.49,
+								54.63,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										179.2,
+										979.37
+									],
+									"uv_size": [
+										26.88,
+										54.63
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "base4g",
+					"parent": "base",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						144,
+						0
+					]
+				},
+				{
+					"name": "base4",
+					"parent": "base4g",
+					"pivot": [
+						0,
+						-10,
+						-52
+					],
+					"rotation": [
+						-23.75,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-18.25,
+								-10,
+								-52
+							],
+							"size": [
+								36.49,
+								54.63,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										153.6,
+										979.37
+									],
+									"uv_size": [
+										26.88,
+										54.63
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "base5g",
+					"parent": "base",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						180,
+						0
+					]
+				},
+				{
+					"name": "base5",
+					"parent": "base5g",
+					"pivot": [
+						0,
+						-10,
+						-52
+					],
+					"rotation": [
+						-23.75,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-18.25,
+								-10,
+								-52
+							],
+							"size": [
+								36.49,
+								54.63,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										128,
+										979.37
+									],
+									"uv_size": [
+										26.88,
+										54.63
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "base6g",
+					"parent": "base",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						216,
+						0
+					]
+				},
+				{
+					"name": "base6",
+					"parent": "base6g",
+					"pivot": [
+						0,
+						-10,
+						-52
+					],
+					"rotation": [
+						-23.75,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-18.25,
+								-10,
+								-52
+							],
+							"size": [
+								36.49,
+								54.63,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										102.4,
+										979.37
+									],
+									"uv_size": [
+										26.88,
+										54.63
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "base7g",
+					"parent": "base",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						252,
+						0
+					]
+				},
+				{
+					"name": "base7",
+					"parent": "base7g",
+					"pivot": [
+						0,
+						-10,
+						-52
+					],
+					"rotation": [
+						-23.75,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-18.25,
+								-10,
+								-52
+							],
+							"size": [
+								36.49,
+								54.63,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										76.8,
+										979.37
+									],
+									"uv_size": [
+										26.88,
+										54.63
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "base8g",
+					"parent": "base",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						288,
+						0
+					]
+				},
+				{
+					"name": "base8",
+					"parent": "base8g",
+					"pivot": [
+						0,
+						-10,
+						-52
+					],
+					"rotation": [
+						-23.75,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-18.25,
+								-10,
+								-52
+							],
+							"size": [
+								36.49,
+								54.63,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										51.2,
+										979.37
+									],
+									"uv_size": [
+										26.88,
+										54.63
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "base9g",
+					"parent": "base",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						324,
+						0
+					]
+				},
+				{
+					"name": "base9",
+					"parent": "base9g",
+					"pivot": [
+						0,
+						-10,
+						-52
+					],
+					"rotation": [
+						-23.75,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-18.25,
+								-10,
+								-52
+							],
+							"size": [
+								36.49,
+								54.63,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										25.6,
+										979.37
+									],
+									"uv_size": [
+										26.88,
+										54.63
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "cintura",
+					"parent": "coluna",
+					"pivot": [
+						0,
+						38,
+						0
+					]
+				},
+				{
+					"name": "cintura0g",
+					"parent": "cintura",
+					"pivot": [
+						0,
+						38,
+						0
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "cintura0",
+					"parent": "cintura0g",
+					"pivot": [
+						0,
+						38,
+						-31
+					],
+					"rotation": [
+						-6.26,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-10.88,
+								38,
+								-31
+							],
+							"size": [
+								21.76,
+								82.49,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										256,
+										903.51
+									],
+									"uv_size": [
+										26.88,
+										82.49
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "cintura1g",
+					"parent": "cintura",
+					"pivot": [
+						0,
+						38,
+						0
+					],
+					"rotation": [
+						0,
+						36,
+						0
+					]
+				},
+				{
+					"name": "cintura1",
+					"parent": "cintura1g",
+					"pivot": [
+						0,
+						38,
+						-31
+					],
+					"rotation": [
+						-6.26,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-10.88,
+								38,
+								-31
+							],
+							"size": [
+								21.76,
+								82.49,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										230.4,
+										903.51
+									],
+									"uv_size": [
+										26.88,
+										82.49
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "cintura2g",
+					"parent": "cintura",
+					"pivot": [
+						0,
+						38,
+						0
+					],
+					"rotation": [
+						0,
+						72,
+						0
+					]
+				},
+				{
+					"name": "cintura2",
+					"parent": "cintura2g",
+					"pivot": [
+						0,
+						38,
+						-31
+					],
+					"rotation": [
+						-6.26,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-10.88,
+								38,
+								-31
+							],
+							"size": [
+								21.76,
+								82.49,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										204.8,
+										903.51
+									],
+									"uv_size": [
+										26.88,
+										82.49
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "cintura3g",
+					"parent": "cintura",
+					"pivot": [
+						0,
+						38,
+						0
+					],
+					"rotation": [
+						0,
+						108,
+						0
+					]
+				},
+				{
+					"name": "cintura3",
+					"parent": "cintura3g",
+					"pivot": [
+						0,
+						38,
+						-31
+					],
+					"rotation": [
+						-6.26,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-10.88,
+								38,
+								-31
+							],
+							"size": [
+								21.76,
+								82.49,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										179.2,
+										903.51
+									],
+									"uv_size": [
+										26.88,
+										82.49
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "cintura4g",
+					"parent": "cintura",
+					"pivot": [
+						0,
+						38,
+						0
+					],
+					"rotation": [
+						0,
+						144,
+						0
+					]
+				},
+				{
+					"name": "cintura4",
+					"parent": "cintura4g",
+					"pivot": [
+						0,
+						38,
+						-31
+					],
+					"rotation": [
+						-6.26,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-10.88,
+								38,
+								-31
+							],
+							"size": [
+								21.76,
+								82.49,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										153.6,
+										903.51
+									],
+									"uv_size": [
+										26.88,
+										82.49
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "cintura5g",
+					"parent": "cintura",
+					"pivot": [
+						0,
+						38,
+						0
+					],
+					"rotation": [
+						0,
+						180,
+						0
+					]
+				},
+				{
+					"name": "cintura5",
+					"parent": "cintura5g",
+					"pivot": [
+						0,
+						38,
+						-31
+					],
+					"rotation": [
+						-6.26,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-10.88,
+								38,
+								-31
+							],
+							"size": [
+								21.76,
+								82.49,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										128,
+										903.51
+									],
+									"uv_size": [
+										26.88,
+										82.49
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "cintura6g",
+					"parent": "cintura",
+					"pivot": [
+						0,
+						38,
+						0
+					],
+					"rotation": [
+						0,
+						216,
+						0
+					]
+				},
+				{
+					"name": "cintura6",
+					"parent": "cintura6g",
+					"pivot": [
+						0,
+						38,
+						-31
+					],
+					"rotation": [
+						-6.26,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-10.88,
+								38,
+								-31
+							],
+							"size": [
+								21.76,
+								82.49,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										102.4,
+										903.51
+									],
+									"uv_size": [
+										26.88,
+										82.49
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "cintura7g",
+					"parent": "cintura",
+					"pivot": [
+						0,
+						38,
+						0
+					],
+					"rotation": [
+						0,
+						252,
+						0
+					]
+				},
+				{
+					"name": "cintura7",
+					"parent": "cintura7g",
+					"pivot": [
+						0,
+						38,
+						-31
+					],
+					"rotation": [
+						-6.26,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-10.88,
+								38,
+								-31
+							],
+							"size": [
+								21.76,
+								82.49,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										76.8,
+										903.51
+									],
+									"uv_size": [
+										26.88,
+										82.49
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "cintura8g",
+					"parent": "cintura",
+					"pivot": [
+						0,
+						38,
+						0
+					],
+					"rotation": [
+						0,
+						288,
+						0
+					]
+				},
+				{
+					"name": "cintura8",
+					"parent": "cintura8g",
+					"pivot": [
+						0,
+						38,
+						-31
+					],
+					"rotation": [
+						-6.26,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-10.88,
+								38,
+								-31
+							],
+							"size": [
+								21.76,
+								82.49,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										51.2,
+										903.51
+									],
+									"uv_size": [
+										26.88,
+										82.49
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "cintura9g",
+					"parent": "cintura",
+					"pivot": [
+						0,
+						38,
+						0
+					],
+					"rotation": [
+						0,
+						324,
+						0
+					]
+				},
+				{
+					"name": "cintura9",
+					"parent": "cintura9g",
+					"pivot": [
+						0,
+						38,
+						-31
+					],
+					"rotation": [
+						-6.26,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-10.88,
+								38,
+								-31
+							],
+							"size": [
+								21.76,
+								82.49,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										25.6,
+										903.51
+									],
+									"uv_size": [
+										26.88,
+										82.49
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "meio",
+					"parent": "coluna",
+					"pivot": [
+						0,
+						118,
+						0
+					]
+				},
+				{
+					"name": "meio0g",
+					"parent": "meio",
+					"pivot": [
+						0,
+						118,
+						0
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "meio0",
+					"parent": "meio0g",
+					"pivot": [
+						0,
+						118,
+						-22.5
+					],
+					"rotation": [
+						0.19,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.04,
+								118,
+								-22.5
+							],
+							"size": [
+								18.08,
+								152,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										256,
+										754
+									],
+									"uv_size": [
+										29.87,
+										152
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "meio1g",
+					"parent": "meio",
+					"pivot": [
+						0,
+						118,
+						0
+					],
+					"rotation": [
+						0,
+						40,
+						0
+					]
+				},
+				{
+					"name": "meio1",
+					"parent": "meio1g",
+					"pivot": [
+						0,
+						118,
+						-22.5
+					],
+					"rotation": [
+						0.19,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.04,
+								118,
+								-22.5
+							],
+							"size": [
+								18.08,
+								152,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										227.56,
+										754
+									],
+									"uv_size": [
+										29.87,
+										152
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "meio2g",
+					"parent": "meio",
+					"pivot": [
+						0,
+						118,
+						0
+					],
+					"rotation": [
+						0,
+						80,
+						0
+					]
+				},
+				{
+					"name": "meio2",
+					"parent": "meio2g",
+					"pivot": [
+						0,
+						118,
+						-22.5
+					],
+					"rotation": [
+						0.19,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.04,
+								118,
+								-22.5
+							],
+							"size": [
+								18.08,
+								152,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										199.11,
+										754
+									],
+									"uv_size": [
+										29.87,
+										152
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "meio3g",
+					"parent": "meio",
+					"pivot": [
+						0,
+						118,
+						0
+					],
+					"rotation": [
+						0,
+						120,
+						0
+					]
+				},
+				{
+					"name": "meio3",
+					"parent": "meio3g",
+					"pivot": [
+						0,
+						118,
+						-22.5
+					],
+					"rotation": [
+						0.19,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.04,
+								118,
+								-22.5
+							],
+							"size": [
+								18.08,
+								152,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										170.67,
+										754
+									],
+									"uv_size": [
+										29.87,
+										152
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "meio4g",
+					"parent": "meio",
+					"pivot": [
+						0,
+						118,
+						0
+					],
+					"rotation": [
+						0,
+						160,
+						0
+					]
+				},
+				{
+					"name": "meio4",
+					"parent": "meio4g",
+					"pivot": [
+						0,
+						118,
+						-22.5
+					],
+					"rotation": [
+						0.19,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.04,
+								118,
+								-22.5
+							],
+							"size": [
+								18.08,
+								152,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										142.22,
+										754
+									],
+									"uv_size": [
+										29.87,
+										152
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "meio5g",
+					"parent": "meio",
+					"pivot": [
+						0,
+						118,
+						0
+					],
+					"rotation": [
+						0,
+						200,
+						0
+					]
+				},
+				{
+					"name": "meio5",
+					"parent": "meio5g",
+					"pivot": [
+						0,
+						118,
+						-22.5
+					],
+					"rotation": [
+						0.19,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.04,
+								118,
+								-22.5
+							],
+							"size": [
+								18.08,
+								152,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										113.78,
+										754
+									],
+									"uv_size": [
+										29.87,
+										152
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "meio6g",
+					"parent": "meio",
+					"pivot": [
+						0,
+						118,
+						0
+					],
+					"rotation": [
+						0,
+						240,
+						0
+					]
+				},
+				{
+					"name": "meio6",
+					"parent": "meio6g",
+					"pivot": [
+						0,
+						118,
+						-22.5
+					],
+					"rotation": [
+						0.19,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.04,
+								118,
+								-22.5
+							],
+							"size": [
+								18.08,
+								152,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										85.33,
+										754
+									],
+									"uv_size": [
+										29.87,
+										152
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "meio7g",
+					"parent": "meio",
+					"pivot": [
+						0,
+						118,
+						0
+					],
+					"rotation": [
+						0,
+						280,
+						0
+					]
+				},
+				{
+					"name": "meio7",
+					"parent": "meio7g",
+					"pivot": [
+						0,
+						118,
+						-22.5
+					],
+					"rotation": [
+						0.19,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.04,
+								118,
+								-22.5
+							],
+							"size": [
+								18.08,
+								152,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										56.89,
+										754
+									],
+									"uv_size": [
+										29.87,
+										152
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "meio8g",
+					"parent": "meio",
+					"pivot": [
+						0,
+						118,
+						0
+					],
+					"rotation": [
+						0,
+						320,
+						0
+					]
+				},
+				{
+					"name": "meio8",
+					"parent": "meio8g",
+					"pivot": [
+						0,
+						118,
+						-22.5
+					],
+					"rotation": [
+						0.19,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.04,
+								118,
+								-22.5
+							],
+							"size": [
+								18.08,
+								152,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										28.44,
+										754
+									],
+									"uv_size": [
+										29.87,
+										152
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "alto",
+					"parent": "coluna",
+					"pivot": [
+						0,
+						266,
+						0
+					]
+				},
+				{
+					"name": "alto0g",
+					"parent": "alto",
+					"pivot": [
+						0,
+						266,
+						0
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "alto0",
+					"parent": "alto0g",
+					"pivot": [
+						0,
+						266,
+						-23
+					],
+					"rotation": [
+						3.49,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-12.97,
+								266,
+								-23
+							],
+							"size": [
+								25.94,
+								142.67,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										256,
+										615.33
+									],
+									"uv_size": [
+										29.87,
+										142.67
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "alto1g",
+					"parent": "alto",
+					"pivot": [
+						0,
+						266,
+						0
+					],
+					"rotation": [
+						0,
+						40,
+						0
+					]
+				},
+				{
+					"name": "alto1",
+					"parent": "alto1g",
+					"pivot": [
+						0,
+						266,
+						-23
+					],
+					"rotation": [
+						3.49,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-12.97,
+								266,
+								-23
+							],
+							"size": [
+								25.94,
+								146.81,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										227.56,
+										611.19
+									],
+									"uv_size": [
+										29.87,
+										146.81
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "alto2g",
+					"parent": "alto",
+					"pivot": [
+						0,
+						266,
+						0
+					],
+					"rotation": [
+						0,
+						80,
+						0
+					]
+				},
+				{
+					"name": "alto2",
+					"parent": "alto2g",
+					"pivot": [
+						0,
+						266,
+						-23
+					],
+					"rotation": [
+						3.49,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-12.97,
+								266,
+								-23
+							],
+							"size": [
+								25.94,
+								157.04,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										199.11,
+										600.96
+									],
+									"uv_size": [
+										29.87,
+										157.04
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "alto3g",
+					"parent": "alto",
+					"pivot": [
+						0,
+						266,
+						0
+					],
+					"rotation": [
+						0,
+						120,
+						0
+					]
+				},
+				{
+					"name": "alto3",
+					"parent": "alto3g",
+					"pivot": [
+						0,
+						266,
+						-23
+					],
+					"rotation": [
+						3.49,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-12.97,
+								266,
+								-23
+							],
+							"size": [
+								25.94,
+								158.54,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										170.67,
+										599.46
+									],
+									"uv_size": [
+										29.87,
+										158.54
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "alto4g",
+					"parent": "alto",
+					"pivot": [
+						0,
+						266,
+						0
+					],
+					"rotation": [
+						0,
+						160,
+						0
+					]
+				},
+				{
+					"name": "alto4",
+					"parent": "alto4g",
+					"pivot": [
+						0,
+						266,
+						-23
+					],
+					"rotation": [
+						3.49,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-12.97,
+								266,
+								-23
+							],
+							"size": [
+								25.94,
+								145.56,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										142.22,
+										612.44
+									],
+									"uv_size": [
+										29.87,
+										145.56
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "alto5g",
+					"parent": "alto",
+					"pivot": [
+						0,
+						266,
+						0
+					],
+					"rotation": [
+						0,
+						200,
+						0
+					]
+				},
+				{
+					"name": "alto5",
+					"parent": "alto5g",
+					"pivot": [
+						0,
+						266,
+						-23
+					],
+					"rotation": [
+						3.49,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-12.97,
+								266,
+								-23
+							],
+							"size": [
+								25.94,
+								136.84,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										113.78,
+										621.16
+									],
+									"uv_size": [
+										29.87,
+										136.84
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "alto6g",
+					"parent": "alto",
+					"pivot": [
+						0,
+						266,
+						0
+					],
+					"rotation": [
+						0,
+						240,
+						0
+					]
+				},
+				{
+					"name": "alto6",
+					"parent": "alto6g",
+					"pivot": [
+						0,
+						266,
+						-23
+					],
+					"rotation": [
+						3.49,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-12.97,
+								266,
+								-23
+							],
+							"size": [
+								25.94,
+								141.5,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										85.33,
+										616.5
+									],
+									"uv_size": [
+										29.87,
+										141.5
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "alto7g",
+					"parent": "alto",
+					"pivot": [
+						0,
+						266,
+						0
+					],
+					"rotation": [
+						0,
+						280,
+						0
+					]
+				},
+				{
+					"name": "alto7",
+					"parent": "alto7g",
+					"pivot": [
+						0,
+						266,
+						-23
+					],
+					"rotation": [
+						3.49,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-12.97,
+								266,
+								-23
+							],
+							"size": [
+								25.94,
+								152.06,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										56.89,
+										605.94
+									],
+									"uv_size": [
+										29.87,
+										152.06
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "alto8g",
+					"parent": "alto",
+					"pivot": [
+						0,
+						266,
+						0
+					],
+					"rotation": [
+						0,
+						320,
+						0
+					]
+				},
+				{
+					"name": "alto8",
+					"parent": "alto8g",
+					"pivot": [
+						0,
+						266,
+						-23
+					],
+					"rotation": [
+						3.49,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-12.97,
+								266,
+								-23
+							],
+							"size": [
+								25.94,
+								148.05,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										28.44,
+										609.95
+									],
+									"uv_size": [
+										29.87,
+										148.05
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ponta",
+					"parent": "coluna",
+					"pivot": [
+						0,
+						418,
+						0
+					]
+				},
+				{
+					"name": "ponta0g",
+					"parent": "ponta",
+					"pivot": [
+						0,
+						418,
+						0
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "ponta0",
+					"parent": "ponta0g",
+					"pivot": [
+						0,
+						418,
+						-32
+					],
+					"rotation": [
+						8.13,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-20.35,
+								418,
+								-32
+							],
+							"size": [
+								40.71,
+								146.84,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										256,
+										459.16
+									],
+									"uv_size": [
+										26.88,
+										146.84
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ponta1g",
+					"parent": "ponta",
+					"pivot": [
+						0,
+						418,
+						0
+					],
+					"rotation": [
+						0,
+						36,
+						0
+					]
+				},
+				{
+					"name": "ponta1",
+					"parent": "ponta1g",
+					"pivot": [
+						0,
+						418,
+						-32
+					],
+					"rotation": [
+						8.13,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-20.35,
+								418,
+								-32
+							],
+							"size": [
+								40.71,
+								107.55,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										230.4,
+										498.45
+									],
+									"uv_size": [
+										26.88,
+										107.55
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ponta2g",
+					"parent": "ponta",
+					"pivot": [
+						0,
+						418,
+						0
+					],
+					"rotation": [
+						0,
+						72,
+						0
+					]
+				},
+				{
+					"name": "ponta2",
+					"parent": "ponta2g",
+					"pivot": [
+						0,
+						418,
+						-32
+					],
+					"rotation": [
+						8.13,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-20.35,
+								418,
+								-32
+							],
+							"size": [
+								40.71,
+								127.94,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										204.8,
+										478.06
+									],
+									"uv_size": [
+										26.88,
+										127.94
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ponta3g",
+					"parent": "ponta",
+					"pivot": [
+						0,
+						418,
+						0
+					],
+					"rotation": [
+						0,
+						108,
+						0
+					]
+				},
+				{
+					"name": "ponta3",
+					"parent": "ponta3g",
+					"pivot": [
+						0,
+						418,
+						-32
+					],
+					"rotation": [
+						8.13,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-20.35,
+								418,
+								-32
+							],
+							"size": [
+								40.71,
+								109.13,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										179.2,
+										496.87
+									],
+									"uv_size": [
+										26.88,
+										109.13
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ponta4g",
+					"parent": "ponta",
+					"pivot": [
+						0,
+						418,
+						0
+					],
+					"rotation": [
+						0,
+						144,
+						0
+					]
+				},
+				{
+					"name": "ponta4",
+					"parent": "ponta4g",
+					"pivot": [
+						0,
+						418,
+						-32
+					],
+					"rotation": [
+						8.13,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-20.35,
+								418,
+								-32
+							],
+							"size": [
+								40.71,
+								144.77,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										153.6,
+										461.23
+									],
+									"uv_size": [
+										26.88,
+										144.77
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ponta5g",
+					"parent": "ponta",
+					"pivot": [
+						0,
+						418,
+						0
+					],
+					"rotation": [
+						0,
+						180,
+						0
+					]
+				},
+				{
+					"name": "ponta5",
+					"parent": "ponta5g",
+					"pivot": [
+						0,
+						418,
+						-32
+					],
+					"rotation": [
+						8.13,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-20.35,
+								418,
+								-32
+							],
+							"size": [
+								40.71,
+								129.89,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										128,
+										476.11
+									],
+									"uv_size": [
+										26.88,
+										129.89
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ponta6g",
+					"parent": "ponta",
+					"pivot": [
+						0,
+						418,
+						0
+					],
+					"rotation": [
+						0,
+						216,
+						0
+					]
+				},
+				{
+					"name": "ponta6",
+					"parent": "ponta6g",
+					"pivot": [
+						0,
+						418,
+						-32
+					],
+					"rotation": [
+						8.13,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-20.35,
+								418,
+								-32
+							],
+							"size": [
+								40.71,
+								97.83,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										102.4,
+										508.17
+									],
+									"uv_size": [
+										26.88,
+										97.83
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ponta7g",
+					"parent": "ponta",
+					"pivot": [
+						0,
+						418,
+						0
+					],
+					"rotation": [
+						0,
+						252,
+						0
+					]
+				},
+				{
+					"name": "ponta7",
+					"parent": "ponta7g",
+					"pivot": [
+						0,
+						418,
+						-32
+					],
+					"rotation": [
+						8.13,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-20.35,
+								418,
+								-32
+							],
+							"size": [
+								40.71,
+								156.07,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										76.8,
+										449.93
+									],
+									"uv_size": [
+										26.88,
+										156.07
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ponta8g",
+					"parent": "ponta",
+					"pivot": [
+						0,
+						418,
+						0
+					],
+					"rotation": [
+						0,
+						288,
+						0
+					]
+				},
+				{
+					"name": "ponta8",
+					"parent": "ponta8g",
+					"pivot": [
+						0,
+						418,
+						-32
+					],
+					"rotation": [
+						8.13,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-20.35,
+								418,
+								-32
+							],
+							"size": [
+								40.71,
+								96.39,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										51.2,
+										509.61
+									],
+									"uv_size": [
+										26.88,
+										96.39
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "ponta9g",
+					"parent": "ponta",
+					"pivot": [
+						0,
+						418,
+						0
+					],
+					"rotation": [
+						0,
+						324,
+						0
+					]
+				},
+				{
+					"name": "ponta9",
+					"parent": "ponta9g",
+					"pivot": [
+						0,
+						418,
+						-32
+					],
+					"rotation": [
+						8.13,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-20.35,
+								418,
+								-32
+							],
+							"size": [
+								40.71,
+								130.59,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										25.6,
+										475.41
+									],
+									"uv_size": [
+										26.88,
+										130.59
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "veio",
+					"parent": "coluna",
+					"pivot": [
+						0,
+						-10,
+						0
+					]
+				},
+				{
+					"name": "veio0g",
+					"parent": "veio",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					]
+				},
+				{
+					"name": "veio0",
+					"parent": "veio0g",
+					"pivot": [
+						0,
+						-10,
+						-15
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.35,
+								-10,
+								-15
+							],
+							"size": [
+								18.71,
+								396.77,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										153.6,
+										637.23
+									],
+									"uv_size": [
+										26.88,
+										396.77
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "veio1g",
+					"parent": "veio",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						60,
+						0
+					]
+				},
+				{
+					"name": "veio1",
+					"parent": "veio1g",
+					"pivot": [
+						0,
+						-10,
+						-15
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.35,
+								-10,
+								-15
+							],
+							"size": [
+								18.71,
+								386.04,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										128,
+										647.96
+									],
+									"uv_size": [
+										26.88,
+										386.04
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "veio2g",
+					"parent": "veio",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						120,
+						0
+					]
+				},
+				{
+					"name": "veio2",
+					"parent": "veio2g",
+					"pivot": [
+						0,
+						-10,
+						-15
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.35,
+								-10,
+								-15
+							],
+							"size": [
+								18.71,
+								402.08,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										102.4,
+										631.92
+									],
+									"uv_size": [
+										26.88,
+										402.08
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "veio3g",
+					"parent": "veio",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						180,
+						0
+					]
+				},
+				{
+					"name": "veio3",
+					"parent": "veio3g",
+					"pivot": [
+						0,
+						-10,
+						-15
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.35,
+								-10,
+								-15
+							],
+							"size": [
+								18.71,
+								385.33,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										76.8,
+										648.67
+									],
+									"uv_size": [
+										26.88,
+										385.33
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "veio4g",
+					"parent": "veio",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						240,
+						0
+					]
+				},
+				{
+					"name": "veio4",
+					"parent": "veio4g",
+					"pivot": [
+						0,
+						-10,
+						-15
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.35,
+								-10,
+								-15
+							],
+							"size": [
+								18.71,
+								419.77,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										51.2,
+										614.23
+									],
+									"uv_size": [
+										26.88,
+										419.77
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "veio5g",
+					"parent": "veio",
+					"pivot": [
+						0,
+						-10,
+						0
+					],
+					"rotation": [
+						0,
+						300,
+						0
+					]
+				},
+				{
+					"name": "veio5",
+					"parent": "veio5g",
+					"pivot": [
+						0,
+						-10,
+						-15
+					],
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-9.35,
+								-10,
+								-15
+							],
+							"size": [
+								18.71,
+								407.46,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										25.6,
+										626.54
+									],
+									"uv_size": [
+										26.88,
+										407.46
+									]
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

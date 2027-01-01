@@ -1,0 +1,29 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.corpo_selo": {
+			"initial_state": "parado",
+			"states": {
+				"parado": {
+					"transitions": [
+						{
+							"soltando": "q.property('fox:soltando')"
+						}
+					],
+					"blend_transition": 0.25
+				},
+				"soltando": {
+					"animations": [
+						"soltar"
+					],
+					"transitions": [
+						{
+							"parado": "!q.property('fox:soltando')"
+						}
+					],
+					"blend_transition": 0.25
+				}
+			}
+		}
+	}
+}

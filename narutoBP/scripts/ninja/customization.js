@@ -23,7 +23,7 @@ function wear(player, part, id) {
 }
 
 //-----------------CABELOS------------------------//
-const HAIRS = CUSTOMIZATIONS.filter(item => item.category === "hairs").slice(0, 8) // cabem 8 na tela
+const HAIRS = CUSTOMIZATIONS.filter(item => item.category === "hairs").slice(0, 9) // cabem 9 na tela
 const hairColorOf = player => {
     const color = player.getDynamicProperty("fox:cor_cabelo")
     return typeof color === "number" && color >= 0 && color < HAIR_COLORS ? color : 0

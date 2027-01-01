@@ -1,7 +1,7 @@
 import * as mc from "@minecraft/server"
 import { chakraDownRate } from "../chakra.js"
 import { digUpBlock, devastate, dustBlast, throwDebris, flyTo } from "./destruction.js"
-import { targetsIn, groundAt, up, distanceBetween, effect, force, shove, hurt, frontOf, slow, normalize, canHurt, aimPoint, register, sound, addVec, shakeCamera, spendMore, overpower } from "./elements/base.js"
+import { targetsIn, groundAt, up, distanceBetween, effect, force, shove, hurt, frontOf, normalize, canHurt, aimPoint, register, sound, addVec, shakeCamera, spendMore, overpower } from "./elements/base.js"
 import { jutsuInfo, startAbsorbing, stopAbsorbing } from "../ninja/absorb.js"
 import { hasRinnegan } from "../ninja/playerData.js"
 import { bodyOf, carry, heightOf, isGiant, launch, widthOf } from "../ninja/strength.js"
@@ -78,7 +78,6 @@ register({
                 if (Math.hypot(bodyPos.x - hand.x, bodyPos.z - hand.z, isGiant(target) ? 0 : bodyPos.y - hand.y) > (isGiant(target) ? widthOf(target) / 2 + 2 : 2.4)) { drag(player, target, isGiant(target) ? { ...hand, y: target.location.y } : addVec(hand, { x: 0, y: -0.9, z: 0 }), 2.2); continue }
                 incoming.delete(target)
                 hurt(player, target, PULL.damage)
-                slow(target, 40, 3)
                 shove(target, { x: 0, z: 0 }, 0, 0.1)
                 effect(dim, "fox:rin_onda", bodyPos, 1.4)
                 sound(dim, "random.explode", bodyPos, 0.6, 1.6)
@@ -540,7 +539,7 @@ register({
         const { dimension: dim } = player, chest = () => up(player.location, 1.1)
         startAbsorbing(player, PRETA.radius, (id, spent, pos) => {
             const jutsu = jutsuInfo(id), chakra = Math.round((spent || PRETA.free) * PRETA.percent / 100), to = chest(), way = addVec(pos, to, -1)
-            const wild = id === "bijudama_item" || id === "shukaku" || jutsu?.forms
+            const wild = id === "bijudama_item" || id === "shukaku" || id === "kurama" || jutsu?.forms
             const color = wild ? WILD_CHAKRA : CHAKRA_COLORS[jutsu?.element] ?? CHAKRA_BLUE
             player.setProperty("fox:chakra", Math.min(player.getProperty("fox:chakra_max"), player.getProperty("fox:chakra") + chakra))
             effect(dim, "fox:pr_sugado", to, Math.max(1.5, Math.min(12, Math.hypot(way.x, way.y, way.z))), normalize(way), color)

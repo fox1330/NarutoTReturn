@@ -5,6 +5,7 @@ import { chakraDownRate } from "../chakra.js"
 import { tuneJutsu } from "../ninja/loadBalance.js"
 import { absorb, absorberNear, absorbHit, hitKey, rememberCost } from "../ninja/absorb.js"
 import { dealDamage } from "../ninja/combat.js"
+import { awayFromWave, waveAt } from "../ninja/repel.js"
 import { msg, t } from "../ninja/text.js"
 import { isIntangible } from "../ninja/intangible.js"
 
@@ -218,6 +219,11 @@ function summon(player) {
                     ended = false
                 } else {
                     flight ??= launch(player, dragon)
+                    const wave = waveAt(player.dimension, flight.pos, id, 2) // uma onda que repele joga o dragão para longe
+                    if (wave && wave !== flight.turned) {
+                        flight.turned = wave
+                        flight.dir = awayFromWave(wave, flight.pos)
+                    }
                     ended = chargeStep(player, dragon, flight, t)
                 }
                 t++

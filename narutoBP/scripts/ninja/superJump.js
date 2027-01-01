@@ -45,7 +45,6 @@ export function moveDirection(player) {
 }
 
 function dust(player, scale) {
-    effect(player.dimension, "fox:fx_onda", up(player.location, 0.2), scale)
     effect(player.dimension, "fox:fx_poeira", up(player.location, 0.2), scale)
 }
 

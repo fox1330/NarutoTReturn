@@ -35,7 +35,16 @@
 			]
 		},
 		"controller.render.kc_cloak4": {
-			"geometry": "geometry.kc_cloak4",
+			"arrays": {
+				"geometries": {
+					"Array.mantos": [
+						"Geometry.kc_cloak4",
+						"Geometry.kc_cloak5",
+						"Geometry.kc_cloak6"
+					]
+				}
+			},
+			"geometry": "Array.mantos[variable.kc_cloak6 ? 2 : variable.kc_cloak5]",
 			"materials": [
 				{ "*": "material.alpha_2" },
 				{
@@ -130,10 +139,65 @@
 				},
 				{
 					"outline30": "material.susanoo"
+				},
+				{
+					"outline31": "material.susanoo"
+				},
+				{
+					"outline32": "material.susanoo"
+				},
+				{
+					"outline33": "material.susanoo"
+				},
+				{
+					"outline34": "material.susanoo"
+				},
+				{
+					"outline35": "material.susanoo"
+				},
+				{
+					"outline36": "material.susanoo"
+				},
+				{
+					"outline37": "material.susanoo"
+				},
+				{
+					"outline38": "material.susanoo"
+				},
+				{
+					"outline39": "material.susanoo"
+				},
+				{
+					"outline40": "material.susanoo"
+				},
+				{
+					"outline41": "material.susanoo"
+				},
+				{
+					"outline42": "material.susanoo"
 				}
 			],
 			"textures": [
 				"texture.kc_cloak4"
+			]
+		},
+		"controller.render.ossos_manto": {
+			"arrays": {
+				"geometries": {
+					"Array.ossos": [
+						"Geometry.kc_cloak5_ossos",
+						"Geometry.kc_cloak6_ossos"
+					]
+				}
+			},
+			"geometry": "Array.ossos[variable.kc_cloak6]",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.ossos_manto"
 			]
 		},
 		"controller.render.olhos": {
@@ -216,6 +280,89 @@
 				},
 				{
 					"leftArm": "v.two_handed_map || (!query.item_is_charged && (v.offhand_map_or_photo || (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)))"
+				}
+			]
+		},
+		"controller.render.roupa_traje_obito": {
+			"geometry": "geometry.roupa_traje_obito",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"texture.roupa_traje_obito"
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"obito_faixa": "!variable.roupa_akatsuki"
+				},
+				{
+					"obito_colo": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_gola": "!variable.roupa_akatsuki"
+				},
+				{
+					"obito_manga_left": "!variable.roupa_akatsuki"
+				},
+				{
+					"obito_manga_right": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_saia": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_f": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_t": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_fm": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_tm": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_c": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_abaL": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_abaR": "!variable.roupa_akatsuki"
+				}
+			]
+		},
+		"controller.render.roupa_traje_obito_braco": {
+			"geometry": "geometry.roupa_traje_obito",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"texture.roupa_traje_obito"
+			],
+			"part_visibility": [
+				{
+					"*": false
+				},
+				{
+					"rightArm": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'pergaminho' || variable.segura_jutsu || v.mainhand_map_or_photo"
+				},
+				{
+					"leftArm": "v.two_handed_map || (!query.item_is_charged && (v.offhand_map_or_photo || (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)))"
+				},
+				{
+					"obito_manga_right": "!variable.roupa_akatsuki && (query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'pergaminho' || variable.segura_jutsu || v.mainhand_map_or_photo)"
+				},
+				{
+					"obito_manga_left": "!variable.roupa_akatsuki && (v.two_handed_map || (!query.item_is_charged && (v.offhand_map_or_photo || (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))))"
 				}
 			]
 		},

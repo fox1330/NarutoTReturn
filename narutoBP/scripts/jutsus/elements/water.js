@@ -1,4 +1,4 @@
-import { aimedTarget, priceAgainst, spendMore, targetsIn, up, distanceBetween, effect, shove, hurt, slow, normalize, canHurt, aimPoint, projectileJutsu, register, sound, addVec, shakeCamera } from "./base.js"
+import { aimedTarget, priceAgainst, spendMore, targetsIn, up, distanceBetween, effect, shove, hurt, normalize, canHurt, aimPoint, projectileJutsu, register, sound, addVec, shakeCamera } from "./base.js"
 import { splash } from "./splash.js"
 import { heightOf, holdStill, isGiant, widthOf } from "../../ninja/strength.js"
 import { fail } from "../../ninja/text.js"
@@ -80,7 +80,6 @@ register({
             if (t % 5 === 0) effect(dim, "fox:da_bolhas", caught, 0.35 * size)
             if (t % 3 === 0) effect(dim, "fox:da_gotas", up(caught, -0.4), 0.35 * size)
             if (t % 12 === 0) effect(dim, "fox:da_poca", up(caught, -0.3), 0.9 * Math.min(6, size))
-            if (t % 10 === 0) slow(target, 15, 6)
             if (t % 15 === 0) sound(dim, "random.swim", center, 1.5, 0.7)
             if (t % 18 === 9) hurt(player, target, PRISON.damage)
             yield 1

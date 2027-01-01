@@ -148,6 +148,33 @@
 		},
 		"rin_naraka": {
 			"textures": "textures/items/rin_naraka"
+		},
+		"areia_caixao": {
+			"textures": "textures/items/areia_caixao"
+		},
+		"areia_escudo": {
+			"textures": "textures/items/areia_escudo"
+		},
+		"areia_chuva": {
+			"textures": "textures/items/areia_chuva"
+		},
+		"areia_rajada": {
+			"textures": "textures/items/areia_rajada"
+		},
+		"areia_onda": {
+			"textures": "textures/items/areia_onda"
+		},
+		"areia_voo": {
+			"textures": "textures/items/areia_voo"
+		},
+		"kongou_fuusa": {
+			"textures": "textures/items/kongou_fuusa"
+		},
+		"chaleira_selamento": {
+			"textures": "textures/items/chaleira_selamento"
+		},
+		"chaleira_shukaku": {
+			"textures": "textures/items/chaleira_shukaku"
 		}
 	}
 }

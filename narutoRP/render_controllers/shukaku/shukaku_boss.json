@@ -11,6 +11,27 @@
 			"textures": [
 				"texture.default"
 			]
+		},
+		"controller.render.shukaku_areia": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.corrente"
+				}
+			],
+			"textures": [
+				"Texture.corrente"
+			],
+			"uv_anim": {
+				"offset": [
+					"0.0",
+					"math.mod(q.life_time * (0.25 + v.selo * 2.0), 1.0)"
+				],
+				"scale": [
+					10,
+					10
+				]
+			}
 		}
 	}
 }

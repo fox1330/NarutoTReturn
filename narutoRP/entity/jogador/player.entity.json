@@ -4,6 +4,8 @@
 		"description": {
 			"identifier": "minecraft:player",
 			"materials": {
+				"selo": "entity_alphablend",
+				"selo_kurama": "entity_alphatest",
 				"default": "entity_alphatest",
 				"cape": "entity_alphatest",
 				"animated": "player_animated",
@@ -11,9 +13,13 @@
 				"susanoo": "brilhar",
 				"light": "enderman",
 				"alpha": "slime_outer",
+				//mostra os pixels meio transparentes da textura; usado em controller.render.mascara
+				"mascara_transparente": "entity_alphablend",
 				"alpha_2":"entity_emissive_alpha"
 			},
 			"textures": {
+				"selo": "textures/entity/jutsus/areia/selo_barriga",
+				"selo_kurama": "textures/entity/jutsus/selo_kurama",
 				"default": "textures/entity/steve",
 				//skills
 
@@ -28,6 +34,7 @@
 				"angry2": "textures/entity/jogador/humanoid_angryCR",
 				"kc_cloak1": "textures/modos/mantos/kc_cloak1",
 				"kc_cloak4": "textures/modos/mantos/kc_cloak4",
+				"ossos_manto": "textures/modos/mantos/ossos",
 				"smode": "textures/modos/shukaku/shukaku_modo",
 				"sharingan": "textures/modos/sharingan/sharingan_olhos",
 				"rinnegan": "textures/modos/sharingan/rinnegan",
@@ -39,8 +46,15 @@
 				"mascara_tobi": "textures/personalizacao/mascaras/tobi",
 				"mascara_obito": "textures/personalizacao/mascaras/obito",
 				"mascara_anbu": "textures/personalizacao/mascaras/anbu",
+				"mascara_pano": "textures/personalizacao/mascaras/pano",
 				"roupa_jonin": "textures/personalizacao/roupas/jonin",
 				"roupa_akatsuki": "textures/personalizacao/roupas/akatsuki",
+				"roupa_traje_obito": "textures/personalizacao/roupas/traje_obito",
+				"bandana_konoha": "textures/personalizacao/bandanas/konoha",
+				"bandana_suna": "textures/personalizacao/bandanas/suna",
+				"bandana_kiri": "textures/personalizacao/bandanas/kiri",
+				"bandana_kumo": "textures/personalizacao/bandanas/kumo",
+				"bandana_iwa": "textures/personalizacao/bandanas/iwa",
 				//cabelo: uma textura por cor, igual para todos os modelos
 				"cabelo_cor0": "textures/personalizacao/cabelo/cor0",
 				"cabelo_cor1": "textures/personalizacao/cabelo/cor1",
@@ -62,6 +76,8 @@
 				"susanoo": "textures/modos/Susanoo/susanoo2"
 			},
 			"geometry": {
+				"selo": "geometry.selo_barriga",
+				"selo_kurama": "geometry.selo_kurama",
 				"default": "geometry.playerCustom",
 				"locators": "geometry.locators",
 				"cape": "geometry.cape",
@@ -69,6 +85,62 @@
 				"kc_cloak2": "geometry.kc_cloak2",
 				"kc_cloak3": "geometry.kc_cloak3",
 				"kc_cloak4": "geometry.kc_cloak4",
+				"kc_cloak5": "geometry.kc_cloak5",
+				"kc_cloak6": "geometry.kc_cloak6",
+				//a ossada dos mantos 5 e 6, por cima do corpo
+				"kc_cloak5_ossos": "geometry.kc_cloak5_ossos",
+				"kc_cloak6_ossos": "geometry.kc_cloak6_ossos",
+				//camadas dos mantos 1 a 3 por cima das roupas
+				"chakra_roupa_akatsuki": "geometry.chakra_roupa_akatsuki",
+				"chakra_roupa_jonin": "geometry.chakra_roupa_jonin",
+				"chakra_roupa_traje_obito": "geometry.chakra_roupa_traje_obito",
+				"chakra_bandana": "geometry.chakra_bandana",
+				"chakra_bandana_espetado": "geometry.chakra_bandana_espetado",
+				"chakra_bandana_rebelde": "geometry.chakra_bandana_rebelde",
+				"chakra_bandana_inclinado": "geometry.chakra_bandana_inclinado",
+				"chakra_bandana_juba": "geometry.chakra_bandana_juba",
+				"chakra_bandana_liso": "geometry.chakra_bandana_liso",
+				"chakra_bandana_rabo": "geometry.chakra_bandana_rabo",
+				"chakra_bandana_curto": "geometry.chakra_bandana_curto",
+				"chakra_bandana_coques": "geometry.chakra_bandana_coques",
+				"chakra_bandana_obito": "geometry.chakra_bandana_obito",
+				"chakra_mascara_anbu": "geometry.chakra_mascara_anbu",
+				"chakra_cabelo_espetado": "geometry.chakra_cabelo_espetado",
+				"chakra_cabelo_rebelde": "geometry.chakra_cabelo_rebelde",
+				"chakra_cabelo_inclinado": "geometry.chakra_cabelo_inclinado",
+				"chakra_cabelo_juba": "geometry.chakra_cabelo_juba",
+				"chakra_cabelo_liso": "geometry.chakra_cabelo_liso",
+				"chakra_cabelo_rabo": "geometry.chakra_cabelo_rabo",
+				"chakra_cabelo_curto": "geometry.chakra_cabelo_curto",
+				"chakra_cabelo_coques": "geometry.chakra_cabelo_coques",
+				"chakra_cabelo_obito": "geometry.chakra_cabelo_obito",
+				"chakra_cabelo_espetado_bandana": "geometry.chakra_cabelo_espetado_bandana",
+				"chakra_cabelo_rebelde_bandana": "geometry.chakra_cabelo_rebelde_bandana",
+				"chakra_cabelo_inclinado_bandana": "geometry.chakra_cabelo_inclinado_bandana",
+				"chakra_cabelo_juba_bandana": "geometry.chakra_cabelo_juba_bandana",
+				"chakra_cabelo_liso_bandana": "geometry.chakra_cabelo_liso_bandana",
+				"chakra_cabelo_rabo_bandana": "geometry.chakra_cabelo_rabo_bandana",
+				"chakra_cabelo_curto_bandana": "geometry.chakra_cabelo_curto_bandana",
+				"chakra_cabelo_coques_bandana": "geometry.chakra_cabelo_coques_bandana",
+				"chakra_cabelo_obito_bandana": "geometry.chakra_cabelo_obito_bandana",
+				"chakra_cabelo_espetado_mascara": "geometry.chakra_cabelo_espetado_mascara",
+				"chakra_cabelo_rebelde_mascara": "geometry.chakra_cabelo_rebelde_mascara",
+				"chakra_cabelo_inclinado_mascara": "geometry.chakra_cabelo_inclinado_mascara",
+				"chakra_cabelo_juba_mascara": "geometry.chakra_cabelo_juba_mascara",
+				"chakra_cabelo_liso_mascara": "geometry.chakra_cabelo_liso_mascara",
+				"chakra_cabelo_rabo_mascara": "geometry.chakra_cabelo_rabo_mascara",
+				"chakra_cabelo_curto_mascara": "geometry.chakra_cabelo_curto_mascara",
+				"chakra_cabelo_coques_mascara": "geometry.chakra_cabelo_coques_mascara",
+				"chakra_cabelo_obito_mascara": "geometry.chakra_cabelo_obito_mascara",
+				"chakra_cabelo_espetado_mascara_bandana": "geometry.chakra_cabelo_espetado_mascara_bandana",
+				"chakra_cabelo_rebelde_mascara_bandana": "geometry.chakra_cabelo_rebelde_mascara_bandana",
+				"chakra_cabelo_inclinado_mascara_bandana": "geometry.chakra_cabelo_inclinado_mascara_bandana",
+				"chakra_cabelo_juba_mascara_bandana": "geometry.chakra_cabelo_juba_mascara_bandana",
+				"chakra_cabelo_liso_mascara_bandana": "geometry.chakra_cabelo_liso_mascara_bandana",
+				"chakra_cabelo_rabo_mascara_bandana": "geometry.chakra_cabelo_rabo_mascara_bandana",
+				"chakra_cabelo_curto_mascara_bandana": "geometry.chakra_cabelo_curto_mascara_bandana",
+				"chakra_cabelo_coques_mascara_bandana": "geometry.chakra_cabelo_coques_mascara_bandana",
+				"chakra_cabelo_obito_mascara_bandana": "geometry.chakra_cabelo_obito_mascara_bandana",
 				"smode": "geometry.smode1",
 				"headLayer": "geometry.headLayer",
 				"mangekyou": "geometry.mangekyou",
@@ -77,16 +149,20 @@
 				"mascara_tobi": "geometry.mascara_tobi",
 				"mascara_obito": "geometry.mascara_obito",
 				"mascara_anbu": "geometry.mascara_anbu",
+				"mascara_pano": "geometry.mascara_pano",
 				"roupa_akatsuki": "geometry.roupa_akatsuki",
-				//com máscara: o mesmo cabelo, sem a franja
-				"cabelo_espetado_mascara": "geometry.cabelo_espetado_mascara",
-				"cabelo_rebelde_mascara": "geometry.cabelo_rebelde_mascara",
-				"cabelo_inclinado_mascara": "geometry.cabelo_inclinado_mascara",
-				"cabelo_juba_mascara": "geometry.cabelo_juba_mascara",
-				"cabelo_liso_mascara": "geometry.cabelo_liso_mascara",
-				"cabelo_rabo_mascara": "geometry.cabelo_rabo_mascara",
-				"cabelo_curto_mascara": "geometry.cabelo_curto_mascara",
-				"cabelo_coques_mascara": "geometry.cabelo_coques_mascara",
+				"roupa_traje_obito": "geometry.roupa_traje_obito",
+				//bandana: um modelo para cada cabelo, porque as pontas do nó caem por cima dele
+				"bandana": "geometry.bandana",
+				"bandana_espetado": "geometry.bandana_espetado",
+				"bandana_rebelde": "geometry.bandana_rebelde",
+				"bandana_inclinado": "geometry.bandana_inclinado",
+				"bandana_juba": "geometry.bandana_juba",
+				"bandana_liso": "geometry.bandana_liso",
+				"bandana_rabo": "geometry.bandana_rabo",
+				"bandana_curto": "geometry.bandana_curto",
+				"bandana_coques": "geometry.bandana_coques",
+				"bandana_obito": "geometry.bandana_obito",
 				"cabelo_espetado": "geometry.cabelo_espetado",
 				"cabelo_rebelde": "geometry.cabelo_rebelde",
 				"cabelo_inclinado": "geometry.cabelo_inclinado",
@@ -95,6 +171,36 @@
 				"cabelo_rabo": "geometry.cabelo_rabo",
 				"cabelo_curto": "geometry.cabelo_curto",
 				"cabelo_coques": "geometry.cabelo_coques",
+				"cabelo_obito": "geometry.cabelo_obito",
+				//os mesmos cabelos apertados pela bandana
+				"cabelo_espetado_bandana": "geometry.cabelo_espetado_bandana",
+				"cabelo_rebelde_bandana": "geometry.cabelo_rebelde_bandana",
+				"cabelo_inclinado_bandana": "geometry.cabelo_inclinado_bandana",
+				"cabelo_juba_bandana": "geometry.cabelo_juba_bandana",
+				"cabelo_liso_bandana": "geometry.cabelo_liso_bandana",
+				"cabelo_rabo_bandana": "geometry.cabelo_rabo_bandana",
+				"cabelo_curto_bandana": "geometry.cabelo_curto_bandana",
+				"cabelo_coques_bandana": "geometry.cabelo_coques_bandana",
+				"cabelo_obito_bandana": "geometry.cabelo_obito_bandana",
+				//cabelos com a máscara do Tobi ou do Obito
+				"cabelo_espetado_mascara": "geometry.cabelo_espetado_mascara",
+				"cabelo_rebelde_mascara": "geometry.cabelo_rebelde_mascara",
+				"cabelo_inclinado_mascara": "geometry.cabelo_inclinado_mascara",
+				"cabelo_juba_mascara": "geometry.cabelo_juba_mascara",
+				"cabelo_liso_mascara": "geometry.cabelo_liso_mascara",
+				"cabelo_rabo_mascara": "geometry.cabelo_rabo_mascara",
+				"cabelo_curto_mascara": "geometry.cabelo_curto_mascara",
+				"cabelo_coques_mascara": "geometry.cabelo_coques_mascara",
+				"cabelo_obito_mascara": "geometry.cabelo_obito_mascara",
+				"cabelo_espetado_mascara_bandana": "geometry.cabelo_espetado_mascara_bandana",
+				"cabelo_rebelde_mascara_bandana": "geometry.cabelo_rebelde_mascara_bandana",
+				"cabelo_inclinado_mascara_bandana": "geometry.cabelo_inclinado_mascara_bandana",
+				"cabelo_juba_mascara_bandana": "geometry.cabelo_juba_mascara_bandana",
+				"cabelo_liso_mascara_bandana": "geometry.cabelo_liso_mascara_bandana",
+				"cabelo_rabo_mascara_bandana": "geometry.cabelo_rabo_mascara_bandana",
+				"cabelo_curto_mascara_bandana": "geometry.cabelo_curto_mascara_bandana",
+				"cabelo_coques_mascara_bandana": "geometry.cabelo_coques_mascara_bandana",
+				"cabelo_obito_mascara_bandana": "geometry.cabelo_obito_mascara_bandana",
 				"susanoo_t1": "geometry.susanoo_T1",
 				"susanoo": "geometry.susanoo",
 
@@ -140,6 +246,10 @@
 				"susanooPart2": "animation.particula.susanoot1",
 				"susanoo2_particula": "animation.particula.susanoot2",
 				"manto_particula": "animation.particula.bubs",
+				"manto_chakra_particula": "animation.particula.manto_chakra",
+				"manto_bestial_particula": "animation.particula.manto_bestial",
+				"cauda5_particula": "animation.particula.cauda5",
+				"cauda6_particula": "animation.particula.cauda6",
 				"manto_walk": "animation.kc_cloak1.walk",
 
 				//kc_cloak4
@@ -148,6 +258,7 @@
 				"kc_cloak4air": "animation.kc_cloak4.air",
 				"smode_walk": "animation.smode.walk",
 				"pkc_cloak4": "animation.kc_cloak4.startTransform",
+				"caudas_nascem": "animation.mantos.caudas_nascem",
 				"smode_idle": "animation.smode.idle",
 				"manto_idle": "animation.kc_cloak1.idle",
 				"sharingan_tomoe1": "animation.headLayer.tomoe1",
@@ -161,6 +272,11 @@
 				"cauda2": "animation.kc_cloak2.cauda",
 				"cauda3": "animation.kc_cloak3.cauda",
 				"cauda4": "animation.kc_cloak4.cauda",
+				//as caudas dos mantos 5 e 6 (o corpo usa as animações do manto 4)
+				"caudas56": "animation.kc_cloak4.caudas56",
+				"corrida56": "animation.kc_cloak4.corrida56",
+				"ar56": "animation.kc_cloak4.air56",
+				"bijudama56": "animation.kc_cloak4.bijudama56",
 				"bijudama": "animation.kc_cloak4.bijudama",
 				"root": "controller.animation.player.root",
 				"base_controller": "controller.animation.player.base",
@@ -173,8 +289,8 @@
 				"look_at_target_swimming": "animation.humanoid.look_at_target.swimming",
 				"look_at_target_inverted": "animation.player.look_at_target.inverted",
 				"cape": "animation.player.cape",
-				"riding.arms": "animation.player.riding.arms",
-				"riding.legs": "animation.player.riding.legs",
+				"riding.arms": "animation.fox.montado_bracos",
+				"riding.legs": "animation.fox.montado_pernas",
 				"holding": "animation.player.holding",
 				"brandish_spear": "animation.humanoid.brandish_spear",
 				"holding_spyglass": "animation.humanoid.holding_spyglass",
@@ -213,6 +329,10 @@
 			"scripts": {
 				"scale": "variable.susanoop || variable.kamui_oculto ? 0.0 : 0.9375 * variable.kamui_tam",
 				"initialize": [
+					"variable.manto_ant = -1.0;",
+					"variable.manto_de = 0.0;",
+					"variable.manto_tempo = 10.0;",
+					"variable.manto_num = 0.0;",
 					"variable.is_holding_right = 0.0;",
 					"variable.is_blinking = 0.0;",
 					"variable.last_blink_time = 0.0;",
@@ -231,7 +351,10 @@
 					"variable.mainhand_map_or_photo = 0.0;",
 					"variable.offhand_map_or_photo = 0.0;",
 					"variable.two_handed_map = 0.0;",
-					"variable.melee_spear_equipped = 0.0;"
+					"variable.melee_spear_equipped = 0.0;",
+					"variable.selo = 0.0;",
+					"variable.selo_kurama = 0.0;",
+					"variable.em_pe = 0.0;"
 				],
 				"pre_animation": [
 					//em menus o jogo desenha o jogador sem entidade; ler propriedades ali gera erro a cada quadro
@@ -249,7 +372,7 @@
 					"variable.kamui_giro = 360.0 * variable.kamui_u * variable.kamui_u;",
 					//variaveis que o Minecraft 1.26 espera do jogador
 					//jutsus são invisíveis na mão: em primeira pessoa aparece o braço
-					"variable.segura_jutsu = query.get_equipped_item_name(0, 1) == 'rin_bastoes' || query.get_equipped_item_name(0, 1) == 'rin_ningendo' || query.get_equipped_item_name(0, 1) == 'rin_tengai' || query.get_equipped_item_name(0, 1) == 'rin_naraka' || query.get_equipped_item_name(0, 1) == 'rin_preta' || query.get_equipped_item_name(0, 1) == 'mokuton_dragao' || query.get_equipped_item_name(0, 1) == 'mk_amaterasu' || query.get_equipped_item_name(0, 1) == 'mk_kamui' || query.get_equipped_item_name(0, 1) == 'manto_garras' || query.get_equipped_item_name(0, 1) == 'manto_braco' || query.get_equipped_item_name(0, 1) == 'manto_vento' || query.get_equipped_item_name(0, 1) == 'manto_maos' || query.get_equipped_item_name(0, 1) == 'manto_agarrao' || query.get_equipped_item_name(0, 1) == 'bijudama_item' || query.get_equipped_item_name(0, 1) == 'dragao_agua_item' || query.get_equipped_item_name(0, 1) == 'fireball_item' || query.get_equipped_item_name(0, 1) == 'goukamekkyaku_item' || query.get_equipped_item_name(0, 1) == 'hosenka_item' || query.get_equipped_item_name(0, 1) == 'jutsu_daitoppa' || query.get_equipped_item_name(0, 1) == 'jutsu_doryuheki' || query.get_equipped_item_name(0, 1) == 'jutsu_doryuso' || query.get_equipped_item_name(0, 1) == 'jutsu_kamaitachi' || query.get_equipped_item_name(0, 1) == 'jutsu_shinku' || query.get_equipped_item_name(0, 1) == 'jutsu_suijinheki' || query.get_equipped_item_name(0, 1) == 'jutsu_suiro' || query.get_equipped_item_name(0, 1) == 'jutsu_teppodama' || query.get_equipped_item_name(0, 1) == 'jutsu_yominuma' || query.get_equipped_item_name(0, 1) == 'rasengan' || query.get_equipped_item_name(0, 1) == 'rin_bansho' || query.get_equipped_item_name(0, 1) == 'rin_chibaku' || query.get_equipped_item_name(0, 1) == 'rin_shinra' || query.get_equipped_item_name(0, 1) == 'raiton_garra' || query.get_equipped_item_name(0, 1) == 'raiton_mare' || query.get_equipped_item_name(0, 1) == 'raiton_lanca' || query.get_equipped_item_name(0, 1) == 'raiton_serpente';",
+					"variable.segura_jutsu = query.get_equipped_item_name(0, 1) == 'rin_bastoes' || query.get_equipped_item_name(0, 1) == 'rin_ningendo' || query.get_equipped_item_name(0, 1) == 'rin_tengai' || query.get_equipped_item_name(0, 1) == 'rin_naraka' || query.get_equipped_item_name(0, 1) == 'rin_preta' || query.get_equipped_item_name(0, 1) == 'mokuton_dragao' || query.get_equipped_item_name(0, 1) == 'mk_amaterasu' || query.get_equipped_item_name(0, 1) == 'mk_kamui' || query.get_equipped_item_name(0, 1) == 'manto_garras' || query.get_equipped_item_name(0, 1) == 'manto_braco' || query.get_equipped_item_name(0, 1) == 'manto_vento' || query.get_equipped_item_name(0, 1) == 'manto_maos' || query.get_equipped_item_name(0, 1) == 'manto_agarrao' || query.get_equipped_item_name(0, 1) == 'bijudama_item' || query.get_equipped_item_name(0, 1) == 'dragao_agua_item' || query.get_equipped_item_name(0, 1) == 'fireball_item' || query.get_equipped_item_name(0, 1) == 'goukamekkyaku_item' || query.get_equipped_item_name(0, 1) == 'hosenka_item' || query.get_equipped_item_name(0, 1) == 'jutsu_daitoppa' || query.get_equipped_item_name(0, 1) == 'jutsu_doryuheki' || query.get_equipped_item_name(0, 1) == 'jutsu_doryuso' || query.get_equipped_item_name(0, 1) == 'jutsu_kamaitachi' || query.get_equipped_item_name(0, 1) == 'jutsu_shinku' || query.get_equipped_item_name(0, 1) == 'jutsu_suijinheki' || query.get_equipped_item_name(0, 1) == 'jutsu_suiro' || query.get_equipped_item_name(0, 1) == 'jutsu_teppodama' || query.get_equipped_item_name(0, 1) == 'jutsu_yominuma' || query.get_equipped_item_name(0, 1) == 'rasengan' || query.get_equipped_item_name(0, 1) == 'rin_bansho' || query.get_equipped_item_name(0, 1) == 'rin_chibaku' || query.get_equipped_item_name(0, 1) == 'rin_shinra' || query.get_equipped_item_name(0, 1) == 'raiton_garra' || query.get_equipped_item_name(0, 1) == 'raiton_mare' || query.get_equipped_item_name(0, 1) == 'raiton_lanca' || query.get_equipped_item_name(0, 1) == 'raiton_serpente' || query.get_equipped_item_name(0, 1) == 'areia_caixao' || query.get_equipped_item_name(0, 1) == 'areia_escudo' || query.get_equipped_item_name(0, 1) == 'areia_chuva' || query.get_equipped_item_name(0, 1) == 'areia_onda' || query.get_equipped_item_name(0, 1) == 'areia_rajada' || query.get_equipped_item_name(0, 1) == 'areia_voo' || query.get_equipped_item_name(0, 1) == 'chaleira_selamento' || query.get_equipped_item_name(0, 1) == 'chaleira_shukaku' || query.get_equipped_item_name(0, 1) == 'kongou_fuusa';",
 					"variable.mainhand_map_or_photo = query.get_equipped_item_name('main_hand') == 'filled_map' || query.get_equipped_item_name('main_hand') == 'photo_item';",
 					"variable.offhand_map_or_photo = query.get_equipped_item_name('off_hand') == 'filled_map' || query.get_equipped_item_name('off_hand') == 'photo_item';",
 					"variable.two_handed_map = variable.mainhand_map_or_photo && query.get_equipped_item_name('off_hand') == '';",
@@ -274,12 +397,19 @@
 					"variable.kc_cloak3 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kc_cloak3';",
 					//dentro do susanoo perfeito o jogador some, menos nas telas
 					"variable.susanoop = variable.tem_jogador && !variable.kamui_oculto && !query.is_in_ui && query.property('fox:modes')=='susanoop';",
-					"variable.kc_cloak4 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kc_cloak4';",
-					// "variable.kc_cloak5 = query.property('fox:modes')=='kc_cloak5';",
-					// "variable.kc_cloak6 = query.property('fox:modes')=='kc_cloak6';",
+					"variable.kc_cloak5 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kc_cloak5';",
+					"variable.kc_cloak6 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kc_cloak6';",
+					//os mantos 5 e 6 são o 4 com mais caudas e ossos: kc_cloak4 vale para os três
+					"variable.kc_cloak4 = variable.kc_cloak5 || variable.kc_cloak6 || (variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kc_cloak4');",
 					"variable.none = !variable.tem_jogador || variable.kamui_oculto || query.property('fox:modes')=='none';",
 					"variable.pm4 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='pm4';",
 					"variable.AnyMantos = variable.kc_cloak1||variable.kc_cloak2||variable.kc_cloak3||variable.kc_cloak4||variable.pm4;",
+					//que manto é e qual era o anterior: as caudas novas crescem em vez de aparecer prontas (animation.mantos.caudas_nascem)
+					"variable.manto_num = variable.kc_cloak6 ? 6.0 : (variable.kc_cloak5 ? 5.0 : (variable.kc_cloak4 ? 4.0 : ((variable.kc_cloak3 || variable.pm4) ? 3.0 : (variable.kc_cloak2 ? 2.0 : (variable.kc_cloak1 ? 1.0 : 0.0)))));",
+					"variable.manto_de = !variable.tem_jogador || variable.manto_ant < 0.0 ? variable.manto_num : (variable.manto_num != variable.manto_ant ? variable.manto_ant : variable.manto_de);",
+					"variable.manto_tempo = variable.manto_num != variable.manto_ant ? 0.0 : variable.manto_tempo + query.delta_time;",
+					"variable.manto_ant = variable.tem_jogador ? variable.manto_num : -1.0;",
+					"variable.manto_chakra = variable.kc_cloak1 || variable.kc_cloak2 || variable.kc_cloak3 || variable.pm4;",
 					//rasengan nos mantos: vermelho e maior
 					"variable.rasengan_tam = variable.kc_cloak4 ? 1.7 : (variable.AnyMantos ? 1.4 : 1.0);",
 					//doujutsu: camada de olhos por cima de qualquer pele
@@ -294,11 +424,14 @@
 					//personalização: uma variável por item
 					"variable.piercings = variable.tem_jogador && query.property('fox:rosto')=='piercings';",
 					"variable.roupa_jonin = variable.tem_jogador && query.property('fox:roupa')=='jonin';",
+					"variable.roupa_traje_obito = variable.tem_jogador && query.property('fox:roupa')=='traje_obito';",
+					//bandana: 0 = nenhuma; o número é a posição da textura em controller.render.bandana
+					"variable.bandana = !variable.tem_jogador ? 0 : ((query.property('fox:bandana')=='konoha') * 1 + (query.property('fox:bandana')=='suna') * 2 + (query.property('fox:bandana')=='kiri') * 3 + (query.property('fox:bandana')=='kumo') * 4 + (query.property('fox:bandana')=='iwa') * 5);",
 					"variable.roupa_akatsuki = variable.tem_jogador && query.property('fox:manto')=='akatsuki';",
 					//máscara: 0 = nenhuma; o número é a posição do modelo e da textura em controller.render.mascara
 					"variable.mascara = !variable.tem_jogador ? 0 : ((query.property('fox:mascara')=='guerra') * 1 + (query.property('fox:mascara')=='tobi') * 2 + (query.property('fox:mascara')=='obito') * 3 + (query.property('fox:mascara')=='anbu') * 4);",
-					//cabelo: 0 = nenhum; o número é a posição do modelo em controller.render.cabelo
-					"variable.cabelo = !variable.tem_jogador ? 0 : ((query.property('fox:cabelo')=='espetado') * 1 + (query.property('fox:cabelo')=='rebelde') * 2 + (query.property('fox:cabelo')=='inclinado') * 3 + (query.property('fox:cabelo')=='juba') * 4 + (query.property('fox:cabelo')=='liso') * 5 + (query.property('fox:cabelo')=='rabo') * 6 + (query.property('fox:cabelo')=='curto') * 7 + (query.property('fox:cabelo')=='coques') * 8);",
+					//cabelo: 0 = nenhum (a máscara da guerra, 1, cobre a cabeça toda e esconde o cabelo); o número é a posição do modelo em controller.render.cabelo
+					"variable.cabelo = (!variable.tem_jogador || variable.mascara == 1) ? 0 : ((query.property('fox:cabelo')=='espetado') * 1 + (query.property('fox:cabelo')=='rebelde') * 2 + (query.property('fox:cabelo')=='inclinado') * 3 + (query.property('fox:cabelo')=='juba') * 4 + (query.property('fox:cabelo')=='liso') * 5 + (query.property('fox:cabelo')=='rabo') * 6 + (query.property('fox:cabelo')=='curto') * 7 + (query.property('fox:cabelo')=='coques') * 8 + (query.property('fox:cabelo')=='obito') * 9);",
 					"variable.cor_cabelo = variable.cabelo > 0 ? query.property('fox:cor_cabelo') : 0;",
 					"variable.is_third_person = !variable.is_first_person && !variable.map_face_icon;",
 					"variable.helmet_layer_visible = 1.0;",
@@ -309,13 +442,16 @@
 					"variable.tcos0 = (math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
 					//saia do manto: abre o mesmo ângulo das pernas (graus), para elas não atravessarem o pano
 					"variable.manto_passo = query.is_swimming ? 18.0 : math.clamp(query.modified_move_speed / variable.gliding_speed_value * 80.2, 0.0, 72.0) * (0.3 + 0.7 * math.abs(math.cos(query.modified_distance_moved * 38.17)));",
-					"variable.manto_frente = query.is_riding ? 86.0 : variable.manto_passo;",
-					"variable.manto_tras = query.is_riding ? 4.0 : variable.manto_passo;",
+					"variable.manto_frente = query.is_riding && !variable.em_pe ? 86.0 : variable.manto_passo;",
+					"variable.manto_tras = query.is_riding && !variable.em_pe ? 4.0 : variable.manto_passo;",
 					"variable.manto_agachado = query.is_sneaking && !query.is_riding && !query.is_swimming && !query.is_gliding && !variable.is_first_person;",
 					"variable.first_person_rotation_factor = math.sin((1 - variable.attack_time) * 180.0);",
 					"variable.hand_bob = query.life_time < 0.01 ? 0.0 : variable.hand_bob + ((query.is_on_ground && query.is_alive ? math.clamp(math.sqrt(math.pow(query.position_delta(0), 2.0) + math.pow(query.position_delta(2), 2.0)), 0.0, 0.1) : 0.0) - variable.hand_bob) * 0.02;",
 					"variable.map_angle = math.clamp(1 - variable.player_x_rotation / 45.1, 0.0, 1.0);",
-					"variable.item_use_normalized = query.main_hand_item_use_duration / query.main_hand_item_max_duration;"
+					"variable.item_use_normalized = query.main_hand_item_use_duration / query.main_hand_item_max_duration;",
+					"variable.em_pe = variable.tem_jogador && query.property('fox:em_pe');",
+					"variable.selo = math.clamp(variable.selo + (variable.tem_jogador && query.property('fox:selo') ? 1.0 : -1.0) * query.delta_time * 1.4, 0.0, 1.0);",
+					"variable.selo_kurama = variable.tem_jogador && query.property('fox:selo_kurama');"
 				],
 				"animate": [
 					"root",
@@ -330,7 +466,7 @@
 						"cabelo_balanco": "variable.cabelo > 0"
 					},
 					{
-						"manto_balanco": "variable.roupa_akatsuki && !variable.is_first_person"
+						"manto_balanco": "(variable.roupa_akatsuki || variable.roupa_traje_obito) && !variable.is_first_person"
 					},
 					{
 						//só em terceira pessoa: em primeira, estas poses balançariam a mão na tela
@@ -373,12 +509,34 @@
 					},
 					"pkc_cloak4_controller",
 					{
-						"manto_particula": "variable.kc_cloak1 || variable.kc_cloak2 || variable.kc_cloak3"
+						"caudas_nascem": "variable.AnyMantos && variable.manto_tempo < 6.0"
+					},
+					{
+						"manto_particula": "variable.manto_chakra"
+					},
+					{
+						"manto_chakra_particula": "variable.manto_chakra && !variable.is_first_person"
+					},
+					{
+						"manto_bestial_particula": "variable.kc_cloak4 && !variable.is_first_person"
+					},
+					{
+						"cauda5_particula": "(variable.kc_cloak5 || variable.kc_cloak6) && !variable.is_first_person"
+					},
+					{
+						"cauda6_particula": "variable.kc_cloak6 && !variable.is_first_person"
 					}
 				]
 			},
 			"particle_effects": {
 				"bub": "fox:bubbles",
+				"mc_lingua": "fox:mc_lingua",
+				"mc_fagulha": "fox:mc_fagulha",
+				"mb_corpo": "fox:mb_corpo",
+				"mb_bolha": "fox:mb_bolha",
+				"mb_pata": "fox:mb_pata",
+				"mb_cauda": "fox:mb_cauda",
+				"mb_fagulha": "fox:mb_fagulha",
 				"ss": "fox:ss",
 				"st1": "fox:st1",
 				"st2": "fox:st2",
@@ -418,6 +576,12 @@
 					"controller.render.roupa_jonin_braco": "variable.roupa_jonin&&variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
 				},
 				{
+					"controller.render.roupa_traje_obito": "variable.roupa_traje_obito&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.roupa_traje_obito_braco": "variable.roupa_traje_obito&&variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
 					"controller.render.roupa_akatsuki": "variable.roupa_akatsuki&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
 				},
 				{
@@ -426,8 +590,15 @@
 				{
 					"controller.render.piercings": "variable.piercings&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
 				},
+				//pano escuro que prende as máscaras do Tobi e do Obito; vem antes da máscara
+				{
+					"controller.render.mascara_pano": "(variable.mascara == 2 || variable.mascara == 3)&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
 				{
 					"controller.render.mascara": "variable.mascara > 0&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.bandana": "variable.bandana > 0&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
 				},
 				{
 					"controller.render.cabelo": "variable.cabelo > 0&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
@@ -444,8 +615,30 @@
 				{
 					"controller.render.kc_cloak3": "variable.kc_cloak3&&!variable.is_first_person||variable.pm4&&!variable.is_first_person"
 				},
+				//os mantos 1 a 3 por cima de cada peça vestida
+				{
+					"controller.render.chakra_roupa_jonin": "variable.roupa_jonin&&variable.manto_chakra&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.chakra_roupa_traje_obito": "variable.roupa_traje_obito&&variable.manto_chakra&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.chakra_roupa_akatsuki": "variable.roupa_akatsuki&&variable.manto_chakra&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.chakra_mascara_anbu": "variable.mascara == 4&&variable.manto_chakra&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.chakra_bandana": "variable.bandana > 0&&variable.manto_chakra&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.chakra_cabelo": "variable.cabelo > 0&&variable.manto_chakra&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
 				{
 					"controller.render.kc_cloak4": "variable.kc_cloak4&&!variable.is_first_person"
+				},
+				{
+					"controller.render.ossos_manto": "(variable.kc_cloak5||variable.kc_cloak6)&&!variable.is_first_person"
 				},
 				{
 					"controller.render.smode": "variable.smode&&!variable.is_first_person"
@@ -456,7 +649,9 @@
 				{
 				"controller.render.susanoo": "!v.is_first_person&&v.susanoo||v.susanooAwak"
 				},
-				{"controller.render.rasengan": "v.rasengan"}
+				{"controller.render.rasengan": "v.rasengan"},
+				{"controller.render.selo_kurama":"variable.selo_kurama && !variable.is_first_person && !variable.map_face_icon && !variable.kamui_oculto && !v.kc_cloak4 && !v.susanoop"},
+				{"controller.render.selo_barriga":"!variable.is_first_person && !variable.kamui_oculto && variable.selo > 0.01"}
 			],
 			"enable_attachables": true
 		}

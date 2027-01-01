@@ -1,118 +1,125 @@
 import * as mc from "@minecraft/server"
-import { explodeBijuudama } from "../jutsus/explosion.js"
+import { addVec, flatDist, pickRandom, direction, flatDirection, effect, sound, shakeCamera, notify, victims, hurt, repeatEvery, groundBelow, explosion, projectileJutsu, bijuudamaExplosion } from "./common.js"
 import { createBall } from "../jutsus/bijuudamaBall.js"
 import { tune } from "../ninja/loadBalance.js"
-import { msg, t as text } from "../ninja/text.js"
-import { absorb, absorberNear, absorbHit } from "../ninja/absorb.js"
-import { blockHit } from "../ninja/shield.js"
+import { isShielded } from "../ninja/shield.js"
+import { t as text } from "../ninja/text.js"
+import { hasRoom } from "../ninja/jinchuuriki.js"
 import { isHeld, isStunned } from "../ninja/strength.js"
+import { waveAt } from "../ninja/repel.js"
+import { gatherSand, sandRing } from "../jutsus/elements/sandWave.js"
+import { POSES } from "./shukakuPoses.js"
 
 // Luta contra o Shukaku. O JSON da entidade só cuida de andar e escolher alvo;
 // quem decide, anima e aplica os ataques é este arquivo.
-// Cada ataque liga a propriedade "fox:ataque", que o resource pack usa para animar.
+// Cada ataque liga a propriedade "fox:ataque", que o resource pack usa para animar, e bate onde a mão da animação está (shukakuPoses.js).
 
 //-----------------CONFIGURAÇÃO------------------------//
 const TYPE = "fox:shukaku"
-const DAMAGE = { claw: 18, stomp: 20, tail: 14, vacuum: 18, eruption: 16, bijuudama: 45, barrage: 22 }
+const DAMAGE = { claw: 18, stomp: 20, slash: 14, roar: 2 }
+// Daitoppa: o do jogador (jutsus/elements/wind.js) do tamanho de uma bijuu. start e end: os ticks em que ele sopra; pace: blocos por tick
+const GUST = { damage: 26, reach: 46, knockback: 8, start: 28, end: 48, pace: 3.2, cooldown: 120 }
+// Onda de areia: a mesma do Mugen Sajin Daitoppa (jutsus/elements/sandWave.js). start: o tick em que ele abre os braços
+const RING = { damage: 16, radius: 30, knockback: 7, start: 23, speed: 1.7, cooldown: 160 }
+// Bijuudama da fase final: damage é em quem ela toca; blast, em quem está em volta. charge: ticks até ela sair da boca
+const BIJUUDAMA = { damage: 300, blast: 100, radius: 18, charge: 92, size: 5.6, cooldown: 400 }
 tune(["shukaku_boss"], {
-    claw_damage: [DAMAGE, "claw"], stomp_damage: [DAMAGE, "stomp"], tail_damage: [DAMAGE, "tail"], breath_damage: [DAMAGE, "vacuum"],
-    eruption_damage: [DAMAGE, "eruption"], bijuudama_damage: [DAMAGE, "bijuudama"], bijuudama_barrage_damage: [DAMAGE, "barrage"],
+    claw_damage: [DAMAGE, "claw"], stomp_damage: [DAMAGE, "stomp"], side_slash_damage: [DAMAGE, "slash"], roar_damage: [DAMAGE, "roar"],
+    daitoppa_damage: [GUST, "damage"], daitoppa_range: [GUST, "reach", { min: 10, max: 60 }], daitoppa_knockback: [GUST, "knockback", { max: 30 }],
+    daitoppa_cooldown_seconds: [GUST, "cooldown", { max: 600, x: 20 }],
+    sand_wave_damage: [RING, "damage"], sand_wave_radius: [RING, "radius", { min: 10, max: 45 }], sand_wave_knockback: [RING, "knockback", { max: 30 }],
+    sand_wave_cooldown_seconds: [RING, "cooldown", { max: 600, x: 20 }],
+    bijuudama_damage: [BIJUUDAMA, "damage"], bijuudama_explosion_damage: [BIJUUDAMA, "blast"], bijuudama_explosion_radius: [BIJUUDAMA, "radius", { min: 2, max: 40 }],
+    bijuudama_cooldown_seconds: [BIJUUDAMA, "cooldown", { max: 600, x: 20 }],
 })
-// wait: ticks entre ataques. chainChance: chance de um golpe puxar outro (ver COMBOS)
+// wait: ticks entre ataques. chainChance: chance de um golpe puxar outro (ver COMBOS). links: quantos golpes ele emenda
 const PHASES = {
-    1: { speed: 0.36, wait: 34, orbs: 1, eruptions: 1, chainChance: 0.25 },
-    2: { speed: 0.44, wait: 22, orbs: 2, eruptions: 2, chainChance: 0.5 }, // abaixo de 50% de vida
-    3: { speed: 0.5, wait: 14, orbs: 3, eruptions: 2, chainChance: 0.6 }, // abaixo de 30% de vida
+    1: { speed: 0.36, wait: 26, chainChance: 0.3, links: 1 },
+    2: { speed: 0.44, wait: 16, chainChance: 0.55, links: 2 }, // abaixo de 50% de vida
+    3: { speed: 0.5, wait: 10, chainChance: 0.65, links: 2 }, // abaixo de 30% de vida
 }
 const FAR = 24 // a partir daqui ele corre até o alvo
+const NEAR = 12 // daqui para dentro ele para: é a distância em que os braços alcançam
 const INTERRUPT = { damage: 30 } // durante a carga da bijudama
 tune(["shukaku_boss"], { damage_to_interrupt_bijuudama: [INTERRUPT, "damage", { min: 1 }] })
+// Com pouca vida ele cai exausto em vez de morrer: é a hora de selar (boss/sealing.js). below e recover em % da vida
+export const EXHAUSTION = { enabled: 1, below: 10, ticks: 400, recover: 35, vulnerable: 0 }
+tune(["shukaku_boss"], {
+    exhausted_instead_of_dying: [EXHAUSTION, "enabled", { max: 1, integer: true }], exhausted_below_health_percent: [EXHAUSTION, "below", { min: 1, max: 90 }],
+    exhausted_seconds: [EXHAUSTION, "ticks", { min: 1, max: 600, x: 20 }], health_percent_when_he_gets_up: [EXHAUSTION, "recover", { min: 1, max: 100 }],
+    can_be_hurt_while_exhausted: [EXHAUSTION, "vulnerable", { max: 1, integer: true }],
+})
 const BACKFIRE_DAMAGE = 60 // a bijudama interrompida explode na boca dele
-const BIJUUDAMA_COOLDOWN = 180
 const FOG_RADIUS = 60
 const FIGHT_RANGE = 64
 
-// Medidas do modelo (ele tem escala 5, cerca de 30 blocos de altura)
-const MOUTH = { front: 9, height: 23 }
-const HAND = { front: 13, height: 1 }
+// Tempos da queda (animation.shukaku.death): quando o corpo bate no chão, quando ele para e passa a repetir a pose caída
+// (animation.shukaku.deathLoop), e quando a areia toma o corpo de quem está morrendo
+const FALL = { land: 27, still: 60, end: 80 }
 
 const fights = new Map() // id do boss -> estado da luta
 
 //-----------------AUXILIARES------------------------//
-const addVec = (a, b, scale = 1) => ({ x: a.x + b.x * scale, y: a.y + b.y * scale, z: a.z + b.z * scale })
-const flatDist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
-const pickRandom = (min, max) => min + Math.random() * (max - min)
-
-function direction(from, toward) {
-    const d = { x: toward.x - from.x, y: toward.y - from.y, z: toward.z - from.z }
-    const scaleSize = Math.hypot(d.x, d.y, d.z) || 1
-    return { x: d.x / scaleSize, y: d.y / scaleSize, z: d.z / scaleSize }
+/** Ponto do corpo dele em blocos: frente, esquerda e altura */
+function bodyPoint({ boss, dir }, [front, left, height]) {
+    const { x, y, z } = boss.location
+    return { x: x + dir.x * front + dir.z * left, y: y + height, z: z + dir.z * front - dir.x * left }
 }
-const flatDirection = (from, toward) => direction({ ...from, y: 0 }, { ...toward, y: 0 })
-
-function effect(dim, name, pos, variables = {}) {
-    const vars = new mc.MolangVariableMap()
-    for (const key in variables) vars.setFloat("variable." + key, variables[key])
-    // falha em chunk não carregado; é só visual
-    try { dim.spawnParticle(name, pos, vars) } catch { }
+/** Onde a mão ou a boca (part) está no tick t do ataque */
+function limb(fight, attack, part, t) {
+    const path = POSES[attack][part], i = Math.min(path.length - 1, Math.max(0, t / 2)), a = path[Math.floor(i)], b = path[Math.ceil(i)]
+    return bodyPoint(fight, a.map((v, k) => v + (b[k] - v) * (i % 1)))
 }
 
-function sound(dim, name, pos, volume = 3, pitch = 1) {
-    try { dim.playSound(name, pos, { volume, pitch }) } catch { }
+const yawTo = (from, toward) => Math.atan2(from.x - toward.x, toward.z - from.z) * 180 / Math.PI
+const wrap = angle => ((angle + 180) % 360 + 360) % 360 - 180
+function setYaw(fight, yaw) {
+    fight.dir = { x: -Math.sin(yaw * Math.PI / 180), y: 0, z: Math.cos(yaw * Math.PI / 180) }
+    fight.boss.setRotation({ x: 0, y: yaw })
 }
-
-function shakeCamera(boss, strength, seconds) {
-    try { boss.runCommand(`camerashake add @a[r=45] ${strength} ${seconds} positional`) } catch { }
+/** Vira para o alvo, até step graus por tick: um corpo deste tamanho não gira de uma vez */
+function aimAt(fight, step = 9) {
+    const { boss, target } = fight, yaw = boss.getRotation().y
+    if (!target.isValid() || flatDist(boss.location, target.location) < 1) return
+    setYaw(fight, yaw + Math.max(-step, Math.min(step, wrap(yawTo(boss.location, target.location) - yaw))))
 }
+/** Caído ou atordoado, ele fica travado onde está: o jogo para de andar com ele e de virá-lo para o alvo, e nada o tira do lugar */
+function lock(fight, locked) {
+    const { boss } = fight
+    if (!!fight.lock !== locked) boss.triggerEvent(locked ? "fox:parar" : "fox:acordar")
+    fight.lock = locked ? { x: boss.location.x, z: boss.location.z, yaw: boss.getRotation().y } : undefined
+}
+function stayLocked({ boss, lock: { x, z, yaw } }) {
+    const { location: here } = boss
+    if (Math.hypot(here.x - x, here.z - z) > 0.05) boss.teleport({ x, y: here.y, z }, { rotation: { x: 0, y: yaw } })
+    boss.setRotation({ x: 0, y: yaw })
+}
+/** Ângulo do alvo em relação à frente dele: positivo é o lado esquerdo dele */
+const sideOf = ({ boss, target }) => -wrap(yawTo(boss.location, target.location) - boss.getRotation().y)
 
-function notify(boss, ...text) {
-    for (const p of boss.dimension.getPlayers({ location: boss.location, maxDistance: FIGHT_RANGE })) {
-        p.onScreenDisplay.setActionBar(msg("§l", ...text)) // o título é usado pelo painel (ninja/hud.js)
+//-----------------EFEITOS COM DANO------------------------//
+// Golpe de mão: acerta quem está no caminho dela neste tick. inner: de onde o braço começa a contar (0 = no corpo dele, 1 = só a mão)
+function swing(fight, t, part, { damage, width, inner, knockback, lift }) {
+    const { boss, attack } = fight, dim = boss.dimension, base = boss.location, before = limb(fight, attack, part, t - 1), hand = limb(fight, attack, part, t)
+    const sweep = flatDirection(before, hand)
+    effect(dim, "fox:sk_traco", hand, { tam: 1.8 })
+    effect(dim, "fox:sk_traco", addVec(before, addVec(hand, before, -1), 0.5), { tam: 1.5 })
+    if (hand.y - base.y < 4) effect(dim, "fox:sk_nuvem", { ...hand, y: base.y + 0.5 }, { tam: 1.3 })
+    for (const target of victims(boss, base, 36)) {
+        if (fight.struck.has(target.id) || target.location.y > hand.y + 7 || target.location.y < base.y - 6) continue
+        const reached = [0.25, 0.5, 0.75, 1].some(k => {
+            const tip = addVec(before, addVec(hand, before, -1), k), root = addVec(base, addVec(tip, base, -1), inner), arm = addVec(tip, root, -1)
+            const size = arm.x * arm.x + arm.z * arm.z, to = addVec(target.location, root, -1)
+            const along = size && Math.max(0, Math.min(1, (to.x * arm.x + to.z * arm.z) / size))
+            return flatDist(target.location, addVec(root, arm, along)) <= width
+        })
+        if (!reached) continue
+        fight.struck.add(target.id)
+        const out = flatDirection(base, target.location)
+        hurt(boss, target, damage, flatDirection({ x: 0, y: 0, z: 0 }, addVec(out, sweep)), knockback, lift, true)
     }
 }
 
-function victims(boss, pos, radius) {
-    return boss.dimension
-        .getEntities({ location: pos, maxDistance: radius, excludeFamilies: ["shukaku", "jutsu"] })
-        .filter(e => e.hasComponent("minecraft:health"))
-}
-
-// physical: golpe do corpo dele (garra, cauda, investida), que não é jutsu e o Caminho Preta não segura
-function hurt(boss, target, damage, dir, knockback, height, physical = false) {
-    if (!physical && absorbHit(target, "shukaku", boss)) return
-    if (blockHit(target, damage)) return // no domo do Mokuton
-    try {
-        target.applyDamage(damage, { cause: mc.EntityDamageCause.entityAttack, damagingEntity: boss })
-        target.applyKnockback(dir.x, dir.z, knockback, height)
-    } catch { } // o alvo pode ter morrido ou não aceitar empurrão
-}
-
-// Repete fn(t) a cada tick até ela devolver true ou o tempo acabar
-function repeatEvery(ticks, fn) {
-    let t = 0
-    const id = mc.system.runInterval(() => {
-        let finished = true
-        try { finished = fn(t) === true || ++t >= ticks } catch { }
-        if (finished) mc.system.clearRun(id)
-    })
-}
-
-function groundBelow(dim, pos) {
-    const target = dim.getBlockFromRay(addVec(pos, { x: 0, y: 1, z: 0 }), { x: 0, y: -1, z: 0 }, { maxDistance: 24 })
-    return { x: pos.x, y: target ? target.block.location.y + 1 : pos.y, z: pos.z }
-}
-
-function bodyPoint(fight, measure) {
-    return addVec(addVec(fight.boss.location, fight.dir, measure.front), { x: 0, y: measure.height, z: 0 })
-}
-
-function aimAt(fight) {
-    if (!fight.target.isValid()) return
-    fight.dir = flatDirection(fight.boss.location, fight.target.location)
-    fight.boss.setRotation({ x: 0, y: Math.atan2(-fight.dir.x, fight.dir.z) * 180 / Math.PI })
-}
-
-//-----------------EFEITOS COM DANO------------------------//
 // Onda que corre pelo chão: quem estiver no ar quando ela passa escapa
 function shockwave(boss, center, damage, reach = 24) {
     const dim = boss.dimension
@@ -137,92 +144,44 @@ function shockwave(boss, center, damage, reach = 24) {
     })
 }
 
-function explosion(boss, pos, radius, damage) {
-    const dim = boss.dimension
-    effect(dim, "fox:sk_areia", pos, { tam: radius / 3 })
-    effect(dim, "fox:sk_nuvem", pos, { tam: radius / 2 })
-    sound(dim, "random.explode", pos, 3, 0.8)
-    for (const target of victims(boss, pos, radius)) {
-        hurt(boss, target, damage, flatDirection(pos, target.location), 1.5, 0.5)
-    }
-}
-
-// Projétil controlado por script: anda até bater em algo ou o tempo acabar
-function projectileJutsu(boss, origin, dir, { speed, radius, onFly, onHit, onAbsorb }) {
-    const dim = boss.dimension
-    let pos = origin
-    const shot = {}
-    repeatEvery(70, t => {
-        // passos curtos para não atravessar paredes nem jogadores
-        for (let i = 0; i < 2; i++) {
-            pos = addVec(pos, dir, speed / 2)
-            const absorber = absorberNear(dim, pos, boss.id, radius)
-            if (absorber) { // Caminho Preta: some sem explodir
-                onAbsorb?.()
-                absorb(absorber, shot, "shukaku", undefined, pos, boss)
-                return true
-            }
-            const blockEntity = dim.getBlock(pos)
-            if (!blockEntity) return true
-            if ((!blockEntity.isAir && !blockEntity.isLiquid) || victims(boss, pos, radius).length > 0) {
-                onHit(pos)
-                return true
-            }
-        }
-        onFly(pos, t)
-        if (t === 69) onHit(pos)
-    })
-}
-
 // Direção da boca até onde o alvo vai estar quando o tiro chegar
 function predictAim(fight, mouth, speed) {
     const { target, boss, dir } = fight
     if (!target.isValid()) return direction(mouth, addVec(boss.location, dir, 25))
-    const ticks = Math.hypot(flatDist(mouth, target.location), MOUTH.height) / speed
+    const ticks = Math.hypot(flatDist(mouth, target.location), mouth.y - target.location.y) / speed
     const v = target.getVelocity()
     return direction(mouth, addVec(target.location, { x: v.x, y: 0, z: v.z }, ticks * 0.7))
 }
 
-// Shinku Taigyoku: esfera de vento comprimido que arremessa longe
-function vacuumOrb(fight) {
-    const { boss } = fight
-    const dim = boss.dimension
-    const mouth = bodyPoint(fight, MOUTH)
-    const dir = predictAim(fight, mouth, 1.7)
-    const wind = { dx: dir.x, dy: dir.y, dz: dir.z }
-    sound(dim, "mob.breeze.shoot", mouth, 4, 0.5)
-    sound(dim, "random.explode", mouth, 2, 1.7)
-    effect(dim, "fox:ve_anel", mouth, { tam: 4, ...wind })
-    shakeCamera(boss, 0.6, 0.3)
-    projectileJutsu(boss, mouth, dir, {
-        speed: 1.7, radius: 2.5,
-        onFly(p, t) {
-            effect(dim, "fox:ve_esfera", p, { tam: 2.8 })
-            if (t % 2 === 0) effect(dim, "fox:ve_anel", p, { tam: 1.6, ...wind })
-            if (t % 3 === 0) effect(dim, "fox:te_poeira", p, { tam: 2 })
-        },
-        onHit(p) {
-            effect(dim, "fox:ve_esfera", p, { tam: 5 })
-            effect(dim, "fox:ve_anel", p, { tam: 5, dx: 0, dy: 1, dz: 0 })
-            effect(dim, "fox:sk_onda", addVec(p, { x: 0, y: 0.4, z: 0 }), { vel: 18, vida: 0.5 })
-            effect(dim, "fox:sk_areia", p, { tam: 2 })
-            for (let i = 0; i < 6; i++) effect(dim, "fox:ve_corte", addVec(p, { x: pickRandom(-3, 3), y: pickRandom(0, 3), z: pickRandom(-3, 3) }), { tam: 3 })
-            sound(dim, "random.explode", p, 3, 1.3)
-            sound(dim, "mob.breeze.death", p, 3, 0.6)
-            shakeCamera(boss, 1.2, 0.4)
-            for (const target of victims(boss, p, 6)) hurt(boss, target, DAMAGE.vacuum, flatDirection(p, target.location), 4, 0.8)
-        },
-    })
-}
-
-function bijuudamaExplosion(boss, pos, radius, damage) {
-    const dim = boss.dimension
-    const big = radius > 9
-    explodeBijuudama(dim, pos, radius)
-    // dano cheio no centro, um terço na borda
-    for (const target of victims(boss, pos, radius)) {
-        const near = 1 - Math.hypot(target.location.x - pos.x, target.location.y - pos.y, target.location.z - pos.z) / radius
-        hurt(boss, target, Math.round(damage * (0.33 + 0.67 * Math.max(0, near))), flatDirection(pos, target.location), big ? 5 : 2.5, big ? 1 : 0.6)
+// Um tick do sopro: a frente do vento avança dentro de um cone que sai da boca, e cada um é atingido uma vez
+function blow(fight, t) {
+    const { boss, target, dir } = fight, dim = boss.dimension, mouth = limb(fight, "sopro", "mouth", t)
+    const front = Math.min(GUST.reach, (t - GUST.start + 1) * GUST.pace), widthAt = far => 3.5 + far * 0.3
+    // a altura do alvo inclina o sopro; o lado acompanha o corpo
+    const drop = target.isValid() ? (target.location.y + 1 - mouth.y) / Math.max(6, flatDist(mouth, target.location)) : -0.2
+    const wind = direction({ x: 0, y: 0, z: 0 }, { x: dir.x, y: Math.max(-0.9, Math.min(0.5, drop)), z: dir.z }), side = { x: -dir.z, y: 0, z: dir.x }
+    const flow = { dx: wind.x, dy: wind.y, dz: wind.z }
+    for (let i = 0; i < 4; i++) {
+        const far = i ? pickRandom(2, front) : front, wide = widthAt(far) * 0.7
+        const p = addVec(addVec(addVec(mouth, wind, far), side, pickRandom(-wide, wide)), { x: 0, y: 1, z: 0 }, pickRandom(-wide, wide) * 0.5)
+        effect(dim, "fox:ve_lufada", p, { tam: 1.4 + far / 26, ...flow })
+    }
+    const ring = (t - GUST.start) * 3 % 24 // anéis que saem da boca um atrás do outro
+    if (ring < front) effect(dim, "fox:ve_anel", addVec(mouth, wind, ring + 2), { tam: 1.4 + ring / 12, ...flow })
+    if (t % 2 === 0) { // a areia do chão vai junto
+        const far = pickRandom(front * 0.4, front), wide = widthAt(far) * 0.6, p = groundBelow(dim, addVec(addVec(mouth, wind, far), side, pickRandom(-wide, wide)))
+        effect(dim, "fox:ar_espuma", { ...p, y: p.y + 0.5 }, { tam: 2.6, dx: dir.x * 18, dy: 2, dz: dir.z * 18 })
+        effect(dim, "fox:ar_espuma_graos", { ...p, y: p.y + 0.4 }, { tam: 2.4, dx: dir.x * 22, dy: 5, dz: dir.z * 22 })
+        effect(dim, "fox:te_poeira", { ...p, y: p.y + 0.3 }, { tam: 2 })
+    }
+    if (t % 4 === 0) sound(dim, "mob.enderdragon.flap", mouth, 5, 0.5)
+    for (const victim of victims(boss, mouth, front + 6)) {
+        if (fight.struck.has(victim.id)) continue
+        const to = addVec(addVec(victim.location, { x: 0, y: 1, z: 0 }), mouth, -1), along = to.x * wind.x + to.y * wind.y + to.z * wind.z
+        if (along < -2 || along > front || Math.hypot(...["x", "y", "z"].map(k => to[k] - wind[k] * along)) > widthAt(along)) continue
+        if (waveAt(dim, victim.location, boss.id)) continue // a onda de areia de um jogador segura o vento
+        fight.struck.add(victim.id)
+        hurt(boss, victim, GUST.damage, dir, GUST.knockback, 0.9)
     }
 }
 
@@ -236,177 +195,189 @@ function dropBall(fight) {
     fight.ball = undefined
 }
 
-function releaseBijuudama(fight, { scaleSize, speed, radius, damage }) {
-    const { boss } = fight
-    const dim = boss.dimension
-    const mouth = bodyPoint(fight, MOUTH)
+function releaseBijuudama(fight, mouth) {
+    const { boss } = fight, dim = boss.dimension, speed = 1.6, size = BIJUUDAMA.size
     const dir = predictAim(fight, mouth, speed)
     const ball = fight.ball ?? createBall(dim)
     fight.ball = undefined
-    effect(dim, "fox:bj_anel", mouth, { tam: scaleSize * 1.5 })
-    sound(dim, "mob.wither.shoot", mouth, 5, 0.5)
+    effect(dim, "fox:bj_anel", mouth, { tam: size * 1.5 })
+    sound(dim, "mob.wither.shoot", mouth, 6, 0.4)
+    sound(dim, "mob.warden.sonic_boom", mouth, 5, 0.5)
+    shakeCamera(boss, 2, 0.6)
     projectileJutsu(boss, mouth, dir, {
-        speed, radius: 2,
+        speed, radius: 3,
         onAbsorb: () => ball.remove(),
         onFly(p, t) {
-            ball.show(p, scaleSize)
-            if (t % 3 === 0) effect(dim, "fox:bj_sugar", p, { tam: scaleSize * 0.7 })
+            ball.show(p, size)
+            if (t % 3 === 0) effect(dim, "fox:bj_sugar", p, { tam: size * 0.7 })
         },
-        onHit(p) {
+        onHit(p, hits) {
             ball.remove()
-            bijuudamaExplosion(boss, p, radius, damage)
+            for (const target of hits) hurt(boss, target, BIJUUDAMA.damage, flatDirection(p, target.location), 6, 1)
+            bijuudamaExplosion(boss, p, BIJUUDAMA.radius, BIJUUDAMA.blast, { even: true, spared: hits })
         },
     })
 }
 
-function eruption(boss, pos, delay) {
-    const dim = boss.dimension
-    const radius = 3.5
-    effect(dim, "fox:sk_aviso", addVec(pos, { x: 0, y: 0.15, z: 0 }), { raio: radius, vida: delay / 20 })
-    sound(dim, "dig.sand", pos, 2, 0.5)
-    mc.system.runTimeout(() => {
-        if (!boss.isValid()) return
-        effect(dim, "fox:sk_coluna", pos, { tam: radius / 2 })
-        sound(dim, "mob.warden.dig", pos, 2, 1.2)
-        for (const target of victims(boss, pos, radius + 1)) {
-            if (flatDist(target.location, pos) <= radius) {
-                hurt(boss, target, DAMAGE.eruption, flatDirection(pos, target.location), 0.4, 1)
+// A onda corre sozinha depois de solta: ele já pode começar outro golpe
+function releaseWave(boss) {
+    const pushed = new Set(), start = groundBelow(boss.dimension, boss.location)
+    const wave = sandRing(boss.dimension, start, {
+        owner: boss, radius: RING.radius, speed: RING.speed, from: 6,
+        onFront(reach) {
+            for (const target of victims(boss, start, reach + 1)) {
+                if (pushed.has(target.id)) continue
+                pushed.add(target.id)
+                hurt(boss, target, RING.damage, flatDirection(start, target.location), RING.knockback, 0.8)
             }
-        }
-    }, delay)
+        },
+    })
+    repeatEvery(200, () => {
+        if (boss.isValid()) return wave.next().done
+        wave.return()
+        return true
+    })
 }
 
 //-----------------ATAQUES------------------------//
 // passo(luta, t) roda a cada tick; o ataque termina na duração ou se devolver true.
-// peso(d, luta) é a chance de ser escolhido conforme a distância do alvo.
-// Ritmo da animação de sopro (animation.shukaku.vacuo): 1º disparo e intervalo, em ticks
-const SHOT = { start: 22, interval: 14 }
+// peso(d, luta, lado) é a chance de ser escolhido conforme a distância do alvo e o ângulo dele (positivo = esquerda dele).
+// chainAt: tick em que o golpe já acertou e pode emendar no próximo (ver COMBOS)
+const onSide = (side, left) => left ? side > 12 : side < -12
+
+// attack1 e attack2: ele leva um braço para trás e desce a mão na frente
+const claw = left => ({
+    lifetime: 40, chainAt: 27,
+    weight: (d, fight, side) => d < 27 ? (onSide(side, left) ? 4 : 2) : 0,
+    step(fight, t) {
+        const { boss } = fight, dim = boss.dimension, part = left ? "left" : "right"
+        if (t < 15) aimAt(fight)
+        if (t === 5) sound(dim, "mob.ravager.roar", boss.location, 3, 0.8)
+        if (t === 17) sound(dim, "item.trident.riptide_3", boss.location, 3, 0.6)
+        if (t >= 18 && t <= 22) swing(fight, t, part, { damage: DAMAGE.claw, width: 5, inner: 0.35, knockback: 3, lift: 0.5 })
+        if (t !== 20) return
+        const hand = { ...limb(fight, fight.attack, part, t), y: boss.location.y + 0.5 }
+        effect(dim, "fox:sk_areia", hand, { tam: 1.6 })
+        effect(dim, "fox:sk_nuvem", hand, { tam: 2.4 })
+        sound(dim, "random.explode", hand, 2.5, 0.9)
+        shakeCamera(boss, 1, 0.4)
+    },
+})
+
+// leftSideSlash e rightSideSlash: a mão varre rente ao chão, da frente até as costas daquele lado
+const slash = left => ({
+    lifetime: 58, chainAt: 42,
+    weight(d, fight, side) {
+        if (d > 24) return 0
+        const crowd = victims(fight.boss, fight.boss.location, 20).length > 1 ? 2 : 0
+        return (onSide(side, left) ? 4 : 1) + (Math.abs(side) > 60 && onSide(side, left) ? 6 : 0) + crowd
+    },
+    step(fight, t) {
+        const { boss } = fight, dim = boss.dimension, part = left ? "left" : "right"
+        if (t < 10) aimAt(fight, 5)
+        if (t === 4) sound(dim, "mob.ravager.stun", boss.location, 3, 0.7)
+        if (t === 14) {
+            sound(dim, "item.trident.riptide_2", boss.location, 3, 0.5)
+            shakeCamera(boss, 1, 0.7)
+        }
+        if (t < 15 || t > 32) return
+        swing(fight, t, part, { damage: DAMAGE.slash, width: 4.5, inner: 0, knockback: 4, lift: 0.6 })
+        if (t % 3 === 0) sound(dim, "dig.sand", limb(fight, fight.attack, part, t), 3, 0.5)
+    },
+})
+
 const ATTACKS = {
-    // Patada em arco na frente dele
-    garra: {
-        lifetime: 30,
-        weight: d => d < 17 ? 4 : 0,
+    garra_esq: claw(true),
+    garra_dir: claw(false),
+    varrida_esq: slash(true),
+    varrida_dir: slash(false),
+
+    // groundSmash: as duas mãos no chão, com uma onda de choque (pule para escapar)
+    esmagar: {
+        lifetime: 50, chainAt: 36,
+        weight: d => d < 27 ? 3 : d < 34 ? 1 : 0,
         step(fight, t) {
-            const { boss } = fight
-            if (t < 10) aimAt(fight)
-            if (t === 8) sound(boss.dimension, "mob.ravager.roar", boss.location, 3, 0.8)
-            if (t >= 12 && t <= 19) { // rastro acompanha a mão
-                const a = Math.atan2(fight.dir.z, fight.dir.x) + (t - 15.5) * 0.3
-                for (const radius of [11, 13.5, 16]) {
-                    effect(boss.dimension, "fox:sk_traco", addVec(boss.location, { x: Math.cos(a) * radius, y: 2 + (19 - t) * 0.6, z: Math.sin(a) * radius }), { tam: 1.4 })
-                }
-            }
+            const { boss } = fight, dim = boss.dimension
+            if (t < 12) aimAt(fight)
+            const hands = { ...bodyPoint(fight, [19.3, 0, 0]), y: boss.location.y }
+            if (t === 2) sound(dim, "mob.ravager.roar", boss.location, 4, 0.6)
+            if (t === 11) effect(dim, "fox:sk_aviso", addVec(hands, { x: 0, y: 0.2, z: 0 }), { raio: 6, vida: 0.25 })
+            if (t === 14 || t === 15) for (const part of ["left", "right"]) effect(dim, "fox:sk_traco", limb(fight, "esmagar", part, t), { tam: 2 })
             if (t !== 16) return
-            sound(boss.dimension, "item.trident.riptide_3", boss.location, 3, 0.6)
-            shakeCamera(boss, 0.8, 0.4)
-            for (const target of victims(boss, boss.location, 19)) {
-                const dir = flatDirection(boss.location, target.location)
-                if (dir.x * fight.dir.x + dir.z * fight.dir.z > 0.3) hurt(boss, target, DAMAGE.claw, dir, 3, 0.5, true)
+            shakeCamera(boss, 1.8, 0.7)
+            explosion(boss, addVec(hands, { x: 0, y: 1, z: 0 }), 7, DAMAGE.stomp)
+            shockwave(boss, hands, DAMAGE.stomp * 0.6)
+        },
+    },
+
+    // Daitoppa: puxa o ar (e quem está na frente) e varre tudo com um sopro
+    sopro: {
+        lifetime: 66,
+        weight: (d, fight) => mc.system.currentTick < fight.gustReadyAt ? 0 : d > 27 ? 6 : d > 16 ? 2.5 : 1,
+        step(fight, t) {
+            const { boss } = fight, dim = boss.dimension
+            if (t < GUST.end) aimAt(fight, t < GUST.start ? 9 : 2)
+            if (t >= GUST.start) {
+                if (t === GUST.start) {
+                    sound(dim, "mob.breeze.shoot", boss.location, 6, 0.4)
+                    sound(dim, "item.trident.riptide_2", boss.location, 5, 0.5)
+                    shakeCamera(boss, 1.4, 1)
+                }
+                if (t <= GUST.end) blow(fight, t)
+                return
+            }
+            const mouth = limb(fight, "sopro", "mouth", t)
+            if (t === 0) {
+                fight.gustReadyAt = mc.system.currentTick + GUST.cooldown
+                sound(dim, "mob.breeze.inhale", mouth, 5, 0.4)
+            }
+            if (t % 3 === 0) effect(dim, "fox:ve_sugar", mouth, { tam: 4.5 })
+            if (t % 6 !== 3) return
+            for (const target of victims(boss, boss.location, 30)) {
+                const toward = flatDirection(target.location, boss.location)
+                if (toward.x * fight.dir.x + toward.z * fight.dir.z < -0.3 && !isShielded(target)) try { target.applyKnockback(toward.x, toward.z, 0.7, 0.1) } catch { }
             }
         },
     },
 
-    // Soco no chão que solta uma onda de choque (pule para escapar)
-    esmagar: {
-        lifetime: 30,
-        weight: d => d < 17 ? 3 : d < 26 ? 1 : 0,
+    // Junta a areia no corpo e abre os braços: uma onda para todos os lados, que repele quem está perto e os jutsus que vinham nele
+    onda: {
+        lifetime: 46, chainAt: 42,
+        weight(d, fight) {
+            if (mc.system.currentTick < fight.waveReadyAt || d > RING.radius + 4) return 0
+            return (d < 22 ? 4 : 2) + (victims(fight.boss, fight.boss.location, 20).length > 1 ? 2 : 0)
+        },
         step(fight, t) {
             const { boss } = fight
             if (t < 12) aimAt(fight)
-            const hand = bodyPoint(fight, HAND)
-            if (t === 0) effect(boss.dimension, "fox:sk_aviso", addVec(hand, { x: 0, y: -0.8, z: 0 }), { raio: 5, vida: 0.85 })
-            if (t !== 17) return
-            shakeCamera(boss, 1.8, 0.7)
-            explosion(boss, hand, 5, DAMAGE.stomp)
-            shockwave(boss, addVec(hand, { x: 0, y: -1, z: 0 }), DAMAGE.stomp * 0.6)
-        },
-    },
-
-    // Giro com a cauda que afasta quem está colado ou nas costas
-    cauda: {
-        lifetime: 28,
-        weight: (d, fight) => d < 13 ? (victims(fight.boss, fight.boss.location, 13).length > 1 ? 5 : 2) : 0,
-        step(fight, t) {
-            const { boss } = fight
-            if (t === 2) sound(boss.dimension, "mob.ravager.stun", boss.location, 3, 0.7)
-            if (t < 10 || t > 22) return
-            const a = Math.atan2(-fight.dir.z, -fight.dir.x) + (t - 10) / 12 * Math.PI * 2
-            for (const radius of [10, 14, 18]) {
-                effect(boss.dimension, "fox:sk_nuvem", addVec(boss.location, { x: Math.cos(a) * radius, y: 1, z: Math.sin(a) * radius }), { tam: 1.5 })
+            if (t === 0) {
+                fight.waveReadyAt = mc.system.currentTick + RING.cooldown
+                sound(boss.dimension, "mob.warden.sonic_charge", boss.location, 5, 0.6)
             }
-            if (t !== 14) return
-            sound(boss.dimension, "item.trident.riptide_2", boss.location, 3, 0.5)
-            shakeCamera(boss, 1, 0.5)
-            for (const target of victims(boss, boss.location, 18)) {
-                hurt(boss, target, DAMAGE.tail, flatDirection(boss.location, target.location), 4, 0.6, true)
-            }
-        },
-    },
-
-    // Shinku Taigyoku: puxa o ar (e quem está perto) e solta esferas de vácuo
-    vacuo: {
-        lifetime: 66,
-        weight: d => d > 26 ? 5 : d > 12 ? 3 : 1,
-        step(fight, t) {
-            const { boss } = fight
-            const dim = boss.dimension
-            aimAt(fight)
-            const shot = (t - SHOT.start) / SHOT.interval
-            if (shot >= PHASES[fight.phase].orbs) return true
-            if (Number.isInteger(shot) && shot >= 0) return vacuumOrb(fight)
-            const mouth = bodyPoint(fight, MOUTH)
-            if (t === 0) sound(dim, "mob.breeze.inhale", mouth, 4, 0.5)
-            const charge = t < SHOT.start ? t / SHOT.start : 0.5
-            effect(dim, "fox:ve_esfera", mouth, { tam: 0.4 + charge * 2.4 })
-            if (t % 3 === 0) effect(dim, "fox:ve_sugar", mouth, { tam: 3.5 })
-            if (t < SHOT.start && t % 6 === 3) {
-                for (const target of victims(boss, boss.location, 28)) {
-                    const toward = flatDirection(target.location, boss.location)
-                    if (toward.x * fight.dir.x + toward.z * fight.dir.z < -0.3) try { target.applyKnockback(toward.x, toward.z, 0.7, 0.1) } catch { }
-                }
-            }
-        },
-    },
-
-    // Areia explode embaixo de cada jogador depois de um aviso no chão
-    erupcao: {
-        lifetime: 40,
-        weight: d => d > 14 ? 3 : 1,
-        step(fight, t) {
-            const { boss } = fight
-            const dim = boss.dimension
-            if (t === 0) sound(dim, "mob.warden.angry", boss.location, 3, 0.7)
-            if (t < 8 || (t - 8) % 10 !== 0 || (t - 8) / 10 >= PHASES[fight.phase].eruptions) return
-            const playersNear = dim.getPlayers({ location: boss.location, maxDistance: 48, excludeGameModes: [mc.GameMode.spectator] })
-            const targets = playersNear.length > 0 ? playersNear : [fight.target]
-            for (const target of targets) {
-                if (!target.isValid()) continue
-                eruption(boss, groundBelow(dim, target.location), 22)
-                // extras em volta fecham as rotas de fuga nas fases finais
-                for (let i = 1; i < fight.phase; i++) {
-                    const a = Math.random() * Math.PI * 2
-                    eruption(boss, groundBelow(dim, addVec(target.location, { x: Math.cos(a), y: 0, z: Math.sin(a) }, pickRandom(5, 9))), 26)
-                }
-            }
+            if (t < RING.start) return gatherSand(boss.dimension, boss.location, 9, t)
+            if (t !== RING.start) return
+            sound(boss.dimension, "mob.warden.angry", boss.location, 5, 0.6)
+            shakeCamera(boss, 2.2, 0.9)
+            releaseWave(boss)
         },
     },
 
     // Fase 3: carrega uma bijudama enorme. Dano suficiente faz ela explodir na boca dele
     bijudama: {
-        lifetime: 90,
+        lifetime: 111,
         weight: (d, fight) => fight.phase === 3 && mc.system.currentTick >= fight.bijuudamaReadyAt ? 12 : 0,
         step(fight, t) {
             const { boss } = fight
             const dim = boss.dimension
             aimAt(fight)
-            const mouth = bodyPoint(fight, MOUTH)
+            const size = 0.4 + Math.min(1, t / (BIJUUDAMA.charge - 10)) * (BIJUUDAMA.size - 0.4), mouth = addVec(limb(fight, "bijudama", "mouth", t), fight.dir, size * 0.8)
             if (t === 0) {
                 fight.damageTaken = 0
-                fight.bijuudamaReadyAt = mc.system.currentTick + BIJUUDAMA_COOLDOWN
+                fight.bijuudamaReadyAt = mc.system.currentTick + BIJUUDAMA.cooldown
                 notify(boss, "§5BIJUUDAMA! §c", text("boss.interrupt"))
                 sound(dim, "mob.warden.sonic_charge", mouth, 5, 0.5)
             }
-            if (t < 70) {
+            if (t < BIJUUDAMA.charge) {
                 if (fight.damageTaken >= INTERRUPT.damage) {
                     dropBall(fight)
                     bijuudamaExplosion(boss, mouth, 7, 0)
@@ -416,52 +387,35 @@ const ATTACKS = {
                     fight.nextOne = "atordoado"
                     return true
                 }
-                const scaleSize = 0.4 + t / 70 * 3.4
-                chargeBall(fight, mouth, scaleSize)
-                if (t % 3 === 0) effect(dim, "fox:bj_sugar", mouth, { tam: 1.5 + t / 30 })
-                if (t % 20 === 10) effect(dim, "fox:bj_anel", mouth, { tam: scaleSize * 1.4 })
-                if (t % 10 === 0) shakeCamera(boss, (0.2 + t / 100).toFixed(1), 0.6)
+                chargeBall(fight, mouth, size)
+                if (t % 3 === 0) effect(dim, "fox:bj_sugar", mouth, { tam: 1.5 + t / 26 })
+                if (t % 20 === 10) effect(dim, "fox:bj_anel", mouth, { tam: size * 1.4 })
+                if (t % 30 === 15) sound(dim, "respawn_anchor.charge", mouth, 5, 0.4 + t / 150)
+                if (t % 10 === 0) shakeCamera(boss, (0.2 + t / 90).toFixed(1), 0.6)
                 return
             }
-            if (t === 70) releaseBijuudama(fight, { scaleSize: 3.8, speed: 1.5, radius: 14, damage: DAMAGE.bijuudama })
-        },
-    },
-
-    // Fase 3: três bijudamas menores em sequência
-    rajada: {
-        lifetime: 66,
-        weight: (d, fight) => fight.phase === 3 ? 6 : 0,
-        step(fight, t) {
-            aimAt(fight)
-            const shot = (t - SHOT.start) / SHOT.interval
-            if (shot >= 3) return true
-            if (Number.isInteger(shot) && shot >= 0) return releaseBijuudama(fight, { scaleSize: 1.4, speed: 1.7, radius: 7, damage: DAMAGE.barrage })
-            if (shot > 2) return // já soltou as três
-            const mouth = bodyPoint(fight, MOUTH)
-            const charge = t < SHOT.start ? t / SHOT.start : (shot % 1)
-            chargeBall(fight, mouth, 0.3 + charge * 1.1)
-            if (t % 3 === 0) effect(fight.boss.dimension, "fox:bj_sugar", mouth, { tam: 1.2 })
+            if (t === BIJUUDAMA.charge) releaseBijuudama(fight, mouth)
         },
     },
 
     // Os dois abaixo não são sorteados: vêm da troca de fase e da interrupção
     rugido: {
-        lifetime: 50,
+        lifetime: 60,
         step(fight, t) {
             const { boss } = fight
-            if (t === 10) {
+            if (t === 16) {
                 sound(boss.dimension, "mob.enderdragon.growl", boss.location, 5, 0.6)
                 notify(boss, fight.phase === 3 ? "§4" : "§6", text(fight.phase === 3 ? "boss.phase3" : "boss.phase2"))
                 shakeCamera(boss, 2, 1.8)
             }
-            if (t < 10 || t > 40) return
+            if (t < 18 || t > 50) return // a cabeça está erguida
             if (t % 5 === 0) {
                 effect(boss.dimension, "fox:sk_onda", addVec(boss.location, { x: 0, y: 1 + (t % 3) * 3, z: 0 }), { vel: 30, vida: 0.9 })
                 effect(boss.dimension, "fox:sk_aura", boss.location, { tam: 2 })
             }
             if (t % 10 !== 0) return
-            for (const target of victims(boss, boss.location, 20)) {
-                hurt(boss, target, 2, flatDirection(boss.location, target.location), 2.5, 0.3, true)
+            for (const target of victims(boss, boss.location, 22)) {
+                hurt(boss, target, DAMAGE.roar, flatDirection(boss.location, target.location), 2.5, 0.3, true)
             }
         },
     },
@@ -470,7 +424,14 @@ const ATTACKS = {
         step(fight, t) {
             const { boss } = fight
             if (t === 0) sound(boss.dimension, "mob.ravager.stun", boss.location, 4, 0.5)
-            if (t % 10 === 0) effect(boss.dimension, "fox:sk_nuvem", bodyPoint(fight, MOUTH), { tam: 1 })
+            if (t % 10 === 0) effect(boss.dimension, "fox:sk_nuvem", limb(fight, "atordoado", "mouth", t), { tam: 1 })
+        },
+    },
+    // Depois de exausto, antes do rugido
+    levantar: {
+        lifetime: 40,
+        step(fight, t) {
+            if (t % 8 === 0) effect(fight.boss.dimension, "fox:ar_poeira", lyingPoint(fight, Math.random()), { tam: 5 })
         },
     },
 }
@@ -484,10 +445,12 @@ function currentPhase(boss) {
 
 // Golpes que combinam: o primeiro abre caminho para o segundo
 const COMBOS = {
-    garra: ["esmagar", "cauda"],
-    esmagar: ["garra", "erupcao"],
-    cauda: ["vacuo"], // afasta e atira
-    erupcao: ["vacuo"], // atira em quem está fugindo
+    garra_esq: ["garra_dir", "esmagar", "varrida_dir"],
+    garra_dir: ["garra_esq", "esmagar", "varrida_esq"],
+    varrida_esq: ["varrida_dir", "garra_dir"],
+    varrida_dir: ["varrida_esq", "garra_esq"],
+    esmagar: ["garra_esq", "garra_dir", "onda"],
+    onda: ["sopro"], // sopra em quem ela jogou longe
 }
 
 function setSpeed(boss, value) {
@@ -506,33 +469,41 @@ function begin(fight, name) {
     fight.attack = name
     fight.t = 0
     fight.nextOne = undefined
+    fight.struck.clear()
     setSpeed(fight.boss, 0)
+    setYaw(fight, fight.boss.getRotation().y)
+    lock(fight, name === "atordoado" || name === "levantar")
     fight.boss.setProperty("fox:ataque", name)
 }
 
+/** O próximo golpe da sequência, se ele for emendar */
+function chain(fight) {
+    const combo = COMBOS[fight.attack], { chainChance, links } = PHASES[fight.phase]
+    if (!combo || fight.links >= links || Math.random() >= chainChance || !fight.target?.isValid()) return
+    const d = flatDist(fight.boss.location, fight.target.location), side = sideOf(fight)
+    const options = combo.filter(name => ATTACKS[name].weight(d, fight, side) > 0)
+    return options[Math.floor(Math.random() * options.length)]
+}
+
 function finishAttack(fight) {
-    const { boss, attack, phase } = fight
+    const { boss, attack, phase, nextOne } = fight
     fight.latest = attack
     fight.attack = undefined
+    fight.links = 0 // depois de uma sequência sobra tempo para o jogador revidar
     dropBall(fight) // se sobrou uma que não foi disparada
-    boss.setProperty("fox:ataque", "none")
     setSpeed(boss, PHASES[phase].speed)
     fight.wait = PHASES[phase].wait
-    const combo = COMBOS[attack]
-    // um golpe emendado não puxa um terceiro: sobra tempo para o jogador revidar
-    if (combo && !fight.chained && !fight.nextOne && Math.random() < PHASES[phase].chainChance) {
-        fight.nextOne = combo[Math.floor(Math.random() * combo.length)]
-        fight.chained = true
-    } else fight.chained = false
-    if (fight.nextOne) fight.wait = 5 // tempo da animação voltar ao normal
+    if (nextOne) return begin(fight, nextOne)
+    lock(fight, false)
+    boss.setProperty("fox:ataque", "none")
 }
 
 function chooseAttack(fight) {
-    const d = flatDist(fight.boss.location, fight.target.location)
+    const d = flatDist(fight.boss.location, fight.target.location), side = sideOf(fight)
     const options = []
     let total = 0
     for (const name in ATTACKS) {
-        let weight = ATTACKS[name].weight?.(d, fight) ?? 0
+        let weight = ATTACKS[name].weight?.(d, fight, side) ?? 0
         if (name === fight.latest) weight *= 0.25 // evita repetir
         if (weight > 0) options.push([name, total += weight])
     }
@@ -540,17 +511,163 @@ function chooseAttack(fight) {
     return options.find(([, limit]) => luck < limit)?.[0]
 }
 
-// Entre os ataques, corre se o alvo estiver longe
-function chase({ boss, target, phase }) {
-    if (mc.system.currentTick % 10 !== 0) return
-    const farAway = target?.isValid() && target.dimension.id === boss.dimension.id && flatDist(boss.location, target.location) > FAR
-    setSpeed(boss, PHASES[phase].speed * (farAway ? 1.6 : 1))
+// Entre os ataques, corre se o alvo estiver longe, e para de avançar quando os braços já alcançam
+function chase(fight) {
+    const { boss, target, phase } = fight, here = target?.isValid() && target.dimension.id === boss.dimension.id
+    const d = here ? flatDist(boss.location, target.location) : NEAR + 1
+    if (d < NEAR) {
+        setSpeed(boss, 0)
+        aimAt(fight, 4)
+    } else if (mc.system.currentTick % 10 === 0) setSpeed(boss, PHASES[phase].speed * (d > FAR ? 1.6 : 1))
 }
+
+//-----------------EXAUSTO------------------------//
+// Só enquanto o mundo aceita mais um jinchuuriki dele; depois disso, ele morre como qualquer chefe
+const canCollapse = () => EXHAUSTION.enabled > 0 && hasRoom()
+const healthPart = boss => {
+    const health = boss.getComponent("minecraft:health")
+    return health.currentValue / health.effectiveMax * 100
+}
+
+/** Um ponto do corpo caído, da cintura (part 0) até a cabeça (part 1) */
+const lyingPoint = (fight, part, height = 2) => bodyPoint(fight, [part * 30, pickRandom(-5, 5), height])
+
+function fallDown(fight, state) {
+    const { boss } = fight
+    if (fight.attack) {
+        fight.nextOne = undefined
+        finishAttack(fight)
+    }
+    fight.fallen = 0
+    setYaw(fight, boss.getRotation().y)
+    lock(fight, true)
+    boss.setProperty("fox:ataque", state)
+    setSpeed(boss, 0)
+    sound(boss.dimension, "mob.ravager.stun", boss.location, 5, 0.45)
+}
+/** Chamado a cada tick da queda: parado no chão, ele passa a repetir a pose caída, antes de a animação da queda acabar */
+function lieDown(fight) {
+    if (++fight.fallen === FALL.still) fight.boss.setProperty("fox:ataque", "caido")
+}
+/** O corpo bate no chão */
+function landing(fight) {
+    const { boss } = fight, dim = boss.dimension, chest = bodyPoint(fight, [15, 0, 0.3])
+    shakeCamera(boss, 1.8, 1)
+    sound(dim, "mob.warden.dig", chest, 4, 0.6)
+    sound(dim, "random.explode", chest, 3, 0.6)
+    for (const [name, tam] of [["ar_onda", 15], ["ar_anel", 15], ["ar_coroa", 8], ["ar_torroes", 6], ["ar_poeira", 9]]) effect(dim, "fox:" + name, chest, { tam })
+}
+
+function collapse(fight) {
+    fallDown(fight, "exausto")
+    fight.exhausted = 0
+    fight.boss.setProperty("fox:exausto", EXHAUSTION.vulnerable < 1)
+    notify(fight.boss, "§6", text("shukaku.exhausted"))
+}
+
+// O golpe final: ele cai pela frente, a areia toma o corpo e só então ele morre de verdade
+function startDying(fight) {
+    fallDown(fight, "morrendo")
+    fight.dying = 0
+    fight.boss.setProperty("fox:exausto", true) // nada mais o fere
+    fight.boss.getComponent("minecraft:health").setCurrentValue(1)
+    sound(fight.boss.dimension, "mob.enderdragon.death", fight.boss.location, 5, 0.8)
+}
+function die(fight) {
+    const { boss } = fight, dim = boss.dimension, t = fight.dying++
+    setSpeed(boss, 0)
+    lieDown(fight)
+    if (t === FALL.land) landing(fight)
+    if (t > FALL.land && t % 4 === 0) {
+        effect(dim, "fox:ar_cortina", lyingPoint(fight, Math.random(), pickRandom(4, 9)), { tam: 3 })
+        effect(dim, "fox:ar_rastro", lyingPoint(fight, Math.random(), pickRandom(3, 8)), { tam: 2.5 })
+    }
+    if (t === FALL.end) { // vira areia: some por trás da nuvem
+        for (let i = 0; i <= 6; i++) {
+            const p = lyingPoint(fight, i / 6, 3)
+            effect(dim, "fox:sk_areia", p, { tam: 2.5 })
+            effect(dim, "fox:sk_nuvem", p, { tam: 3.5 })
+        }
+        sound(dim, "dig.sand", boss.location, 5, 0.4)
+        shakeCamera(boss, 1.5, 1)
+    }
+    if (t === FALL.end + 4) boss.setProperty("fox:ataque", "morto")
+    if (t >= FALL.end + 7) boss.kill()
+}
+
+function getUp(fight) {
+    const { boss } = fight, health = boss.getComponent("minecraft:health")
+    fight.exhausted = undefined
+    boss.setProperty("fox:exausto", false)
+    boss.setProperty("fox:selo", 0)
+    health.setCurrentValue(Math.max(health.currentValue, health.effectiveMax * EXHAUSTION.recover / 100))
+    fight.phase = currentPhase(boss)
+    fight.target = findTarget(boss) ?? boss
+    notify(boss, "§c", text("shukaku.got_up"))
+    begin(fight, "levantar")
+    fight.nextOne = "rugido"
+}
+
+// Areia escorrendo do corpo cansado. O tempo para enquanto alguém o está selando
+function rest(fight) {
+    const { boss } = fight, dim = boss.dimension, t = fight.exhausted
+    setSpeed(boss, 0)
+    lieDown(fight)
+    if (mc.system.currentTick - (fight.sealedAt ?? -10) <= 2) return
+    if (t === FALL.land) landing(fight)
+    if (t > FALL.land && t % 6 === 0) {
+        effect(dim, "fox:ar_cortina", lyingPoint(fight, Math.random(), pickRandom(4, 9)), { tam: 3 })
+        effect(dim, "fox:ar_rastro", lyingPoint(fight, Math.random(), pickRandom(3, 8)), { tam: 2.5 })
+    }
+    if (t > FALL.land && t % 30 === 0) effect(dim, "fox:ar_poeira", lyingPoint(fight, 0.5, 0.3), { tam: 8 })
+    if (t % 60 === 50) sound(dim, "mob.ravager.stun", boss.location, 3, 0.4)
+    if (++fight.exhausted >= EXHAUSTION.ticks) getUp(fight)
+}
+
+/** O Shukaku exausto mais perto do ponto, ou undefined */
+export const exhaustedNear = (dim, pos, reach) => [...fights.values()]
+    .filter(fight => fight.exhausted !== undefined && fight.boss.isValid() && fight.boss.dimension.id === dim.id && flatDist(fight.boss.location, pos) <= reach)
+    .sort((a, b) => flatDist(a.boss.location, pos) - flatDist(b.boss.location, pos))[0]?.boss
+/** Um ponto do corpo dele caído, que encolhe com left (1 a 0) e gira cada vez mais */
+export function lyingSpot(boss, left) {
+    const fight = fights.get(boss.id), a = Math.atan2(fight?.dir.z ?? 1, fight?.dir.x ?? 0) + (Math.random() - 0.5) * (0.5 + (1 - left) * 6), r = Math.random() * 30 * left
+    return addVec(boss.location, { x: Math.cos(a) * r, y: (1 + Math.random() * 9) * left, z: Math.sin(a) * r })
+}
+/** part (0 a 1): quanto dele já virou areia. Chamado a cada tick do selamento */
+export function dissolve(boss, part) {
+    const fight = fights.get(boss.id)
+    if (!fight || !boss.isValid()) return
+    fight.sealedAt = mc.system.currentTick
+    boss.setProperty("fox:selo", part)
+}
+/** Selado: some sem morrer */
+export function takeAway(boss) {
+    const fight = fights.get(boss.id)
+    if (fight) dropBall(fight)
+    fights.delete(boss.id)
+    if (boss.isValid()) boss.remove()
+}
+
+// Enviado pelo damage_sensor do entities/shukaku/shukaku_boss.json, que barra o golpe que o mataria
+mc.system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
+    if (id !== "fox:shukaku_golpe_final" || !sourceEntity?.isValid()) return
+    register(sourceEntity) // se ele acabou de aparecer, ainda não está na lista
+    const fight = fights.get(sourceEntity.id)
+    if (fight.exhausted !== undefined || fight.dying !== undefined) return
+    if (canCollapse()) collapse(fight)
+    else startDying(fight)
+})
 
 function update(fight) {
     const { boss } = fight
+    if (fight.lock) stayLocked(fight)
+    if (fight.dying !== undefined) return die(fight)
+    if (fight.exhausted !== undefined) return rest(fight)
+    if (mc.system.currentTick % 10 === 0 && boss.getProperty("fox:selavel") !== canCollapse()) boss.setProperty("fox:selavel", canCollapse())
+    if (canCollapse() && healthPart(boss) <= EXHAUSTION.below) return collapse(fight)
     if (isHeld(boss)) setSpeed(boss, 0) // continua atacando quem estiver perto
     if (isStunned(boss)) {
+        fight.nextOne = undefined
         if (fight.attack) finishAttack(fight)
         return setSpeed(boss, 0)
     }
@@ -558,6 +675,7 @@ function update(fight) {
     if (phase > fight.phase) {
         fight.phase = phase
         fight.target = findTarget(boss) ?? fight.target ?? boss
+        dropBall(fight)
         begin(fight, "rugido")
     }
     if (fight.phase > 1 && mc.system.currentTick % 12 === 0) effect(boss.dimension, "fox:sk_aura", boss.location, { tam: fight.phase - 0.8 })
@@ -565,6 +683,14 @@ function update(fight) {
     if (fight.attack) {
         const attack = ATTACKS[fight.attack]
         const finished = attack.step(fight, fight.t) === true
+        const next = !finished && fight.t === attack.chainAt && chain(fight)
+        if (next) {
+            const links = fight.links + 1
+            fight.latest = fight.attack
+            begin(fight, next)
+            fight.links = links
+            return
+        }
         if (finished || ++fight.t >= attack.lifetime) finishAttack(fight)
         return
     }
@@ -574,9 +700,9 @@ function update(fight) {
         fight.wait = 20
         return
     }
-    aimAt(fight)
-    const name = fight.nextOne ?? chooseAttack(fight)
+    const name = chooseAttack(fight)
     if (name) begin(fight, name)
+    else chase(fight) // longe, e com tudo recarregando: corre até o alvo
 }
 
 //-----------------NÉVOA DE AREIA (FASE FINAL)------------------------//
@@ -614,11 +740,15 @@ function register(boss) {
     if (fights.has(boss.id)) return
     const phase = currentPhase(boss)
     fights.set(boss.id, {
-        boss, phase, dir: { x: 0, y: 0, z: 1 }, t: 0, wait: 40, bijuudamaReadyAt: 0, chained: false, damageTaken: 0,
+        boss, phase, dir: { x: 0, y: 0, z: 1 }, t: 0, wait: 40, bijuudamaReadyAt: 0, gustReadyAt: 0, waveReadyAt: 0, fallen: 0, links: 0, struck: new Set(), damageTaken: 0,
         target: undefined, attack: undefined, latest: undefined, nextOne: undefined,
     })
     // se o mundo fechou no meio de um ataque, volta ao normal
+    boss.triggerEvent("fox:acordar")
     boss.setProperty("fox:ataque", "none")
+    boss.setProperty("fox:exausto", false)
+    boss.setProperty("fox:selo", 0)
+    boss.setProperty("fox:selavel", canCollapse())
     setSpeed(boss, PHASES[phase].speed)
 }
 
@@ -654,6 +784,7 @@ mc.world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
     fights.delete(deadEntity.id)
     if (!deadEntity.isValid()) return
     const { dimension: dim, location: pos } = deadEntity
+    if (fight?.dying !== undefined) return // já caiu e virou areia
     shakeCamera(deadEntity, 3, 2)
     sound(dim, "mob.enderdragon.death", pos, 5, 0.8)
     repeatEvery(30, t => {

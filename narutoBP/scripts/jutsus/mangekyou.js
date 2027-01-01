@@ -1,13 +1,14 @@
 import * as mc from "@minecraft/server"
 import { chakraDownRate } from "../chakra.js"
-import { addVec, aimPoint, canHurt, effect, hurt, normalize, register, sound, startUseCooldown, targetsIn, up } from "./elements/base.js"
+import { addVec, aimPoint, canHurt, effect, endedAbsorbed, hurt, normalize, register, sound, startUseCooldown, targetsIn, up } from "./elements/base.js"
 import { pull } from "./rinnegan.js"
 import { openPocket, POCKET, pocketReady, sendToPocket } from "./pocket.js"
 import { canVanish, SELF, takeOver, UNBREAKABLE, vanish } from "./selfKamui.js"
 import { absorbHit } from "../ninja/absorb.js"
-import { dealDamage } from "../ninja/combat.js"
+import { dealExact } from "../ninja/combat.js"
 import { intangiblePlayers, isHidden, isIntangible, startIntangible, stopIntangible } from "../ninja/intangible.js"
 import { mangekyouName, mangekyouOf } from "../ninja/playerData.js"
+import { bodyOf, heightOf as sizeOf, isGiant, widthOf } from "../ninja/strength.js"
 import { moveDirection } from "../ninja/superJump.js"
 import { fail, msg, t } from "../ninja/text.js"
 
@@ -18,44 +19,72 @@ const middleOf = target => up(target.location, heightOf(target) / 2)
 const isAlive = target => target.isValid() && target.getComponent("minecraft:health")?.currentValue > 0
 
 //-----------------AMATERASU (SASUKE)------------------------//
-// Chamas negras que água, chuva e leite não apagam. burn: segundos queimando, 0 = até o alvo morrer. every: segundos entre as queimadas
-const BLACK_FIRE = { damage: 10, burn: 15, every: 1, reach: 40, spread: 0.985 }
+// Um projétil de chamas negras, que água, chuva e leite não apagam. O dano é sempre este: nem os atributos de quem usa nem
+// a defesa do alvo mudam nada. burn: segundos queimando, 0 = até o alvo morrer. every: segundos entre as queimadas.
+// radius: a que distância do projétil ele pega nos inimigos. speed: blocos por tick
+const BLACK_FIRE = { damage: 5, burn: 15, every: 1, reach: 40, radius: 3, speed: 4 }
 const burning = new Map() // id do alvo -> { target, player, until, next }
 export const putOutBlackFire = target => burning.delete(target.id)
 
-// O alvo na mira, ou o mais perto dela
-function targetInSight(player, reach, spread) {
-    const dim = player.dimension, eyes = player.getHeadLocation(), aim = player.getViewDirection()
-    return targetsIn(player, dim, eyes, reach).map(target => {
-        const d = addVec(middleOf(target), eyes, -1), distance = Math.hypot(d.x, d.y, d.z), dir = normalize(d)
-        const center = dir.x * aim.x + dir.y * aim.y + dir.z * aim.z
-        // de perto o corpo ocupa mais da mira
-        return { target, distance, dir, center: center + Math.min(0.12, 0.25 / Math.max(1, distance * distance)) }
-    }).filter(({ center, distance, dir }) => center > spread
-        && !dim.getBlockFromRay(eyes, dir, { maxDistance: Math.max(0.1, distance - 0.8), includePassableBlocks: false }))
-        .sort((a, b) => b.center - a.center)[0]?.target
+// Quem está perto do projétil e sem parede no meio. Os gigantes contam pelo corpo, e não pelo centro
+function* nearFlame(player, dim, point) {
+    const found = new Set()
+    for (const target of dim.getEntities({ location: point, maxDistance: BLACK_FIRE.radius + 32 })) {
+        if (!canHurt(target, player)) continue
+        const body = bodyOf(target), feet = body.location, height = sizeOf(body)
+        if (found.has(body.id)) continue
+        const nearest = { ...feet, y: Math.max(feet.y, Math.min(feet.y + height, point.y)) }, gap = addVec(nearest, point, -1)
+        const distance = Math.hypot(gap.x, gap.y, gap.z) - (isGiant(body) ? widthOf(body) / 2 : 0)
+        if (distance > BLACK_FIRE.radius) continue
+        if (distance > 1 && dim.getBlockFromRay(point, normalize(addVec(up(nearest, nearest.y === feet.y ? 0.5 : 0), point, -1)), { maxDistance: distance - 0.5, includePassableBlocks: false })) continue
+        found.add(body.id)
+        yield body
+    }
+}
+
+function setAlight(player, target) {
+    const now = mc.system.currentTick, { burn } = BLACK_FIRE, before = burning.get(target.id)
+    burning.set(target.id, { target, player, until: burn ? now + burn * 20 : Infinity, next: before?.next ?? now })
+    effect(target.dimension, "fox:mk_estouro", middleOf(target), heightOf(target))
+    sound(target.dimension, "fire.ignite", target.location, 1.6, 0.6)
 }
 
 register({
     item: "mk_amaterasu", cost: 60, cooldown: 20,
     settings: {
         damage_per_burn: [BLACK_FIRE, "damage"], burning_seconds: [BLACK_FIRE, "burn", { max: 3600 }],
-        seconds_between_burns: [BLACK_FIRE, "every", { min: 0.5, max: 60 }], range: [BLACK_FIRE, "reach", { min: 3, max: 60 }],
+        seconds_between_burns: [BLACK_FIRE, "every", { min: 0.5, max: 60 }], range: [BLACK_FIRE, "reach", { min: 3, max: 100 }],
+        hit_distance_from_projectile: [BLACK_FIRE, "radius", { min: 0.5, max: 15 }], speed: [BLACK_FIRE, "speed", { min: 0.5, max: 10 }],
     },
-    prepare: player => missingEye(player, "sasuke") ?? targetInSight(player, BLACK_FIRE.reach, BLACK_FIRE.spread) ?? fail("aim_target", BLACK_FIRE.reach),
-    *execute(player, target) {
-        sound(player.dimension, "respawn_anchor.charge", player.location, 1.2, 0.5)
-        for (let i = 0; i < 3; i++) { // as chamas se juntam no alvo antes de pegar
-            if (!canHurt(target, player)) return
-            effect(target.dimension, "fox:mk_foco", middleOf(target), heightOf(target))
-            yield 3
+    prepare: player => missingEye(player, "sasuke") ?? {},
+    *execute(player) {
+        const dim = player.dimension, dir = player.getViewDirection(), caught = new Set()
+        let pos = addVec(player.getHeadLocation(), dir, 0.5), left = BLACK_FIRE.reach
+        sound(dim, "respawn_anchor.charge", pos, 1.2, 0.5)
+        sound(dim, "mob.blaze.shoot", pos, 1.8, 0.5)
+        while (left > 0) {
+            for (let moved = 0; moved < BLACK_FIRE.speed && left > 0; moved++) { // bloco a bloco, para não pular ninguém
+                const step = Math.min(1, left, BLACK_FIRE.speed - moved)
+                if (dim.getBlockFromRay(pos, dir, { maxDistance: step + 0.3, includePassableBlocks: false })) left = 0
+                else {
+                    pos = addVec(pos, dir, step)
+                    left -= step
+                }
+                if (BLACK_FIRE.reach - left > 2) effect(dim, "fox:mk_rastro", pos, 1, dir) // colado no rosto, taparia a tela
+                if (endedAbsorbed()) return // Caminho Preta
+                for (const target of nearFlame(player, dim, pos)) {
+                    if (caught.has(target.id)) continue
+                    // depois do primeiro, ainda anda um pouco: pega quem está junto dele, e acaba
+                    if (!caught.size) left = Math.min(left, BLACK_FIRE.radius)
+                    caught.add(target.id)
+                    setAlight(player, target)
+                }
+            }
+            effect(dim, "fox:mk_bola", pos, 1, dir)
+            if (left > 0) yield 1
         }
-        if (!canHurt(target, player)) return
-        const now = mc.system.currentTick, { damage: _, burn } = BLACK_FIRE, before = burning.get(target.id)
-        burning.set(target.id, { target, player, until: burn ? now + burn * 20 : Infinity, next: before?.next ?? now })
-        effect(target.dimension, "fox:mk_estouro", middleOf(target), heightOf(target))
-        sound(target.dimension, "mob.blaze.shoot", target.location, 1.6, 0.5)
-        sound(target.dimension, "fire.ignite", target.location, 1.6, 0.6)
+        effect(dim, "fox:mk_impacto", pos, BLACK_FIRE.radius)
+        sound(dim, "mob.blaze.shoot", pos, 1.6, 0.4)
     },
 })
 
@@ -69,7 +98,7 @@ function burn(id, flame) {
     if (absorbHit(target, "mk_amaterasu", player)) return burning.delete(id) // o Caminho Preta apaga as chamas
     if (now >= flame.next) {
         flame.next = now + Math.round(BLACK_FIRE.every * 20)
-        dealDamage(player, target, BLACK_FIRE.damage, "mk_amaterasu")
+        dealExact(player, target, BLACK_FIRE.damage, "mk_amaterasu")
         sound(target.dimension, "random.fizz", target.location, 0.5, 0.5)
         if (!isAlive(target)) return
     }

@@ -23,7 +23,7 @@
 					],
 					"transitions": [
 						{
-							"normal": "query.property('fox:modes') == 'none'"
+							"normal": "query.property('fox:modes') != 'pm4' && query.property('fox:modes') != 'kc_cloak4'"
 						},
 						{
 							"kc_cloak4": "query.property('fox:modes') == 'kc_cloak4'"

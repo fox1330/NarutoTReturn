@@ -2,33 +2,38 @@
 	"format_version": "1.10.0",
 	"particle_effect": {
 		"description": {
-			"identifier": "fox:mk_foco",
+			"identifier": "fox:ku_faisca",
 			"basic_render_parameters": {
-				"material": "particles_blend",
+				"material": "particles_add",
 				"texture": "textures/particles/lz_fagulha"
 			}
 		},
 		"components": {
 			"minecraft:emitter_rate_instant": {
-				"num_particles": 12
+				"num_particles": "10+variable.tam*6"
 			},
 			"minecraft:emitter_lifetime_once": {
 				"active_time": 0.1
 			},
 			"minecraft:emitter_shape_sphere": {
-				"radius": "variable.tam*0.9+0.4",
-				"direction": "inwards",
-				"surface_only": true
+				"radius": "variable.tam*0.5",
+				"direction": [
+					"variable.dx+math.random(-0.45,0.45)",
+					"variable.dy+math.random(-0.45,0.45)",
+					"variable.dz+math.random(-0.45,0.45)"
+				]
 			},
 			"minecraft:particle_lifetime_expression": {
-				"max_lifetime": 0.3
+				"max_lifetime": "math.random(0.2,0.45)"
 			},
-			"minecraft:particle_initial_speed": "(variable.tam*0.9+0.4)*3",
-			"minecraft:particle_motion_dynamic": {},
+			"minecraft:particle_initial_speed": "math.random(4,11)*(0.6+0.3*variable.tam)",
+			"minecraft:particle_motion_dynamic": {
+				"linear_drag_coefficient": 3
+			},
 			"minecraft:particle_appearance_billboard": {
 				"size": [
-					"0.24*(1-0.4*(v.particle_age/v.particle_lifetime))",
-					0.05
+					"(0.3+0.12*variable.tam)*(1-0.6*(v.particle_age/v.particle_lifetime))",
+					"0.026+0.02*variable.tam"
 				],
 				"facing_camera_mode": "lookat_direction",
 				"uv": {
@@ -48,10 +53,9 @@
 				"color": {
 					"interpolant": "(v.particle_age/v.particle_lifetime)",
 					"gradient": {
-						"0.0": "#00FFFFFF",
-						"0.35": "#E0E8E8EC",
-						"0.7": "#FF2A2A2E",
-						"1.0": "#FF050506"
+						"0.0": "#FFFFF6C8",
+						"0.35": "#FFFFC43A",
+						"1.0": "#00A05808"
 					}
 				}
 			}

@@ -1,0 +1,55 @@
+{
+	"format_version": "1.19.0",
+	"animation_controllers": {
+		"controller.animation.areia": {
+			"initial_state": "surgir",
+			"states": {
+				"surgir": {
+					"animations": [
+						"surgir"
+					],
+					"transitions": [
+						{
+							"golpe": "q.property('fox:fase') == 1"
+						},
+						{
+							"sumir": "q.property('fox:fase') == 2"
+						},
+						{
+							"vivo": "q.all_animations_finished"
+						}
+					]
+				},
+				"vivo": {
+					"animations": [
+						"vivo"
+					],
+					"transitions": [
+						{
+							"golpe": "q.property('fox:fase') == 1"
+						},
+						{
+							"sumir": "q.property('fox:fase') == 2"
+						}
+					],
+					"blend_transition": 0.1
+				},
+				"golpe": {
+					"animations": [
+						"golpe"
+					],
+					"transitions": [
+						{
+							"sumir": "q.property('fox:fase') == 2"
+						}
+					]
+				},
+				"sumir": {
+					"animations": [
+						"sumir"
+					]
+				}
+			}
+		}
+	}
+}

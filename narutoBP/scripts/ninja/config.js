@@ -16,7 +16,7 @@ export const ELEMENTS = [
     { id: "terra", color: "§6" },
     { id: "agua", color: "§b" },
     { id: "raio", color: "§b" },
-    { id: "madeira", color: "§2", chance: 5 }, // Mokuton
+    { id: "madeira", color: "§2", chance: 16.67 }, // Mokuton: 1 em 6, como os outros
 ]
 
 // Atributos. "forca" é o Taijutsu: o id antigo continua para ninguém perder os níveis que já tinha.
@@ -62,6 +62,8 @@ export const FORMS = [
     { id: "kc_cloak2", category: "cloaks", name: "Kc_cloak 2", color: "§6", bonus: 20, resistance: 1, regeneration: 1.5, rasengan: 1.6, rasenganBonus: 30, health: 30, event: "fox:kc_cloak2_stats" },
     { id: "kc_cloak3", category: "cloaks", name: "Kc_cloak 3", color: "§c", bonus: 35, resistance: 2, regeneration: 2, rasengan: 1.8, rasenganBonus: 40, health: 40, event: "fox:kc_cloak3_stats" },
     { id: "kc_cloak4", category: "cloaks", name: "Kc_cloak 4", color: "§c", bonus: 50, resistance: 2, regeneration: 3, rasengan: 2.2, rasenganBonus: 60, health: 60, onlyOwnJutsus: 1 },
+    { id: "kc_cloak5", category: "cloaks", name: "Kc_cloak 5", color: "§c", bonus: 65, resistance: 2, regeneration: 3, rasengan: 2.3, rasenganBonus: 75, health: 100, onlyOwnJutsus: 1 },
+    { id: "kc_cloak6", category: "cloaks", name: "Kc_cloak 6", color: "§c", bonus: 90, resistance: 2, regeneration: 3, rasengan: 2.5, rasenganBonus: 95, health: 130, onlyOwnJutsus: 1 },
     { id: "susanoot1", category: "modes", level: 1, name: "Susanoo I", color: "§d", bonus: 20, resistance: 3, chakraPerSecond: 20 },
     { id: "susanoo", category: "modes", level: 2, name: "Susanoo", color: "§d", bonus: 30, resistance: 3, chakraPerSecond: 200 },
     { id: "susanoop", category: "modes", name: "Perfect Susanoo", color: "§9", bonus: 50, resistance: 3, chakraPerSecond: 10 }, // perfectSusanoo.js
@@ -72,6 +74,14 @@ for (const form of FORMS) {
     form.rasengan ??= 1
     form.health ??= 20
     form.gameHealth = form.health // a que o player.json dá; a diferença vem do efeito Vida Extra (playerData.js)
+}
+// Os mantos com o corpo de fera: mesma transformação, animações e jutsus. O 5 e o 6 são o 4 com mais caudas, ossos e força
+export const BEAST_CLOAKS = ["kc_cloak4", "kc_cloak5", "kc_cloak6"]
+// O Kc_cloak 4 de quem soltou o selo no portão (unseal.js): entra no lugar do comum. jutsuBonus: % a mais em qualquer jutsu.
+// seconds: quanto dura (0 = até sair do manto). refill: 1 = chega com a vida e o chakra cheios
+export const UNSEALED = {
+    ...FORMS.find(form => form.id === "kc_cloak4"), bonus: 150, jutsuBonus: 80, resistance: 3, regeneration: 8, speed: 2, jump: 2,
+    health: 120, seconds: 0, refill: 1, rasengan: 2.8,
 }
 
 // Cores do susanoo perfeito. A posição na lista é o valor de fox:cor na entidade, e a mesma ordem está em
@@ -91,7 +101,15 @@ export const SUSANOO_COLORS = [
 export const CUSTOMIZATIONS = [
     { id: "jonin", category: "clothes", part: "roupa" }, // modelo próprio: geometry.roupa_jonin
     { id: "akatsuki", category: "clothes", part: "manto" }, // vai por cima das roupas; geometry.roupa_akatsuki; a saia se mexe em animations/jogador/manto_akatsuki.animation.json
+    { id: "traje_obito", category: "clothes", part: "roupa" }, // geometry.roupa_traje_obito; por baixo do manto Akatsuki só aparecem a calça, os pés e as luvas
     { id: "piercings", category: "accessories", part: "rosto" },
+    // bandanas: textures/personalizacao/bandanas/<id>.png; a ordem fica em variable.bandana e controller.render.bandana.
+    // Com bandana, o cabelo troca para geometry.cabelo_<id>_bandana (cabelos_bandana.geo.json), que fica apertado por ela
+    { id: "konoha", category: "accessories", part: "bandana" },
+    { id: "suna", category: "accessories", part: "bandana" },
+    { id: "kiri", category: "accessories", part: "bandana" },
+    { id: "kumo", category: "accessories", part: "bandana" },
+    { id: "iwa", category: "accessories", part: "bandana" },
     // máscaras: geometry.mascara_<id> e textures/personalizacao/mascaras/<id>.png; a ordem fica em variable.mascara e controller.render.mascara
     { id: "guerra", category: "masks", part: "mascara" },
     { id: "tobi", category: "masks", part: "mascara" },
@@ -106,6 +124,7 @@ export const CUSTOMIZATIONS = [
     { id: "rabo", category: "hairs", part: "cabelo" },
     { id: "curto", category: "hairs", part: "cabelo" },
     { id: "coques", category: "hairs", part: "cabelo" },
+    { id: "obito", category: "hairs", part: "cabelo" },
 ]
 
 // A posição na lista é o número em fox:cor_cabelo e em textures/personalizacao/cabelo/cor<n>.png
@@ -136,6 +155,13 @@ export const JUTSUS = [
     { id: "mokuton_floresta", element: "madeira", name: "Kajukai Kourin", icon: "mokuton_floresta" },
     { id: "mokuton_estaca", element: "madeira", name: "Sashiki no Jutsu", icon: "mokuton_estaca" },
     { id: "mokuton_domo", element: "madeira", name: "Houbi no Jutsu", icon: "mokuton_domo" },
+    // só para o jinchuuriki do Shukaku (ninja/jinchuuriki.js)
+    { id: "areia_caixao", element: "areia", name: "Sabaku Kyuu / Sabaku Sousou", icon: "areia_caixao" },
+    { id: "areia_escudo", element: "areia", name: "Suna no Tate", icon: "areia_escudo" },
+    { id: "areia_chuva", element: "areia", name: "Suna Shigure", icon: "areia_chuva" },
+    { id: "areia_onda", element: "areia", name: "Ryuusa Bakuryuu / Sabaku Taisou", icon: "areia_onda" },
+    { id: "areia_rajada", element: "areia", name: "Mugen Sajin Daitoppa", icon: "areia_rajada" },
+    { id: "areia_voo", element: "areia", name: "Sabaku Fuyuu", icon: "areia_voo" },
     { id: "rin_bansho", element: "rinnegan", name: "Banshou Ten'in", icon: "rin_bansho" },
     { id: "rin_shinra", element: "rinnegan", name: "Shinra Tensei", icon: "rin_shinra", legendary: true },
     { id: "rin_chibaku", element: "rinnegan", name: "Chibaku Tensei", icon: "rin_chibaku", legendary: true },
@@ -149,12 +175,12 @@ export const JUTSUS = [
 // Entram sozinhos na segunda hotbar, sem escolher no pergaminho, enquanto a forma está ativa (forms: valores de fox:modes)
 // ou enquanto o mangekyou está nos olhos (eyes: um dos MANGEKYOUS, em playerData.js).
 export const FORM_JUTSUS = [
-    { id: "bijudama_item", forms: ["kc_cloak4"], name: "Bijuudama", icon: "bijuudama" },
-    { id: "manto_garras", forms: ["kc_cloak4"], name: "Claw Strike", icon: "manto_garras" }, // jutsus/kcCloak.js
-    { id: "manto_braco", forms: ["kc_cloak4"], name: "Bijuu Chakura Aamu", icon: "manto_braco" },
-    { id: "manto_vento", forms: ["kc_cloak4"], name: "Wind Gust", icon: "manto_vento" },
-    { id: "manto_maos", forms: ["kc_cloak4"], name: "Ground Hands", icon: "manto_maos" },
-    { id: "manto_agarrao", forms: ["kc_cloak4"], name: "Grab and Slam", icon: "manto_agarrao" },
+    { id: "bijudama_item", forms: BEAST_CLOAKS, name: "Bijuudama", icon: "bijuudama" },
+    { id: "manto_garras", forms: BEAST_CLOAKS, name: "Claw Strike", icon: "manto_garras" }, // jutsus/kcCloak.js
+    { id: "manto_braco", forms: BEAST_CLOAKS, name: "Bijuu Chakura Aamu", icon: "manto_braco" },
+    { id: "manto_vento", forms: BEAST_CLOAKS, name: "Wind Gust", icon: "manto_vento" },
+    { id: "manto_maos", forms: BEAST_CLOAKS, name: "Ground Hands", icon: "manto_maos" },
+    { id: "manto_agarrao", forms: BEAST_CLOAKS, name: "Grab and Slam", icon: "manto_agarrao" },
     { id: "mk_amaterasu", eyes: "sasuke", name: "Amaterasu", icon: "mk_amaterasu" }, // jutsus/mangekyou.js
     { id: "mk_kamui", eyes: "obito", name: "Kamui", icon: "mk_kamui" },
 ]

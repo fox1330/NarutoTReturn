@@ -10,8 +10,8 @@
 		},
 		"components": {
 			"minecraft:emitter_rate_steady": {
-				"spawn_rate": 220,
-				"max_particles": 400
+				"spawn_rate": 80,
+				"max_particles": 90
 			},
 			"minecraft:emitter_lifetime_once": {
 				"active_time": 0.3
@@ -22,7 +22,7 @@
 					0.5,
 					0
 				],
-				"radius": "math.random(1.6,3.4)",
+				"radius": "math.random(2.4,3.6)",
 				"surface_only": true,
 				"direction": [
 					0,
@@ -37,8 +37,8 @@
 			"minecraft:particle_motion_dynamic": {},
 			"minecraft:particle_appearance_billboard": {
 				"size": [
-					1.4,
-					2.8
+					0.6,
+					1.8
 				],
 				"facing_camera_mode": "rotate_xyz",
 				"uv": {
@@ -58,8 +58,8 @@
 				"color": {
 					"interpolant": "v.particle_age / v.particle_lifetime",
 					"gradient": {
-						"0.0": "#FF6F329F",
-						"0.5": "#BDB753E8",
+						"0.0": "#D06F329F",
+						"0.4": "#90B753E8",
 						"1.0": "#004A1F5D"
 					}
 				}

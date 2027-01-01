@@ -16,8 +16,9 @@
 // - super_jump: agachar e pular. height_blocks é a altura em blocos.
 // - health_bar_above_players: 1 mostra a barra de vida em cima dos jogadores, 0 esconde.
 // - max_health dos modos anda de 4 em 4 a partir do original. Abaixo do original, só desce o que o jogador já evoluiu de vida.
-// - Amaterasu: burning_seconds é por quanto tempo o alvo queima; 0 = até ele morrer.
-// - roulette: mokuton_chance_percent é a chance, em %, de o elemento Madeira (Mokuton) sair na roleta. 0 = nunca, 100 = sempre.
+// - Amaterasu: damage_per_burn sai sempre exatamente assim: nem ninjutsu, nem armadura mudam. burning_seconds é por quanto tempo o alvo queima; 0 = até ele morrer.
+//   hit_distance_from_projectile: a quantos blocos do projétil ele pega fogo nos inimigos. speed: blocos por tick (1 = 20 por segundo).
+// - roulette: mokuton_chance_percent é a chance, em %, de o elemento Madeira (Mokuton) sair na roleta. 16.67 = igual aos outros cinco; 0 = nunca; 100 = sempre.
 // - Mokuton, Houbi: cada golpe no domo custa chakra_per_blocked_hit + chakra_per_blocked_damage por ponto de dano que ele tiraria.
 // - Rinnegan, Caminho Preta: chakra_absorbed_percent é quanto do custo do jutsu absorvido vira chakra seu (100 = tudo). Rasengan, bijuudama e o Shukaku
 //   não têm custo: valem chakra_from_jutsus_without_cost.
@@ -28,6 +29,28 @@
 //   A força é a vida máxima: até counts_above_max_health não cobra nada; acima, + extra_chakra_percent_per_100_health do custo a cada 100 de vida.
 //   Mokuryuu e Suirou também crescem com o inimigo: + extra_chakra_percent_per_block_of_size por bloco acima de 2. O total para em max_extra_chakra_percent.
 // - Rinnegan, Tengai Shinsei: damage é no centro, embaixo do meteoro, e cai até edge_damage na borda de damage_radius. ninjutsu_increases_damage: 0 = sai exatamente esse número; 1 = ninjutsu e olhos aumentam.
+// - jinchuuriki: max_per_world é quantas pessoas podem ter o Shukaku no mundo. shukaku_mode_only_for_jinchuuriki: 1 = só elas usam o modo Shukaku; 0 = todos.
+//   Os jutsus de areia (sand) também são só delas. Para testar: /function jinchuuriki e /function tirar_jinchuuriki.
+// - shukaku_boss: com exhausted_below_health_percent da vida ele cai exausto, e dá para selá-lo com a chaleira. Se ninguém selar em exhausted_seconds, ele se levanta com
+//   health_percent_when_he_gets_up da vida. exhausted_instead_of_dying: 0 = ele morre como antes. Com max_per_world já cheio, ele também morre normalmente.
+//   bijuudama_damage é em quem a bijuudama toca; bijuudama_explosion_damage, em quem está dentro da explosão. bijuudama_cooldown_seconds: o tempo entre uma e outra.
+//   sand_wave é a onda de areia que empurra todos e repele os jutsus; daitoppa é o sopro.
+// - Suna no Tate: cada golpe parado custa chakra_per_blocked_hit + chakra_per_blocked_damage por ponto de dano que ele tiraria.
+// - jinchuuriki, Kurama: kurama_max_per_world é quantas pessoas podem ter a Kurama. kc_cloak_only_for_jinchuuriki: 1 = só elas usam os mantos Kc_cloak; 0 = todos.
+//   can_have_both_beasts: 1 = a mesma pessoa pode ter o Shukaku e a Kurama. seal_gate_enabled: 0 = tira o botão do Portão do Selo do pergaminho.
+//   seal_gate_body_in_world: 1 = o seu corpo fica no mundo enquanto você está no portão; 0 = não fica.
+//   Para testar: /function jinchuuriki_kurama e /function tirar_jinchuuriki_kurama.
+// - Kongou Fuusa, o cabo de guerra das correntes: a barra começa em bar_start_percent, cada clique soma bar_percent_per_click e ela desce bar_drain_percent_per_second
+//   o tempo todo, multiplicado por drain_multiplier_when_she_pulls nos puxões da Kurama. Zerou, as correntes arrebentam; encheu, ela é selada em seconds_to_seal.
+//   uzumaki_drain_reduction_percent: quanto a barra desce mais devagar para o clã Uzumaki.
+// - kurama_boss: attacks_first: 1 = ela ataca quem chega perto; 0 = só quem bate nela. As opções exhausted são iguais às do shukaku_boss.
+// - Kc_cloak 4, 5 and 6: transformation_knockback é o empurrão do estouro. rise_seconds_from_smaller_cloak: quanto leva para subir de um manto de fera para este.
+// - Kc_cloak 6: release_ é a liberação de energia ao entrar nele. release_damage é no centro (na borda chega 60%). release_breaks_blocks: 0 = não abre cratera
+//   (e nunca abre com a regra mobGriefing desligada). release_outside_camera: 0 = a câmera não sai dos seus olhos. release_red_sky: 0 = o céu não fica vermelho.
+// - Kc_cloak 4 unsealed: o manto 4 de quem solta o selo no Portão do Selo (tocando no portão). can_unseal_at_the_gate: 0 = não dá para soltar.
+//   damage_buff_percent é o corpo a corpo e jutsu_damage_buff_percent, qualquer jutsu. duration_seconds: 0 = dura até você sair do manto.
+//   outside_camera_on_return: 1 = ao voltar do portão, a câmera mostra você de fora enquanto o casulo se abre; 0 = continua nos seus olhos.
+//   starts_with_full_health_and_chakra: 1 = volta ao mundo com a vida e o chakra cheios.
 export default {
     "general": {
         "damage_multiplier": 1,
@@ -37,12 +60,12 @@ export default {
     },
     "strong_enemies": {
         "counts_above_max_health": 100,
-        "extra_chakra_percent_per_100_health": 25,
+        "extra_chakra_percent_per_100_health": 50,
         "extra_chakra_percent_per_block_of_size": 5,
         "max_extra_chakra_percent": 400
     },
     "attributes": {
-        "health_per_level": 4,
+        "health_per_level": 10,
         "taijutsu_damage_percent_per_level": 12,
         "taijutsu_increases_jutsus": 0,
         "modes_increase_jutsus": 0,
@@ -51,7 +74,7 @@ export default {
         "chakra_per_level": 50,
         "starting_chakra": 100,
         "uzumaki_chakra_bonus_percent": 30,
-        "sneaking_chakra_recovery_percent_per_second": 50
+        "sneaking_chakra_recovery_percent_per_second": 10
     },
     "doujutsu": {
         "sharingan_ninjutsu_percent_per_tomoe": 10,
@@ -61,7 +84,7 @@ export default {
         "rinnegan_resistance_level": 1
     },
     "roulette": {
-        "mokuton_chance_percent": 5
+        "mokuton_chance_percent": 16.67
     },
     "super_jump": {
         "height_blocks": 8,
@@ -109,7 +132,54 @@ export default {
             "speed_level": 0,
             "jump_level": 0,
             "chakra_cost_per_second": 0,
-            "only_cloak_jutsus": 1
+            "only_cloak_jutsus": 1,
+            "transformation_knockback": 4
+        },
+        "Kc_cloak 5": {
+            "damage_buff_percent": 65,
+            "rasengan_extra_buff_percent": 75,
+            "max_health": 100,
+            "health_regeneration_per_second": 3,
+            "resistance_level": 2,
+            "speed_level": 0,
+            "jump_level": 0,
+            "chakra_cost_per_second": 0,
+            "only_cloak_jutsus": 1,
+            "transformation_knockback": 5,
+            "rise_seconds_from_smaller_cloak": 3.5
+        },
+        "Kc_cloak 6": {
+            "damage_buff_percent": 90,
+            "rasengan_extra_buff_percent": 95,
+            "max_health": 130,
+            "health_regeneration_per_second": 3,
+            "resistance_level": 2,
+            "speed_level": 0,
+            "jump_level": 0,
+            "chakra_cost_per_second": 0,
+            "only_cloak_jutsus": 1,
+            "rise_seconds_from_smaller_cloak": 4,
+            "release_damage": 25,
+            "release_radius": 16,
+            "release_knockback": 6,
+            "release_breaks_blocks": 1,
+            "release_crater_depth": 4,
+            "release_outside_camera": 1,
+            "release_red_sky": 1
+        },
+        "Kc_cloak 4 unsealed": {
+            "can_unseal_at_the_gate": 1,
+            "outside_camera_on_return": 1,
+            "damage_buff_percent": 150,
+            "jutsu_damage_buff_percent": 80,
+            "max_health": 120,
+            "health_regeneration_per_second": 8,
+            "resistance_level": 3,
+            "speed_level": 2,
+            "jump_level": 2,
+            "chakra_cost_per_second": 0,
+            "duration_seconds": 0,
+            "starts_with_full_health_and_chakra": 1
         },
         "Susanoo I": {
             "damage_buff_percent": 20,
@@ -134,7 +204,7 @@ export default {
         "Perfect Susanoo": {
             "damage_buff_percent": 50,
             "sword_damage": 4,
-            "sword_reach": 30,
+            "sword_reach": 15,
             "chakra_cost_per_second": 50,
             "susanoo_health": 300,
             "health_lost_per_head_hit": 10,
@@ -178,7 +248,7 @@ export default {
             "Gouka Mekkyaku": {
                 "chakra_cost": 60,
                 "cooldown_seconds": 18,
-                "damage": 20,
+                "damage": 30,
                 "ground_fire_damage": 0.6,
                 "range": 27,
                 "burning_seconds": 4
@@ -278,7 +348,7 @@ export default {
             "Chidori Nagashi": {
                 "chakra_cost": 35,
                 "cooldown_seconds": 10,
-                "damage_per_shock": 4,
+                "damage_per_shock": 2.5,
                 "radius": 7.5,
                 "duration_seconds": 2.25,
                 "stun_seconds": 1.5
@@ -303,30 +373,30 @@ export default {
         },
         "wood": {
             "Mokuryuu no Jutsu": {
-                "chakra_cost": 60,
+                "chakra_cost": 100,
                 "cooldown_seconds": 25,
-                "bite_damage": 4,
+                "bite_damage": 12,
                 "dragon_health": 20,
                 "hold_duration_seconds": 8,
                 "chase_duration_seconds": 6,
                 "speed": 0.75,
                 "range": 32,
-                "chakra_drain_per_second": 40,
-                "drain_percent_against_transformed": 200,
-                "damage_per_second_without_chakra": 2,
-                "chakra_gain_per_second_from_mobs": 10
+                "chakra_drain_per_second": 50,
+                "drain_percent_against_transformed": 250,
+                "damage_per_second_without_chakra": 30,
+                "chakra_gain_per_second_from_mobs": 20
             },
             "Kajukai Kourin": {
                 "chakra_cost": 70,
                 "cooldown_seconds": 30,
                 "radius": 9,
                 "duration_seconds": 12,
-                "range": 20,
-                "tree_count": 5,
+                "range": 30,
+                "tree_count": 8,
                 "tree_health": 12,
                 "pollen_height_blocks": 6,
-                "seconds_in_pollen_to_faint": 6,
-                "faint_seconds": 2.5,
+                "seconds_in_pollen_to_faint": 3,
+                "faint_seconds": 10,
                 "immunity_after_faint_seconds": 4
             },
             "Sashiki no Jutsu": {
@@ -348,41 +418,92 @@ export default {
                 "push_radius": 2.6
             }
         },
+        "sand": {
+            "Sabaku Kyuu / Sabaku Sousou": {
+                "chakra_cost": 60,
+                "cooldown_seconds": 16,
+                "grab_damage": 2,
+                "crush_damage": 16,
+                "hold_duration_seconds": 5,
+                "range": 30
+            },
+            "Suna no Tate": {
+                "chakra_cost": 20,
+                "cooldown_seconds": 10,
+                "chakra_per_second": 6,
+                "chakra_per_blocked_hit": 5,
+                "chakra_per_blocked_damage": 3
+            },
+            "Suna Shigure": {
+                "chakra_cost": 55,
+                "cooldown_seconds": 14,
+                "damage_per_clump": 2,
+                "clumps": 36,
+                "area_radius": 6,
+                "clump_radius": 2,
+                "duration_seconds": 3.5,
+                "range": 45
+            },
+            "Ryuusa Bakuryuu / Sabaku Taisou": {
+                "chakra_cost": 110,
+                "cooldown_seconds": 30,
+                "wave_damage": 8,
+                "funeral_damage": 22,
+                "range": 28,
+                "speed": 0.55,
+                "sections_on_each_side": 3,
+                "buried_duration_seconds": 4.5
+            },
+            "Mugen Sajin Daitoppa": {
+                "chakra_cost": 70,
+                "cooldown_seconds": 14,
+                "damage": 6,
+                "radius": 15,
+                "knockback": 6,
+                "speed": 1.25
+            },
+            "Sabaku Fuyuu": {
+                "chakra_cost": 20,
+                "cooldown_seconds": 4,
+                "chakra_per_second": 8,
+                "max_flight_speed": 0.85
+            }
+        },
         "rinnegan": {
             "Banshou Ten'in": {
                 "chakra_cost": 20,
                 "cooldown_seconds": 4,
-                "damage": 2,
+                "damage": 5,
                 "range": 28,
                 "target_count": 6
             },
             "Shinra Tensei": {
-                "chakra_cost": 25,
-                "cooldown_seconds": 12,
+                "chakra_cost": 300,
+                "cooldown_seconds": 120,
                 "tap_cooldown_seconds": 6,
-                "tap_damage": 5,
+                "tap_damage": 10,
                 "tap_edge_damage": 2,
                 "tap_radius": 14,
-                "tap_knockback": 5,
-                "held_extra_chakra_cost": 15,
-                "held_chakra_cost_per_second": 6,
-                "held_min_charge_damage": 4,
-                "held_full_charge_damage": 10,
+                "tap_knockback": 4,
+                "held_extra_chakra_cost": 20,
+                "held_chakra_cost_per_second": 15,
+                "held_min_charge_damage": 5,
+                "held_full_charge_damage": 100,
                 "held_min_charge_radius": 25,
                 "held_full_charge_radius": 100
             },
             "Chibaku Tensei": {
-                "chakra_cost": 30,
-                "cooldown_seconds": 40,
+                "chakra_cost": 300,
+                "cooldown_seconds": 120,
                 "range": 40,
                 "tap_cooldown_seconds": 12,
-                "tap_damage": 5,
+                "tap_damage": 15,
                 "tap_explosion_radius": 12,
                 "held_extra_chakra_cost": 20,
                 "held_chakra_cost_per_second": 5,
-                "held_trapped_damage_per_second": 0.6,
+                "held_trapped_damage_per_second": 5,
                 "held_min_charge_damage": 4,
-                "held_full_charge_damage": 12,
+                "held_full_charge_damage": 30,
                 "held_min_charge_radius": 16,
                 "held_full_charge_radius": 60,
                 "held_min_charge_crater_radius": 6.4,
@@ -390,7 +511,7 @@ export default {
             },
             "Fuujutsu Kyuuin (Preta)": {
                 "chakra_cost": 20,
-                "cooldown_seconds": 15,
+                "cooldown_seconds": 30,
                 "duration_seconds": 3,
                 "radius": 4,
                 "chakra_absorbed_percent": 100,
@@ -399,8 +520,8 @@ export default {
             "Kuroi Bou (Bastões Negros)": {
                 "chakra_cost": 25,
                 "cooldown_seconds": 8,
-                "damage_per_rod": 3,
-                "rod_count": 3,
+                "damage_per_rod": 5,
+                "rod_count": 5,
                 "range": 40,
                 "speed": 2.2,
                 "pinned_seconds": 3,
@@ -416,7 +537,7 @@ export default {
             },
             "Jigokudou (Naraka)": {
                 "chakra_cost": 60,
-                "cooldown_seconds": 120,
+                "cooldown_seconds": 30,
                 "tap_cooldown_seconds": 25,
                 "tap_range": 16,
                 "tap_current_health_damage_percent": 50,
@@ -442,10 +563,12 @@ export default {
             "Amaterasu": {
                 "chakra_cost": 300,
                 "cooldown_seconds": 30,
-                "damage_per_burn": 10,
+                "damage_per_burn": 5,
                 "burning_seconds": 15,
                 "seconds_between_burns": 1,
-                "range": 40
+                "range": 40,
+                "hit_distance_from_projectile": 3,
+                "speed": 4
             },
             "Kamui": {
                 "chakra_cost": 60,
@@ -546,14 +669,75 @@ export default {
         "only_hits_attackers": 1,
         "seconds_to_reset_total": 5
     },
+    "jinchuuriki": {
+        "max_per_world": 1,
+        "shukaku_mode_only_for_jinchuuriki": 1,
+        "kurama_max_per_world": 1,
+        "kc_cloak_only_for_jinchuuriki": 1,
+        "can_have_both_beasts": 0,
+        "seal_gate_enabled": 1,
+        "seal_gate_cooldown_seconds": 3,
+        "seal_gate_body_in_world": 1,
+        "Kongou Fuusa": {
+            "chakra_cost": 50,
+            "cooldown_seconds": 5,
+            "range": 40,
+            "bar_start_percent": 35,
+            "bar_percent_per_click": 4,
+            "bar_drain_percent_per_second": 18,
+            "drain_multiplier_when_she_pulls": 2.2,
+            "uzumaki_drain_reduction_percent": 30,
+            "seconds_to_seal": 5.5
+        },
+        "Sealing Kettle": {
+            "chakra_cost": 50,
+            "cooldown_seconds": 2,
+            "seconds_to_seal": 5,
+            "range": 30
+        },
+        "Shishou Fuuin": {
+            "chakra_cost": 50,
+            "cooldown_seconds": 2,
+            "seconds_to_seal": 5
+        }
+    },
+    "kurama_boss": {
+        "attacks_first": 1,
+        "claw_damage": 20,
+        "stomp_damage": 20,
+        "tails_damage": 24,
+        "bijuudama_damage": 50,
+        "bijuudama_barrage_damage": 24,
+        "damage_to_interrupt_bijuudama": 40,
+        "damage_she_takes_when_interrupted": 60,
+        "exhausted_instead_of_dying": 1,
+        "exhausted_below_health_percent": 10,
+        "exhausted_seconds": 25,
+        "health_percent_when_she_gets_up": 35,
+        "can_be_hurt_while_exhausted": 0
+    },
     "shukaku_boss": {
         "claw_damage": 18,
         "stomp_damage": 20,
-        "tail_damage": 14,
-        "breath_damage": 18,
-        "eruption_damage": 16,
-        "bijuudama_damage": 45,
-        "bijuudama_barrage_damage": 22,
-        "damage_to_interrupt_bijuudama": 30
+        "side_slash_damage": 14,
+        "daitoppa_damage": 26,
+        "daitoppa_range": 46,
+        "daitoppa_knockback": 8,
+        "daitoppa_cooldown_seconds": 6,
+        "sand_wave_damage": 16,
+        "sand_wave_radius": 30,
+        "sand_wave_knockback": 7,
+        "sand_wave_cooldown_seconds": 8,
+        "bijuudama_damage": 300,
+        "bijuudama_explosion_damage": 100,
+        "bijuudama_explosion_radius": 18,
+        "bijuudama_cooldown_seconds": 20,
+        "roar_damage": 2,
+        "damage_to_interrupt_bijuudama": 30,
+        "exhausted_instead_of_dying": 1,
+        "exhausted_below_health_percent": 10,
+        "exhausted_seconds": 20,
+        "health_percent_when_he_gets_up": 35,
+        "can_be_hurt_while_exhausted": 0
     }
 }

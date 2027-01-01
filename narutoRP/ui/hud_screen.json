@@ -3,6 +3,19 @@
 	"hud_player_renderer": {
 		"ignored": true
 	},
+	"heart_renderer": {
+		"ignored": true
+	},
+	"horse_heart_renderer": {
+		"ignored": true
+	},
+	"item_name_text@hud.item_name_text_root": {
+		"offset": [
+			0,
+			-30
+		],
+		"bindings": []
+	},
 	"centered_gui_elements": {
 		"modifications": [
 			{
@@ -16,6 +29,9 @@
 								3
 							]
 						}
+					},
+					{
+						"fox_selo@fox_hud.selo": {}
 					}
 				]
 			}
@@ -34,6 +50,9 @@
 								34
 							]
 						}
+					},
+					{
+						"fox_selo@fox_hud.selo": {}
 					}
 				]
 			}

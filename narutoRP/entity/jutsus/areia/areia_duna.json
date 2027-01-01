@@ -1,0 +1,36 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:areia_duna",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/areia/areia_duna"
+			},
+			"geometry": {
+				"default": "geometry.areia_duna"
+			},
+			"animations": {
+				"surgir": "animation.areia_duna.surgir",
+				"vivo": "animation.areia_duna.vivo",
+				"golpe": "animation.areia_duna.golpe",
+				"sumir": "animation.areia_duna.sumir",
+				"controle": "controller.animation.areia"
+			},
+			"scripts": {
+				"initialize": [
+					"v.areia = 1;"
+				],
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.areia"
+			]
+		}
+	}
+}

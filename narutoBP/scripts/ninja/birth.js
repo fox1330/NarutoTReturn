@@ -12,7 +12,7 @@ const openScreens = new Set()
 const nature = element => msg("§f", t("nature"), `: ${element.color}`, t(`element.${element.id}`))
 const pickRandom = list => list[Math.floor(Math.random() * list.length)]
 
-// Os elementos raros são sorteados antes, cada um com a sua chance; se nenhum sair, vem um dos comuns
+// Os que têm chance própria são sorteados antes; se nenhum sair, vem um dos outros, todos com a mesma chance
 const RARE = ELEMENTS.filter(element => element.chance !== undefined), COMMON = ELEMENTS.filter(element => element.chance === undefined)
 tune(["roulette"], { mokuton_chance_percent: [RARE.find(element => element.id === "madeira"), "chance", { max: 100 }] })
 const pickElement = () => RARE.find(element => Math.random() * 100 < element.chance) ?? pickRandom(COMMON)

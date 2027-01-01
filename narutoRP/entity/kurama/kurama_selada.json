@@ -1,0 +1,45 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:kurama_selada",
+			"materials": {
+				"default": "entity_alphatest",
+				"corrente": "susanoo_energia"
+			},
+			"textures": {
+				"default": "textures/entity/kurama/kurama",
+				"corrente": "textures/entity/kurama/correntes"
+			},
+			"geometry": {
+				"default": "geometry.kurama",
+				"corrente": "geometry.kurama_correntes"
+			},
+			"render_controllers": [
+				"controller.render.kurama",
+				"controller.render.kurama_correntes"
+			],
+			"animations": {
+				"deitada": "animation.kurama.deitada",
+				"caudas_chao": "animation.kurama.caudas_chao",
+				"correntes_jaula": "animation.kurama.correntes_jaula",
+				"correntes_sair": "animation.kurama.correntes_sair"
+			},
+			"scripts": {
+				"initialize": [
+					"v.selo = 0;",
+					"v.corrente = 1;"
+				],
+				"animate": [
+					"deitada",
+					"caudas_chao",
+					"correntes_jaula",
+					"correntes_sair"
+				],
+				"pre_animation": [
+					"v.corrente = math.clamp(v.corrente + (q.property('fox:solta') ? -1.0 : 0.7) * q.delta_time, 0.0, 1.0);"
+				]
+			}
+		}
+	}
+}

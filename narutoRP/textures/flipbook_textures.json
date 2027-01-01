@@ -1,0 +1,8 @@
+[
+	{
+		"flipbook_texture": "textures/blocks/agua_selo",
+		"atlas_tile": "fox_agua_selo",
+		"ticks_per_frame": 4,
+		"blend_frames": true
+	}
+]

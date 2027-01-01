@@ -1,0 +1,23 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.selo_portao": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.default"
+			],
+			"ignore_lighting": true,
+			"color": {
+				"r": "math.min(1.0, 0.72 + 0.06 * math.sin(q.life_time * 60) + v.solto * 0.3)",
+				"g": "(0.62 + 0.05 * math.sin(q.life_time * 60)) * math.max(0.25, 1.0 - v.solto * 0.45)",
+				"b": "(0.56 + 0.05 * math.sin(q.life_time * 60)) * math.max(0.08, 1.0 - v.solto * 0.7)",
+				"a": "1.0"
+			}
+		}
+	}
+}

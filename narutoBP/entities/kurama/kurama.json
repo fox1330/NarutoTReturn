@@ -5,7 +5,88 @@
 			"identifier": "fox:kurama",
 			"is_spawnable": true,
 			"is_summonable": true,
-			"is_experimental": false
+			"is_experimental": false,
+			"properties": {
+				"fox:ataque": {
+					"type": "enum",
+					"values": [
+						"none",
+						"garra",
+						"patada",
+						"caudas",
+						"rugido",
+						"bijudama",
+						"rajada",
+						"exausta",
+						"presa"
+					],
+					"default": "none",
+					"client_sync": true
+				},
+				"fox:exausto": {
+					"type": "bool",
+					"default": false,
+					"client_sync": false
+				},
+				"fox:selavel": {
+					"type": "bool",
+					"default": true,
+					"client_sync": false
+				},
+				"fox:selo": {
+					"type": "float",
+					"range": [
+						0.0,
+						1.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"fox:forca": {
+					"type": "float",
+					"range": [
+						0.0,
+						1.0
+					],
+					"default": 0.35,
+					"client_sync": true
+				}
+			}
+		},
+		"component_groups": {
+			"fox:luta": {
+				"minecraft:behavior.nearest_attackable_target": {
+					"reselect_targets": false,
+					"entity_types": [
+						{
+							"filters": {
+								"any_of": [
+									{
+										"test": "is_family",
+										"subject": "other",
+										"value": "player"
+									},
+									{
+										"test": "is_family",
+										"subject": "other",
+										"value": "monster"
+									}
+								]
+							},
+							"max_dist": 48
+						}
+					],
+					"must_see": false,
+					"priority": 1,
+					"set_persistent": true
+				},
+				"minecraft:behavior.melee_attack": {
+					"priority": 2,
+					"track_target": true,
+					"reach_multiplier": 0,
+					"speed_multiplier": 1
+				}
+			}
 		},
 		"components": {
 			"minecraft:type_family": {
@@ -58,11 +139,55 @@
 			"minecraft:damage_sensor": {
 				"triggers": [
 					{
+						"cause": "override",
+						"deals_damage": "yes"
+					},
+					{
+						"cause": "void",
+						"deals_damage": "yes"
+					},
+					{
+						"cause": "self_destruct",
+						"deals_damage": "yes"
+					},
+					{
 						"cause": "fall",
 						"deals_damage": "no"
 					},
 					{
 						"cause": "suffocation",
+						"deals_damage": "no"
+					},
+					{
+						"on_damage": {
+							"filters": {
+								"test": "bool_property",
+								"subject": "self",
+								"domain": "fox:exausto",
+								"value": true
+							}
+						},
+						"deals_damage": "no"
+					},
+					{
+						"on_damage": {
+							"filters": {
+								"all_of": [
+									{
+										"test": "has_damage",
+										"subject": "self",
+										"value": "fatal"
+									},
+									{
+										"test": "bool_property",
+										"subject": "self",
+										"domain": "fox:selavel",
+										"value": true
+									}
+								]
+							},
+							"event": "fox:golpe_final"
+						},
 						"deals_damage": "no"
 					}
 				]
@@ -85,8 +210,41 @@
 			},
 			"minecraft:behavior.random_look_around": {
 				"priority": 8
+			},
+			"minecraft:boss": {
+				"hud_range": 55,
+				"name": "§6Kurama"
+			},
+			"minecraft:attack": {
+				"damage": 5
+			},
+			"minecraft:experience_reward": {
+				"on_bred": 0,
+				"on_death": 160000
 			}
 		},
-		"events": {}
+		"events": {
+			"fox:golpe_final": {
+				"queue_command": {
+					"command": [
+						"scriptevent fox:kurama_golpe_final"
+					]
+				}
+			},
+			"fox:lutar": {
+				"add": {
+					"component_groups": [
+						"fox:luta"
+					]
+				}
+			},
+			"fox:sossegar": {
+				"remove": {
+					"component_groups": [
+						"fox:luta"
+					]
+				}
+			}
+		}
 	}
 }

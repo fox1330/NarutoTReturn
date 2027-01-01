@@ -1,5 +1,6 @@
 import * as mc from "@minecraft/server"
-import { up, distanceBetween, effect, shove, hurt, slow, normalize, sound, addVec, shakeCamera } from "./elements/base.js"
+import { up, distanceBetween, effect, shove, hurt, normalize, sound, addVec, shakeCamera } from "./elements/base.js"
+import { lockMovement } from "../ninja/inputLock.js"
 import { tuneJutsu } from "../ninja/loadBalance.js"
 
 // Rasengan contra chidori: quando um jogador acerta o outro com os dois ativos, as energias se prensam por um
@@ -47,7 +48,7 @@ const middle = (a, b) => up(addVec(a.location, addVec(b.location, a.location, -1
 
 function spark(dim, center, a, b, t) {
     const p = t / CLASH.pressTicks
-    if (t % 5 === 0) for (const who of [a, b]) slow(who, 8, 6)
+    if (t % 5 === 0) for (const who of [a, b]) lockMovement(who, 8)
     effect(dim, "fox:ch_nucleo", center, 0.6 + p * 1.6)
     effect(dim, "fox:ra_arco", center, 0.7 + p)
     if (t % 3 === 0) {

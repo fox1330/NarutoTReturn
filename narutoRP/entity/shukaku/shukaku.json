@@ -4,33 +4,46 @@
 		"description": {
 			"identifier": "fox:shukaku",
 			"materials": {
-				"default": "entity_alphatest"
+				"default": "entity_emissive_alpha",
+				"corrente": "susanoo_energia"
 			},
 			"textures": {
-				"default": "textures/entity/shukaku/shukaku"
+				"default": "textures/entity/shukaku/shukaku",
+				"corrente": "textures/entity/jutsus/areia/corrente"
 			},
 			"geometry": {
 				"default": "geometry.shukaku"
 			},
 			"render_controllers": [
-				"controller.render.shukaku"
+				{
+					"controller.render.shukaku": "q.property('fox:ataque') != 'morto'"
+				},
+				{
+					"controller.render.shukaku_areia": "(q.property('fox:exausto') || v.selo > 0.005) && q.property('fox:ataque') != 'morto'"
+				}
 			],
 			"spawn_egg": {
 				"texture": "shukaku"
 			},
 			"animations": {
-				"atk1": "animation.shukaku.atk1",
-				"atk2": "animation.shukaku.atk2",
 				"idle": "animation.shukaku.idle",
 				"walk": "animation.shukaku.walk",
 				"root": "controller.animation.shukaku",
-				"look_at_target": "animation.common.look_at_target",
-				"cauda": "animation.shukaku.cauda",
-				"vacuo": "animation.shukaku.vacuo",
-				"erupcao": "animation.shukaku.erupcao",
-				"esfera": "animation.shukaku.esfera",
-				"rugido": "animation.shukaku.rugido",
-				"atordoado": "animation.shukaku.atordoado"
+				"look_at_target": "animation.shukaku.olhar",
+				"attack1": "animation.shukaku.attack1",
+				"attack2": "animation.shukaku.attack2",
+				"leftSideSlash": "animation.shukaku.leftSideSlash",
+				"rightSideSlash": "animation.shukaku.rightSideSlash",
+				"groundSmash": "animation.shukaku.groundSmash",
+				"sopro": "animation.shukaku.sopro",
+				"onda": "animation.shukaku.onda",
+				"bijudama": "animation.shukaku.bijudama",
+				"scream": "animation.shukaku.scream",
+				"atordoado": "animation.shukaku.atordoado",
+				"death": "animation.shukaku.death",
+				"deathLoop": "animation.shukaku.deathLoop",
+				"deathEnd": "animation.shukaku.deathEnd",
+				"selado": "animation.shukaku.selado"
 			},
 			"particle_effects": {
 				"pow": "fox:pow"
@@ -38,7 +51,20 @@
 			"scripts": {
 				"animate": [
 					"root",
-					"look_at_target"
+					{
+						"look_at_target": "v.olhar > 0.02 ? v.olhar : 0.0"
+					},
+					{
+						"selado": "v.selo > 0.005"
+					}
+				],
+				"initialize": [
+					"v.selo = 0;",
+					"v.olhar = 1;"
+				],
+				"pre_animation": [
+					"v.selo = v.selo + (q.property('fox:selo') - v.selo) * math.min(1, q.delta_time * 6);",
+					"v.olhar = v.olhar + ((q.property('fox:ataque') != 'none' || q.property('fox:selo') > 0.0 ? 0.0 : 1.0) - v.olhar) * math.min(1, q.delta_time * 8);"
 				]
 			}
 		}

@@ -1,0 +1,36 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:areia_selo",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/areia/selo"
+			},
+			"geometry": {
+				"default": "geometry.areia_selo"
+			},
+			"animations": {
+				"surgir": "animation.areia_selo.surgir",
+				"vivo": "animation.areia_selo.vivo",
+				"golpe": "animation.areia_selo.golpe",
+				"sumir": "animation.areia_selo.sumir",
+				"controle": "controller.animation.areia"
+			},
+			"scripts": {
+				"initialize": [
+					"v.areia = 1;"
+				],
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.areia_selo"
+			]
+		}
+	}
+}

@@ -3,7 +3,11 @@ import { FORM_JUTSUS, JUTSUS } from "./config.js"
 
 // Caminho Preta (jutsus/rinnegan.js): quem está absorvendo anula os jutsus que chegam perto e fica com o chakra deles.
 // Cada jutsu é cortado onde ele roda: os de register() em jutsus/elements/base.js, o dragão de água, a bijuudama e o
-// amaterasu nos arquivos deles. O dano que sobrar, de qualquer origem, para em absorbHit (ninja/combat.js e boss/shukaku.js).
+// amaterasu nos arquivos deles. O dano que sobrar, de qualquer origem, para em absorbHit (ninja/combat.js e boss/common.js).
+// Os que não são chakra lançado no alvo não dá para absorver: eles acertam quem está com o Preta como qualquer outro.
+const UNABSORBABLE = new Set(["rin_chibaku", "rin_tengai", "rin_shinra", "rin_naraka", "rin_bastoes", "chaleira_selamento", "chaleira_shukaku", "kongou_fuusa", "manto6_liberacao"])
+export const canAbsorb = jutsu => !UNABSORBABLE.has(jutsu)
+
 const active = new Map() // id do jogador -> { player, radius, onAbsorb, taken }
 
 /** onAbsorb(jutsu, spent, pos, owner): spent é o chakra que o jutsu custou, ou undefined se ele não tem custo */
@@ -46,7 +50,7 @@ export function absorb(player, key, jutsu, spent, pos, owner) {
 /** true se o alvo está absorvendo: o golpe não faz nada, e o chakra é dele */
 export function absorbHit(target, jutsu, owner) {
     const state = active.get(target.id)
-    if (!state || owner?.id === target.id) return false
+    if (!state || !canAbsorb(jutsu) || owner?.id === target.id) return false
     const from = owner?.isValid() ? { ...owner.location, y: owner.location.y + 1 } : target.location
     take(state, hitKey(owner, jutsu), jutsu, costs.get(jutsu)?.cost, from, owner)
     return true

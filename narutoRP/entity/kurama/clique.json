@@ -1,0 +1,20 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:clique",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/kurama/correntes"
+			},
+			"geometry": {
+				"default": "geometry.clique"
+			},
+			"render_controllers": [
+				"controller.render.areia_selo"
+			]
+		}
+	}
+}

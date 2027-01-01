@@ -10,7 +10,35 @@
 			],
 			"textures": [
 				"texture.default"
-			]
+			],
+			"overlay_color": {
+				"r": "1.0",
+				"g": "0.45",
+				"b": "0.1",
+				"a": "math.clamp(v.selo * 1.1, 0.0, 0.85)"
+			}
+		},
+		"controller.render.kurama_correntes": {
+			"geometry": "Geometry.corrente",
+			"materials": [
+				{
+					"*": "Material.corrente"
+				}
+			],
+			"textures": [
+				"Texture.corrente"
+			],
+			"ignore_lighting": true,
+			"uv_anim": {
+				"offset": [
+					"0.0",
+					"0.0"
+				],
+				"scale": [
+					1,
+					1
+				]
+			}
 		}
 	}
 }

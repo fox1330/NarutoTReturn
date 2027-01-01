@@ -1,0 +1,34 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:selo_portao",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/portao/papel"
+			},
+			"geometry": {
+				"default": "geometry.selo_portao"
+			},
+			"render_controllers": [
+				"controller.render.selo_portao"
+			],
+			"animations": {
+				"solta": "animation.selo_portao.solta"
+			},
+			"scripts": {
+				"initialize": [
+					"v.solto = 0.0;"
+				],
+				"pre_animation": [
+					"v.solto = q.property('fox:solto') ? v.solto + q.delta_time : 0.0;"
+				],
+				"animate": [
+					"solta"
+				]
+			}
+		}
+	}
+}

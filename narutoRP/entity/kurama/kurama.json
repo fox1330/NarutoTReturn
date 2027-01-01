@@ -4,16 +4,22 @@
 		"description": {
 			"identifier": "fox:kurama",
 			"materials": {
-				"default": "entity_alphatest"
+				"default": "entity_alphatest",
+				"corrente": "susanoo_energia"
 			},
 			"textures": {
-				"default": "textures/entity/kurama/kurama"
+				"default": "textures/entity/kurama/kurama",
+				"corrente": "textures/entity/kurama/correntes"
 			},
 			"geometry": {
-				"default": "geometry.kurama"
+				"default": "geometry.kurama",
+				"corrente": "geometry.kurama_correntes"
 			},
 			"render_controllers": [
-				"controller.render.kurama"
+				"controller.render.kurama",
+				{
+					"controller.render.kurama_correntes": "v.corrente > 0.02"
+				}
 			],
 			"spawn_egg": {
 				"texture": "kurama"
@@ -23,24 +29,63 @@
 				"andar": "animation.kurama.andar",
 				"caudas": "animation.kurama.caudas",
 				"olhar": "animation.kurama.olhar",
-				"corpo": "controller.animation.kurama.corpo"
+				"corpo": "controller.animation.kurama.corpo",
+				"garra": "animation.kurama.garra",
+				"patada": "animation.kurama.patada",
+				"rugido": "animation.kurama.rugido",
+				"caudas_corpo": "animation.kurama.caudas_corpo",
+				"bijudama": "animation.kurama.bijudama",
+				"rajada": "animation.kurama.rajada",
+				"exausta": "animation.kurama.exausta",
+				"presa_alto": "animation.kurama.presa_alto",
+				"presa_baixo": "animation.kurama.presa_baixo",
+				"caudas_presas": "animation.kurama.caudas_presas",
+				"caudas_chao": "animation.kurama.caudas_chao",
+				"caudas_golpe": "animation.kurama.caudas_golpe",
+				"caudas_bijudama": "animation.kurama.caudas_bijudama",
+				"caudas_rajada": "animation.kurama.caudas_rajada",
+				"correntes_alto": "animation.kurama.correntes_alto",
+				"correntes_baixo": "animation.kurama.correntes_baixo",
+				"correntes_sair": "animation.kurama.correntes_sair",
+				"selada": "animation.kurama.selada",
+				"rabos": "controller.animation.kurama.rabos"
 			},
 			"scripts": {
 				"initialize": [
 					"v.anda = 0;",
 					"v.giro = 0;",
-					"v.lado = q.body_y_rotation;"
+					"v.lado = q.body_y_rotation;",
+					"v.corrente = 0;",
+					"v.selo = 0;",
+					"v.forca = 0.35;"
 				],
 				"pre_animation": [
 					"v.anda = v.anda + (math.clamp(q.ground_speed / 3, 0, 1) - v.anda) * math.clamp(q.delta_time * 1.5, 0, 1);",
 					"t.vira = math.clamp(math.min_angle(q.body_y_rotation - v.lado) / math.max(q.delta_time, 0.005) / 60, -1.5, 1.5);",
 					"v.giro = v.giro + (t.vira - v.giro) * math.clamp(q.delta_time * 1.8, 0, 1);",
-					"v.lado = q.body_y_rotation;"
+					"v.lado = q.body_y_rotation;",
+					"v.corrente = math.clamp(v.corrente + (q.property('fox:ataque') == 'presa' ? 0.6 : -2.0) * q.delta_time, 0.0, 1.0);",
+					"v.selo = v.selo + (q.property('fox:selo') - v.selo) * math.min(1, q.delta_time * 6);",
+					"v.forca = v.forca + (q.property('fox:forca') - v.forca) * math.min(1, q.delta_time * 3);"
 				],
 				"animate": [
 					"corpo",
-					"caudas",
-					"olhar"
+					"rabos",
+					{
+						"olhar": "q.property('fox:ataque') == 'none' ? 1.0 : 0.0"
+					},
+					{
+						"correntes_alto": "v.corrente > 0.0 ? 1.0 - v.forca : 0.0"
+					},
+					{
+						"correntes_baixo": "v.corrente > 0.0 ? v.forca : 0.0"
+					},
+					{
+						"correntes_sair": "v.corrente > 0.0"
+					},
+					{
+						"selada": "v.selo > 0.005"
+					}
 				]
 			}
 		}

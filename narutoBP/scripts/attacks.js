@@ -5,8 +5,9 @@ import { RASENGAN, clash } from "./jutsus/clash.js"
 import { burstRasengan, formRasengan } from "./jutsus/kcCloak.js"
 import { startCooldown } from "./jutsus/elements/base.js"
 import { dealDamage } from "./ninja/combat.js"
-import { JUTSU_BOOST } from "./ninja/config.js"
+import { BEAST_CLOAKS, JUTSU_BOOST } from "./ninja/config.js"
 import { lockMovement } from "./ninja/inputLock.js"
+import { isRising } from "./ninja/rising.js"
 import { msg, t } from "./ninja/text.js"
 
 const rasengans = new Map() // id do jogador -> espera que apaga o rasengan dele
@@ -38,13 +39,14 @@ mc.world.beforeEvents.worldInitialize.subscribe(
         ev.itemComponentRegistry.registerCustomComponent(
             'fox:bijudama_custom', {
             onUse: ({ source: player }) => {
-                if (player.getProperty('fox:modes') !== 'kc_cloak4') {
+                if (!BEAST_CLOAKS.includes(player.getProperty('fox:modes'))) {
                     player.onScreenDisplay.setActionBar(msg("§c", t("error.needs_form", t("form.kc_cloak4"))))
                     return
                 }
                 // o jogo já iniciou a recarga do item antes de chegar aqui, então getItemCooldown não serve para conferir
                 const now = mc.system.currentTick
                 if (now < (charging.get(player.id) ?? 0)) return
+                if (isRising(player)) return
                 const { cast, cooldown } = BIJUUDAMA, end = cast + 6 // um instante parado depois do disparo
                 charging.set(player.id, now + Math.max(cooldown * 20 - 5, end + 2))
                 startCooldown(player, "bijudama", BIJUUDAMA.cooldown, BIJUUDAMA.cooldown !== 10)
@@ -55,7 +57,7 @@ mc.world.beforeEvents.worldInitialize.subscribe(
                 const launchSpeed = 2
                 mc.system.runTimeout(() => {
                     // morreu, saiu ou se destransformou enquanto carregava
-                    if (!player.isValid() || player.getProperty('fox:modes') !== 'kc_cloak4' || player.getComponent("minecraft:health").currentValue <= 0) return
+                    if (!player.isValid() || !BEAST_CLOAKS.includes(player.getProperty('fox:modes')) || player.getComponent("minecraft:health").currentValue <= 0) return
                     // nasce à frente, para não bater em quem lançou, a não ser que haja uma parede colada
                     const dir = player.getViewDirection(), { x, y, z } = player.getHeadLocation()
                     const wall = player.dimension.getBlockFromRay({ x, y, z }, dir, { maxDistance: 3.5, includePassableBlocks: false })
@@ -80,6 +82,7 @@ mc.world.beforeEvents.worldInitialize.subscribe(
             onUse: data => {
                 const player = data.source
                 const item = data.itemStack
+                if (isRising(player)) return
                 player.setProperty('fox:attacks', "rasengan")
                 // só o último uso apaga, e só se ainda for o rasengan que está na mão
                 if (rasengans.has(player.id)) mc.system.clearRun(rasengans.get(player.id))

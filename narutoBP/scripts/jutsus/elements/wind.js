@@ -1,4 +1,4 @@
-import { targetsIn, groundAt, up, distanceBetween, effect, force, shove, hurt, frontOf, slow, normalize, aimPoint, projectileJutsu, register, sound, addVec, shakeCamera } from "./base.js"
+import { targetsIn, groundAt, up, distanceBetween, effect, force, shove, hurt, frontOf, normalize, aimPoint, projectileJutsu, register, sound, addVec, shakeCamera } from "./base.js"
 
 // Daitoppa: um sopro que varre tudo na frente. Pouco dano, muito empurrão.
 const GUST = { damage: 2, reach: 14, knockback: 5, spread: 0.6 } // spread: 1 = só em linha reta, 0 = meia volta
@@ -116,7 +116,6 @@ register({
                 for (const near of around) {
                     hurt(player, near, near.id === target?.id ? VACUUM.damage : VACUUM.splashDamage)
                     shove(near, dir, 3, 0.5)
-                    slow(near, 20, 1)
                 }
             },
         })

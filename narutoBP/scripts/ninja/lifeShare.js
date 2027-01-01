@@ -1,6 +1,6 @@
 import * as mc from "@minecraft/server"
 
-// Dano que é uma parte da vida atual do alvo: armadura, resistência, atributos e olhos não mudam nada.
+// Dano que é uma parte da vida atual do alvo, ou um valor fixo: armadura, resistência, atributos e olhos não mudam nada.
 // O Susanoo Perfeito e as peças do Mokuton contam a própria vida nos arquivos deles, e se registram aqui.
 const sources = []
 /** find(entity): devolve { current, max, hurt(damage) } se a vida desta entidade é contada por fora do jogo */
@@ -22,8 +22,11 @@ export const lifeFraction = target => {
 
 const untouchable = target => target instanceof mc.Player && [mc.GameMode.creative, mc.GameMode.spectator].includes(target.getGameMode())
 
-export function takeLifeShare(player, target, percent) {
-    const life = currentLife(target), damage = life * Math.min(100, percent) / 100
+export const takeLifeShare = (player, target, percent) => takeLife(player, target, currentLife(target) * Math.min(100, percent) / 100)
+
+/** Tira exatamente esse tanto de vida, sem armadura nem resistência */
+export function takeLife(player, target, damage) {
+    const life = currentLife(target)
     if (damage <= 0 || untouchable(target)) return
     const source = ownSource(target)
     if (source) return source.hurt(damage)

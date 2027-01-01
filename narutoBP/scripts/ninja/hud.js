@@ -4,14 +4,22 @@ import { clanOf, elementOf } from "./playerData.js"
 // Painel do canto superior esquerdo. Os dados viajam em um título que ui/hud_screen.json esconde,
 // em campos de tamanho fixo, que ui/fox_hud.json recorta pela posição:
 // "fox:hud:" | barra de vida (3) | barra de chakra (3) | clã (1) | elemento (1)
-//            | texto da vida (16) | texto do chakra (16) | nível (8) | nome
+//            | texto da vida (16) | texto do chakra (16) | nível (8) | cabo de guerra (3) | nome
 // Nenhum campo pode começar com número: a interface o trataria como número e estragaria o texto. Por isso os ": ".
+// O cabo de guerra das correntes (boss/chainSealing.js) é uma barra no meio da tela; "n00" a esconde.
 // As palavras "Vida", "Chakra" e "Nv" ficam na interface, que as traduz.
 const PREFIX = "fox:hud:"
 const STEPS = 50   // desenhos de cada barra: hud_vida_v00 a hud_vida_v50
 const RESEND = 40  // repete antes de o título expirar
 const CLAN = { uchiha: "h", uzumaki: "z" }
 const ELEMENT = { vento: "v", fogo: "f", terra: "t", agua: "a", raio: "r", madeira: "m" }
+
+const struggles = new Map() // id do jogador -> quanto da barra das correntes está cheia (0 a 1)
+/** Mostra a barra das correntes. Sem part, ela some */
+export function showChainBar(player, part) {
+    if (part === undefined) struggles.delete(player.id)
+    else struggles.set(player.id, part)
+}
 
 const sent = new Map() // id do jogador -> { texto, tick, freeAt }
 
@@ -33,7 +41,7 @@ function buildText(player) {
         + (CLAN[clanOf(player)?.id] ?? "n") + (ELEMENT[elementOf(player)?.id] ?? "n")
         + field(`${Math.ceil(health)}/${Math.round(maxHealthOf)}`, 16)
         + field(`${Math.floor(chakra)}/${Math.round(maxChakraOf)}`, 16)
-        + field(player.level, 8) + player.name
+        + field(player.level, 8) + (struggles.has(player.id) ? bar(struggles.get(player.id), 1) : "n00") + player.name
 }
 
 mc.system.runInterval(() => {
@@ -55,4 +63,7 @@ export function showTitle(player, titleText, options) {
     player.onScreenDisplay.setTitle(titleText, options)
 }
 
-mc.world.afterEvents.playerLeave.subscribe(({ playerId }) => sent.delete(playerId))
+mc.world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+    sent.delete(playerId)
+    struggles.delete(playerId)
+})

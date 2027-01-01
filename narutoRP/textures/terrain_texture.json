@@ -1,0 +1,32 @@
+{
+	"resource_pack_name": "narutoRP",
+	"texture_name": "atlas.terrain",
+	"padding": 8,
+	"num_mip_levels": 4,
+	"texture_data": {
+		"fox_agua_selo": {
+			"textures": "textures/blocks/agua_selo"
+		},
+		"fox_portao": {
+			"textures": {
+				"variations": [
+					{
+						"path": "textures/blocks/portao_0",
+						"weight": 5
+					},
+					{
+						"path": "textures/blocks/portao_1",
+						"weight": 2
+					},
+					{
+						"path": "textures/blocks/portao_2",
+						"weight": 1
+					}
+				]
+			}
+		},
+		"fox_portao_topo": {
+			"textures": "textures/blocks/portao_topo"
+		}
+	}
+}

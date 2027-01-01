@@ -87,6 +87,38 @@ export function holdStill(target, spot) {
     if (!isPlayer || Math.hypot(target.location.x - spot.x, target.location.y - spot.y, target.location.z - spot.z) > 0.4) target.teleport(spot, { keepVelocity: false })
 }
 
+// Os bichos param pela velocidade de andar. Quem sai do mundo parado fica marcado, para andar de novo quando voltar
+const STOPPED = "fox:parado", stopped = new Map() // id -> { target, until }
+function walkAgain(target) {
+    if (!target.isValid()) return
+    target.getComponent("minecraft:movement")?.resetToDefaultValue()
+    target.setDynamicProperty(STOPPED, undefined)
+}
+
+/** Trava os pés por um tempo. Os que se movem por conta própria (os chefes Shukaku e Kurama e o Susanoo Perfeito) não param */
+export function stopFor(target, ticks) {
+    if (target instanceof mc.Player) {
+        if (canBeHeld(target)) lockMovement(target, ticks)
+        return
+    }
+    const movement = target.getComponent("minecraft:movement"), end = mc.system.currentTick + ticks, before = stopped.get(target.id)
+    if (!movement || bodies.has(target.typeId) || target.typeId === "fox:shukaku" || target.typeId === "fox:kurama") return
+    if (before) return before.until = Math.max(before.until, end)
+    stopped.set(target.id, { target, until: end })
+    target.setDynamicProperty(STOPPED, true)
+    movement.setCurrentValue(0)
+}
+mc.system.runInterval(() => {
+    for (const [id, { target, until: end }] of stopped) {
+        if (target.isValid() && mc.system.currentTick < end) continue
+        stopped.delete(id)
+        try { walkAgain(target) } catch { }
+    }
+})
+mc.world.afterEvents.entityLoad.subscribe(({ entity }) => {
+    if (entity.isValid() && !stopped.has(entity.id) && entity.getDynamicProperty(STOPPED)) walkAgain(entity)
+})
+
 /** Leva o alvo para um ponto, preso */
 export function carry(target, spot) {
     if (bodyOf(target).id !== target.id) return // vai junto com o Susanoo Perfeito

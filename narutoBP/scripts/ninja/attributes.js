@@ -3,6 +3,8 @@ import { ActionFormData } from "@minecraft/server-ui"
 import { MAX_LEVEL, PER_LEVEL, levelCost } from "./config.js"
 import { openForms } from "./forms.js"
 import { openCustomization } from "./customization.js"
+import { canOpenGate, insideGate, prepareGate, toggleGate } from "./sealGate.js"
+import { isReleasing } from "./unseal.js"
 import { openJutsus } from "./jutsuScreen.js"
 import { ATTRIBUTES, applyHealth, maxChakraOf, clanOf, eyeBonus, setLevel, elementOf, isBorn, levelOf } from "./playerData.js"
 import { msg, t } from "./text.js"
@@ -18,7 +20,7 @@ const ROWS = {
 
 // O título escolhe a tela em ui/fox_telas.json, e a ordem dos botões é a posição de cada
 // informação nela: 0-3 botões de subir, 4-7 nome e nível, 8-11 efeito, 12 jogador, 13 clã, 14 XP, 15 formas,
-// 16 personalizar, 17 jutsus
+// 16 personalizar, 17 jutsus, 18 portão do selo (só aparece, em ui/fox_telas.json, quando tem texto)
 const BAR_STEPS = 20 // desenhos de cada barra
 export async function openAttributes(player) {
     if (!isBorn(player)) return
@@ -38,6 +40,9 @@ export async function openAttributes(player) {
     screen.button(t("ui.forms"))
     screen.button(t("ui.customize"))
     screen.button(t("ui.jutsus"))
+    const gate = canOpenGate(player)
+    if (gate) prepareGate()
+    screen.button(gate ? msg("§6", t(insideGate(player) ? "ui.leave_gate" : "ui.seal_gate")) : "")
 
     const response = await screen.show(player)
     if (response.canceled || !player.isValid()) return
@@ -46,6 +51,7 @@ export async function openAttributes(player) {
     if (response.selection === 15 && !await openForms(player)) return
     if (response.selection === 16 && !await openCustomization(player)) return
     if (response.selection === 17 && !await openJutsus(player)) return
+    if (response.selection === 18) return isReleasing(player) ? undefined : toggleGate(player)
     return openAttributes(player)
 }
 

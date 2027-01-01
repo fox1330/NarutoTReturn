@@ -1,0 +1,28 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:kongou_fuusa",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "item.fox:kongou_fuusa"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "kongou_fuusa",
+			"minecraft:hand_equipped": false,
+			"minecraft:use_modifiers": {
+				"use_duration": 999999,
+				"movement_modifier": 1
+			},
+			"minecraft:food": {
+				"can_always_eat": true,
+				"nutrition": 0,
+				"saturation_modifier": 0
+			}
+		}
+	}
+}

@@ -1,8 +1,9 @@
 import * as mc from "@minecraft/server"
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui"
 import {roundCeil} from "./modes.js"
-import { CHAKRA, FORMS } from "./ninja/config.js"
+import { CHAKRA } from "./ninja/config.js"
 import { isIntangible } from "./ninja/intangible.js"
+import { activeForm } from "./ninja/playerData.js"
 
 // Ids de quem não recupera chakra agachado agora: preso pelo dragão ou dentro do domo do Mokuton (jutsus/elements/wood.js)
 export const rechargeBlocked = new Set()
@@ -30,7 +31,7 @@ function repeat() {
         //modos--------------------------------------------//
         const mode = player.getProperty('fox:modes')
         // o susanoo perfeito gasta o dele em ninja/perfectSusanoo.js
-        const drain = mode === "susanoop" ? 0 : FORMS.find(form => form.id === mode)?.chakraPerSecond
+        const drain = mode === "susanoop" ? 0 : activeForm(player)?.chakraPerSecond
         if (drain > 0) chakraDownRate(player, drain / 20)
     }
     for (const player of players) {

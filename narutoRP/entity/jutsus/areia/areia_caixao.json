@@ -1,0 +1,41 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:areia_caixao",
+			"materials": {
+				"default": "entity_alphatest",
+				"corrente": "susanoo_energia"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/areia/areia_caixao",
+				"corrente": "textures/entity/jutsus/areia/corrente"
+			},
+			"geometry": {
+				"default": "geometry.areia_caixao",
+				"corrente": "geometry.areia_caixao_corrente"
+			},
+			"animations": {
+				"surgir": "animation.areia_caixao.surgir",
+				"vivo": "animation.areia_caixao.vivo",
+				"golpe": "animation.areia_caixao.golpe",
+				"sumir": "animation.areia_caixao.sumir",
+				"controle": "controller.animation.areia"
+			},
+			"scripts": {
+				"initialize": [
+					"v.corre = 0.55;",
+					"v.areia = 1;"
+				],
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.areia",
+				"controller.render.areia_corrente"
+			]
+		}
+	}
+}

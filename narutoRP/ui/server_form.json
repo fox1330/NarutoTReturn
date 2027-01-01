@@ -34,7 +34,7 @@
 						},
 						{
 							"binding_type": "view",
-							"source_property_name": "(not ((#title_text = 'fox:nascer0') or (#title_text = 'fox:nascer1') or (#title_text = 'fox:nascer2') or (#title_text = 'fox:atributos') or (#title_text = 'fox:jutsus0') or (#title_text = 'fox:jutsus1') or (#title_text = 'fox:formas0') or (#title_text = 'fox:formas1') or (#title_text = 'fox:formas2') or (#title_text = 'fox:visual0') or (#title_text = 'fox:visual1') or (#title_text = 'fox:visual2') or (#title_text = 'fox:visual3') or (#title_text = 'fox:susanoo')))",
+							"source_property_name": "(not ((#title_text = 'fox:nascer0') or (#title_text = 'fox:nascer1') or (#title_text = 'fox:nascer2') or (#title_text = 'fox:atributos') or (#title_text = 'fox:jutsus0') or (#title_text = 'fox:jutsus1') or (#title_text = 'fox:jutsus2') or (#title_text = 'fox:jutsus3') or (#title_text = 'fox:jutsus4') or (#title_text = 'fox:formas0') or (#title_text = 'fox:formas1') or (#title_text = 'fox:formas2') or (#title_text = 'fox:visual0') or (#title_text = 'fox:visual1') or (#title_text = 'fox:visual2') or (#title_text = 'fox:visual3') or (#title_text = 'fox:susanoo')))",
 							"target_property_name": "#visible"
 						}
 					]

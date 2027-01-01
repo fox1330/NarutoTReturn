@@ -1,0 +1,19 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:areia_voo",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Sabaku Fuyuu"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "areia_voo",
+			"minecraft:hand_equipped": false
+		}
+	}
+}

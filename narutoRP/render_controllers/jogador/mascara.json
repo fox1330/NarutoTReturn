@@ -3,6 +3,14 @@
 	"render_controllers": {
 		"controller.render.mascara": {
 			"arrays": {
+				"materials": {
+					"Array.material": [
+						"Material.mascara_transparente",
+						"Material.default",
+						"Material.mascara_transparente",
+						"Material.default"
+					]
+				},
 				"geometries": {
 					"Array.modelo": [
 						"Geometry.mascara_guerra",
@@ -23,11 +31,22 @@
 			"geometry": "Array.modelo[variable.mascara - 1]",
 			"materials": [
 				{
-					"*": "Material.default"
+					"*": "Array.material[variable.mascara - 1]"
 				}
 			],
 			"textures": [
 				"Array.textura[variable.mascara - 1]"
+			]
+		},
+		"controller.render.mascara_pano": {
+			"geometry": "Geometry.mascara_pano",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.mascara_pano"
 			]
 		}
 	}

@@ -10,10 +10,34 @@
 					],
 					"transitions": [
 						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
 							"andar": "q.modified_move_speed > 0.1"
 						}
 					],
-					"blend_transition": 0.5,
+					"blend_transition": 0.4,
 					"blend_via_shortest_path": true
 				},
 				"andar": {
@@ -22,10 +46,605 @@
 					],
 					"transitions": [
 						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
 							"parada": "q.modified_move_speed < 0.05"
 						}
 					],
+					"blend_transition": 0.4,
+					"blend_via_shortest_path": true
+				},
+				"s_garra": {
+					"animations": [
+						"garra"
+					],
+					"transitions": [
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
+							"parada": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true
+				},
+				"s_patada": {
+					"animations": [
+						"patada"
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
+							"parada": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true
+				},
+				"s_caudas": {
+					"animations": [
+						"caudas_corpo"
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
+							"parada": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true
+				},
+				"s_rugido": {
+					"animations": [
+						"rugido"
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
+							"parada": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true
+				},
+				"s_bijudama": {
+					"animations": [
+						"bijudama"
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
+							"parada": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true
+				},
+				"s_rajada": {
+					"animations": [
+						"rajada"
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
+							"parada": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.3,
+					"blend_via_shortest_path": true
+				},
+				"s_exausta": {
+					"animations": [
+						"exausta"
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
+							"parada": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.7,
+					"blend_via_shortest_path": true
+				},
+				"s_presa": {
+					"animations": [
+						{
+							"presa_alto": "1.0 - v.forca"
+						},
+						{
+							"presa_baixo": "v.forca"
+						}
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"parada": "q.property('fox:ataque') == 'none'"
+						}
+					],
 					"blend_transition": 0.5,
+					"blend_via_shortest_path": true
+				}
+			}
+		},
+		"controller.animation.kurama.rabos": {
+			"initial_state": "solta",
+			"states": {
+				"solta": {
+					"animations": [
+						"caudas"
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						}
+					],
+					"blend_transition": 0.4,
+					"blend_via_shortest_path": true
+				},
+				"s_garra": {
+					"animations": [
+						"caudas"
+					],
+					"transitions": [
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
+							"solta": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.35,
+					"blend_via_shortest_path": true
+				},
+				"s_patada": {
+					"animations": [
+						"caudas"
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
+							"solta": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.35,
+					"blend_via_shortest_path": true
+				},
+				"s_caudas": {
+					"animations": [
+						"caudas_golpe"
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
+							"solta": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.35,
+					"blend_via_shortest_path": true
+				},
+				"s_rugido": {
+					"animations": [
+						"caudas"
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
+							"solta": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.35,
+					"blend_via_shortest_path": true
+				},
+				"s_bijudama": {
+					"animations": [
+						"caudas_bijudama"
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
+							"solta": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.35,
+					"blend_via_shortest_path": true
+				},
+				"s_rajada": {
+					"animations": [
+						"caudas_rajada"
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
+							"solta": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.35,
+					"blend_via_shortest_path": true
+				},
+				"s_exausta": {
+					"animations": [
+						"caudas_chao"
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_presa": "q.property('fox:ataque') == 'presa'"
+						},
+						{
+							"solta": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.8,
+					"blend_via_shortest_path": true
+				},
+				"s_presa": {
+					"animations": [
+						"caudas_presas"
+					],
+					"transitions": [
+						{
+							"s_garra": "q.property('fox:ataque') == 'garra'"
+						},
+						{
+							"s_patada": "q.property('fox:ataque') == 'patada'"
+						},
+						{
+							"s_caudas": "q.property('fox:ataque') == 'caudas'"
+						},
+						{
+							"s_rugido": "q.property('fox:ataque') == 'rugido'"
+						},
+						{
+							"s_bijudama": "q.property('fox:ataque') == 'bijudama'"
+						},
+						{
+							"s_rajada": "q.property('fox:ataque') == 'rajada'"
+						},
+						{
+							"s_exausta": "q.property('fox:ataque') == 'exausta'"
+						},
+						{
+							"solta": "q.property('fox:ataque') == 'none'"
+						}
+					],
+					"blend_transition": 0.6,
 					"blend_via_shortest_path": true
 				}
 			}

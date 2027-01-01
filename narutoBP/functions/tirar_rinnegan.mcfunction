@@ -1,0 +1,1 @@
+scriptevent fox:tirar_rinnegan

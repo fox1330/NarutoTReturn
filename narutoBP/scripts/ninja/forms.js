@@ -1,10 +1,13 @@
 import * as mc from "@minecraft/server"
 import { ActionFormData } from "@minecraft/server-ui"
+import { KURAMA, canUseKcCloak, canUseShukakuMode, onFreed } from "./jinchuuriki.js"
 import { regenerationPaused } from "./combat.js"
-import { DOUJUTSU, FORMS } from "./config.js"
-import { MANGEKYOUS, SHARINGAN_LEVELS, applyHealth, setRinnegan, canUseSharingan, eyeBonus, healthProportion, hasRinnegan, mangekyouName, mangekyouOf, tomoeOf } from "./playerData.js"
+import { BEAST_CLOAKS, DOUJUTSU, FORMS } from "./config.js"
+import { activeForm, MANGEKYOUS, SHARINGAN_LEVELS, applyHealth, setRinnegan, canUseSharingan, eyeBonus, healthProportion, hasRinnegan, mangekyouName, mangekyouOf, tomoeOf } from "./playerData.js"
 import { justLeft, susanooColorOf, endSusanoo, summonSusanoo, switchSusanooColor } from "./perfectSusanoo.js"
-import { cancelTransformation, isTransforming, transformKcCloak4 } from "../transformation.js"
+import { isRising } from "./rising.js"
+import { cancelTransformation, transformKcCloak4 } from "../transformation.js"
+import { surge } from "./cloakEffects.js"
 import { msg, t } from "./text.js"
 
 // A forma escolhida fica em fox:pre_modes e a forma ativa em fox:modes
@@ -12,6 +15,14 @@ const SUSANOO_ENTRANCE = 35 // ticks da animação de despertar (psusanoo)
 
 export const selectedForm = player => FORMS.find(form => form.id === player.getProperty("fox:pre_modes"))
 export const isTransformed = player => player.getProperty("fox:modes") !== "none"
+
+// O modo Shukaku é de quem tem ele selado no corpo, e os mantos, de quem tem a Kurama
+const isCloakForm = id => id.startsWith("kc_cloak") || id === "pm4"
+const cloakLevel = id => Number(/^kc_cloak(\d)$/.exec(id)?.[1] ?? 0) // 0 = não é um manto
+const allowedForm = (player, form) => form.id === "smode" ? canUseShukakuMode(player) : !isCloakForm(form.id) || canUseKcCloak(player)
+const neededBeast = form => t(form.id === "smode" ? "needs_jinchuuriki" : "needs_jinchuuriki_kurama")
+onFreed(player => { if (player.getProperty("fox:modes") === "smode" && canUseShukakuMode(player) === false) revertForm(player) })
+KURAMA.onFreed(player => { if (isCloakForm(player.getProperty("fox:modes")) && !canUseKcCloak(player)) revertForm(player) })
 
 //-----------------TELA------------------------//
 const TABS = [
@@ -28,6 +39,10 @@ const CARDS = TABS.length + 4
 
 // { texto, imagem, moldura, ligado, usar }
 function formCard(player, form) {
+    if (!allowedForm(player, form)) return {
+        text: msg("§8", t(`form.${form.id}`), "\n§8", neededBeast(form)),
+        image: `forma_${form.id}_bloqueado`, frame: isCloakForm(form.id) ? "marca_manto" : "marca_larga", enabled: false, use: () => player.playSound("note.bass", { pitch: 0.7 }),
+    }
     const level = form.level ? ["§7", t("attribute.forca"), ` +${form.bonus}%`] : undefined
     const isCloak = form.category === "cloaks", chosenForm = form === selectedForm(player)
     // o susanoo perfeito tem cores: com ele já escolhido, cada clique passa para a próxima
@@ -190,17 +205,29 @@ export function revertForm(player) {
     player.playSound("random.fizz", { pitch: 0.7 })
 }
 
+// Entre os mantos 1 a 3 o corpo é o mesmo: troca na hora, e as caudas novas crescem (animation.mantos.caudas_nascem)
+function growCloak(player, form) {
+    keepHealth(player)
+    player.triggerEvent(form.event)
+    player.setProperty("fox:modes", form.id)
+    surge(player)
+}
+
 export function toggleForm(player) {
-    // no meio da animação do manto 4 ou do susanoo, trocar misturaria os dois estados
+    // no meio da animação de um manto ou do susanoo, trocar misturaria os dois estados
     if (justLeft(player)) return // o mesmo aperto que desfez o susanoo perfeito não pode invocá-lo de novo
     const modeId = player.getProperty("fox:modes")
-    if (modeId === "psusanoo" || (modeId === "pm4" && isTransforming(player))) return
-    if (isTransformed(player)) return revertForm(player)
-
+    if (modeId === "psusanoo" || isRising(player)) return
     const form = selectedForm(player)
+    // com um manto maior escolhido no pergaminho, sobe direto para ele; senão, destransforma
+    const climbs = cloakLevel(modeId) > 0 && cloakLevel(form?.id) > cloakLevel(modeId) && allowedForm(player, form)
+    if (isTransformed(player) && !climbs) return revertForm(player)
+
     if (!form) return player.onScreenDisplay.setActionBar(msg("§e", t("error.pick_form")))
+    if (!allowedForm(player, form)) return player.onScreenDisplay.setActionBar(msg("§c", neededBeast(form)))
     if (form.chakraPerSecond > 0 && player.getProperty("fox:chakra") <= 0) return player.onScreenDisplay.setActionBar(msg("§c", t("error.no_chakra_form")))
-    if (form.id === "kc_cloak4") return transformKcCloak4(player)
+    if (BEAST_CLOAKS.includes(form.id)) return transformKcCloak4(player, form.id)
+    if (climbs) return growCloak(player, form)
 
     if (form.id === "susanoop" && !summonSusanoo(player, () => revertForm(player))) return
 
@@ -256,7 +283,7 @@ function updateEffect(player, effect, level, own) {
 mc.system.runInterval(() => {
     for (const player of mc.world.getAllPlayers()) {
         if (player.getComponent("minecraft:health").currentValue <= 0) continue
-        const form = FORMS.find(form => form.id === player.getProperty("fox:modes"))
+        const form = activeForm(player)
         if (!appliedEffects.has(player.id)) appliedEffects.set(player.id, {})
         for (const [effect, levelFor] of Object.entries(EFFECTS)) updateEffect(player, effect, levelFor(form, player), appliedEffects.get(player.id))
     }
@@ -269,7 +296,7 @@ mc.world.afterEvents.playerLeave.subscribe(({ playerId }) => appliedEffects.dele
 // Para quando o jogador leva dano (regenerationPaused). Cura a vida direto, em vez de usar o efeito de regeneração, que não estava enchendo a vida
 mc.system.runInterval(() => {
     for (const player of mc.world.getAllPlayers()) {
-        const healing = FORMS.find(form => form.id === player.getProperty("fox:modes"))?.regeneration
+        const healing = activeForm(player)?.regeneration
         const health = healing && !regenerationPaused(player) && player.getComponent("minecraft:health")
         if (!health || health.currentValue <= 0 || health.currentValue >= health.effectiveMax) continue
         health.setCurrentValue(Math.min(health.effectiveMax, health.currentValue + healing / 2))

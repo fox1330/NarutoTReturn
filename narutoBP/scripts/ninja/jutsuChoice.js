@@ -1,4 +1,5 @@
 import { FORMS, JUTSUS, FORM_JUTSUS } from "./config.js"
+import { isJinchuuriki } from "./jinchuuriki.js"
 import { elementOf, hasRinnegan, mangekyouOf } from "./playerData.js"
 
 // Quem pode usar cada jutsu, e quais vão para a hotbar.
@@ -9,12 +10,14 @@ export const isJutsu = typeId => {
 }
 
 //-----------------ESCOLHA------------------------//
-export const available = (player, jutsu) => jutsu.element === "rinnegan" ? hasRinnegan(player) : jutsu.element === elementOf(player)?.id
+// Os que não dependem do elemento da roleta, e sim de uma condição do jogador
+const SPECIAL = { rinnegan: hasRinnegan, areia: isJinchuuriki }
+export const available = (player, jutsu) => SPECIAL[jutsu.element]?.(player) ?? jutsu.element === elementOf(player)?.id
 
-// Sem escolha feita, valem os do rinnegan: aparecem assim que ele despertar
+// Sem escolha feita, valem os do rinnegan e os de areia: aparecem assim que o jogador puder usá-los
 function chosenIds(player) {
     const saved = player.getDynamicProperty("fox:jutsus")
-    return typeof saved === "string" ? saved.split(",") : JUTSUS.filter(jutsu => jutsu.element === "rinnegan").map(jutsu => jutsu.id)
+    return typeof saved === "string" ? saved.split(",") : JUTSUS.filter(jutsu => jutsu.element in SPECIAL && available(player, jutsu)).slice(0, 8).map(jutsu => jutsu.id)
 }
 export const isChosen = (player, jutsu) => chosenIds(player).includes(jutsu.id)
 const modeOf = player => String(player.getProperty("fox:modes"))

@@ -1,6 +1,6 @@
 import * as mc from "@minecraft/server"
 import { blockRecharge, freeRecharge, rechargeWait } from "../chakra.js"
-import { addVec, aimPoint, canHurt, damageOf, distanceBetween, effect, endedAbsorbed, frontOf, groundAt, hurt, hurtShare, isAbsorbed, normalize, projectileJutsu, register, shakeCamera, shove, sound, spendMore, targetsIn, up, yawOf, overpower } from "./elements/base.js"
+import { addVec, aimPoint, canHurt, damageOf, distanceBetween, effect, frontOf, groundAt, hurt, hurtShare, isAbsorbed, normalize, projectileJutsu, register, shakeCamera, shove, sound, spendMore, targetsIn, up, yawOf, overpower } from "./elements/base.js"
 import { devastate, dustBlast } from "./destruction.js"
 import { putOutBlackFire } from "./mangekyou.js"
 import { waveFront } from "./rinnegan.js"
@@ -85,17 +85,18 @@ register({
 function throwRod(player, dim, index, pinned) {
     const eyes = player.getHeadLocation(), front = frontOf(player), side = [0.45, -0.45, 0][index % 3]
     const pos = addVec(addVec(up(eyes, index % 3 === 2 ? 0.35 : -0.25), { x: -front.z, y: 0, z: front.x }, side), player.getViewDirection(), 0.8)
-    const dir = normalize(addVec(aimPoint(player, RODS.reach), pos, -1)), rotation = { x: 0, y: yawOf(dir) }
+    const dir = normalize(addVec(aimPoint(player, RODS.reach), pos, -1))
     const entity = dim.spawnEntity("fox:bastao_negro", pos)
-    const point = where => entity.isValid() && entity.teleport(where, { rotation })
-    entity.setProperty("fox:inclinacao", pitchOf(dir))
+    const point = where => entity.isValid() && entity.teleport(where, { rotation: { x: 0, y: yawOf(dir) } })
+    const tilt = () => { if (entity.isValid()) entity.setProperty("fox:inclinacao", pitchOf(dir)) }
+    tilt()
     point(pos)
     sound(dim, "item.trident.throw", pos, 1.5, 1.3)
     sound(dim, "random.anvil_land", pos, 0.25, 1.8)
 
     let end = pos, host, relative, left
     const flight = projectileJutsu(player, {
-        dim, pos, dir, speed: RODS.speed, reach: RODS.reach, radius: 0.6,
+        dim, pos, dir, speed: RODS.speed, reach: RODS.reach, radius: 0.6, onTurn: tilt,
         onFly(p) {
             point(end = p)
             effect(dim, "fox:rin_faisca", p, 0.12, undefined, PURPLE)
@@ -110,7 +111,7 @@ function throwRod(player, dim, index, pinned) {
             if (entity.isValid()) entity.setProperty("fox:cravada", true)
             sound(dim, "item.trident.hit_ground", end, 1.5, 1.2)
             effect(dim, "fox:rin_faisca", end, 0.35, undefined, PURPLE)
-            if (!target || isAbsorbed(target)) return
+            if (!target) return
             const free = !isShielded(target)
             hurt(player, target, RODS.damage)
             if (!free) return left = 0 // o domo desvia
@@ -313,7 +314,7 @@ function* judge(player, dim, target) {
     yield* summonKing(dim, place, flat(addVec(player.location, place, -1)), {
         size: Math.min(3, Math.max(1, eyesOf(target) / 2.2)), closed: 10,
         hold() {
-            if (!isHere(target, player, dim) || isAbsorbed(target)) return false
+            if (!isHere(target, player, dim)) return false
             if (holds) holdStill(target, place)
             return true
         },
@@ -399,14 +400,11 @@ register({
                     sound(dim, "mob.enderdragon.flap", ground, 4, 0.4 + f * 0.3)
                     sound(dim, "random.explode", pos, 3, 0.3)
                 }
-                // quem está com o Caminho Preta o engole antes de ele bater
-                if (y < half + 8 && targetsIn(player, dim, up(ground, 1), METEOR.radius).some(isAbsorbed)) return
                 yield 1
             }
             impact(player, dim, ground)
             yield* breakGround(dim, ground)
         } finally {
-            if (endedAbsorbed() && meteor.isValid()) effect(dim, "fox:rin_poeira", meteor.location, half)
             remove(meteor)
         }
     },

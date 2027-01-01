@@ -1,0 +1,43 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.fox.montado_pernas": {
+			"loop": true,
+			"bones": {
+				"leftleg": {
+					"rotation": [
+						"(variable.em_pe ? 0.0 : -81.0) - this",
+						"(variable.em_pe ? 0.0 : -18.0) - this",
+						"-this"
+					]
+				},
+				"rightleg": {
+					"rotation": [
+						"(variable.em_pe ? 0.0 : -81.0) - this",
+						"(variable.em_pe ? 0.0 : 18.0) - this",
+						"-this"
+					]
+				}
+			}
+		},
+		"animation.fox.montado_bracos": {
+			"loop": true,
+			"bones": {
+				"leftarm": {
+					"rotation": [
+						"variable.em_pe ? 0.0 : -36.0",
+						0,
+						0
+					]
+				},
+				"rightarm": {
+					"rotation": [
+						"variable.em_pe ? 0.0 : -36.0",
+						0,
+						0
+					]
+				}
+			}
+		}
+	}
+}

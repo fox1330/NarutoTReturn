@@ -78,6 +78,21 @@
 					"client_sync": true,
 					"default": false
 				},
+				"fox:selo": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"fox:selo_kurama": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"fox:em_pe": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
 				"fox:protegido": {
 					"type": "bool",
 					"client_sync": false,
@@ -98,6 +113,8 @@
 						"kc_cloak2",
 						"kc_cloak3",
 						"kc_cloak4",
+						"kc_cloak5",
+						"kc_cloak6",
 						"susanoot1",
 						"susanoo",
 						"susanoop"
@@ -114,6 +131,8 @@
 						"kc_cloak3",
 						"pm4",
 						"kc_cloak4",
+						"kc_cloak5",
+						"kc_cloak6",
 						"susanoot1",
 						"psusanoo",
 						"susanoo",
@@ -147,6 +166,19 @@
 					"client_sync": true,
 					"default": "none"
 				},
+				"fox:bandana": {
+					"type": "enum",
+					"values": [
+						"none",
+						"konoha",
+						"suna",
+						"kiri",
+						"kumo",
+						"iwa"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
 				"fox:mascara": {
 					"type": "enum",
 					"values": [
@@ -163,7 +195,8 @@
 					"type": "enum",
 					"values": [
 						"none",
-						"jonin"
+						"jonin",
+						"traje_obito"
 					],
 					"client_sync": true,
 					"default": "none"
@@ -188,7 +221,8 @@
 						"liso",
 						"rabo",
 						"curto",
-						"coques"
+						"coques",
+						"obito"
 					],
 					"client_sync": true,
 					"default": "none"
@@ -263,6 +297,24 @@
 				"minecraft:health": {
 					"value": 60,
 					"max": 60
+				}
+			},
+			"fox:kc_cloak5": {
+				"minecraft:movement": {
+					"value": 0.50
+				},
+				"minecraft:health": {
+					"value": 100,
+					"max": 100
+				}
+			},
+			"fox:kc_cloak6": {
+				"minecraft:movement": {
+					"value": 0.50
+				},
+				"minecraft:health": {
+					"value": 130,
+					"max": 130
 				}
 			},
 			"fox:normal": {
@@ -567,6 +619,20 @@
 					]
 				}
 			},
+			"fox:kc_cloak5_stats": {
+				"add": {
+					"component_groups": [
+						"fox:kc_cloak5"
+					]
+				}
+			},
+			"fox:kc_cloak6_stats": {
+				"add": {
+					"component_groups": [
+						"fox:kc_cloak6"
+					]
+				}
+			},
 			"fox:normal": {
 				"remove": {
 					"component_groups": [
@@ -574,6 +640,8 @@
 						"fox:kc_cloak2",
 						"fox:kc_cloak3",
 						"fox:kc_cloak4",
+						"fox:kc_cloak5",
+						"fox:kc_cloak6",
 						"fox:smode"
 					]
 				},

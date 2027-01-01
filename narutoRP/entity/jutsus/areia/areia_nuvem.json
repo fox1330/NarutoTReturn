@@ -1,0 +1,50 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:areia_nuvem",
+			"materials": {
+				"default": "entity_alphatest",
+				"corrente": "susanoo_energia"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/areia/areia_nuvem",
+				"corrente": "textures/entity/jutsus/areia/corrente"
+			},
+			"geometry": {
+				"default": "geometry.areia_nuvem",
+				"corrente": "geometry.areia_nuvem_corrente"
+			},
+			"animations": {
+				"surgir": "animation.areia_nuvem.surgir",
+				"vivo": "animation.areia_nuvem.vivo",
+				"golpe": "animation.areia_nuvem.golpe",
+				"sumir": "animation.areia_nuvem.sumir",
+				"controle": "controller.animation.areia"
+			},
+			"scripts": {
+				"initialize": [
+					"v.corre = 0.5;",
+					"v.ritmo = 0;",
+					"v.curva = 0;",
+					"v.subida = 0;",
+					"v.altura = 0;"
+				],
+				"pre_animation": [
+					"v.ritmo = v.ritmo + (q.property('fox:ritmo') - v.ritmo) * math.min(1, q.delta_time * 7);",
+					"v.curva = v.curva + (q.property('fox:curva') - v.curva) * math.min(1, q.delta_time * 7);",
+					"v.subida = v.subida + (q.property('fox:subida') - v.subida) * math.min(1, q.delta_time * 7);",
+					"v.altura = v.altura + (q.property('fox:altura') - v.altura) * math.min(1, q.delta_time * 7);"
+				],
+				"scale": "q.property('fox:tamanho') * 1.1",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.areia",
+				"controller.render.areia_corrente"
+			]
+		}
+	}
+}

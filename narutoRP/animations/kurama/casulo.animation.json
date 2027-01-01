@@ -1,0 +1,651 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.casulo_chakra.blocos": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"giro0": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.020) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco0": {
+					"position": [
+						"0.0",
+						"-22.113 * math.pow(1.0 - math.clamp((v.f - 0.020) * 3.2, 0.0, 1.0), 2) + 34.067 * v.a - 36.537 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.020) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 382.0 + 0.0) - 55.909 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.020) * 3.2, 0.0, 1.0), 2) + -114.608 * v.a",
+						"71.630 * v.a",
+						"71.630 * v.a + v.f * 1.4 * math.sin(q.life_time * 382.0 + 0.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.020) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro1": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.047) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco1": {
+					"position": [
+						"0.0",
+						"-19.645 * math.pow(1.0 - math.clamp((v.f - 0.047) * 3.2, 0.0, 1.0), 2) + 36.514 * v.a - 43.905 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.047) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 449.0 + 67.0) - 59.294 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.047) * 3.2, 0.0, 1.0), 2) + 119.088 * v.a",
+						"74.430 * v.a",
+						"-74.430 * v.a + v.f * 1.4 * math.sin(q.life_time * 449.0 + 67.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.047) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro2": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.073) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco2": {
+					"position": [
+						"0.0",
+						"-19.763 * math.pow(1.0 - math.clamp((v.f - 0.073) * 3.2, 0.0, 1.0), 2) + 33.839 * v.a - 40.464 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.073) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 428.0 + 134.0) - 57.792 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.073) * 3.2, 0.0, 1.0), 2) + -146.960 * v.a",
+						"91.850 * v.a",
+						"91.850 * v.a + v.f * 1.4 * math.sin(q.life_time * 428.0 + 134.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.073) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro3": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.100) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco3": {
+					"position": [
+						"0.0",
+						"-19.200 * math.pow(1.0 - math.clamp((v.f - 0.100) * 3.2, 0.0, 1.0), 2) + 46.993 * v.a - 34.412 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.100) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 415.0 + 201.0) - 81.549 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.100) * 3.2, 0.0, 1.0), 2) + 144.176 * v.a",
+						"90.110 * v.a",
+						"-90.110 * v.a + v.f * 1.4 * math.sin(q.life_time * 415.0 + 201.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.100) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro4": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.127) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco4": {
+					"position": [
+						"0.0",
+						"-22.353 * math.pow(1.0 - math.clamp((v.f - 0.127) * 3.2, 0.0, 1.0), 2) + 41.814 * v.a - 35.285 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.127) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 393.0 + 268.0) - 60.763 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.127) * 3.2, 0.0, 1.0), 2) + -202.320 * v.a",
+						"126.450 * v.a",
+						"126.450 * v.a + v.f * 1.4 * math.sin(q.life_time * 393.0 + 268.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.127) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro5": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.153) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco5": {
+					"position": [
+						"0.0",
+						"-21.690 * math.pow(1.0 - math.clamp((v.f - 0.153) * 3.2, 0.0, 1.0), 2) + 47.934 * v.a - 37.206 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.153) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 459.0 + 335.0) - 60.387 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.153) * 3.2, 0.0, 1.0), 2) + 163.632 * v.a",
+						"102.270 * v.a",
+						"-102.270 * v.a + v.f * 1.4 * math.sin(q.life_time * 459.0 + 335.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.153) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro6": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.200) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco6": {
+					"position": [
+						"0.0",
+						"-29.253 * math.pow(1.0 - math.clamp((v.f - 0.200) * 3.2, 0.0, 1.0), 2) + 45.776 * v.a - 45.690 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.200) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 450.0 + 42.0) - 77.129 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.200) * 3.2, 0.0, 1.0), 2) + -166.608 * v.a",
+						"104.130 * v.a",
+						"104.130 * v.a + v.f * 1.4 * math.sin(q.life_time * 450.0 + 42.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.200) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro7": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.227) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco7": {
+					"position": [
+						"0.0",
+						"-31.987 * math.pow(1.0 - math.clamp((v.f - 0.227) * 3.2, 0.0, 1.0), 2) + 34.256 * v.a - 39.136 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.227) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 420.0 + 109.0) - 85.673 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.227) * 3.2, 0.0, 1.0), 2) + 166.384 * v.a",
+						"103.990 * v.a",
+						"-103.990 * v.a + v.f * 1.4 * math.sin(q.life_time * 420.0 + 109.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.227) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro8": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.253) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco8": {
+					"position": [
+						"0.0",
+						"-33.709 * math.pow(1.0 - math.clamp((v.f - 0.253) * 3.2, 0.0, 1.0), 2) + 50.778 * v.a - 34.038 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.253) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 423.0 + 176.0) - 76.843 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.253) * 3.2, 0.0, 1.0), 2) + -167.184 * v.a",
+						"104.490 * v.a",
+						"104.490 * v.a + v.f * 1.4 * math.sin(q.life_time * 423.0 + 176.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.253) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro9": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.280) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco9": {
+					"position": [
+						"0.0",
+						"-31.772 * math.pow(1.0 - math.clamp((v.f - 0.280) * 3.2, 0.0, 1.0), 2) + 32.816 * v.a - 39.998 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.280) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 423.0 + 243.0) - 87.159 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.280) * 3.2, 0.0, 1.0), 2) + 166.560 * v.a",
+						"104.100 * v.a",
+						"-104.100 * v.a + v.f * 1.4 * math.sin(q.life_time * 423.0 + 243.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.280) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro10": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.307) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco10": {
+					"position": [
+						"0.0",
+						"-29.824 * math.pow(1.0 - math.clamp((v.f - 0.307) * 3.2, 0.0, 1.0), 2) + 37.136 * v.a - 40.928 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.307) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 362.0 + 310.0) - 83.638 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.307) * 3.2, 0.0, 1.0), 2) + -148.272 * v.a",
+						"92.670 * v.a",
+						"92.670 * v.a + v.f * 1.4 * math.sin(q.life_time * 362.0 + 310.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.307) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro11": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.333) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco11": {
+					"position": [
+						"0.0",
+						"-32.441 * math.pow(1.0 - math.clamp((v.f - 0.333) * 3.2, 0.0, 1.0), 2) + 48.059 * v.a - 42.845 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.333) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 431.0 + 17.0) - 71.942 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.333) * 3.2, 0.0, 1.0), 2) + 199.936 * v.a",
+						"124.960 * v.a",
+						"-124.960 * v.a + v.f * 1.4 * math.sin(q.life_time * 431.0 + 17.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.333) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro12": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.380) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco12": {
+					"position": [
+						"0.0",
+						"-44.471 * math.pow(1.0 - math.clamp((v.f - 0.380) * 3.2, 0.0, 1.0), 2) + 49.870 * v.a - 41.574 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.380) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 433.0 + 84.0) - 85.326 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.380) * 3.2, 0.0, 1.0), 2) + -189.968 * v.a",
+						"118.730 * v.a",
+						"118.730 * v.a + v.f * 1.4 * math.sin(q.life_time * 433.0 + 84.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.380) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro13": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.407) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco13": {
+					"position": [
+						"0.0",
+						"-42.116 * math.pow(1.0 - math.clamp((v.f - 0.407) * 3.2, 0.0, 1.0), 2) + 38.070 * v.a - 34.240 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.407) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 408.0 + 151.0) - 71.870 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.407) * 3.2, 0.0, 1.0), 2) + 130.960 * v.a",
+						"81.850 * v.a",
+						"-81.850 * v.a + v.f * 1.4 * math.sin(q.life_time * 408.0 + 151.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.407) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro14": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.433) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco14": {
+					"position": [
+						"0.0",
+						"-41.474 * math.pow(1.0 - math.clamp((v.f - 0.433) * 3.2, 0.0, 1.0), 2) + 36.307 * v.a - 39.047 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.433) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 462.0 + 218.0) - 64.870 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.433) * 3.2, 0.0, 1.0), 2) + -183.792 * v.a",
+						"114.870 * v.a",
+						"114.870 * v.a + v.f * 1.4 * math.sin(q.life_time * 462.0 + 218.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.433) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro15": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.460) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco15": {
+					"position": [
+						"0.0",
+						"-41.474 * math.pow(1.0 - math.clamp((v.f - 0.460) * 3.2, 0.0, 1.0), 2) + 39.487 * v.a - 38.214 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.460) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 401.0 + 285.0) - 77.288 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.460) * 3.2, 0.0, 1.0), 2) + 175.888 * v.a",
+						"109.930 * v.a",
+						"-109.930 * v.a + v.f * 1.4 * math.sin(q.life_time * 401.0 + 285.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.460) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro16": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.487) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco16": {
+					"position": [
+						"0.0",
+						"-44.445 * math.pow(1.0 - math.clamp((v.f - 0.487) * 3.2, 0.0, 1.0), 2) + 46.741 * v.a - 36.913 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.487) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 411.0 + 352.0) - 72.340 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.487) * 3.2, 0.0, 1.0), 2) + -203.904 * v.a",
+						"127.440 * v.a",
+						"127.440 * v.a + v.f * 1.4 * math.sin(q.life_time * 411.0 + 352.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.487) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro17": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.513) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco17": {
+					"position": [
+						"0.0",
+						"-40.709 * math.pow(1.0 - math.clamp((v.f - 0.513) * 3.2, 0.0, 1.0), 2) + 44.343 * v.a - 39.594 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.513) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 389.0 + 59.0) - 69.860 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.513) * 3.2, 0.0, 1.0), 2) + 155.760 * v.a",
+						"97.350 * v.a",
+						"-97.350 * v.a + v.f * 1.4 * math.sin(q.life_time * 389.0 + 59.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.513) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro18": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.540) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco18": {
+					"position": [
+						"0.0",
+						"-52.272 * math.pow(1.0 - math.clamp((v.f - 0.540) * 3.2, 0.0, 1.0), 2) + 42.184 * v.a - 37.987 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.540) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 478.0 + 126.0) - 55.331 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.540) * 3.2, 0.0, 1.0), 2) + -200.864 * v.a",
+						"125.540 * v.a",
+						"125.540 * v.a + v.f * 1.4 * math.sin(q.life_time * 478.0 + 126.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.540) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro19": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.580) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco19": {
+					"position": [
+						"0.0",
+						"-50.324 * math.pow(1.0 - math.clamp((v.f - 0.580) * 3.2, 0.0, 1.0), 2) + 38.594 * v.a - 44.757 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.580) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 445.0 + 193.0) - 84.606 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.580) * 3.2, 0.0, 1.0), 2) + 160.112 * v.a",
+						"100.070 * v.a",
+						"-100.070 * v.a + v.f * 1.4 * math.sin(q.life_time * 445.0 + 193.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.580) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro20": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.620) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco20": {
+					"position": [
+						"0.0",
+						"-52.941 * math.pow(1.0 - math.clamp((v.f - 0.620) * 3.2, 0.0, 1.0), 2) + 41.928 * v.a - 43.789 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.620) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 464.0 + 260.0) - 85.923 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.620) * 3.2, 0.0, 1.0), 2) + -162.352 * v.a",
+						"101.470 * v.a",
+						"101.470 * v.a + v.f * 1.4 * math.sin(q.life_time * 464.0 + 260.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.620) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro21": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.660) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco21": {
+					"position": [
+						"0.0",
+						"-49.956 * math.pow(1.0 - math.clamp((v.f - 0.660) * 3.2, 0.0, 1.0), 2) + 51.561 * v.a - 39.140 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.660) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 462.0 + 327.0) - 75.018 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.660) * 3.2, 0.0, 1.0), 2) + 159.792 * v.a",
+						"99.870 * v.a",
+						"-99.870 * v.a + v.f * 1.4 * math.sin(q.life_time * 462.0 + 327.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.660) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"giro22": {
+					"rotation": [
+						"0.0",
+						"-210.0 * math.pow(1.0 - math.clamp((v.f - 0.680) * 3.2, 0.0, 1.0), 2) - 25.0 * v.a",
+						"0.0"
+					]
+				},
+				"bloco22": {
+					"position": [
+						"0.0",
+						"-56.000 * math.pow(1.0 - math.clamp((v.f - 0.680) * 3.2, 0.0, 1.0), 2) + 57.362 * v.a - 45.466 * v.a * v.a",
+						"-15.0 * math.pow(1.0 - math.clamp((v.f - 0.680) * 3.2, 0.0, 1.0), 2) - (0.35 + 0.75 * v.f) * math.sin(q.life_time * 365.0 + 34.0) - 80.450 * math.pow(v.a, 0.6)"
+					],
+					"rotation": [
+						"35.0 * math.pow(1.0 - math.clamp((v.f - 0.680) * 3.2, 0.0, 1.0), 2) + -121.760 * v.a",
+						"76.100 * v.a",
+						"76.100 * v.a + v.f * 1.4 * math.sin(q.life_time * 365.0 + 34.0)"
+					],
+					"scale": "math.pow(math.clamp((v.f - 0.680) * 3.2, 0.0, 1.0), 0.6) * (1.0 - math.pow(v.a, 2.2))"
+				},
+				"orbita0": {
+					"rotation": [
+						"0.0",
+						"-520.0 * math.clamp((v.f - 0.020) * 2.1, 0.0, 1.0) - q.life_time * 20.0",
+						"0.0"
+					]
+				},
+				"solto0": {
+					"position": [
+						"0.0",
+						"-5.000 + 30.379 * math.clamp((v.f - 0.020) * 2.1, 0.0, 1.0)",
+						"11.000 * math.pow(math.clamp((v.f - 0.020) * 2.1, 0.0, 1.0), 3)"
+					],
+					"rotation": [
+						"q.life_time * 90.0",
+						"q.life_time * 70.0",
+						"0.0"
+					],
+					"scale": "math.sin(180.0 * math.clamp((v.f - 0.020) * 2.1, 0.0, 1.0))"
+				},
+				"orbita1": {
+					"rotation": [
+						"0.0",
+						"-550.0 * math.clamp((v.f - 0.075) * 2.1, 0.0, 1.0) - q.life_time * 20.0",
+						"0.0"
+					]
+				},
+				"solto1": {
+					"position": [
+						"0.0",
+						"-5.000 + 31.035 * math.clamp((v.f - 0.075) * 2.1, 0.0, 1.0)",
+						"11.000 * math.pow(math.clamp((v.f - 0.075) * 2.1, 0.0, 1.0), 3)"
+					],
+					"rotation": [
+						"q.life_time * 103.0",
+						"q.life_time * 81.0",
+						"0.0"
+					],
+					"scale": "math.sin(180.0 * math.clamp((v.f - 0.075) * 2.1, 0.0, 1.0))"
+				},
+				"orbita2": {
+					"rotation": [
+						"0.0",
+						"-580.0 * math.clamp((v.f - 0.130) * 2.1, 0.0, 1.0) - q.life_time * 20.0",
+						"0.0"
+					]
+				},
+				"solto2": {
+					"position": [
+						"0.0",
+						"-5.000 + 35.099 * math.clamp((v.f - 0.130) * 2.1, 0.0, 1.0)",
+						"11.000 * math.pow(math.clamp((v.f - 0.130) * 2.1, 0.0, 1.0), 3)"
+					],
+					"rotation": [
+						"q.life_time * 116.0",
+						"q.life_time * 92.0",
+						"0.0"
+					],
+					"scale": "math.sin(180.0 * math.clamp((v.f - 0.130) * 2.1, 0.0, 1.0))"
+				},
+				"orbita3": {
+					"rotation": [
+						"0.0",
+						"-610.0 * math.clamp((v.f - 0.185) * 2.1, 0.0, 1.0) - q.life_time * 20.0",
+						"0.0"
+					]
+				},
+				"solto3": {
+					"position": [
+						"0.0",
+						"-5.000 + 34.693 * math.clamp((v.f - 0.185) * 2.1, 0.0, 1.0)",
+						"11.000 * math.pow(math.clamp((v.f - 0.185) * 2.1, 0.0, 1.0), 3)"
+					],
+					"rotation": [
+						"q.life_time * 129.0",
+						"q.life_time * 103.0",
+						"0.0"
+					],
+					"scale": "math.sin(180.0 * math.clamp((v.f - 0.185) * 2.1, 0.0, 1.0))"
+				},
+				"orbita4": {
+					"rotation": [
+						"0.0",
+						"-640.0 * math.clamp((v.f - 0.240) * 2.1, 0.0, 1.0) - q.life_time * 20.0",
+						"0.0"
+					]
+				},
+				"solto4": {
+					"position": [
+						"0.0",
+						"-5.000 + 43.171 * math.clamp((v.f - 0.240) * 2.1, 0.0, 1.0)",
+						"11.000 * math.pow(math.clamp((v.f - 0.240) * 2.1, 0.0, 1.0), 3)"
+					],
+					"rotation": [
+						"q.life_time * 142.0",
+						"q.life_time * 114.0",
+						"0.0"
+					],
+					"scale": "math.sin(180.0 * math.clamp((v.f - 0.240) * 2.1, 0.0, 1.0))"
+				},
+				"orbita5": {
+					"rotation": [
+						"0.0",
+						"-670.0 * math.clamp((v.f - 0.295) * 2.1, 0.0, 1.0) - q.life_time * 20.0",
+						"0.0"
+					]
+				},
+				"solto5": {
+					"position": [
+						"0.0",
+						"-5.000 + 37.530 * math.clamp((v.f - 0.295) * 2.1, 0.0, 1.0)",
+						"11.000 * math.pow(math.clamp((v.f - 0.295) * 2.1, 0.0, 1.0), 3)"
+					],
+					"rotation": [
+						"q.life_time * 155.0",
+						"q.life_time * 125.0",
+						"0.0"
+					],
+					"scale": "math.sin(180.0 * math.clamp((v.f - 0.295) * 2.1, 0.0, 1.0))"
+				},
+				"orbita6": {
+					"rotation": [
+						"0.0",
+						"-700.0 * math.clamp((v.f - 0.350) * 2.1, 0.0, 1.0) - q.life_time * 20.0",
+						"0.0"
+					]
+				},
+				"solto6": {
+					"position": [
+						"0.0",
+						"-5.000 + 37.963 * math.clamp((v.f - 0.350) * 2.1, 0.0, 1.0)",
+						"11.000 * math.pow(math.clamp((v.f - 0.350) * 2.1, 0.0, 1.0), 3)"
+					],
+					"rotation": [
+						"q.life_time * 168.0",
+						"q.life_time * 136.0",
+						"0.0"
+					],
+					"scale": "math.sin(180.0 * math.clamp((v.f - 0.350) * 2.1, 0.0, 1.0))"
+				},
+				"orbita7": {
+					"rotation": [
+						"0.0",
+						"-730.0 * math.clamp((v.f - 0.405) * 2.1, 0.0, 1.0) - q.life_time * 20.0",
+						"0.0"
+					]
+				},
+				"solto7": {
+					"position": [
+						"0.0",
+						"-5.000 + 37.931 * math.clamp((v.f - 0.405) * 2.1, 0.0, 1.0)",
+						"11.000 * math.pow(math.clamp((v.f - 0.405) * 2.1, 0.0, 1.0), 3)"
+					],
+					"rotation": [
+						"q.life_time * 181.0",
+						"q.life_time * 147.0",
+						"0.0"
+					],
+					"scale": "math.sin(180.0 * math.clamp((v.f - 0.405) * 2.1, 0.0, 1.0))"
+				},
+				"orbita8": {
+					"rotation": [
+						"0.0",
+						"-760.0 * math.clamp((v.f - 0.460) * 2.1, 0.0, 1.0) - q.life_time * 20.0",
+						"0.0"
+					]
+				},
+				"solto8": {
+					"position": [
+						"0.0",
+						"-5.000 + 38.047 * math.clamp((v.f - 0.460) * 2.1, 0.0, 1.0)",
+						"11.000 * math.pow(math.clamp((v.f - 0.460) * 2.1, 0.0, 1.0), 3)"
+					],
+					"rotation": [
+						"q.life_time * 194.0",
+						"q.life_time * 158.0",
+						"0.0"
+					],
+					"scale": "math.sin(180.0 * math.clamp((v.f - 0.460) * 2.1, 0.0, 1.0))"
+				}
+			}
+		}
+	}
+}

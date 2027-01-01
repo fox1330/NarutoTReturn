@@ -1,0 +1,24 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.selo_portao.solta": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"papel": {
+					"rotation": [
+						"-95.0 * math.pow(math.clamp((v.solto - 0.15) / 1.7, 0.0, 1.0), 1.5) + math.sin(v.solto * 700.0) * 6.0 * math.clamp((v.solto - 0.15) / 1.7, 0.0, 1.0)",
+						"40.0 * math.pow(math.clamp((v.solto - 0.15) / 1.7, 0.0, 1.0), 2)",
+						"math.sin(v.solto * 420.0) * 14.0 * math.clamp((v.solto - 0.15) / 1.7, 0.0, 1.0)"
+					],
+					"position": [
+						"math.sin(v.solto * 300.0) * 22.0 * math.clamp((v.solto - 0.15) / 1.7, 0.0, 1.0)",
+						"-190.0 * math.pow(math.clamp((v.solto - 0.15) / 1.7, 0.0, 1.0), 2)",
+						"-150.0 * math.clamp((v.solto - 0.15) / 1.7, 0.0, 1.0)"
+					],
+					"scale": "1.0 - 0.96 * math.pow(math.clamp((v.solto - 0.15) / 1.7, 0.0, 1.0), 4)"
+				}
+			}
+		}
+	}
+}

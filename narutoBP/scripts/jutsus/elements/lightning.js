@@ -1,6 +1,6 @@
 import * as mc from "@minecraft/server"
 import { clash } from "../clash.js"
-import { targetsIn, groundAt, up, damageOf, distanceBetween, effect, shove, hurt, frontOf, yawOf, slow, normalize, canHurt, aimPoint, ignite, register, sound, addVec, shakeCamera } from "./base.js"
+import { targetsIn, groundAt, up, damageOf, distanceBetween, effect, shove, hurt, frontOf, yawOf, paralyze, normalize, canHurt, aimPoint, ignite, register, sound, addVec, shakeCamera } from "./base.js"
 import { fail } from "../../ninja/text.js"
 
 // Raiton: os raios são desenhados ponto a ponto, então nunca saem iguais.
@@ -39,13 +39,13 @@ function lightningBolt(dim, from, until, { thickness = 0.3, deviation = 0.16, br
     }
 }
 
-// Choque no corpo: faíscas, lentidão forte e pulso de luz
-function electrocute(target, ticks) {
+// Choque no corpo: faíscas, pulso de luz e, nos que atordoam, pés travados
+function electrocute(target, stunTicks = 0) {
     const dim = target.dimension, bodyPos = chestOf(target)
     effect(dim, "fox:ra_arco", bodyPos, 1.2)
     effect(dim, "fox:ra_luz", bodyPos, 1)
     effect(dim, "fox:ra_chispa", bodyPos, 0.8)
-    slow(target, ticks, 5)
+    paralyze(target, stunTicks)
 }
 
 //-----------------CHIDORI------------------------//
@@ -119,7 +119,7 @@ function* discharge(player, target) {
     for (let t = 0; t < CHIDORI.stunTicks; t++) {
         if (!canHurt(target, player)) return
         const bodyPos = chestOf(target)
-        slow(target, 20, 6)
+        paralyze(target, 3)
         effect(dim, "fox:ra_arco", bodyPos, 1.1 + t * 0.12)
         effect(dim, "fox:ra_luz", bodyPos, 1.2 + t * 0.1)
         if (t % 2 === 0) lightningBolt(dim, bodyPos, addVec(bodyPos, normalize({ x: front.x + randomBetween(-0.5, 0.5), y: randomBetween(-0.3, 0.5), z: front.z + randomBetween(-0.5, 0.5) }), 3.5), { thickness: 0.2, branches: 0.3 })
@@ -128,7 +128,7 @@ function* discharge(player, target) {
     }
     const bodyPos = chestOf(target)
     hurt(player, target, CHIDORI.damage)
-    electrocute(target, 60)
+    electrocute(target)
     effect(dim, "fox:ra_clarao", bodyPos, 0.7)
     effect(dim, "fox:ra_chispa", bodyPos, 2.6)
     effect(dim, "fox:ra_onda", { ...bodyPos, y: target.location.y + 0.15 }, 2)
@@ -176,13 +176,12 @@ function willBeLethal(player, target) {
 }
 
 // Trava os comandos do jogador (andar, pular, agachar e olhar); em bichos não faz nada.
-// Nada de lentidão aqui: ela fecha o campo de visão
 function lockControls(who, caught) {
     if (!(who instanceof mc.Player) || !who.isValid()) return
     who.inputPermissions.movementEnabled = !caught
     who.inputPermissions.cameraEnabled = !caught
     if (!caught) return
-    for (const visionEffect of ["slowness", "speed"]) who.removeEffect(visionEffect)
+    who.removeEffect("speed")
 }
 
 // Câmera de lado, que mostra os dois de perfil. Fica à direita de quem ataca, onde está o braço do golpe;
@@ -355,7 +354,7 @@ register({
         effect(dim, "fox:ra_chispa", ended, 2.5)
         for (const target of hitTargets.values()) {
             hurt(player, target, SPEAR.damage)
-            electrocute(target, 30)
+            electrocute(target)
             shove(target, frontOf(player), 0.6, 0.2)
         }
         // salta do último atingido (ou da ponta) para outros
@@ -370,7 +369,7 @@ register({
             links.push([from, chestOf(nextOne)])
             from = chestOf(nextOne)
             hurt(player, nextOne, SPEAR.chainDamage)
-            electrocute(nextOne, 30)
+            electrocute(nextOne)
         }
         for (let t = 0; t < 9; t++) { // o raio treme no ar antes de sumir
             const strength = 1 - t / 11

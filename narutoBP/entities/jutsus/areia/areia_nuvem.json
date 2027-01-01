@@ -1,0 +1,145 @@
+{
+	"format_version": "1.21.50",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "fox:areia_nuvem",
+			"is_spawnable": false,
+			"is_summonable": true,
+			"is_experimental": false,
+			"properties": {
+				"fox:fase": {
+					"type": "int",
+					"range": [
+						0,
+						2
+					],
+					"default": 0,
+					"client_sync": true
+				},
+				"fox:tamanho": {
+					"type": "float",
+					"range": [
+						0.1,
+						30.0
+					],
+					"default": 1.0,
+					"client_sync": true
+				},
+				"fox:ritmo": {
+					"type": "float",
+					"range": [
+						0.0,
+						1.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"fox:curva": {
+					"type": "float",
+					"range": [
+						-1.0,
+						1.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"fox:subida": {
+					"type": "float",
+					"range": [
+						-1.0,
+						1.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"fox:altura": {
+					"type": "float",
+					"range": [
+						-3.0,
+						4.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				}
+			}
+		},
+		"component_groups": {
+			"fox:despawn": {
+				"minecraft:instant_despawn": {}
+			}
+		},
+		"components": {
+			"minecraft:type_family": {
+				"family": [
+					"jutsu",
+					"inanimate"
+				]
+			},
+			"minecraft:collision_box": {
+				"width": 0.9,
+				"height": 0.5
+			},
+			"minecraft:damage_sensor": {
+				"triggers": [
+					{
+						"cause": "all",
+						"deals_damage": "no"
+					}
+				]
+			},
+			"minecraft:pushable": {
+				"is_pushable": false,
+				"is_pushable_by_piston": false
+			},
+			"minecraft:knockback_resistance": {
+				"value": 1
+			},
+			"minecraft:physics": {
+				"has_gravity": false
+			},
+			"minecraft:health": {
+				"value": 20,
+				"max": 20
+			},
+			"minecraft:fire_immune": {},
+			"minecraft:movement": {
+				"value": 0.1
+			},
+			"minecraft:breathable": {
+				"total_supply": 15,
+				"suffocate_time": 0,
+				"breathes_water": true,
+				"breathes_air": true,
+				"breathes_lava": true,
+				"breathes_solids": true
+			},
+			"minecraft:rideable": {
+				"seat_count": 1,
+				"crouching_skip_interact": true,
+				"pull_in_entities": false,
+				"family_types": [
+					"player"
+				],
+				"seats": [
+					{
+						"position": [
+							0,
+							0.55,
+							0
+						],
+						"third_person_camera_radius": 6
+					}
+				]
+			}
+		},
+		"events": {
+			"fox:despawn": {
+				"add": {
+					"component_groups": [
+						"fox:despawn"
+					]
+				}
+			}
+		}
+	}
+}

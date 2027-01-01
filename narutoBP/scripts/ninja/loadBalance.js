@@ -26,7 +26,7 @@ export function tune(path, fields) {
 // Chamado quando os valores do arquivo já estão valendo
 export const onChange = callback => afterLoad.push(callback)
 
-const GROUPS = { fogo: "fire", vento: "wind", terra: "earth", agua: "water", raio: "lightning", madeira: "wood", rinnegan: "rinnegan" }
+const GROUPS = { fogo: "fire", vento: "wind", terra: "earth", agua: "water", raio: "lightning", madeira: "wood", areia: "sand", rinnegan: "rinnegan" }
 export function tuneJutsu(id, fields, name, group) {
     const jutsu = [...JUTSUS, ...FORM_JUTSUS].find(jutsu => jutsu.id === id)
     tune(["jutsus", group ?? GROUPS[jutsu.element] ?? (jutsu.eyes ? "mangekyou" : "Kc_cloak 4"), name ?? jutsu.name], fields)

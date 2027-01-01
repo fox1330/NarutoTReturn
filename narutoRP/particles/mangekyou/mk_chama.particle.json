@@ -4,13 +4,13 @@
 		"description": {
 			"identifier": "fox:mk_chama",
 			"basic_render_parameters": {
-				"material": "particles_alpha",
+				"material": "particles_blend",
 				"texture": "textures/particles/mk_chama"
 			}
 		},
 		"components": {
 			"minecraft:emitter_rate_instant": {
-				"num_particles": 2
+				"num_particles": 5
 			},
 			"minecraft:emitter_lifetime_once": {
 				"active_time": 0.1
@@ -18,12 +18,12 @@
 			"minecraft:emitter_shape_box": {
 				"offset": [
 					0,
-					"variable.tam*0.44",
+					"variable.tam*0.43",
 					0
 				],
 				"half_dimensions": [
 					"(0.12+variable.tam*0.13)",
-					"variable.tam*0.27999999999999997",
+					"variable.tam*0.31",
 					"(0.12+variable.tam*0.13)"
 				],
 				"direction": [
@@ -39,8 +39,8 @@
 			"minecraft:particle_motion_dynamic": {},
 			"minecraft:particle_appearance_billboard": {
 				"size": [
-					"(0.14+variable.tam*0.11)*(0.8+0.4*v.particle_random_1)*math.min(1,5*(v.particle_age/v.particle_lifetime))*(1-math.pow((v.particle_age/v.particle_lifetime),3))",
-					"(0.24+variable.tam*0.23)*(0.8+0.5*v.particle_random_1)*math.min(1,5*(v.particle_age/v.particle_lifetime))*(1-math.pow((v.particle_age/v.particle_lifetime),3))"
+					"(0.16+variable.tam*0.12)*(0.8+0.4*v.particle_random_1)*math.min(1,5*(v.particle_age/v.particle_lifetime))*(1-math.pow((v.particle_age/v.particle_lifetime),3))",
+					"(0.27+variable.tam*0.25)*(0.8+0.5*v.particle_random_1)*math.min(1,5*(v.particle_age/v.particle_lifetime))*(1-math.pow((v.particle_age/v.particle_lifetime),3))"
 				],
 				"facing_camera_mode": "lookat_y",
 				"uv": {
@@ -58,9 +58,9 @@
 			},
 			"minecraft:particle_appearance_tinting": {
 				"color": [
-					1,
-					1,
-					1,
+					0,
+					0,
+					0,
 					1
 				]
 			}

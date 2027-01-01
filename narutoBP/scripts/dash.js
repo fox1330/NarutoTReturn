@@ -1,12 +1,21 @@
 import * as mc from "@minecraft/server"
+import { BEAST_CLOAKS } from "./ninja/config.js"
+import { isRising } from "./ninja/rising.js"
 
 const jumpTracker = new Map()
+
+// Formas em que o dash não funciona: susanoo 1, a transição para o 2, susanoo 2 e susanoo perfeito
+const NO_DASH = new Set(["susanoot1", "psusanoo", "susanoo", "susanoop"])
 
 mc.system.runInterval(() => {
     const players = mc.world.getAllPlayers()
 
     for (const player of players) {
         const id = player.id
+        if (NO_DASH.has(player.getProperty("fox:modes")) || player.getComponent("minecraft:riding") || isRising(player)) {
+            jumpTracker.delete(id)
+            continue
+        }
         const nowY = player.location.y
         const onGround = player.isOnGround
 
@@ -25,7 +34,7 @@ mc.system.runInterval(() => {
             if (!player.isFlying && player.isSprinting && data.dashArmed && tick - data.lastJumpTick <= 20) {
                 // SEGUNDO PULO DETECTADO - DASH
                 const dir = player.getViewDirection()
-                player.getProperty("fox:modes") === "kc_cloak4"? player.applyKnockback(dir.x, dir.z, 10, 0.5) : player.applyKnockback(dir.x, dir.z, 5, 0.5)
+                BEAST_CLOAKS.includes(player.getProperty("fox:modes")) ? player.applyKnockback(dir.x, dir.z, 10, 0.5) : player.applyKnockback(dir.x, dir.z, 5, 0.5)
                 data.dashArmed = false
                 data.hasJumped = true
                 player.onScreenDisplay.setActionBar("DASH")

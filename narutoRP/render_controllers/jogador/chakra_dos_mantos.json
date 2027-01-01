@@ -1,0 +1,181 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.chakra_roupa_jonin": {
+			"geometry": "Geometry.chakra_roupa_jonin",
+			"materials": [
+				{
+					"*": "Material.translucido"
+				}
+			],
+			"textures": [
+				"Texture.kc_cloak1"
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"roupa_ombreiras": "!variable.roupa_akatsuki"
+				}
+			]
+		},
+		"controller.render.chakra_roupa_traje_obito": {
+			"geometry": "Geometry.chakra_roupa_traje_obito",
+			"materials": [
+				{
+					"*": "Material.translucido"
+				}
+			],
+			"textures": [
+				"Texture.kc_cloak1"
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"obito_faixa": "!variable.roupa_akatsuki"
+				},
+				{
+					"obito_colo": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_gola": "!variable.roupa_akatsuki"
+				},
+				{
+					"obito_manga_left": "!variable.roupa_akatsuki"
+				},
+				{
+					"obito_manga_right": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_saia": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_f": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_t": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_fm": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_tm": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_c": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_abaL": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_abaR": "!variable.roupa_akatsuki"
+				}
+			]
+		},
+		"controller.render.chakra_roupa_akatsuki": {
+			"geometry": "Geometry.chakra_roupa_akatsuki",
+			"materials": [
+				{
+					"*": "Material.translucido"
+				}
+			],
+			"textures": [
+				"Texture.kc_cloak1"
+			]
+		},
+		"controller.render.chakra_mascara_anbu": {
+			"geometry": "Geometry.chakra_mascara_anbu",
+			"materials": [
+				{
+					"*": "Material.translucido"
+				}
+			],
+			"textures": [
+				"Texture.kc_cloak1"
+			]
+		},
+		"controller.render.chakra_bandana": {
+			"arrays": {
+				"geometries": {
+					"Array.modelo": [
+						"Geometry.chakra_bandana",
+						"Geometry.chakra_bandana_espetado",
+						"Geometry.chakra_bandana_rebelde",
+						"Geometry.chakra_bandana_inclinado",
+						"Geometry.chakra_bandana_juba",
+						"Geometry.chakra_bandana_liso",
+						"Geometry.chakra_bandana_rabo",
+						"Geometry.chakra_bandana_curto",
+						"Geometry.chakra_bandana_coques",
+						"Geometry.chakra_bandana_obito"
+					]
+				}
+			},
+			"geometry": "Array.modelo[variable.cabelo]",
+			"materials": [
+				{
+					"*": "Material.translucido"
+				}
+			],
+			"textures": [
+				"Texture.kc_cloak1"
+			]
+		},
+		"controller.render.chakra_cabelo": {
+			"arrays": {
+				"geometries": {
+					"Array.modelo": [
+						"Geometry.chakra_cabelo_espetado",
+						"Geometry.chakra_cabelo_rebelde",
+						"Geometry.chakra_cabelo_inclinado",
+						"Geometry.chakra_cabelo_juba",
+						"Geometry.chakra_cabelo_liso",
+						"Geometry.chakra_cabelo_rabo",
+						"Geometry.chakra_cabelo_curto",
+						"Geometry.chakra_cabelo_coques",
+						"Geometry.chakra_cabelo_obito",
+						"Geometry.chakra_cabelo_espetado_bandana",
+						"Geometry.chakra_cabelo_rebelde_bandana",
+						"Geometry.chakra_cabelo_inclinado_bandana",
+						"Geometry.chakra_cabelo_juba_bandana",
+						"Geometry.chakra_cabelo_liso_bandana",
+						"Geometry.chakra_cabelo_rabo_bandana",
+						"Geometry.chakra_cabelo_curto_bandana",
+						"Geometry.chakra_cabelo_coques_bandana",
+						"Geometry.chakra_cabelo_obito_bandana",
+						"Geometry.chakra_cabelo_espetado_mascara",
+						"Geometry.chakra_cabelo_rebelde_mascara",
+						"Geometry.chakra_cabelo_inclinado_mascara",
+						"Geometry.chakra_cabelo_juba_mascara",
+						"Geometry.chakra_cabelo_liso_mascara",
+						"Geometry.chakra_cabelo_rabo_mascara",
+						"Geometry.chakra_cabelo_curto_mascara",
+						"Geometry.chakra_cabelo_coques_mascara",
+						"Geometry.chakra_cabelo_obito_mascara",
+						"Geometry.chakra_cabelo_espetado_mascara_bandana",
+						"Geometry.chakra_cabelo_rebelde_mascara_bandana",
+						"Geometry.chakra_cabelo_inclinado_mascara_bandana",
+						"Geometry.chakra_cabelo_juba_mascara_bandana",
+						"Geometry.chakra_cabelo_liso_mascara_bandana",
+						"Geometry.chakra_cabelo_rabo_mascara_bandana",
+						"Geometry.chakra_cabelo_curto_mascara_bandana",
+						"Geometry.chakra_cabelo_coques_mascara_bandana",
+						"Geometry.chakra_cabelo_obito_mascara_bandana"
+					]
+				}
+			},
+			"geometry": "Array.modelo[variable.cabelo - 1 + (variable.bandana > 0 ? 9 : 0) + ((variable.mascara == 2 || variable.mascara == 3) ? 18 : 0)]",
+			"materials": [
+				{
+					"*": "Material.translucido"
+				}
+			],
+			"textures": [
+				"Texture.kc_cloak1"
+			]
+		}
+	}
+}

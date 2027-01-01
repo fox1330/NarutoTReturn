@@ -1,0 +1,9 @@
+{
+	"format_version": "1.21.40",
+	"fox:agua_selo": {
+		"sound": "coral"
+	},
+	"fox:portao_selo": {
+		"sound": "wood"
+	}
+}

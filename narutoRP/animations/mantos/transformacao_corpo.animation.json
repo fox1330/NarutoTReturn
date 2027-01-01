@@ -389,6 +389,9 @@
 				},
 				"cauda6": {
 					"scale": "math.pow((v.manto_de >= 6.0 ? 1.0 : math.clamp((v.manto_tempo - (v.pm4 ? 6.60 : 0.16 * (6.0 - v.manto_de - 1.0) + 0.05)) * (v.pm4 ? 1.1 : 2.2), 0.0, 1.0)), 0.55) * (1.0 + 0.22 * math.sin(180.0 * (v.manto_de >= 6.0 ? 1.0 : math.clamp((v.manto_tempo - (v.pm4 ? 6.60 : 0.16 * (6.0 - v.manto_de - 1.0) + 0.05)) * (v.pm4 ? 1.1 : 2.2), 0.0, 1.0))))"
+				},
+				"cauda7": {
+					"scale": "math.pow((v.manto_de >= 7.0 ? 1.0 : math.clamp((v.manto_tempo - (v.pm4 ? 7.85 : 0.16 * (7.0 - v.manto_de - 1.0) + 0.05)) * (v.pm4 ? 1.1 : 2.2), 0.0, 1.0)), 0.55) * (1.0 + 0.22 * math.sin(180.0 * (v.manto_de >= 7.0 ? 1.0 : math.clamp((v.manto_tempo - (v.pm4 ? 7.85 : 0.16 * (7.0 - v.manto_de - 1.0) + 0.05)) * (v.pm4 ? 1.1 : 2.2), 0.0, 1.0))))"
 				}
 			}
 		}

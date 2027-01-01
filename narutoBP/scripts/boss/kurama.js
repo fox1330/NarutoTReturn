@@ -251,7 +251,11 @@ function healthPart(boss) {
     const health = boss.getComponent("minecraft:health")
     return health.currentValue / health.effectiveMax * 100
 }
-const currentPhase = boss => { const part = healthPart(boss); return part <= 30 ? 3 : part <= 60 ? 2 : 1 }
+// Na luta do portão do selo ela só vai até inner.below: as fases são contadas até lá
+function currentPhase({ boss, inner }) {
+    const below = inner?.below ?? 0, part = (healthPart(boss) - below) / (100 - below) * 100
+    return part <= 30 ? 3 : part <= 60 ? 2 : 1
+}
 const setSpeed = (boss, value) => boss.getComponent("minecraft:movement")?.setCurrentValue(isHeld(boss) || isStunned(boss) ? 0 : value)
 
 function findTarget(boss) {
@@ -313,11 +317,11 @@ function update(fight) {
     const { boss } = fight, now = mc.system.currentTick
     if (fight.bound) return holdStill(fight)
     if (fight.exhausted !== undefined) return rest(fight)
-    if (now % 10 === 0 && boss.getProperty("fox:selavel") !== canCollapse()) boss.setProperty("fox:selavel", canCollapse())
-    if (canCollapse() && healthPart(boss) <= EXHAUSTION.below) return collapse(fight)
+    if (now % 10 === 0 && boss.getProperty("fox:selavel") !== canCollapse(fight)) boss.setProperty("fox:selavel", canCollapse(fight))
+    if (canCollapse(fight) && healthPart(boss) <= (fight.inner?.below ?? EXHAUSTION.below)) return collapse(fight)
     if (!fight.angry) {
         if (now % 20 !== 0) return
-        if (!RULES.attacksFirst || !findTarget(boss)) return setSpeed(boss, 0.2)
+        if (!RULES.attacksFirst && !fight.inner || !findTarget(boss)) return setSpeed(boss, 0.2)
         setAngry(fight, true)
     }
     if (isHeld(boss)) setSpeed(boss, 0) // continua atacando quem estiver perto
@@ -325,7 +329,7 @@ function update(fight) {
         if (fight.attack) finishAttack(fight)
         return setSpeed(boss, 0)
     }
-    const phase = currentPhase(boss)
+    const phase = currentPhase(fight)
     if (phase > fight.phase) {
         if (fight.attack) finishAttack(fight)
         fight.phase = phase
@@ -356,7 +360,7 @@ function update(fight) {
 
 //-----------------EXAUSTA------------------------//
 // Só enquanto o mundo aceita mais um jinchuuriki dela; depois disso, ela morre como qualquer chefe
-const canCollapse = () => EXHAUSTION.enabled > 0 && KURAMA.hasRoom()
+const canCollapse = ({ inner }) => !!inner || EXHAUSTION.enabled > 0 && KURAMA.hasRoom()
 
 function holdStill({ boss, facing }) {
     setSpeed(boss, 0)
@@ -372,7 +376,8 @@ function collapse(fight) {
     fight.facing = boss.getRotation()
     boss.setProperty("fox:ataque", "exausta")
     boss.setProperty("fox:exausto", EXHAUSTION.vulnerable < 1)
-    notify(boss, "§6", text("kurama.exhausted"))
+    if (fight.inner) fight.inner.onWeak()
+    else notify(boss, "§6", text("kurama.exhausted"))
     shakeCamera(boss, 1.6, 1.2)
     sound(dim, "mob.ravager.stun", pos, 5, 0.45)
     mc.system.runTimeout(() => { // o corpo dela chega ao chão
@@ -389,7 +394,7 @@ function getUp(fight, shout) {
     boss.setProperty("fox:exausto", false)
     boss.setProperty("fox:selo", 0)
     health.setCurrentValue(Math.max(health.currentValue, health.effectiveMax * EXHAUSTION.recover / 100))
-    fight.phase = currentPhase(boss)
+    fight.phase = currentPhase(fight)
     setAngry(fight, true)
     fight.shout = shout
     begin(fight, "rugido")
@@ -403,13 +408,13 @@ function rest(fight) {
         effect(boss.dimension, "fox:te_poeira", up(addVec(boss.location, head, 17), 0.6), { tam: 2 }) // a respiração levanta poeira
         sound(boss.dimension, "mob.ravager.stun", boss.location, 2, 0.4)
     }
-    if (++fight.exhausted >= EXHAUSTION.ticks) getUp(fight, "kurama.got_up")
+    if (++fight.exhausted >= EXHAUSTION.ticks && !fight.inner) getUp(fight, "kurama.got_up")
 }
 
 //-----------------PARA O SELAMENTO (chainSealing.js)------------------------//
 /** A Kurama exausta mais perto do ponto e que ninguém está prendendo, ou undefined */
 export const exhaustedKurama = (dim, pos, reach) => [...fights.values()]
-    .filter(({ boss, exhausted, bound }) => exhausted !== undefined && !bound && boss.isValid() && boss.dimension.id === dim.id && flatDist(boss.location, pos) <= reach)
+    .filter(({ boss, exhausted, bound, inner }) => exhausted !== undefined && !bound && !inner && boss.isValid() && boss.dimension.id === dim.id && flatDist(boss.location, pos) <= reach)
     .sort((a, b) => flatDist(a.boss.location, pos) - flatDist(b.boss.location, pos))[0]?.boss
 
 /** As correntes a prendem: ela para o que estiver fazendo e passa a resistir */
@@ -425,9 +430,18 @@ export const pullKurama = (boss, part) => { if (boss.isValid()) boss.setProperty
 /** part (0 a 1): quanto dela já virou chakra */
 export const dissolveKurama = (boss, part) => { if (boss.isValid()) boss.setProperty("fox:selo", part) }
 /** As correntes arrebentam e ela se levanta */
-export function breakFree(boss) {
+export function breakFree(boss, shout = "kurama.broke_free") {
     const fight = fights.get(boss.id)
-    if (fight?.bound && boss.isValid()) getUp(fight, "kurama.broke_free")
+    if (fight?.bound && boss.isValid()) getUp(fight, shout)
+}
+/** A luta dentro do portão do selo (ninja/kuramaTrial.js): ela ataca sempre e, com below % da vida, cai e fica caída. onWeak: chamado nessa hora */
+export function fightInside(boss, below, onWeak) {
+    register(boss)
+    const fight = fights.get(boss.id)
+    fight.inner = { below, onWeak }
+    fight.wait = 60
+    fight.phase = 1
+    boss.setProperty("fox:selavel", true)
 }
 /** Selada: some sem morrer */
 export function takeKurama(boss) {
@@ -444,16 +458,15 @@ mc.system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
 //-----------------REGISTRO------------------------//
 function register(boss) {
     if (fights.has(boss.id)) return
-    const phase = currentPhase(boss)
     fights.set(boss.id, {
-        boss, phase, dir: { x: 0, y: 0, z: 1 }, t: 0, wait: 40, bijuudamaReadyAt: 0, chained: false, damageTaken: 0, angry: undefined,
+        boss, phase: currentPhase({ boss }), inner: undefined, dir: { x: 0, y: 0, z: 1 }, t: 0, wait: 40, bijuudamaReadyAt: 0, chained: false, damageTaken: 0, angry: undefined,
         target: undefined, attack: undefined, latest: undefined, nextOne: undefined, exhausted: undefined, bound: undefined,
     })
     // se o mundo fechou no meio de um ataque ou do selamento, volta ao normal
     boss.setProperty("fox:ataque", "none")
     boss.setProperty("fox:exausto", false)
     boss.setProperty("fox:selo", 0)
-    boss.setProperty("fox:selavel", canCollapse())
+    boss.setProperty("fox:selavel", canCollapse({}))
     setAngry(fights.get(boss.id), false)
 }
 

@@ -64,10 +64,12 @@ export const FORMS = [
     { id: "kc_cloak4", category: "cloaks", name: "Kc_cloak 4", color: "§c", bonus: 50, resistance: 2, regeneration: 3, rasengan: 2.2, rasenganBonus: 60, health: 60, onlyOwnJutsus: 1 },
     { id: "kc_cloak5", category: "cloaks", name: "Kc_cloak 5", color: "§c", bonus: 65, resistance: 2, regeneration: 3, rasengan: 2.3, rasenganBonus: 75, health: 100, onlyOwnJutsus: 1 },
     { id: "kc_cloak6", category: "cloaks", name: "Kc_cloak 6", color: "§c", bonus: 90, resistance: 2, regeneration: 3, rasengan: 2.5, rasenganBonus: 95, health: 130, onlyOwnJutsus: 1 },
+    { id: "kc_cloak7", category: "cloaks", name: "Kc_cloak 7", color: "§c", bonus: 115, resistance: 2, regeneration: 4, rasengan: 2.7, rasenganBonus: 115, health: 160, onlyOwnJutsus: 1 },
     { id: "susanoot1", category: "modes", level: 1, name: "Susanoo I", color: "§d", bonus: 20, resistance: 3, chakraPerSecond: 20 },
     { id: "susanoo", category: "modes", level: 2, name: "Susanoo", color: "§d", bonus: 30, resistance: 3, chakraPerSecond: 200 },
     { id: "susanoop", category: "modes", name: "Perfect Susanoo", color: "§9", bonus: 50, resistance: 3, chakraPerSecond: 10 }, // perfectSusanoo.js
     { id: "smode", category: "modes", name: "Shukaku", color: "§e", bonus: 25, resistance: 1, health: 25, event: "fox:smode_stats" },
+    { id: "kurama_mode", category: "modes", name: "Kurama Mode", color: "§6", bonus: 100, resistance: 2, regeneration: 3, speed: 2, jump: 2, rasengan: 1.8, rasenganBonus: 80, health: 100, event: "fox:kurama_mode_stats" }, // kuramaMode.js
 ]
 for (const form of FORMS) {
     for (const name of ["regeneration", "speed", "jump", "chakraPerSecond", "rasenganBonus"]) form[name] ??= 0
@@ -75,8 +77,8 @@ for (const form of FORMS) {
     form.health ??= 20
     form.gameHealth = form.health // a que o player.json dá; a diferença vem do efeito Vida Extra (playerData.js)
 }
-// Os mantos com o corpo de fera: mesma transformação, animações e jutsus. O 5 e o 6 são o 4 com mais caudas, ossos e força
-export const BEAST_CLOAKS = ["kc_cloak4", "kc_cloak5", "kc_cloak6"]
+// Os mantos com o corpo de fera: mesma transformação, animações e jutsus. Do 5 ao 7, são o 4 com mais caudas, ossos e força
+export const BEAST_CLOAKS = ["kc_cloak4", "kc_cloak5", "kc_cloak6", "kc_cloak7"]
 // O Kc_cloak 4 de quem soltou o selo no portão (unseal.js): entra no lugar do comum. jutsuBonus: % a mais em qualquer jutsu.
 // seconds: quanto dura (0 = até sair do manto). refill: 1 = chega com a vida e o chakra cheios
 export const UNSEALED = {
@@ -180,6 +182,7 @@ export const JUTSUS = [
 
 // Entram sozinhos na segunda hotbar, sem escolher no pergaminho, enquanto a forma está ativa (forms: valores de fox:modes)
 // ou enquanto o olho certo está ativo (eyes: um dos MANGEKYOUS, em playerData.js; tomoes: tantos tomoes, ou qualquer mangekyou).
+export const KURAMA_MODE = "kurama_mode" // ninja/kuramaMode.js
 export const FORM_JUTSUS = [
     { id: "bijudama_item", forms: BEAST_CLOAKS, name: "Bijuudama", icon: "bijuudama" },
     { id: "manto_garras", forms: BEAST_CLOAKS, name: "Claw Strike", icon: "manto_garras" }, // jutsus/kcCloak.js
@@ -187,6 +190,9 @@ export const FORM_JUTSUS = [
     { id: "manto_vento", forms: BEAST_CLOAKS, name: "Wind Gust", icon: "manto_vento" },
     { id: "manto_maos", forms: BEAST_CLOAKS, name: "Ground Hands", icon: "manto_maos" },
     { id: "manto_agarrao", forms: BEAST_CLOAKS, name: "Grab and Slam", icon: "manto_agarrao" },
+    { id: "kurama_braco", forms: [KURAMA_MODE], name: "Bijuu Chakura Aamu", icon: "kurama_braco" }, // jutsus/kuramaSkills.js
+    { id: "kurama_rasenrangan", forms: [KURAMA_MODE], name: "Rasenrangan", icon: "kurama_rasenrangan" },
+    { id: "kurama_shunshin", forms: [KURAMA_MODE], name: "Shunshin no Jutsu", icon: "kurama_shunshin" },
     { id: "mk_amaterasu", eyes: "sasuke", name: "Amaterasu", icon: "mk_amaterasu" }, // jutsus/mangekyou.js
     { id: "mk_kamui", eyes: "obito", name: "Kamui", icon: "mk_kamui" },
     { id: "sh_genjutsu", tomoes: 3, name: "Genjutsu: Sharingan", icon: "sh_genjutsu" }, // jutsus/genjutsu.js

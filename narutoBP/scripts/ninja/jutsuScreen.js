@@ -3,8 +3,8 @@ import { ninjutsuOf } from "./combat.js"
 import { JUTSUS } from "./config.js"
 import { isJinchuuriki } from "./jinchuuriki.js"
 import { elementOf, hasRinnegan } from "./playerData.js"
-import { PLACES, updateJutsus } from "./hotbar.js"
-import { toggleJutsu, available, equipped, isChosen } from "./jutsuChoice.js"
+import { updateJutsus } from "./hotbar.js"
+import { CAPACITY, toggleJutsu, available, equipped, isChosen } from "./jutsuChoice.js"
 import { msg, t } from "./text.js"
 
 const ROWS = 4 // cartões que cabem na tela
@@ -46,7 +46,7 @@ export async function openJutsus(player) {
         screen.button(tabText(0)).button(tabText(1))
         screen.button(t("ui.attributes"))
         screen.button(player.name)
-        screen.button(msg("§7", t("in_hotbar"), `: §f${equipped(player).length}/${PLACES}`))
+        screen.button(msg("§7", t("in_hotbar"), `: §f${equipped(player).length}/${CAPACITY}`))
         screen.button(full ? msg("§c", t("hotbar_full"), "\n§f", t("hotbar_full_tip")) : msg("§e", t("sneak_twice"), "\n§f", t("show_jutsus")))
         full = false
         for (let i = 0; i < ROWS; i++) addCard(screen, player, list[i])
@@ -70,8 +70,8 @@ export async function openJutsus(player) {
             player.playSound("note.bass", { pitch: 0.7 })
             continue
         }
-        // só cabem 8 na hotbar: o que passasse disso ficaria marcado sem aparecer
-        if (!isChosen(player, jutsu) && equipped(player).length >= PLACES) {
+        // só cabem 16, 8 em cada inventário: o que passasse disso ficaria marcado sem aparecer
+        if (!isChosen(player, jutsu) && equipped(player).length >= CAPACITY) {
             full = true
             player.playSound("note.bass", { pitch: 0.7 })
             continue

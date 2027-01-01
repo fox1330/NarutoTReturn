@@ -74,7 +74,7 @@ function tear(dim, pos, angles, scaleSize) {
 }
 
 //-----------------BRAÇOS E MÃOS DE CHAKRA------------------------//
-// Só nos mantos 4 a 6. Os tempos seguem as animações braco_manto, mao_chao, braco_esticado e kc_cloak4.* do resource pack.
+// Só nos mantos 4 a 7. Os tempos seguem as animações braco_manto, mao_chao, braco_esticado e kc_cloak4.* do resource pack.
 
 // strengthened = 1: o ninjutsu aumenta o dano, como nos outros jutsus. 0: sai exatamente o número do balance.js (só a armadura desconta)
 const BONUS = { max: 1, integer: true }

@@ -2,13 +2,14 @@ import * as mc from "@minecraft/server"
 import { ActionFormData } from "@minecraft/server-ui"
 import { KURAMA, canUseKcCloak, canUseShukakuMode, onFreed } from "./jinchuuriki.js"
 import { regenerationPaused } from "./combat.js"
-import { BEAST_CLOAKS, DOUJUTSU, FORMS } from "./config.js"
+import { BEAST_CLOAKS, DOUJUTSU, FORMS, KURAMA_MODE } from "./config.js"
 import { domuResistance } from "./domu.js"
 import { activeForm, MANGEKYOUS, SHARINGAN_LEVELS, applyHealth, setRinnegan, canUseSharingan, eyeBonus, healthProportion, hasRinnegan, mangekyouName, mangekyouOf, restingEyes, showRinnegan, tomoeOf } from "./playerData.js"
 import { justLeft, susanooColorOf, endSusanoo, summonSusanoo, switchSusanooColor } from "./perfectSusanoo.js"
 import { isRising } from "./rising.js"
 import { cancelTransformation, transformKcCloak4 } from "../transformation.js"
 import { surge } from "./cloakEffects.js"
+import { awakenKurama, hasKuramaMode } from "./kuramaMode.js"
 import { msg, t } from "./text.js"
 
 // A forma escolhida fica em fox:pre_modes e a forma ativa em fox:modes
@@ -17,13 +18,16 @@ const SUSANOO_ENTRANCE = 35 // ticks da animação de despertar (psusanoo)
 export const selectedForm = player => FORMS.find(form => form.id === player.getProperty("fox:pre_modes"))
 export const isTransformed = player => player.getProperty("fox:modes") !== "none"
 
-// O modo Shukaku é de quem tem ele selado no corpo, e os mantos, de quem tem a Kurama
+// O modo Shukaku é de quem tem ele selado no corpo; os mantos e o modo Kurama, de quem tem a Kurama
 const isCloakForm = id => id.startsWith("kc_cloak") || id === "pm4"
+const isKuramaForm = id => isCloakForm(id) || id === KURAMA_MODE
 const cloakLevel = id => Number(/^kc_cloak(\d)$/.exec(id)?.[1] ?? 0) // 0 = não é um manto
-const allowedForm = (player, form) => form.id === "smode" ? canUseShukakuMode(player) : !isCloakForm(form.id) || canUseKcCloak(player)
-const neededBeast = form => t(form.id === "smode" ? "needs_jinchuuriki" : "needs_jinchuuriki_kurama")
+// O modo Kurama ainda precisa ser ganho dela, dentro do portão do selo (kuramaTrial.js). Vale para sempre
+const allowedForm = (player, form) => form.id === "smode" ? canUseShukakuMode(player)
+    : !isKuramaForm(form.id) || canUseKcCloak(player) && (form.id !== KURAMA_MODE || hasKuramaMode(player))
+const neededFor = (player, form) => t(form.id === "smode" ? "needs_jinchuuriki" : form.id === KURAMA_MODE && canUseKcCloak(player) ? "needs_kurama_chakra" : "needs_jinchuuriki_kurama")
 onFreed(player => { if (player.getProperty("fox:modes") === "smode" && canUseShukakuMode(player) === false) revertForm(player) })
-KURAMA.onFreed(player => { if (isCloakForm(player.getProperty("fox:modes")) && !canUseKcCloak(player)) revertForm(player) })
+KURAMA.onFreed(player => { if (isKuramaForm(player.getProperty("fox:modes")) && !canUseKcCloak(player)) revertForm(player) })
 
 //-----------------TELA------------------------//
 const TABS = [
@@ -38,22 +42,24 @@ const TABS = [
 const BACK = TABS.length
 const CARDS = TABS.length + 4
 
+const BEAST_MODES = ["smode", KURAMA_MODE] // os dois cartões pequenos embaixo de BIJUU
+
 // { texto, imagem, moldura, ligado, usar }
 function formCard(player, form) {
     if (!allowedForm(player, form)) return {
-        text: msg("§8", t(`form.${form.id}`), "\n§8", neededBeast(form)),
-        image: `forma_${form.id}_bloqueado`, frame: isCloakForm(form.id) ? "marca_manto" : "marca_larga", enabled: false, use: () => player.playSound("note.bass", { pitch: 0.7 }),
+        text: msg("§8", t(`form.${form.id}`), "\n§8", neededFor(player, form)),
+        image: `forma_${form.id}_bloqueado`, frame: isCloakForm(form.id) ? "marca_manto" : BEAST_MODES.includes(form.id) ? "marca_nivel" : "marca_larga", enabled: false, use: () => player.playSound("note.bass", { pitch: 0.7 }),
     }
     const level = form.level ? ["§7", t("attribute.forca"), ` +${form.bonus}%`] : undefined
-    const isCloak = form.category === "cloaks", chosenForm = form === selectedForm(player)
+    const isCloak = form.category === "cloaks", isBeast = BEAST_MODES.includes(form.id), chosenForm = form === selectedForm(player)
     // o susanoo perfeito tem cores: com ele já escolhido, cada clique passa para a próxima
     const tone = form.id === "susanoop" ? susanooColorOf(player) : undefined
     const colors = tone && chosenForm ? [tone.color, t(`color.${tone.id}`), " §7", t("click_color")] : undefined
     return {
         text: msg(tone?.color ?? form.color, t(`form.${form.id}`), "\n",
-            ...colors ?? level ?? ["§7", t("attribute.forca"), ` +${form.bonus}%${isCloak ? "\n" : "   "}§7`, t("resist"), ` ${form.resistance}`]),
+            ...colors ?? level ?? ["§7", t("attribute.forca"), ` +${form.bonus}%${isCloak || isBeast ? "\n" : "   "}§7`, t("resist"), ` ${form.resistance}`]),
         image: `forma_${form.id}${tone?.suffix ?? ""}`,
-        frame: isCloak ? "marca_manto" : form.level ? "marca_nivel" : "marca_larga",
+        frame: isCloak ? "marca_manto" : form.level || isBeast ? "marca_nivel" : "marca_larga",
         enabled: chosenForm,
         use() {
             if (tone && chosenForm) switchSusanooColor(player)
@@ -214,6 +220,14 @@ function growCloak(player, form) {
     surge(player)
 }
 
+export function enterKuramaMode(player) {
+    awakenKurama(player, () => {
+        keepHealth(player)
+        player.triggerEvent(FORMS.find(({ id }) => id === KURAMA_MODE).event)
+        player.setProperty("fox:modes", KURAMA_MODE)
+    })
+}
+
 export function toggleForm(player) {
     // no meio da animação de um manto ou do susanoo, trocar misturaria os dois estados
     if (justLeft(player)) return // o mesmo aperto que desfez o susanoo perfeito não pode invocá-lo de novo
@@ -225,10 +239,12 @@ export function toggleForm(player) {
     if (isTransformed(player) && !climbs) return revertForm(player)
 
     if (!form) return player.onScreenDisplay.setActionBar(msg("§e", t("error.pick_form")))
-    if (!allowedForm(player, form)) return player.onScreenDisplay.setActionBar(msg("§c", neededBeast(form)))
+    if (!allowedForm(player, form)) return player.onScreenDisplay.setActionBar(msg("§c", neededFor(player, form)))
     if (form.chakraPerSecond > 0 && player.getProperty("fox:chakra") <= 0) return player.onScreenDisplay.setActionBar(msg("§c", t("error.no_chakra_form")))
     if (BEAST_CLOAKS.includes(form.id)) return transformKcCloak4(player, form.id)
     if (climbs) return growCloak(player, form)
+
+    if (form.id === KURAMA_MODE) return enterKuramaMode(player)
 
     if (form.id === "susanoop" && !summonSusanoo(player, () => revertForm(player))) return
 

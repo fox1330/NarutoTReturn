@@ -20,7 +20,7 @@ const HEAVES = [[0.35, 0.65], [2.25, 2.5], [4.05, 4.3]], LOOP = 6
 
 //-----------------CLIQUES------------------------//
 // Vale usar o item (um evento por aperto) e também atacar: um alvo invisível na frente dos olhos recebe os golpes
-const clicks = new Map() // id do jogador -> { count, tick, hasStart }
+const clicks = new Map() // id do jogador -> { count, tick, hasStart, any: qualquer item conta, e nenhum é usado }
 function click(player, fromStart) {
     const spot = clicks.get(player.id), now = mc.system.currentTick
     if (!spot || spot.tick === now) return
@@ -33,6 +33,11 @@ function click(player, fromStart) {
 const isChains = itemStack => itemStack?.typeId === `fox:${ITEM}`
 mc.world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => { if (isChains(itemStack)) click(source, true) })
 mc.world.afterEvents.itemUse.subscribe(({ source, itemStack }) => { if (isChains(itemStack)) click(source, false) })
+mc.world.beforeEvents.itemUse.subscribe(event => {
+    if (!clicks.get(event.source.id)?.any) return
+    event.cancel = true
+    mc.system.run(() => { if (event.source.isValid()) click(event.source) })
+})
 mc.world.afterEvents.entityHitEntity.subscribe(({ damagingEntity }) => click(damagingEntity), { entityTypes: ["minecraft:player"] })
 mc.world.afterEvents.entityHitBlock.subscribe(({ damagingEntity }) => click(damagingEntity), { entityTypes: ["minecraft:player"] })
 
@@ -71,11 +76,15 @@ function selfFace(player, spot) { // de frente para ela, no começo
 }
 
 //-----------------1: KONGOU FUUSA------------------------//
-// Devolve true se a barra encheu
-function* tugOfWar(player, boss) {
-    const dim = player.dimension, base = { ...boss.location }, spot = { count: 0, tick: mc.system.currentTick, hasStart: false }
-    const drain = CHAINS.drain * (clanOf(player)?.id === "uzumaki" ? 1 - CHAINS.uzumaki / 100 : 1) / 20
-    let bar = CHAINS.start, target
+/**
+ * O cabo de guerra. Devolve true se a barra encheu. Serve também para arrancar o chakra dela (ninja/kuramaTrial.js):
+ * rules: os números da barra. title: o que aparece enquanto as correntes sobem. low: a frase de quando está perdendo.
+ * any: qualquer item conta como clique. onPull: chamado a cada tick com a barra, de 0 a 1.
+ */
+export function* tugOfWar(player, boss, { rules = CHAINS, title = "Kongou Fuusa", low = "chains.breaking", any = false, onPull } = {}) {
+    const dim = player.dimension, base = { ...boss.location }, spot = { count: 0, tick: mc.system.currentTick, hasStart: false, any }
+    const drain = rules.drain * (clanOf(player)?.id === "uzumaki" ? 1 - rules.uzumaki / 100 : 1) / 20
+    let bar = rules.start, target
     bindKurama(boss)
     const holes = holesOf(boss)
     pullKurama(boss, bar / 100)
@@ -98,7 +107,7 @@ function* tugOfWar(player, boss) {
                 shakeCamera(player, 1.2, 0.8)
             }
             showChainBar(player, bar / 100)
-            player.onScreenDisplay.setActionBar(msg("§6§lKongou Fuusa"))
+            player.onScreenDisplay.setActionBar(msg("§6§l", title))
             if (t % 8 === 0) player.playAnimation("animation.jutsu.invocar", { blendOutTime: 0.2 })
             yield 1
         }
@@ -119,9 +128,9 @@ function* tugOfWar(player, boss) {
                 sound(dim, "mob.ravager.roar", base, 3.5, 0.55 + Math.random() * 0.15)
                 shakeCamera(player, 0.7, 0.3)
             }
-            bar -= drain * (heaving ? CHAINS.heave : 1)
+            bar -= drain * (heaving ? rules.heave : 1)
             if (spot.count) {
-                bar += spot.count * CHAINS.perClick
+                bar += spot.count * rules.perClick
                 spot.count = 0
                 player.playSound("dig.chain", { pitch: 0.8 + bar / 130, volume: 0.6 })
                 effect(dim, "fox:ku_faisca", inFrontOfEyes(player), 0.6, frontOf(player))
@@ -131,8 +140,9 @@ function* tugOfWar(player, boss) {
             showChainBar(player, bar / 100)
             if (t % 2 === 0) {
                 pullKurama(boss, bar / 100)
-                player.onScreenDisplay.setActionBar(msg("§l", bar < 25 ? "§c" : t % 12 < 6 ? "§e" : "§f", text(bar < 25 ? "chains.breaking" : "chains.click")))
+                player.onScreenDisplay.setActionBar(msg("§l", bar < 25 ? "§c" : t % 12 < 6 ? "§e" : "§f", text(bar < 25 ? low : "chains.click")))
             }
+            onPull?.(bar / 100, t)
             if (t % 5 === 0) effect(dim, "fox:ku_aura", base, 1.2 + (1 - bar / 100) * 1.6)
             if (t % 30 === 10) sound(dim, "mob.warden.heartbeat", player.location, 1.5, 0.8 + bar / 200)
             yield 1
@@ -144,7 +154,7 @@ function* tugOfWar(player, boss) {
     }
 }
 
-function snap(player, boss) { // as correntes arrebentam
+export function snap(player, boss, shout) { // as correntes arrebentam
     const dim = boss.dimension, base = boss.location
     for (const { pos } of holesOf(boss)) { // e o que sobrou delas volta para dentro da terra
         const middle = addVec(pos, addVec(up(base, 9), pos, -1), 0.6)
@@ -155,28 +165,30 @@ function snap(player, boss) { // as correntes arrebentam
     sound(dim, "random.anvil_break", base, 5, 0.6)
     sound(dim, "random.explode", base, 3, 0.9)
     shakeCamera(player, 2, 0.8)
-    player.onScreenDisplay.setActionBar(msg("§c§l", text("chains.broke")))
-    breakFree(boss)
+    if (!shout) player.onScreenDisplay.setActionBar(msg("§c§l", text("chains.broke")))
+    breakFree(boss, shout)
 }
 
 //-----------------2: HAKKE NO FUUIN SHIKI------------------------//
-function* drawIn(player, boss) {
+/** Ela vira chakra e entra no jogador. Devolve true se acabou */
+export function* drawIn(player, boss, { ticks = SEAL.ticks, title = "Hakke no Fuuin Shiki", onFlow } = {}) {
     const dim = player.dimension, base = { ...boss.location }, spot = { ...player.location }, belly = up(spot, 1), circle = up(spot, 0.06)
     const seal = (size, seconds) => effectSeal(dim, circle, size, seconds)
     sound(dim, "random.totem", spot, 1.2, 0.7)
     sound(dim, "beacon.power", spot, 2, 0.6)
-    seal(4.5, SEAL.ticks / 20 + 1)
+    seal(4.5, ticks / 20 + 1)
     pullKurama(boss, 1)
-    for (let t = 0; t < SEAL.ticks; t++) {
+    for (let t = 0; t < ticks; t++) {
         if (!boss.isValid() || player.dimension.id !== dim.id) return false
         lockMovement(player, 3)
-        const part = t / SEAL.ticks, left = 1 - part * part * 0.97
+        const part = t / ticks, left = 1 - part * part * 0.97
         dissolveKurama(boss, part)
         const peel = () => { // sai do corpo inteiro, cada vez mais baixo, porque ela encolhe
             const a = Math.atan2(spot.z - base.z, spot.x - base.x) + (Math.random() - 0.5) * 4, r = (4 + Math.random() * 6) * left
             return addVec(base, { x: Math.cos(a) * r, y: (2 + Math.random() * 16) * left, z: Math.sin(a) * r })
         }
         river(dim, peel(), belly)
+        onFlow?.(peel(), belly, part)
         if (t % 2 === 0) river(dim, peel(), belly)
         if (t % 5 === 0) effect(dim, "fox:ku_vortice", up(base, 0.3), 2 + 7 * left)
         if (t % 6 === 0) effect(dim, "fox:ku_suga", belly, 0.9 + part * 1.4)
@@ -186,8 +198,8 @@ function* drawIn(player, boss) {
             sound(dim, "respawn_anchor.charge", spot, 1.2, 0.6 + part * 0.8)
             shakeCamera(player, 0.3 + part * 0.5, 1)
         }
-        if (t === Math.round(SEAL.ticks * 0.35)) sound(dim, "mob.ravager.roar", base, 5, 0.45)
-        if (t % 2 === 0) player.onScreenDisplay.setActionBar(msg("§6§lHakke no Fuuin Shiki"))
+        if (t === Math.round(ticks * 0.35)) sound(dim, "mob.ravager.roar", base, 5, 0.45)
+        if (t % 2 === 0) player.onScreenDisplay.setActionBar(msg("§6§l", title))
         yield 1
     }
     return true

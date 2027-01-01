@@ -35,6 +35,15 @@
 		"manto_maos": {
 			"textures": "textures/items/manto_maos"
 		},
+		"kurama_braco": {
+			"textures": "textures/items/kurama_braco"
+		},
+		"kurama_rasenrangan": {
+			"textures": "textures/items/kurama_rasenrangan"
+		},
+		"kurama_shunshin": {
+			"textures": "textures/items/kurama_shunshin"
+		},
 		"manto_agarrao": {
 			"textures": "textures/items/manto_agarrao"
 		},

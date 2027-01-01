@@ -5,6 +5,7 @@ import { openForms } from "./forms.js"
 import { openCustomization } from "./customization.js"
 import { canOpenGate, insideGate, prepareGate, toggleGate } from "./sealGate.js"
 import { isReleasing } from "./unseal.js"
+import { isStruggling } from "./kuramaTrial.js"
 import { openJutsus } from "./jutsuScreen.js"
 import { ATTRIBUTES, applyHealth, maxChakraOf, clanOf, eyeBonus, setLevel, elementOf, isBorn, levelOf } from "./playerData.js"
 import { msg, t } from "./text.js"
@@ -51,7 +52,7 @@ export async function openAttributes(player) {
     if (response.selection === 15 && !await openForms(player)) return
     if (response.selection === 16 && !await openCustomization(player)) return
     if (response.selection === 17 && !await openJutsus(player)) return
-    if (response.selection === 18) return isReleasing(player) ? undefined : toggleGate(player)
+    if (response.selection === 18) return isReleasing(player) || isStruggling(player) ? undefined : toggleGate(player)
     return openAttributes(player)
 }
 

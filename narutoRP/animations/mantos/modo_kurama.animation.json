@@ -1,0 +1,67 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.kurama.faixas": {
+			"loop": true,
+			"animation_length": 4.0,
+			"bones": {
+				"fogo_faixaE0": {
+					"rotation": [
+						"math.sin(query.anim_time * 180.0 + 0.0) * 4.0 + math.clamp(query.modified_move_speed, 0.0, 1.0) * -22.0",
+						"math.sin(query.anim_time * 90.0 + 0.0) * 3.0",
+						"math.sin(query.anim_time * 180.0 + 0.0) * 2.0"
+					]
+				},
+				"fogo_faixaE1": {
+					"rotation": [
+						"math.sin(query.anim_time * 180.0 + -62.0) * 6.5 + math.clamp(query.modified_move_speed, 0.0, 1.0) * 8.0",
+						"math.sin(query.anim_time * 90.0 + -50.0) * 4.0",
+						"math.sin(query.anim_time * 180.0 + -70.0) * 4.0"
+					]
+				},
+				"fogo_faixaE2": {
+					"rotation": [
+						"math.sin(query.anim_time * 180.0 + -124.0) * 9.0 + math.clamp(query.modified_move_speed, 0.0, 1.0) * 4.0",
+						"math.sin(query.anim_time * 90.0 + -100.0) * 5.0",
+						"math.sin(query.anim_time * 180.0 + -140.0) * 6.0"
+					]
+				},
+				"fogo_faixaE3": {
+					"rotation": [
+						"math.sin(query.anim_time * 180.0 + -186.0) * 11.5 + math.clamp(query.modified_move_speed, 0.0, 1.0) * -8.0",
+						"math.sin(query.anim_time * 90.0 + -150.0) * 6.0",
+						"math.sin(query.anim_time * 180.0 + -210.0) * 8.0"
+					]
+				},
+				"fogo_faixaD0": {
+					"rotation": [
+						"math.sin(query.anim_time * 180.0 + 102.0) * 4.0 + math.clamp(query.modified_move_speed, 0.0, 1.0) * -22.0",
+						"math.sin(query.anim_time * 90.0 + 68.0) * 3.0",
+						"math.sin(query.anim_time * 180.0 + 153.0) * 2.0"
+					]
+				},
+				"fogo_faixaD1": {
+					"rotation": [
+						"math.sin(query.anim_time * 180.0 + 40.0) * 6.5 + math.clamp(query.modified_move_speed, 0.0, 1.0) * 8.0",
+						"math.sin(query.anim_time * 90.0 + 18.0) * 4.0",
+						"math.sin(query.anim_time * 180.0 + 83.0) * 4.0"
+					]
+				},
+				"fogo_faixaD2": {
+					"rotation": [
+						"math.sin(query.anim_time * 180.0 + -22.0) * 9.0 + math.clamp(query.modified_move_speed, 0.0, 1.0) * 4.0",
+						"math.sin(query.anim_time * 90.0 + -32.0) * 5.0",
+						"math.sin(query.anim_time * 180.0 + 13.0) * 6.0"
+					]
+				},
+				"fogo_faixaD3": {
+					"rotation": [
+						"math.sin(query.anim_time * 180.0 + -84.0) * 11.5 + math.clamp(query.modified_move_speed, 0.0, 1.0) * -8.0",
+						"math.sin(query.anim_time * 90.0 + -82.0) * 6.0",
+						"math.sin(query.anim_time * 180.0 + -57.0) * 8.0"
+					]
+				}
+			}
+		}
+	}
+}

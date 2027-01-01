@@ -2,7 +2,7 @@ import * as mc from "@minecraft/server"
 import { JUTSUS } from "./config.js"
 
 // O jutsu que o sharingan de cada jogador guardou (quem copia e quem gasta é sharinganCopy.js).
-// A hotbar de jutsus o mostra no último lugar (jutsuChoice.js).
+// O inventário de jutsus que está na mão o mostra no último lugar (jutsuChoice.js).
 const copies = new Map() // id do jogador -> { id, until, used }
 
 export const copyOf = player => copies.get(player.id)

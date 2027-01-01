@@ -1,0 +1,57 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:braco_kurama",
+			"materials": {
+				"default": "entity_emissive_alpha",
+				"contorno": "brilhar",
+				"esfera": "charged_creeper"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/braco_kurama",
+				"contorno": "textures/entity/jutsus/braco_kurama_contorno",
+				"esfera": "textures/entity/jutsus/rasengan"
+			},
+			"geometry": {
+				"default": "geometry.braco_kurama",
+				"contorno": "geometry.braco_kurama_contorno",
+				"esfera": "geometry.braco_kurama_esfera"
+			},
+			"animations": {
+				"mover": "animation.braco_kurama.mover"
+			},
+			"scripts": {
+				"initialize": [
+					"v.comp = 0.3;",
+					"v.incl = 0;",
+					"v.giro = 0;",
+					"v.fecha = 0;",
+					"v.esfera = 0;",
+					"v.solto = 1;",
+					"v.pronto = 0;"
+				],
+				"pre_animation": [
+					"v.passo = math.min(1, query.delta_time * 20);",
+					"v.giro = v.pronto ? v.giro + math.min_angle(query.property('fox:giro') - v.giro) * v.passo : query.property('fox:giro');",
+					"v.incl = v.pronto ? v.incl + (query.property('fox:inclinacao') - v.incl) * v.passo : query.property('fox:inclinacao');",
+					"v.comp = v.comp + (query.property('fox:comprimento') - v.comp) * v.passo;",
+					"v.fecha = v.fecha + (query.property('fox:fecha') - v.fecha) * v.passo;",
+					"v.esfera = v.esfera + (query.property('fox:esfera') - v.esfera) * v.passo;",
+					"v.solto = v.solto + (1 - query.property('fox:fecha') - v.solto) * v.passo;",
+					"v.pronto = query.property('fox:comprimento') > 0;"
+				],
+				"animate": [
+					"mover"
+				]
+			},
+			"render_controllers": [
+				"controller.render.braco_manto",
+				"controller.render.braco_manto.contorno",
+				{
+					"controller.render.braco_kurama.esfera": "v.esfera > 0.02"
+				}
+			]
+		}
+	}
+}

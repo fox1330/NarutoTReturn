@@ -20,7 +20,7 @@ tune(["jinchuuriki"], {
 // Medidas em blocos. O portão fica em z = 0, com o jogador para o lado negativo e ela para o positivo
 const FLOOR = 65, CEILING = 56, HALL = 31, CAGE = 42, FRONT = -46, BACK = 80
 const at = (x, y, z) => ({ x, y: FLOOR + y, z })
-const SPAWN = at(0, 0, -25)
+export const SPAWN = at(0, 0, -25)
 export const BEAST = at(0, 0, 24.5), PAPER = at(0, 17, -0.12), spotInGate = at
 
 //-----------------CONSTRUÇÃO------------------------//
@@ -96,7 +96,8 @@ export const insideGate = place.contains
 // Ela e o papel são entidades: uma de cada, sempre no lugar
 const BEAST_TYPE = "fox:kurama_selada", PAPER_TYPE = "fox:selo_portao"
 const all = type => place.dimension().getEntities({ type })
-function setScenery(player) {
+/** Arruma o cenário: ela deitada atrás das grades e o papel no portão */
+export function setScenery(player) {
     const loose = isUnsealed(player) // com o selo solto (unseal.js) não há papel, e as correntes estão no chão
     for (const [type, spot] of [[BEAST_TYPE, BEAST], [PAPER_TYPE, PAPER]]) {
         let [entity, ...extra] = all(type)
@@ -111,6 +112,9 @@ function setScenery(player) {
 }
 /** As correntes dela voltam para o chão (true) ou a prendem de novo */
 export function loosenBeast(loose) { for (const beast of all(BEAST_TYPE)) beast.setProperty("fox:solta", loose) }
+/** Tira a Kurama deitada, para dar lugar à que luta (kuramaTrial.js) */
+export function hideBeast() { for (const beast of all(BEAST_TYPE)) beast.remove() }
+export const gateDimension = () => place.dimension()
 /** O papel do selo se solta do portão, cai queimando e some */
 export function dropPaper() {
     for (const paper of all(PAPER_TYPE)) {

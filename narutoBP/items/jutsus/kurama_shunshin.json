@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:kurama_shunshin",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Shunshin no Jutsu"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "kurama_shunshin",
+			"minecraft:cooldown": {
+				"category": "kurama_shunshin",
+				"duration": 2
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

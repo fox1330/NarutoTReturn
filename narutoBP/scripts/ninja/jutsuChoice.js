@@ -4,6 +4,12 @@ import { isJinchuuriki } from "./jinchuuriki.js"
 import { elementOf, hasRinnegan, mangekyouOf, tomoeOf } from "./playerData.js"
 
 // Quem pode usar cada jutsu, e quais vão para a hotbar.
+export const PLACES = 8 // jutsus por inventário: o slot 9 é do pergaminho
+export const CAPACITY = PLACES * 2 // dois inventários de jutsus
+const PAGE = "fox:hotbar_pagina" // qual dos dois está na hotbar: 1 é o segundo; sem valor, o primeiro
+export const pageOf = player => player.getDynamicProperty(PAGE) === 1 ? 1 : 0
+export const setPage = (player, page) => player.setDynamicProperty(PAGE, page || undefined)
+
 const BY_ID = new Map(JUTSUS.map(jutsu => [jutsu.id, jutsu]))
 export const isJutsu = typeId => {
     const id = typeId.replace("fox:", "")
@@ -18,18 +24,22 @@ export const available = (player, jutsu) => SPECIAL[jutsu.element]?.(player) ?? 
 // Sem escolha feita, valem os do rinnegan e os de areia: aparecem assim que o jogador puder usá-los
 function chosenIds(player) {
     const saved = player.getDynamicProperty("fox:jutsus")
-    return typeof saved === "string" ? saved.split(",") : JUTSUS.filter(jutsu => jutsu.element in SPECIAL && available(player, jutsu)).slice(0, 8).map(jutsu => jutsu.id)
+    return typeof saved === "string" ? saved.split(",") : JUTSUS.filter(jutsu => jutsu.element in SPECIAL && available(player, jutsu)).slice(0, CAPACITY).map(jutsu => jutsu.id)
 }
 export const isChosen = (player, jutsu) => chosenIds(player).includes(jutsu.id)
 const modeOf = player => String(player.getProperty("fox:modes"))
 const formJutsus = player => FORM_JUTSUS.filter(({ forms }) => forms?.includes(modeOf(player)))
 const eyeJutsus = player => FORM_JUTSUS.filter(({ eyes, tomoes }) => eyes ? eyes === mangekyouOf(player) : tomoes && (tomoeOf(player) >= tomoes || mangekyouOf(player)))
+// Os 8 primeiros são o inventário 1 e o resto, o 2. Os escolhidos ficam na ordem em que foram marcados no pergaminho.
 // Os da forma e os do mangekyou vêm primeiro, para nunca ficarem de fora; em formas com onlyOwnJutsus, são os únicos
 export function equipped(player) {
     const own = formJutsus(player)
     if (own.length && FORMS.find(form => form.id === modeOf(player))?.onlyOwnJutsus) return own
-    const list = [...own, ...eyeJutsus(player), ...JUTSUS.filter(jutsu => available(player, jutsu) && isChosen(player, jutsu))], copied = copiedJutsu(player)
-    return copied && !list.includes(copied) ? [...list.slice(0, 7), copied] : list // o copiado pelo sharingan entra no último lugar
+    const chosen = chosenIds(player).map(id => BY_ID.get(id)).filter(jutsu => jutsu && available(player, jutsu))
+    const list = [...own, ...eyeJutsus(player), ...chosen], copied = copiedJutsu(player)
+    // o copiado pelo sharingan entra no último lugar do inventário que está na mão
+    if (copied && !list.includes(copied)) list.splice(Math.min(pageOf(player) * PLACES + PLACES - 1, list.length), 0, copied)
+    return list.slice(0, CAPACITY)
 }
 
 export function toggleJutsu(player, jutsu) {

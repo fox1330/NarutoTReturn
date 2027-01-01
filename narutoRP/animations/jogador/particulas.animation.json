@@ -143,6 +143,58 @@
 				]
 			}
 		},
+		"animation.particula.kurama": {
+			"loop": true,
+			"animation_length": 1,
+			"particle_effects": {
+				"0.0": [
+					{
+						"effect": "dk_fogo_cabeca",
+						"locator": "ku_cabeca"
+					},
+					{
+						"effect": "dk_fogo_tronco",
+						"locator": "ku_costas"
+					},
+					{
+						"effect": "dk_fogo_membro",
+						"locator": "ku_ombro_e"
+					},
+					{
+						"effect": "dk_fogo_membro",
+						"locator": "ku_mao_e"
+					},
+					{
+						"effect": "dk_fogo_membro",
+						"locator": "ku_ombro_d"
+					},
+					{
+						"effect": "dk_fogo_membro",
+						"locator": "ku_mao_d"
+					},
+					{
+						"effect": "dk_fogo_membro",
+						"locator": "ku_coxa_e"
+					},
+					{
+						"effect": "dk_fogo_membro",
+						"locator": "ku_pe_e"
+					},
+					{
+						"effect": "dk_fogo_membro",
+						"locator": "ku_coxa_d"
+					},
+					{
+						"effect": "dk_fogo_membro",
+						"locator": "ku_pe_d"
+					},
+					{
+						"effect": "dk_fagulha",
+						"locator": "bodyLoc"
+					}
+				]
+			}
+		},
 		"animation.particula.manto_bestial": {
 			"loop": true,
 			"animation_length": 1,
@@ -243,6 +295,22 @@
 					{
 						"effect": "mb_cauda",
 						"locator": "ponta_cauda6"
+					}
+				]
+			}
+		},
+		"animation.particula.cauda7": {
+			"loop": true,
+			"animation_length": 1,
+			"particle_effects": {
+				"0.0": [
+					{
+						"effect": "mb_cauda",
+						"locator": "meio_cauda7"
+					},
+					{
+						"effect": "mb_cauda",
+						"locator": "ponta_cauda7"
 					}
 				]
 			}

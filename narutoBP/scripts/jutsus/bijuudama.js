@@ -6,7 +6,7 @@ import { tuneJutsu } from "../ninja/loadBalance.js"
 import { explodeBijuudama } from "./explosion.js"
 import { createBall } from "./bijuudamaBall.js"
 
-// Bijudama do jogador (mantos 4 a 6): voa em linha reta e explode no que tocar, ou no ponto da trajetória em que passa mais perto de um alvo (near, em blocos).
+// Bijudama do jogador (mantos 4 a 7): voa em linha reta e explode no que tocar, ou no ponto da trajetória em que passa mais perto de um alvo (near, em blocos).
 // Todo o dano sai daqui: o impacto do entities/jutsus/bijudama.json não fere.
 // cast: ticks da carga até o disparo. cooldown: segundos, contados do começo da carga; igual ao do items/jutsus/bijudama.json
 export const BIJUUDAMA = { radius: 13, damage: 14, cooldown: 10, near: 4, cast: 40 }

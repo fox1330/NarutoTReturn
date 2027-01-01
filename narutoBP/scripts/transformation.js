@@ -6,13 +6,13 @@ import { tune } from "./ninja/loadBalance.js"
 import { applyHealth, healthProportion } from "./ninja/playerData.js"
 import { setRising } from "./ninja/rising.js"
 
-// Transformação nos mantos 4 a 6: quando cada parte começa. O que aparece na tela está em ninja/cloakEffects.js.
+// Transformação nos mantos 4 a 7: quando cada parte começa. O que aparece na tela está em ninja/cloakEffects.js.
 // De pé (sem manto, ou com os mantos 1 a 3), "pm4" dispara a animação que põe o jogador nas quatro patas.
 // Já num manto de fera, ele sobe para um maior sem voltar atrás: fica no mesmo corpo até o estouro, e as caudas novas crescem nele.
 const STANDING = 148 // ticks da animação de "pm4" até a troca (animations/kc_cloak4.json)
 const CHARGE_LIMIT = 220 // desiste se a animação nunca terminar
-const RISE = { kc_cloak5: 70, kc_cloak6: 80 } // ticks da subida a partir de um manto de fera
-for (const [cloak, name] of [["kc_cloak5", "Kc_cloak 5"], ["kc_cloak6", "Kc_cloak 6"]]) tune(["modes", name], { rise_seconds_from_smaller_cloak: [RISE, cloak, { min: 1.5, max: 20, x: 20 }] })
+const RISE = { kc_cloak5: 70, kc_cloak6: 80, kc_cloak7: 90 } // ticks da subida a partir de um manto de fera
+for (const [cloak, name] of [["kc_cloak5", "Kc_cloak 5"], ["kc_cloak6", "Kc_cloak 6"], ["kc_cloak7", "Kc_cloak 7"]]) tune(["modes", name], { rise_seconds_from_smaller_cloak: [RISE, cloak, { min: 1.5, max: 20, x: 20 }] })
 
 const activeStates = new Map() // id do jogador -> { interval, stop }
 

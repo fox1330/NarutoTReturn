@@ -207,7 +207,7 @@ const BURIAL = { damage: 7, ticks: 80, reach: 18, speed: 0.95 }
 const SLAB = "minecraft:mud_brick_slab", AIR = "minecraft:air"
 // Buraco de um bloco e meio (ou meio, para os baixos) onde o alvo cabe em pé. undefined quando não dá para abrir ali
 function digHole(player, dim, spot, height) {
-    if (!canDestroy()) return
+    if (!canDestroy(dim)) return
     const deep = height >= 1.6 ? 2 : 1, x = Math.floor(spot.x), y = Math.round(spot.y), z = Math.floor(spot.z), blocks = []
     try {
         for (let i = 1; i <= deep; i++) {

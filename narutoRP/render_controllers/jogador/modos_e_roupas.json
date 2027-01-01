@@ -40,11 +40,12 @@
 					"Array.mantos": [
 						"Geometry.kc_cloak4",
 						"Geometry.kc_cloak5",
-						"Geometry.kc_cloak6"
+						"Geometry.kc_cloak6",
+						"Geometry.kc_cloak7"
 					]
 				}
 			},
-			"geometry": "Array.mantos[variable.kc_cloak6 ? 2 : variable.kc_cloak5]",
+			"geometry": "Array.mantos[variable.kc_cloak7 ? 3 : (variable.kc_cloak6 ? 2 : variable.kc_cloak5)]",
 			"materials": [
 				{ "*": "material.alpha_2" },
 				{
@@ -175,6 +176,24 @@
 				},
 				{
 					"outline42": "material.susanoo"
+				},
+				{
+					"outline43": "material.susanoo"
+				},
+				{
+					"outline44": "material.susanoo"
+				},
+				{
+					"outline45": "material.susanoo"
+				},
+				{
+					"outline46": "material.susanoo"
+				},
+				{
+					"outline47": "material.susanoo"
+				},
+				{
+					"outline48": "material.susanoo"
 				}
 			],
 			"textures": [
@@ -186,11 +205,12 @@
 				"geometries": {
 					"Array.ossos": [
 						"Geometry.kc_cloak5_ossos",
-						"Geometry.kc_cloak6_ossos"
+						"Geometry.kc_cloak6_ossos",
+						"Geometry.kc_cloak7_ossos"
 					]
 				}
 			},
-			"geometry": "Array.ossos[variable.kc_cloak6]",
+			"geometry": "Array.ossos[variable.kc_cloak7 ? 2 : variable.kc_cloak6]",
 			"materials": [
 				{
 					"*": "Material.default"

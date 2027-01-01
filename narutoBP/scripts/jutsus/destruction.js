@@ -8,7 +8,8 @@ const UNTOUCHABLE = ["bedrock", "barrier", "end_portal", "end_portal_frame", "en
     "chain_command_block", "repeating_command_block", "structure_block", "jigsaw", "allow", "deny", "border_block"].map(id => `minecraft:${id}`)
 const FILTER = { blockFilter: { excludeTypes: UNTOUCHABLE }, ignoreChunkBoundErrors: true }
 
-export const canDestroy = () => DESTROY_BLOCKS && mc.world.gameRules.mobGriefing
+// O portão do selo e a dimensão do Kamui não se quebram: o cenário tem de continuar inteiro
+export const canDestroy = dim => DESTROY_BLOCKS && mc.world.gameRules.mobGriefing && !dim.id.startsWith("fox:")
 
 // Apaga do piso para cima em um quadrado de 2x2. slash: o máximo que tira abaixo do topo
 function dig(dim, x, z, floorY, slash) {
@@ -25,7 +26,7 @@ function dig(dim, x, z, floorY, slash) {
  */
 export function* devastate(dim, center, radius, depth, speed) {
     const rings = Array.from({ length: Math.ceil(radius) + 1 }, () => [])
-    const destroy = canDestroy(), cx = Math.floor(center.x), cz = Math.floor(center.z)
+    const destroy = canDestroy(dim), cx = Math.floor(center.x), cz = Math.floor(center.z)
     if (destroy) for (let x = -Math.ceil(radius); x <= radius; x += 2) for (let z = -Math.ceil(radius); z <= radius; z += 2) {
         const r = Math.hypot(x + 0.5, z + 0.5)
         if (r <= radius) rings[Math.floor(r)].push([x, z, r])
@@ -90,7 +91,7 @@ export function digUpBlock(dim, point, above, below, breakApart = true, radius =
     if (y === undefined) return
     const x = Math.floor(point.x), z = Math.floor(point.z)
     const material = materialOf(dim.getBlock({ x, y: y - 1, z })?.typeId ?? "")
-    if (breakApart && canDestroy()) try {
+    if (breakApart && canDestroy(dim)) try {
         dim.fillBlocks(new mc.BlockVolume({ x: x - radius, y: y - 1 - radius, z: z - radius }, { x: x + radius, y: y, z: z + radius }), "minecraft:air", FILTER)
     } catch { }
     const pos = { x: x + 0.5, y: y - 1, z: z + 0.5 }

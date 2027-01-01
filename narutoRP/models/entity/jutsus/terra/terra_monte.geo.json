@@ -1,0 +1,144 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.terra_monte",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "raiz",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "corpo",
+     "parent": "raiz",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -6.5,
+        -5,
+        -5.5
+       ],
+       "size": [
+        13,
+        10,
+        11
+       ],
+       "pivot": [
+        0,
+        -5,
+        0
+       ],
+       "rotation": [
+        12,
+        10,
+        -6
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -10.5,
+        -4,
+        -1
+       ],
+       "size": [
+        9,
+        8,
+        8
+       ],
+       "pivot": [
+        -6,
+        -4,
+        3
+       ],
+       "rotation": [
+        -16,
+        30,
+        14
+       ],
+       "uv": [
+        0,
+        37
+       ]
+      },
+      {
+       "origin": [
+        1.5,
+        -4,
+        -2.5
+       ],
+       "size": [
+        9,
+        7,
+        9
+       ],
+       "pivot": [
+        6,
+        -4,
+        2
+       ],
+       "rotation": [
+        -10,
+        -24,
+        -16
+       ],
+       "uv": [
+        0,
+        21
+       ]
+      },
+      {
+       "origin": [
+        -3,
+        -4,
+        -10
+       ],
+       "size": [
+        8,
+        7,
+        6
+       ],
+       "pivot": [
+        1,
+        -4,
+        -7
+       ],
+       "rotation": [
+        30,
+        8,
+        0
+       ],
+       "uv": [
+        34,
+        37
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

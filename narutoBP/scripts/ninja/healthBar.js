@@ -1,5 +1,5 @@
 import * as mc from "@minecraft/server"
-import { isHidden } from "./intangible.js"
+import { isUnseen } from "./intangible.js"
 import { tune } from "./loadBalance.js"
 
 // Barra de vida em cima dos jogadores, embaixo do nome. O próprio jogador não vê a sua: o jogo só mostra a dos outros.
@@ -21,7 +21,7 @@ function healthText(player) {
 
 mc.system.runInterval(() => {
     for (const player of mc.world.getAllPlayers()) {
-        const text = isHidden(player) ? "" : BAR.visible ? `${player.name}\n${healthText(player)}` : player.name
+        const text = isUnseen(player) ? "" : BAR.visible ? `${player.name}\n${healthText(player)}` : player.name
         if (player.nameTag !== text) player.nameTag = text
     }
 }, 4)

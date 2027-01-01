@@ -2,12 +2,13 @@ import * as mc from "@minecraft/server"
 import { tune } from "./loadBalance.js"
 import { readReturn } from "./places.js"
 
-// Enquanto o jogador está no portão do selo (sealGate.js), o corpo dele continua no mundo: a entidade fox:corpo_selo,
+// Enquanto o jogador está no portão do selo (sealGate.js) ou preso num genjutsu (dreamWorld.js), o corpo dele continua no mundo: a entidade fox:corpo_selo,
 // desenhada com os mesmos modelos do jogador (entity/jogador/corpo.entity.json, no resource pack). A aparência vem das
 // mesmas propriedades, copiadas dele. Uma roupa ou cabelo novo precisa entrar no jogador e no corpo.
 const TYPE = "fox:corpo_selo", OWNER = "fox:dono"
 export const RETURN = "fox:portao_volta" // de onde ele veio, gravado nele. Só existe enquanto ele está no portão
-const LOOK = ["modes", "doujutsu", "rosto", "bandana", "mascara", "roupa", "manto", "cabelo", "cor_cabelo", "selo_kurama"].map(name => `fox:${name}`)
+export const DREAM = "fox:genjutsu_volta" // o mesmo, para o mundo da ilusão
+const LOOK = ["modes", "doujutsu", "olho_rinnegan", "domu", "rosto", "bandana", "mascara", "roupa", "manto", "cabelo", "cor_cabelo", "selo_kurama"].map(name => `fox:${name}`)
 const EQUIPMENT = {
     Head: "slot.armor.head", Chest: "slot.armor.chest", Legs: "slot.armor.legs", Feet: "slot.armor.feet",
     Mainhand: "slot.weapon.mainhand", Offhand: "slot.weapon.offhand",
@@ -22,9 +23,11 @@ const known = body => {
     return bodies.get(body.id)
 }
 const ownerOf = body => body.getDynamicProperty(OWNER)
-const isAway = player => RULES.visible > 0 && player.getDynamicProperty(RETURN) !== undefined
+const awayKey = player => player.getDynamicProperty(DREAM) !== undefined ? DREAM : RULES.visible > 0 && player.getDynamicProperty(RETURN) !== undefined ? RETURN : undefined
+const isAway = player => awayKey(player) !== undefined
 
-function copyLook(player, { body, worn, mode }) {
+/** A aparência do jogador em outra entidade com as mesmas propriedades: o corpo, e as cópias do genjutsu */
+export function copyLook(player, { body, worn, mode }) {
     for (const property of LOOK) {
         const value = property === "fox:modes" && mode ? mode : player.getProperty(property)
         if (body.getProperty(property) !== value) body.setProperty(property, value)
@@ -52,7 +55,7 @@ export function showMode(playerId, mode) {
 
 /** Põe o corpo no lugar de onde ele saiu */
 export function leaveBody(player) {
-    const spot = isAway(player) && readReturn(player, RETURN)
+    const spot = isAway(player) && readReturn(player, awayKey(player))
     if (!spot) return
     removeBody(player)
     try {
@@ -94,7 +97,7 @@ function check() {
     }
     for (const player of online.values()) { // o corpo sumiu com o lugar carregado: põe outro
         if (present.has(player.id) || !isAway(player)) { missing.delete(player.id); continue }
-        const { location, dimension } = readReturn(player, RETURN)
+        const { location, dimension } = readReturn(player, awayKey(player))
         const times = dimension.id !== player.dimension.id && isLoaded(dimension, location) ? (missing.get(player.id) ?? 0) + 1 : 0
         missing.set(player.id, times)
         if (times >= 8) leaveBody(player)

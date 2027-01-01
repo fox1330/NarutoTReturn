@@ -1,0 +1,747 @@
+{
+	"format_version": "1.21.50",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "fox:clone_genjutsu",
+			"is_spawnable": false,
+			"is_summonable": true,
+			"is_experimental": false,
+			"properties": {
+				"fox:modes": {
+					"type": "enum",
+					"values": [
+						"smode",
+						"kc_cloak1",
+						"kc_cloak2",
+						"kc_cloak3",
+						"pm4",
+						"kc_cloak4",
+						"kc_cloak5",
+						"kc_cloak6",
+						"susanoot1",
+						"psusanoo",
+						"susanoo",
+						"susanoop",
+						"none"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:olho_rinnegan": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"fox:domu": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"fox:doujutsu": {
+					"type": "enum",
+					"values": [
+						"none",
+						"sharingan1",
+						"sharingan2",
+						"sharingan3",
+						"mangekyou_sasuke",
+						"mangekyou_obito",
+						"mangekyou_madara",
+						"rinnegan"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:rosto": {
+					"type": "enum",
+					"values": [
+						"none",
+						"piercings"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:bandana": {
+					"type": "enum",
+					"values": [
+						"none",
+						"konoha",
+						"suna",
+						"kiri",
+						"kumo",
+						"iwa"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:mascara": {
+					"type": "enum",
+					"values": [
+						"none",
+						"guerra",
+						"tobi",
+						"obito",
+						"anbu"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:roupa": {
+					"type": "enum",
+					"values": [
+						"none",
+						"jonin",
+						"traje_obito",
+						"traje_madara"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:manto": {
+					"type": "enum",
+					"values": [
+						"none",
+						"akatsuki"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:cabelo": {
+					"type": "enum",
+					"values": [
+						"none",
+						"espetado",
+						"rebelde",
+						"inclinado",
+						"juba",
+						"liso",
+						"rabo",
+						"curto",
+						"coques",
+						"obito"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:cor_cabelo": {
+					"type": "int",
+					"range": [
+						0,
+						15
+					],
+					"client_sync": true,
+					"default": 0
+				},
+				"fox:selo_kurama": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"fox:soltando": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				}
+			}
+		},
+		"components": {
+			"minecraft:type_family": {
+				"family": [
+					"clone_genjutsu",
+					"mob"
+				]
+			},
+			"minecraft:collision_box": {
+				"width": 0.6,
+				"height": 1.8
+			},
+			"minecraft:health": {
+				"value": 30,
+				"max": 30
+			},
+			"minecraft:attack": {
+				"damage": 3
+			},
+			"minecraft:movement": {
+				"value": 0.3
+			},
+			"minecraft:movement.basic": {},
+			"minecraft:jump.static": {},
+			"minecraft:navigation.walk": {
+				"can_path_over_water": true,
+				"avoid_damage_blocks": false
+			},
+			"minecraft:follow_range": {
+				"value": 64,
+				"max": 64
+			},
+			"minecraft:behavior.float": {
+				"priority": 0
+			},
+			"minecraft:behavior.nearest_attackable_target": {
+				"priority": 1,
+				"must_see": false,
+				"reselect_targets": true,
+				"within_radius": 64,
+				"entity_types": [
+					{
+						"filters": {
+							"test": "is_family",
+							"subject": "other",
+							"value": "player"
+						},
+						"max_dist": 64,
+						"must_see": false
+					}
+				]
+			},
+			"minecraft:behavior.melee_attack": {
+				"priority": 2,
+				"speed_multiplier": 1.05,
+				"track_target": true,
+				"reach_multiplier": 1.6,
+				"cooldown_time": 1
+			},
+			"minecraft:behavior.look_at_player": {
+				"priority": 7,
+				"look_distance": 24,
+				"probability": 1
+			},
+			"minecraft:damage_sensor": {
+				"triggers": [
+					{
+						"cause": "fall",
+						"deals_damage": "no"
+					},
+					{
+						"cause": "suffocation",
+						"deals_damage": "no"
+					}
+				]
+			},
+			"minecraft:physics": {},
+			"minecraft:pushable": {
+				"is_pushable": true,
+				"is_pushable_by_piston": false
+			},
+			"minecraft:fire_immune": {},
+			"minecraft:nameable": {
+				"always_show": true,
+				"allow_name_tag_renaming": false
+			},
+			"minecraft:breathable": {
+				"breathes_water": true,
+				"breathes_air": true,
+				"breathes_lava": true,
+				"breathes_solids": true
+			},
+			"minecraft:loot": {
+				"table": "loot_tables/empty.json"
+			}
+		},
+		"component_groups": {
+			"fox:dano_1": {
+				"minecraft:attack": {
+					"damage": 1
+				}
+			},
+			"fox:vida_1": {
+				"minecraft:health": {
+					"value": 10,
+					"max": 10
+				}
+			},
+			"fox:dano_2": {
+				"minecraft:attack": {
+					"damage": 2
+				}
+			},
+			"fox:vida_2": {
+				"minecraft:health": {
+					"value": 20,
+					"max": 20
+				}
+			},
+			"fox:dano_3": {
+				"minecraft:attack": {
+					"damage": 3
+				}
+			},
+			"fox:vida_3": {
+				"minecraft:health": {
+					"value": 30,
+					"max": 30
+				}
+			},
+			"fox:dano_4": {
+				"minecraft:attack": {
+					"damage": 4
+				}
+			},
+			"fox:vida_4": {
+				"minecraft:health": {
+					"value": 40,
+					"max": 40
+				}
+			},
+			"fox:dano_5": {
+				"minecraft:attack": {
+					"damage": 5
+				}
+			},
+			"fox:vida_5": {
+				"minecraft:health": {
+					"value": 50,
+					"max": 50
+				}
+			},
+			"fox:dano_6": {
+				"minecraft:attack": {
+					"damage": 6
+				}
+			},
+			"fox:vida_6": {
+				"minecraft:health": {
+					"value": 60,
+					"max": 60
+				}
+			},
+			"fox:dano_7": {
+				"minecraft:attack": {
+					"damage": 7
+				}
+			},
+			"fox:vida_7": {
+				"minecraft:health": {
+					"value": 70,
+					"max": 70
+				}
+			},
+			"fox:dano_8": {
+				"minecraft:attack": {
+					"damage": 8
+				}
+			},
+			"fox:vida_8": {
+				"minecraft:health": {
+					"value": 80,
+					"max": 80
+				}
+			},
+			"fox:dano_9": {
+				"minecraft:attack": {
+					"damage": 9
+				}
+			},
+			"fox:vida_9": {
+				"minecraft:health": {
+					"value": 90,
+					"max": 90
+				}
+			},
+			"fox:dano_10": {
+				"minecraft:attack": {
+					"damage": 10
+				}
+			},
+			"fox:vida_10": {
+				"minecraft:health": {
+					"value": 100,
+					"max": 100
+				}
+			},
+			"fox:dano_11": {
+				"minecraft:attack": {
+					"damage": 11
+				}
+			},
+			"fox:vida_11": {
+				"minecraft:health": {
+					"value": 110,
+					"max": 110
+				}
+			},
+			"fox:dano_12": {
+				"minecraft:attack": {
+					"damage": 12
+				}
+			},
+			"fox:vida_12": {
+				"minecraft:health": {
+					"value": 120,
+					"max": 120
+				}
+			},
+			"fox:dano_13": {
+				"minecraft:attack": {
+					"damage": 13
+				}
+			},
+			"fox:vida_13": {
+				"minecraft:health": {
+					"value": 130,
+					"max": 130
+				}
+			},
+			"fox:dano_14": {
+				"minecraft:attack": {
+					"damage": 14
+				}
+			},
+			"fox:vida_14": {
+				"minecraft:health": {
+					"value": 140,
+					"max": 140
+				}
+			},
+			"fox:dano_15": {
+				"minecraft:attack": {
+					"damage": 15
+				}
+			},
+			"fox:vida_15": {
+				"minecraft:health": {
+					"value": 150,
+					"max": 150
+				}
+			},
+			"fox:dano_16": {
+				"minecraft:attack": {
+					"damage": 16
+				}
+			},
+			"fox:vida_16": {
+				"minecraft:health": {
+					"value": 160,
+					"max": 160
+				}
+			},
+			"fox:dano_17": {
+				"minecraft:attack": {
+					"damage": 17
+				}
+			},
+			"fox:vida_17": {
+				"minecraft:health": {
+					"value": 170,
+					"max": 170
+				}
+			},
+			"fox:dano_18": {
+				"minecraft:attack": {
+					"damage": 18
+				}
+			},
+			"fox:vida_18": {
+				"minecraft:health": {
+					"value": 180,
+					"max": 180
+				}
+			},
+			"fox:dano_19": {
+				"minecraft:attack": {
+					"damage": 19
+				}
+			},
+			"fox:vida_19": {
+				"minecraft:health": {
+					"value": 190,
+					"max": 190
+				}
+			},
+			"fox:dano_20": {
+				"minecraft:attack": {
+					"damage": 20
+				}
+			},
+			"fox:vida_20": {
+				"minecraft:health": {
+					"value": 200,
+					"max": 200
+				}
+			}
+		},
+		"events": {
+			"fox:dano_1": {
+				"add": {
+					"component_groups": [
+						"fox:dano_1"
+					]
+				}
+			},
+			"fox:vida_1": {
+				"add": {
+					"component_groups": [
+						"fox:vida_1"
+					]
+				}
+			},
+			"fox:dano_2": {
+				"add": {
+					"component_groups": [
+						"fox:dano_2"
+					]
+				}
+			},
+			"fox:vida_2": {
+				"add": {
+					"component_groups": [
+						"fox:vida_2"
+					]
+				}
+			},
+			"fox:dano_3": {
+				"add": {
+					"component_groups": [
+						"fox:dano_3"
+					]
+				}
+			},
+			"fox:vida_3": {
+				"add": {
+					"component_groups": [
+						"fox:vida_3"
+					]
+				}
+			},
+			"fox:dano_4": {
+				"add": {
+					"component_groups": [
+						"fox:dano_4"
+					]
+				}
+			},
+			"fox:vida_4": {
+				"add": {
+					"component_groups": [
+						"fox:vida_4"
+					]
+				}
+			},
+			"fox:dano_5": {
+				"add": {
+					"component_groups": [
+						"fox:dano_5"
+					]
+				}
+			},
+			"fox:vida_5": {
+				"add": {
+					"component_groups": [
+						"fox:vida_5"
+					]
+				}
+			},
+			"fox:dano_6": {
+				"add": {
+					"component_groups": [
+						"fox:dano_6"
+					]
+				}
+			},
+			"fox:vida_6": {
+				"add": {
+					"component_groups": [
+						"fox:vida_6"
+					]
+				}
+			},
+			"fox:dano_7": {
+				"add": {
+					"component_groups": [
+						"fox:dano_7"
+					]
+				}
+			},
+			"fox:vida_7": {
+				"add": {
+					"component_groups": [
+						"fox:vida_7"
+					]
+				}
+			},
+			"fox:dano_8": {
+				"add": {
+					"component_groups": [
+						"fox:dano_8"
+					]
+				}
+			},
+			"fox:vida_8": {
+				"add": {
+					"component_groups": [
+						"fox:vida_8"
+					]
+				}
+			},
+			"fox:dano_9": {
+				"add": {
+					"component_groups": [
+						"fox:dano_9"
+					]
+				}
+			},
+			"fox:vida_9": {
+				"add": {
+					"component_groups": [
+						"fox:vida_9"
+					]
+				}
+			},
+			"fox:dano_10": {
+				"add": {
+					"component_groups": [
+						"fox:dano_10"
+					]
+				}
+			},
+			"fox:vida_10": {
+				"add": {
+					"component_groups": [
+						"fox:vida_10"
+					]
+				}
+			},
+			"fox:dano_11": {
+				"add": {
+					"component_groups": [
+						"fox:dano_11"
+					]
+				}
+			},
+			"fox:vida_11": {
+				"add": {
+					"component_groups": [
+						"fox:vida_11"
+					]
+				}
+			},
+			"fox:dano_12": {
+				"add": {
+					"component_groups": [
+						"fox:dano_12"
+					]
+				}
+			},
+			"fox:vida_12": {
+				"add": {
+					"component_groups": [
+						"fox:vida_12"
+					]
+				}
+			},
+			"fox:dano_13": {
+				"add": {
+					"component_groups": [
+						"fox:dano_13"
+					]
+				}
+			},
+			"fox:vida_13": {
+				"add": {
+					"component_groups": [
+						"fox:vida_13"
+					]
+				}
+			},
+			"fox:dano_14": {
+				"add": {
+					"component_groups": [
+						"fox:dano_14"
+					]
+				}
+			},
+			"fox:vida_14": {
+				"add": {
+					"component_groups": [
+						"fox:vida_14"
+					]
+				}
+			},
+			"fox:dano_15": {
+				"add": {
+					"component_groups": [
+						"fox:dano_15"
+					]
+				}
+			},
+			"fox:vida_15": {
+				"add": {
+					"component_groups": [
+						"fox:vida_15"
+					]
+				}
+			},
+			"fox:dano_16": {
+				"add": {
+					"component_groups": [
+						"fox:dano_16"
+					]
+				}
+			},
+			"fox:vida_16": {
+				"add": {
+					"component_groups": [
+						"fox:vida_16"
+					]
+				}
+			},
+			"fox:dano_17": {
+				"add": {
+					"component_groups": [
+						"fox:dano_17"
+					]
+				}
+			},
+			"fox:vida_17": {
+				"add": {
+					"component_groups": [
+						"fox:vida_17"
+					]
+				}
+			},
+			"fox:dano_18": {
+				"add": {
+					"component_groups": [
+						"fox:dano_18"
+					]
+				}
+			},
+			"fox:vida_18": {
+				"add": {
+					"component_groups": [
+						"fox:vida_18"
+					]
+				}
+			},
+			"fox:dano_19": {
+				"add": {
+					"component_groups": [
+						"fox:dano_19"
+					]
+				}
+			},
+			"fox:vida_19": {
+				"add": {
+					"component_groups": [
+						"fox:vida_19"
+					]
+				}
+			},
+			"fox:dano_20": {
+				"add": {
+					"component_groups": [
+						"fox:dano_20"
+					]
+				}
+			},
+			"fox:vida_20": {
+				"add": {
+					"component_groups": [
+						"fox:vida_20"
+					]
+				}
+			}
+		}
+	}
+}

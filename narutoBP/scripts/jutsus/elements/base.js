@@ -2,7 +2,9 @@ import * as mc from "@minecraft/server"
 import { chakraDownRate, chakraLeft } from "../../chakra.js"
 import { absorb, absorberNear, canAbsorb, isAbsorbing, rememberCost } from "../../ninja/absorb.js"
 import { dealDamage, dealLifeShare, expectedDamage } from "../../ninja/combat.js"
-import { isHidden, isIntangible } from "../../ninja/intangible.js"
+import { tryDodge } from "../../ninja/dodge.js"
+import { announceJutsu } from "../../ninja/jutsuEvents.js"
+import { isHidden, isUntouchable } from "../../ninja/intangible.js"
 import { isRising } from "../../ninja/rising.js"
 import { awayFromWave, waveAt } from "../../ninja/repel.js"
 import { isShielded } from "../../ninja/shield.js"
@@ -62,7 +64,7 @@ export const mountOf = player => mountOn(player)?.id
 const madeByJutsu = target => !!target.getComponent("minecraft:type_family")?.hasTypeFamily("jutsu")
 
 export function canHurt(target, player) {
-    return target.isValid() && !isIntangible(target) && target.id !== player.id && target.id !== mountOf(player) && target.hasComponent("minecraft:health") && !madeByJutsu(target) && !isOwnWood(target, player)
+    return target.isValid() && !isUntouchable(target) && target.id !== player.id && target.id !== mountOf(player) && target.hasComponent("minecraft:health") && !madeByJutsu(target) && !isOwnWood(target, player)
 }
 
 // Distância até o corpo do alvo (dos pés à cabeça), e não só até os pés
@@ -205,6 +207,8 @@ export function aimedTarget(player, reach, radius, accept = () => true) {
 // Uma onda que repele (ninja/repel.js) muda dir, o mesmo objeto de quem chamou, e avisa em onTurn
 export function* projectileJutsu(player, { dim, pos, dir, speed, reach, radius, onFly, onHit, onTurn }) {
     let turned
+    const dodged = new Set() // quem desviou com o sharingan: o projétil passa por ele
+    const canHit = target => !dodged.has(target.id) && (!tryDodge(target, dir) || !dodged.add(target.id))
     const meetWave = () => {
         const wave = waveAt(dim, pos, player.id, radius)
         if (!wave || wave === turned) return
@@ -218,8 +222,8 @@ export function* projectileJutsu(player, { dim, pos, dir, speed, reach, radius, 
         const impactHit = dim.getBlockFromRay(pos, dir, { maxDistance: speed + 0.3, includePassableBlocks: false })
         // o raio acerta a caixa de colisão inteira (chefes largos); a esfera perdoa tiros de raspão
         const free = impactHit ? distanceBetween(pos, addVec(impactHit.block.location, { x: 0.5, y: 0.5, z: 0.5 })) : speed
-        const target = dim.getEntitiesFromRay(pos, dir, { maxDistance: Math.min(speed, free) }).map(r => r.entity).find(e => canHurt(e, player))
-            ?? [0, 0.5, 1].filter(f => speed * f <= free).flatMap(f => targetsIn(player, dim, addVec(pos, dir, speed * f), radius))[0]
+        const target = dim.getEntitiesFromRay(pos, dir, { maxDistance: Math.min(speed, free) }).map(r => r.entity).find(e => canHurt(e, player) && canHit(e))
+            ?? [0, 0.5, 1].filter(f => speed * f <= free).flatMap(f => targetsIn(player, dim, addVec(pos, dir, speed * f), radius)).find(canHit)
         if (target || impactHit) return onHit(pos, target)
         pos = addVec(pos, dir, speed)
         meetWave()
@@ -231,8 +235,9 @@ export function* projectileJutsu(player, { dim, pos, dir, speed, reach, radius, 
 
 const isAlive = player => player.isValid() && player.getComponent("minecraft:health").currentValue > 0
 
-function runJutsu(player, { item: name, cost }, jutsu, onFinish) {
+function runJutsu(player, { item: name, cost, holdable, cooldownAtEnd }, jutsu, onFinish) {
     let wait = 0
+    announceJutsu(player, name, "start", !!(holdable || cooldownAtEnd))
     const ownRun = { jutsu: name, player, cost, spent: cost, absorbed: false }
     const interval = mc.system.runInterval(() => {
         if (wait-- > 0 && player.isValid() && !ownRun.absorbed) return
@@ -259,6 +264,7 @@ function runJutsu(player, { item: name, cost }, jutsu, onFinish) {
         } finally {
             current = NONE
             onFinish?.()
+            announceJutsu(player, name, "end")
         }
     })
 }

@@ -25,6 +25,7 @@ tune(["doujutsu"], {
     rinnegan_ninjutsu_percent: [DOUJUTSU, "rinneganNinjutsu", { max: 1000 }],
     rinnegan_taijutsu_percent: [DOUJUTSU, "rinneganTaijutsu", { max: 1000 }],
     rinnegan_resistance_level: [DOUJUTSU, "rinneganResistance", { max: 5, integer: true }],
+    sharingan_bonus_kept_with_rinnegan_percent: [DOUJUTSU, "hybridShare", { max: 1000 }],
 })
 for (const form of FORMS) if (form.id !== "susanoop") tune(["modes", form.name], { // o susanoo perfeito fica em perfectSusanoo.js
     damage_buff_percent: [form, "bonus", { max: 10000 }],

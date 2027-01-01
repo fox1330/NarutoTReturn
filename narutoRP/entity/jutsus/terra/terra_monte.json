@@ -1,0 +1,33 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:terra_monte",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/terra/terra_monte"
+			},
+			"geometry": {
+				"default": "geometry.terra_monte"
+			},
+			"animations": {
+				"surgir": "animation.terra_monte.surgir",
+				"vivo": "animation.terra_monte.vivo",
+				"golpe": "animation.terra_monte.golpe",
+				"sumir": "animation.terra_monte.sumir",
+				"controle": "controller.animation.terra"
+			},
+			"scripts": {
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

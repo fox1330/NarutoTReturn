@@ -1,0 +1,16 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:dimension": {
+		"description": {
+			"identifier": "fox:genjutsu"
+		},
+		"components": {
+			"minecraft:generation": {
+				"generator_type": "void"
+			},
+			"minecraft:default_biome": {
+				"biome": "minecraft:deep_dark"
+			}
+		}
+	}
+}

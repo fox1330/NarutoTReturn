@@ -122,12 +122,14 @@
 					"values": [
 						"none",
 						"smode",
+						"kurama_mode",
 						"kc_cloak1",
 						"kc_cloak2",
 						"kc_cloak3",
 						"kc_cloak4",
 						"kc_cloak5",
 						"kc_cloak6",
+						"kc_cloak7",
 						"susanoot1",
 						"susanoo",
 						"susanoop"
@@ -139,6 +141,7 @@
 					"type": "enum",
 					"values": [
 						"smode",
+						"kurama_mode",
 						"kc_cloak1",
 						"kc_cloak2",
 						"kc_cloak3",
@@ -146,6 +149,7 @@
 						"kc_cloak4",
 						"kc_cloak5",
 						"kc_cloak6",
+						"kc_cloak7",
 						"susanoot1",
 						"psusanoo",
 						"susanoo",
@@ -365,6 +369,15 @@
 					"max": 130
 				}
 			},
+			"fox:kc_cloak7": {
+				"minecraft:movement": {
+					"value": 0.50
+				},
+				"minecraft:health": {
+					"value": 160,
+					"max": 160
+				}
+			},
 			"fox:normal": {
 				"minecraft:attack": {
 					"damage": 1
@@ -438,6 +451,15 @@
 					"value": 25
 				}
 			},
+			"fox:kurama_mode": {
+				"minecraft:movement": {
+					"value": 0.1
+				},
+				"minecraft:health": {
+					"value": 100,
+					"max": 100
+				}
+			},
 			"minecraft:add_bad_omen": {
 				"minecraft:spell_effects": {
 					"add_effects": [
@@ -506,7 +528,9 @@
 					{ "cause": "entity_explosion", "on_damage": { "filters": { "test": "enum_property", "subject": "self", "domain": "fox:modes", "value": "susanoop" }, "event": "fox:cabeca_ferida" }, "deals_damage": "no" },
 					{ "cause": "block_explosion", "on_damage": { "filters": { "test": "enum_property", "subject": "self", "domain": "fox:modes", "value": "susanoop" }, "event": "fox:cabeca_ferida" }, "deals_damage": "no" },
 					{ "cause": "sonic_boom", "on_damage": { "filters": { "test": "enum_property", "subject": "self", "domain": "fox:modes", "value": "susanoop" }, "event": "fox:cabeca_ferida" }, "deals_damage": "no" },
-					{ "on_damage": { "filters": { "test": "enum_property", "subject": "self", "domain": "fox:modes", "value": "susanoop" } }, "deals_damage": "no" }
+					{ "on_damage": { "filters": { "test": "enum_property", "subject": "self", "domain": "fox:modes", "value": "susanoop" } }, "deals_damage": "no" },
+					// na luta contra a Kurama dentro do portão do selo, o golpe que o mataria só acaba com a luta (ninja/kuramaTrial.js)
+					{ "on_damage": { "filters": { "all_of": [{ "test": "has_damage", "subject": "self", "value": "fatal" }, { "test": "has_tag", "subject": "self", "value": "fox_luta_kurama" }] }, "event": "fox:derrota_kurama" }, "deals_damage": "no" }
 				]
 			},
 			"minecraft:experience_reward": {
@@ -617,6 +641,11 @@
 					"command": ["scriptevent fox:golpe_bloqueado"]
 				}
 			},
+			"fox:derrota_kurama": {
+				"queue_command": {
+					"command": ["scriptevent fox:derrota_kurama"]
+				}
+			},
 			"fox:cabeca_ferida": {
 				"queue_command": {
 					"command": ["scriptevent fox:cabeca_ferida"]
@@ -643,6 +672,13 @@
 				"add": {
 					"component_groups": [
 						"fox:smode"
+					]
+				}
+			},
+			"fox:kurama_mode_stats": {
+				"add": {
+					"component_groups": [
+						"fox:kurama_mode"
 					]
 				}
 			},
@@ -693,6 +729,13 @@
 					]
 				}
 			},
+			"fox:kc_cloak7_stats": {
+				"add": {
+					"component_groups": [
+						"fox:kc_cloak7"
+					]
+				}
+			},
 			"fox:normal": {
 				"remove": {
 					"component_groups": [
@@ -702,7 +745,9 @@
 						"fox:kc_cloak4",
 						"fox:kc_cloak5",
 						"fox:kc_cloak6",
-						"fox:smode"
+						"fox:kc_cloak7",
+						"fox:smode",
+						"fox:kurama_mode"
 					]
 				},
 				"add": {

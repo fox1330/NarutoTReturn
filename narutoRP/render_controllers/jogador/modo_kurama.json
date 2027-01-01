@@ -1,0 +1,148 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.kurama_corpo": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.alpha_2"
+				}
+			],
+			"textures": [
+				"Texture.kurama_corpo"
+			]
+		},
+		"controller.render.kurama_braco": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.alpha_2"
+				}
+			],
+			"textures": [
+				"Texture.kurama_corpo"
+			],
+			"part_visibility": [
+				{
+					"*": false
+				},
+				{
+					"rightArm": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'pergaminho' || variable.segura_jutsu || v.mainhand_map_or_photo"
+				},
+				{
+					"leftArm": "v.two_handed_map || (!query.item_is_charged && (v.offhand_map_or_photo || (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)))"
+				}
+			]
+		},
+		"controller.render.kurama_cabelo": {
+			"arrays": {
+				"geometries": {
+					"Array.modelo": [
+						"Geometry.cabelo_espetado_bandana",
+						"Geometry.cabelo_rebelde_bandana",
+						"Geometry.cabelo_inclinado_bandana",
+						"Geometry.cabelo_juba_bandana",
+						"Geometry.cabelo_liso_bandana",
+						"Geometry.cabelo_rabo_bandana",
+						"Geometry.cabelo_curto_bandana",
+						"Geometry.cabelo_coques_bandana",
+						"Geometry.cabelo_obito_bandana"
+					]
+				}
+			},
+			"geometry": "Array.modelo[variable.cabelo - 1]",
+			"materials": [
+				{
+					"*": "Material.alpha_2"
+				}
+			],
+			"textures": [
+				"Texture.kurama_cabelo"
+			]
+		},
+		"controller.render.kurama_bandana": {
+			"arrays": {
+				"geometries": {
+					"Array.modelo": [
+						"Geometry.bandana",
+						"Geometry.bandana_espetado",
+						"Geometry.bandana_rebelde",
+						"Geometry.bandana_inclinado",
+						"Geometry.bandana_juba",
+						"Geometry.bandana_liso",
+						"Geometry.bandana_rabo",
+						"Geometry.bandana_curto",
+						"Geometry.bandana_coques",
+						"Geometry.bandana_obito"
+					]
+				},
+				"textures": {
+					"Array.textura": [
+						"Texture.kurama_bandana_konoha",
+						"Texture.kurama_bandana_suna",
+						"Texture.kurama_bandana_kiri",
+						"Texture.kurama_bandana_kumo",
+						"Texture.kurama_bandana_iwa"
+					]
+				}
+			},
+			"geometry": "Array.modelo[variable.cabelo]",
+			"materials": [
+				{
+					"*": "Material.alpha_2"
+				}
+			],
+			"textures": [
+				"Array.textura[math.max(variable.bandana - 1, 0)]"
+			]
+		},
+		"controller.render.kurama_faixas": {
+			"geometry": "Geometry.kurama_faixas",
+			"materials": [
+				{
+					"*": "Material.alpha_2"
+				}
+			],
+			"textures": [
+				"Texture.kurama_faixas"
+			]
+		},
+		"controller.render.kurama_brilho": {
+			"geometry": "Geometry.kurama_brilho",
+			"materials": [
+				{
+					"*": "Material.susanoo"
+				}
+			],
+			"textures": [
+				"Texture.kurama_brilho"
+			]
+		},
+		"controller.render.kurama_brilho_cabelo": {
+			"arrays": {
+				"geometries": {
+					"Array.modelo": [
+						"Geometry.chakra_cabelo_espetado_bandana",
+						"Geometry.chakra_cabelo_rebelde_bandana",
+						"Geometry.chakra_cabelo_inclinado_bandana",
+						"Geometry.chakra_cabelo_juba_bandana",
+						"Geometry.chakra_cabelo_liso_bandana",
+						"Geometry.chakra_cabelo_rabo_bandana",
+						"Geometry.chakra_cabelo_curto_bandana",
+						"Geometry.chakra_cabelo_coques_bandana",
+						"Geometry.chakra_cabelo_obito_bandana"
+					]
+				}
+			},
+			"geometry": "Array.modelo[variable.cabelo - 1]",
+			"materials": [
+				{
+					"*": "Material.susanoo"
+				}
+			],
+			"textures": [
+				"Texture.kurama_brilho"
+			]
+		}
+	}
+}

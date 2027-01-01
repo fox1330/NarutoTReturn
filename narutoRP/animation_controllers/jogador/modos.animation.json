@@ -164,10 +164,10 @@
 					"animations": [
 						"manto_idle4",
 						{
-							"cauda4": "!variable.kc_cloak5 && !variable.kc_cloak6"
+							"cauda4": "!variable.kc_cloak5 && !variable.kc_cloak6 && !variable.kc_cloak7"
 						},
 						{
-							"caudas56": "variable.kc_cloak5 || variable.kc_cloak6"
+							"caudas56": "variable.kc_cloak5 || variable.kc_cloak6 || variable.kc_cloak7"
 						}
 					],
 					"transitions": [
@@ -187,10 +187,10 @@
 				"walk": {
 					"animations": [
 						{
-							"mantoc4": "!variable.kc_cloak5 && !variable.kc_cloak6"
+							"mantoc4": "!variable.kc_cloak5 && !variable.kc_cloak6 && !variable.kc_cloak7"
 						},
 						{
-							"corrida56": "variable.kc_cloak5 || variable.kc_cloak6"
+							"corrida56": "variable.kc_cloak5 || variable.kc_cloak6 || variable.kc_cloak7"
 						},
 						"manto_walk4"
 					],
@@ -211,10 +211,10 @@
 				"air": {
 					"animations": [
 						{
-							"kc_cloak4air": "!variable.kc_cloak5 && !variable.kc_cloak6"
+							"kc_cloak4air": "!variable.kc_cloak5 && !variable.kc_cloak6 && !variable.kc_cloak7"
 						},
 						{
-							"ar56": "variable.kc_cloak5 || variable.kc_cloak6"
+							"ar56": "variable.kc_cloak5 || variable.kc_cloak6 || variable.kc_cloak7"
 						}
 					],
 					"transitions": [
@@ -234,10 +234,10 @@
 				"bijudama": {
 					"animations": [
 						{
-							"bijudama": "!variable.kc_cloak5 && !variable.kc_cloak6"
+							"bijudama": "!variable.kc_cloak5 && !variable.kc_cloak6 && !variable.kc_cloak7"
 						},
 						{
-							"bijudama56": "variable.kc_cloak5 || variable.kc_cloak6"
+							"bijudama56": "variable.kc_cloak5 || variable.kc_cloak6 || variable.kc_cloak7"
 						}
 					],
 					"transitions": [

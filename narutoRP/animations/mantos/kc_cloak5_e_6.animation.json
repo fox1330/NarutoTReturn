@@ -6,284 +6,331 @@
 			"bones": {
 				"cauda": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -61.36 : -78) + math.sin(query.life_time * 70 + 0) * 4",
+						"(variable.kc_cloak7 ? -63.57 : (variable.kc_cloak6 ? -61.36 : -78)) + math.sin(query.life_time * 70 + 0) * 4",
 						"0 + math.sin(query.life_time * 0 + 40) * 0",
-						"(variable.kc_cloak6 ? -43.2 : -72) + math.sin(query.life_time * 54 + 80) * 5"
+						"(variable.kc_cloak7 ? -48.02 : (variable.kc_cloak6 ? -43.2 : -72)) + math.sin(query.life_time * 54 + 80) * 5"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? -1.32 : -2.2)",
-						"(variable.kc_cloak6 ? -1.96 : -1)",
+						"(variable.kc_cloak7 ? -1.47 : (variable.kc_cloak6 ? -1.32 : -2.2))",
+						"(variable.kc_cloak7 ? -1.83 : (variable.kc_cloak6 ? -1.96 : -1))",
 						"0"
 					]
 				},
 				"bone2": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -11.84 : -8) + math.sin(query.life_time * 70 + -32) * 2",
+						"(variable.kc_cloak7 ? -11.33 : (variable.kc_cloak6 ? -11.84 : -8)) + math.sin(query.life_time * 70 + -32) * 2",
 						0,
-						"(variable.kc_cloak6 ? -3.6 : -6) + math.sin(query.life_time * 54 + 48) * 3"
+						"(variable.kc_cloak7 ? -4 : (variable.kc_cloak6 ? -3.6 : -6)) + math.sin(query.life_time * 54 + 48) * 3"
 					]
 				},
 				"bone3": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -22.56 : -20) + math.sin(query.life_time * 70 + -64) * 3.6",
+						"(variable.kc_cloak7 ? -22.22 : (variable.kc_cloak6 ? -22.56 : -20)) + math.sin(query.life_time * 70 + -64) * 3.6",
 						0,
-						"(variable.kc_cloak6 ? -4.2 : -7) + math.sin(query.life_time * 54 + 16) * 4.7"
+						"(variable.kc_cloak7 ? -4.67 : (variable.kc_cloak6 ? -4.2 : -7)) + math.sin(query.life_time * 54 + 16) * 4.7"
 					]
 				},
 				"bone4": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -35.28 : -34) + math.sin(query.life_time * 70 + -96) * 5.2",
+						"(variable.kc_cloak7 ? -35.11 : (variable.kc_cloak6 ? -35.28 : -34)) + math.sin(query.life_time * 70 + -96) * 5.2",
 						0,
-						"(variable.kc_cloak6 ? -2.4 : -4) + math.sin(query.life_time * 54 + -16) * 6.4"
+						"(variable.kc_cloak7 ? -2.67 : (variable.kc_cloak6 ? -2.4 : -4)) + math.sin(query.life_time * 54 + -16) * 6.4"
 					]
 				},
 				"bone5": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -38.56 : -36) + math.sin(query.life_time * 70 + -128) * 6.800000000000001",
+						"(variable.kc_cloak7 ? -38.22 : (variable.kc_cloak6 ? -38.56 : -36)) + math.sin(query.life_time * 70 + -128) * 6.800000000000001",
 						0,
-						"(variable.kc_cloak6 ? 3.6 : 6) + math.sin(query.life_time * 54 + -48) * 8.1"
+						"(variable.kc_cloak7 ? 4 : (variable.kc_cloak6 ? 3.6 : 6)) + math.sin(query.life_time * 54 + -48) * 8.1"
 					]
 				},
 				"bone6": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -59.84 : -56) + math.sin(query.life_time * 70 + -160) * 8.4",
+						"(variable.kc_cloak7 ? -59.33 : (variable.kc_cloak6 ? -59.84 : -56)) + math.sin(query.life_time * 70 + -160) * 8.4",
 						0,
-						"(variable.kc_cloak6 ? 7.2 : 12) + math.sin(query.life_time * 54 + -80) * 9.8"
+						"(variable.kc_cloak7 ? 8 : (variable.kc_cloak6 ? 7.2 : 12)) + math.sin(query.life_time * 54 + -80) * 9.8"
 					]
 				},
 				"cauda2": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -53.04 : -58.5) + math.sin(query.life_time * 70 + 67) * 4",
+						"(variable.kc_cloak7 ? -54.88 : (variable.kc_cloak6 ? -53.04 : -58.5)) + math.sin(query.life_time * 70 + 67) * 4",
 						"0 + math.sin(query.life_time * 0 + 107) * 0",
-						"(variable.kc_cloak6 ? -14.4 : -36) + math.sin(query.life_time * 54 + 147) * 5"
+						"(variable.kc_cloak7 ? -23.98 : (variable.kc_cloak6 ? -14.4 : -36)) + math.sin(query.life_time * 54 + 147) * 5"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? -0.44 : -1.1)",
-						"(variable.kc_cloak6 ? -2.44 : -2.13)",
+						"(variable.kc_cloak7 ? -0.73 : (variable.kc_cloak6 ? -0.44 : -1.1))",
+						"(variable.kc_cloak7 ? -2.33 : (variable.kc_cloak6 ? -2.44 : -2.13))",
 						"0"
 					]
 				},
 				"bone7": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -13.76 : -12.5) + math.sin(query.life_time * 70 + 35) * 2",
+						"(variable.kc_cloak7 ? -13.33 : (variable.kc_cloak6 ? -13.76 : -12.5)) + math.sin(query.life_time * 70 + 35) * 2",
 						0,
-						"(variable.kc_cloak6 ? -1.2 : -3) + math.sin(query.life_time * 54 + 115) * 3"
+						"(variable.kc_cloak7 ? -2 : (variable.kc_cloak6 ? -1.2 : -3)) + math.sin(query.life_time * 54 + 115) * 3"
 					]
 				},
 				"bone8": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -23.84 : -23) + math.sin(query.life_time * 70 + 3) * 3.6",
+						"(variable.kc_cloak7 ? -23.56 : (variable.kc_cloak6 ? -23.84 : -23)) + math.sin(query.life_time * 70 + 3) * 3.6",
 						0,
-						"(variable.kc_cloak6 ? -1.4 : -3.5) + math.sin(query.life_time * 54 + 83) * 4.7"
+						"(variable.kc_cloak7 ? -2.33 : (variable.kc_cloak6 ? -1.4 : -3.5)) + math.sin(query.life_time * 54 + 83) * 4.7"
 					]
 				},
 				"bone9": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -35.92 : -35.5) + math.sin(query.life_time * 70 + -29) * 5.2",
+						"(variable.kc_cloak7 ? -35.78 : (variable.kc_cloak6 ? -35.92 : -35.5)) + math.sin(query.life_time * 70 + -29) * 5.2",
 						0,
-						"(variable.kc_cloak6 ? -0.8 : -2) + math.sin(query.life_time * 54 + 51) * 6.4"
+						"(variable.kc_cloak7 ? -1.33 : (variable.kc_cloak6 ? -0.8 : -2)) + math.sin(query.life_time * 54 + 51) * 6.4"
 					]
 				},
 				"bone10": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -39.84 : -39) + math.sin(query.life_time * 70 + -61) * 6.800000000000001",
+						"(variable.kc_cloak7 ? -39.56 : (variable.kc_cloak6 ? -39.84 : -39)) + math.sin(query.life_time * 70 + -61) * 6.800000000000001",
 						0,
-						"(variable.kc_cloak6 ? 1.2 : 3) + math.sin(query.life_time * 54 + 19) * 8.1"
+						"(variable.kc_cloak7 ? 2 : (variable.kc_cloak6 ? 1.2 : 3)) + math.sin(query.life_time * 54 + 19) * 8.1"
 					]
 				},
 				"bone11": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -61.76 : -60.5) + math.sin(query.life_time * 70 + -93) * 8.4",
+						"(variable.kc_cloak7 ? -61.33 : (variable.kc_cloak6 ? -61.76 : -60.5)) + math.sin(query.life_time * 70 + -93) * 8.4",
 						0,
-						"(variable.kc_cloak6 ? 2.4 : 6) + math.sin(query.life_time * 54 + -13) * 9.8"
+						"(variable.kc_cloak7 ? 4 : (variable.kc_cloak6 ? 2.4 : 6)) + math.sin(query.life_time * 54 + -13) * 9.8"
 					]
 				},
 				"cauda3": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -53.04 : -58.5) + math.sin(query.life_time * 70 + 134) * 4",
+						"(variable.kc_cloak7 ? -52 : (variable.kc_cloak6 ? -53.04 : -58.5)) + math.sin(query.life_time * 70 + 134) * 4",
 						"0 + math.sin(query.life_time * 0 + 174) * 0",
-						"(variable.kc_cloak6 ? 14.4 : 36) + math.sin(query.life_time * 54 + 214) * 5"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? 14.4 : 36)) + math.sin(query.life_time * 54 + 214) * 5"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? 0.44 : 1.1)",
-						"(variable.kc_cloak6 ? -2.44 : -2.13)",
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? 0.44 : 1.1))",
+						"(variable.kc_cloak7 ? -2.5 : (variable.kc_cloak6 ? -2.44 : -2.13))",
 						"0"
 					]
 				},
 				"bone12": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -13.76 : -12.5) + math.sin(query.life_time * 70 + 102) * 2",
+						"(variable.kc_cloak7 ? -14 : (variable.kc_cloak6 ? -13.76 : -12.5)) + math.sin(query.life_time * 70 + 102) * 2",
 						0,
-						"(variable.kc_cloak6 ? 1.2 : 3) + math.sin(query.life_time * 54 + 182) * 3"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? 1.2 : 3)) + math.sin(query.life_time * 54 + 182) * 3"
 					]
 				},
 				"bone13": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -23.84 : -23) + math.sin(query.life_time * 70 + 70) * 3.6",
+						"(variable.kc_cloak7 ? -24 : (variable.kc_cloak6 ? -23.84 : -23)) + math.sin(query.life_time * 70 + 70) * 3.6",
 						0,
-						"(variable.kc_cloak6 ? 1.4 : 3.5) + math.sin(query.life_time * 54 + 150) * 4.7"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? 1.4 : 3.5)) + math.sin(query.life_time * 54 + 150) * 4.7"
 					]
 				},
 				"bone14": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -35.92 : -35.5) + math.sin(query.life_time * 70 + 38) * 5.2",
+						"(variable.kc_cloak7 ? -36 : (variable.kc_cloak6 ? -35.92 : -35.5)) + math.sin(query.life_time * 70 + 38) * 5.2",
 						0,
-						"(variable.kc_cloak6 ? 0.8 : 2) + math.sin(query.life_time * 54 + 118) * 6.4"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? 0.8 : 2)) + math.sin(query.life_time * 54 + 118) * 6.4"
 					]
 				},
 				"bone15": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -39.84 : -39) + math.sin(query.life_time * 70 + 6) * 6.800000000000001",
+						"(variable.kc_cloak7 ? -40 : (variable.kc_cloak6 ? -39.84 : -39)) + math.sin(query.life_time * 70 + 6) * 6.800000000000001",
 						0,
-						"(variable.kc_cloak6 ? -1.2 : -3) + math.sin(query.life_time * 54 + 86) * 8.1"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -1.2 : -3)) + math.sin(query.life_time * 54 + 86) * 8.1"
 					]
 				},
 				"bone16": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -61.76 : -60.5) + math.sin(query.life_time * 70 + -26) * 8.4",
+						"(variable.kc_cloak7 ? -62 : (variable.kc_cloak6 ? -61.76 : -60.5)) + math.sin(query.life_time * 70 + -26) * 8.4",
 						0,
-						"(variable.kc_cloak6 ? -2.4 : -6) + math.sin(query.life_time * 54 + 54) * 9.8"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -2.4 : -6)) + math.sin(query.life_time * 54 + 54) * 9.8"
 					]
 				},
 				"cauda4": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -61.36 : -78) + math.sin(query.life_time * 70 + 201) * 4",
+						"(variable.kc_cloak7 ? -54.88 : (variable.kc_cloak6 ? -61.36 : -78)) + math.sin(query.life_time * 70 + 201) * 4",
 						"0 + math.sin(query.life_time * 0 + 241) * 0",
-						"(variable.kc_cloak6 ? 43.2 : 72) + math.sin(query.life_time * 54 + 281) * 5"
+						"(variable.kc_cloak7 ? 23.98 : (variable.kc_cloak6 ? 43.2 : 72)) + math.sin(query.life_time * 54 + 281) * 5"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? 1.32 : 2.2)",
-						"(variable.kc_cloak6 ? -1.96 : -1)",
+						"(variable.kc_cloak7 ? 0.73 : (variable.kc_cloak6 ? 1.32 : 2.2))",
+						"(variable.kc_cloak7 ? -2.33 : (variable.kc_cloak6 ? -1.96 : -1))",
 						"0"
 					]
 				},
 				"bone17": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -11.84 : -8) + math.sin(query.life_time * 70 + 169) * 2",
+						"(variable.kc_cloak7 ? -13.33 : (variable.kc_cloak6 ? -11.84 : -8)) + math.sin(query.life_time * 70 + 169) * 2",
 						0,
-						"(variable.kc_cloak6 ? 3.6 : 6) + math.sin(query.life_time * 54 + 249) * 3"
+						"(variable.kc_cloak7 ? 2 : (variable.kc_cloak6 ? 3.6 : 6)) + math.sin(query.life_time * 54 + 249) * 3"
 					]
 				},
 				"bone18": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -22.56 : -20) + math.sin(query.life_time * 70 + 137) * 3.6",
+						"(variable.kc_cloak7 ? -23.56 : (variable.kc_cloak6 ? -22.56 : -20)) + math.sin(query.life_time * 70 + 137) * 3.6",
 						0,
-						"(variable.kc_cloak6 ? 4.2 : 7) + math.sin(query.life_time * 54 + 217) * 4.7"
+						"(variable.kc_cloak7 ? 2.33 : (variable.kc_cloak6 ? 4.2 : 7)) + math.sin(query.life_time * 54 + 217) * 4.7"
 					]
 				},
 				"bone19": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -35.28 : -34) + math.sin(query.life_time * 70 + 105) * 5.2",
+						"(variable.kc_cloak7 ? -35.78 : (variable.kc_cloak6 ? -35.28 : -34)) + math.sin(query.life_time * 70 + 105) * 5.2",
 						0,
-						"(variable.kc_cloak6 ? 2.4 : 4) + math.sin(query.life_time * 54 + 185) * 6.4"
+						"(variable.kc_cloak7 ? 1.33 : (variable.kc_cloak6 ? 2.4 : 4)) + math.sin(query.life_time * 54 + 185) * 6.4"
 					]
 				},
 				"bone20": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -38.56 : -36) + math.sin(query.life_time * 70 + 73) * 6.800000000000001",
+						"(variable.kc_cloak7 ? -39.56 : (variable.kc_cloak6 ? -38.56 : -36)) + math.sin(query.life_time * 70 + 73) * 6.800000000000001",
 						0,
-						"(variable.kc_cloak6 ? -3.6 : -6) + math.sin(query.life_time * 54 + 153) * 8.1"
+						"(variable.kc_cloak7 ? -2 : (variable.kc_cloak6 ? -3.6 : -6)) + math.sin(query.life_time * 54 + 153) * 8.1"
 					]
 				},
 				"bone21": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -59.84 : -56) + math.sin(query.life_time * 70 + 41) * 8.4",
+						"(variable.kc_cloak7 ? -61.33 : (variable.kc_cloak6 ? -59.84 : -56)) + math.sin(query.life_time * 70 + 41) * 8.4",
 						0,
-						"(variable.kc_cloak6 ? -7.2 : -12) + math.sin(query.life_time * 54 + 121) * 9.8"
+						"(variable.kc_cloak7 ? -4 : (variable.kc_cloak6 ? -7.2 : -12)) + math.sin(query.life_time * 54 + 121) * 9.8"
 					]
 				},
 				"cauda5": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -78 : -52) + math.sin(query.life_time * 70 + 268) * 4",
+						"(variable.kc_cloak7 ? -78 : (variable.kc_cloak6 ? -78 : -52)) + math.sin(query.life_time * 70 + 268) * 4",
 						"0 + math.sin(query.life_time * 0 + 308) * 0",
-						"(variable.kc_cloak6 ? -72 : 0) + math.sin(query.life_time * 54 + 348) * 5"
+						"(variable.kc_cloak7 ? -72 : (variable.kc_cloak6 ? -72 : 0)) + math.sin(query.life_time * 54 + 348) * 5"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? -2.2 : 0)",
-						"(variable.kc_cloak6 ? -1 : -2.5)",
+						"(variable.kc_cloak7 ? -2.2 : (variable.kc_cloak6 ? -2.2 : 0))",
+						"(variable.kc_cloak7 ? -1 : (variable.kc_cloak6 ? -1 : -2.5))",
 						"0"
 					]
 				},
 				"bone22": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -8 : -14) + math.sin(query.life_time * 70 + 236) * 2",
+						"(variable.kc_cloak7 ? -8 : (variable.kc_cloak6 ? -8 : -14)) + math.sin(query.life_time * 70 + 236) * 2",
 						0,
-						"(variable.kc_cloak6 ? -6 : 0) + math.sin(query.life_time * 54 + 316) * 3"
+						"(variable.kc_cloak7 ? -6 : (variable.kc_cloak6 ? -6 : 0)) + math.sin(query.life_time * 54 + 316) * 3"
 					]
 				},
 				"bone23": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -20 : -24) + math.sin(query.life_time * 70 + 204) * 3.6",
+						"(variable.kc_cloak7 ? -20 : (variable.kc_cloak6 ? -20 : -24)) + math.sin(query.life_time * 70 + 204) * 3.6",
 						0,
-						"(variable.kc_cloak6 ? -7 : 0) + math.sin(query.life_time * 54 + 284) * 4.7"
+						"(variable.kc_cloak7 ? -7 : (variable.kc_cloak6 ? -7 : 0)) + math.sin(query.life_time * 54 + 284) * 4.7"
 					]
 				},
 				"bone24": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -34 : -36) + math.sin(query.life_time * 70 + 172) * 5.2",
+						"(variable.kc_cloak7 ? -34 : (variable.kc_cloak6 ? -34 : -36)) + math.sin(query.life_time * 70 + 172) * 5.2",
 						0,
-						"(variable.kc_cloak6 ? -4 : 0) + math.sin(query.life_time * 54 + 252) * 6.4"
+						"(variable.kc_cloak7 ? -4 : (variable.kc_cloak6 ? -4 : 0)) + math.sin(query.life_time * 54 + 252) * 6.4"
 					]
 				},
 				"bone25": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -36 : -40) + math.sin(query.life_time * 70 + 140) * 6.800000000000001",
+						"(variable.kc_cloak7 ? -36 : (variable.kc_cloak6 ? -36 : -40)) + math.sin(query.life_time * 70 + 140) * 6.800000000000001",
 						0,
-						"(variable.kc_cloak6 ? 6 : 0) + math.sin(query.life_time * 54 + 220) * 8.1"
+						"(variable.kc_cloak7 ? 6 : (variable.kc_cloak6 ? 6 : 0)) + math.sin(query.life_time * 54 + 220) * 8.1"
 					]
 				},
 				"bone26": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -56 : -62) + math.sin(query.life_time * 70 + 108) * 8.4",
+						"(variable.kc_cloak7 ? -56 : (variable.kc_cloak6 ? -56 : -62)) + math.sin(query.life_time * 70 + 108) * 8.4",
 						0,
-						"(variable.kc_cloak6 ? 12 : 0) + math.sin(query.life_time * 54 + 188) * 9.8"
+						"(variable.kc_cloak7 ? 12 : (variable.kc_cloak6 ? 12 : 0)) + math.sin(query.life_time * 54 + 188) * 9.8"
 					]
 				},
 				"cauda6": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -78 : -52) + math.sin(query.life_time * 70 + 335) * 4",
+						"(variable.kc_cloak7 ? -63.57 : (variable.kc_cloak6 ? -78 : -52)) + math.sin(query.life_time * 70 + 335) * 4",
 						"0 + math.sin(query.life_time * 0 + 375) * 0",
-						"(variable.kc_cloak6 ? 72 : 0) + math.sin(query.life_time * 54 + 415) * 5"
+						"(variable.kc_cloak7 ? 48.02 : (variable.kc_cloak6 ? 72 : 0)) + math.sin(query.life_time * 54 + 415) * 5"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? 2.2 : 0)",
-						"(variable.kc_cloak6 ? -1 : -2.5)",
+						"(variable.kc_cloak7 ? 1.47 : (variable.kc_cloak6 ? 2.2 : 0))",
+						"(variable.kc_cloak7 ? -1.83 : (variable.kc_cloak6 ? -1 : -2.5))",
 						"0"
 					]
 				},
 				"bone27": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -8 : -14) + math.sin(query.life_time * 70 + 303) * 2",
+						"(variable.kc_cloak7 ? -11.33 : (variable.kc_cloak6 ? -8 : -14)) + math.sin(query.life_time * 70 + 303) * 2",
 						0,
-						"(variable.kc_cloak6 ? 6 : 0) + math.sin(query.life_time * 54 + 383) * 3"
+						"(variable.kc_cloak7 ? 4 : (variable.kc_cloak6 ? 6 : 0)) + math.sin(query.life_time * 54 + 383) * 3"
 					]
 				},
 				"bone28": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -20 : -24) + math.sin(query.life_time * 70 + 271) * 3.6",
+						"(variable.kc_cloak7 ? -22.22 : (variable.kc_cloak6 ? -20 : -24)) + math.sin(query.life_time * 70 + 271) * 3.6",
 						0,
-						"(variable.kc_cloak6 ? 7 : 0) + math.sin(query.life_time * 54 + 351) * 4.7"
+						"(variable.kc_cloak7 ? 4.67 : (variable.kc_cloak6 ? 7 : 0)) + math.sin(query.life_time * 54 + 351) * 4.7"
 					]
 				},
 				"bone29": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -34 : -36) + math.sin(query.life_time * 70 + 239) * 5.2",
+						"(variable.kc_cloak7 ? -35.11 : (variable.kc_cloak6 ? -34 : -36)) + math.sin(query.life_time * 70 + 239) * 5.2",
 						0,
-						"(variable.kc_cloak6 ? 4 : 0) + math.sin(query.life_time * 54 + 319) * 6.4"
+						"(variable.kc_cloak7 ? 2.67 : (variable.kc_cloak6 ? 4 : 0)) + math.sin(query.life_time * 54 + 319) * 6.4"
 					]
 				},
 				"bone30": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -36 : -40) + math.sin(query.life_time * 70 + 207) * 6.800000000000001",
+						"(variable.kc_cloak7 ? -38.22 : (variable.kc_cloak6 ? -36 : -40)) + math.sin(query.life_time * 70 + 207) * 6.800000000000001",
 						0,
-						"(variable.kc_cloak6 ? -6 : 0) + math.sin(query.life_time * 54 + 287) * 8.1"
+						"(variable.kc_cloak7 ? -4 : (variable.kc_cloak6 ? -6 : 0)) + math.sin(query.life_time * 54 + 287) * 8.1"
 					]
 				},
 				"bone31": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -56 : -62) + math.sin(query.life_time * 70 + 175) * 8.4",
+						"(variable.kc_cloak7 ? -59.33 : (variable.kc_cloak6 ? -56 : -62)) + math.sin(query.life_time * 70 + 175) * 8.4",
 						0,
-						"(variable.kc_cloak6 ? -12 : 0) + math.sin(query.life_time * 54 + 255) * 9.8"
+						"(variable.kc_cloak7 ? -8 : (variable.kc_cloak6 ? -12 : 0)) + math.sin(query.life_time * 54 + 255) * 9.8"
+					]
+				},
+				"cauda7": {
+					"rotation": [
+						"(variable.kc_cloak7 ? -78 : (variable.kc_cloak6 ? -52 : -52)) + math.sin(query.life_time * 70 + 402) * 4",
+						"0 + math.sin(query.life_time * 0 + 442) * 0",
+						"(variable.kc_cloak7 ? 72 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 54 + 482) * 5"
+					],
+					"position": [
+						"(variable.kc_cloak7 ? 2.2 : (variable.kc_cloak6 ? 0 : 0))",
+						"(variable.kc_cloak7 ? -1 : (variable.kc_cloak6 ? -2.5 : -2.5))",
+						"0"
+					]
+				},
+				"bone32": {
+					"rotation": [
+						"(variable.kc_cloak7 ? -8 : (variable.kc_cloak6 ? -14 : -14)) + math.sin(query.life_time * 70 + 370) * 2",
+						0,
+						"(variable.kc_cloak7 ? 6 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 54 + 450) * 3"
+					]
+				},
+				"bone33": {
+					"rotation": [
+						"(variable.kc_cloak7 ? -20 : (variable.kc_cloak6 ? -24 : -24)) + math.sin(query.life_time * 70 + 338) * 3.6",
+						0,
+						"(variable.kc_cloak7 ? 7 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 54 + 418) * 4.7"
+					]
+				},
+				"bone34": {
+					"rotation": [
+						"(variable.kc_cloak7 ? -34 : (variable.kc_cloak6 ? -36 : -36)) + math.sin(query.life_time * 70 + 306) * 5.2",
+						0,
+						"(variable.kc_cloak7 ? 4 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 54 + 386) * 6.4"
+					]
+				},
+				"bone35": {
+					"rotation": [
+						"(variable.kc_cloak7 ? -36 : (variable.kc_cloak6 ? -40 : -40)) + math.sin(query.life_time * 70 + 274) * 6.800000000000001",
+						0,
+						"(variable.kc_cloak7 ? -6 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 54 + 354) * 8.1"
+					]
+				},
+				"bone36": {
+					"rotation": [
+						"(variable.kc_cloak7 ? -56 : (variable.kc_cloak6 ? -62 : -62)) + math.sin(query.life_time * 70 + 242) * 8.4",
+						0,
+						"(variable.kc_cloak7 ? -12 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 54 + 322) * 9.8"
 					]
 				}
 			}
@@ -293,12 +340,12 @@
 			"bones": {
 				"cauda": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -73.44 : -76) + math.sin(query.life_time * 430 + 0) * 3",
+						"(variable.kc_cloak7 ? -73.78 : (variable.kc_cloak6 ? -73.44 : -76)) + math.sin(query.life_time * 430 + 0) * 3",
 						"0 + math.sin(query.life_time * 0 + 40) * 0 - query.yaw_speed * 0.2",
-						"(variable.kc_cloak6 ? -27.6 : -46) + math.sin(query.life_time * 215 + 80) * 2"
+						"(variable.kc_cloak7 ? -30.68 : (variable.kc_cloak6 ? -27.6 : -46)) + math.sin(query.life_time * 215 + 80) * 2"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? -1.8 : -3)",
+						"(variable.kc_cloak7 ? -2 : (variable.kc_cloak6 ? -1.8 : -3))",
 						"-0.5",
 						"0"
 					]
@@ -307,7 +354,7 @@
 					"rotation": [
 						"-20 + math.sin(query.life_time * 430 + -42) * 6",
 						0,
-						"(variable.kc_cloak6 ? -1.2 : -2) + math.sin(query.life_time * 215 + 38) * 2"
+						"(variable.kc_cloak7 ? -1.33 : (variable.kc_cloak6 ? -1.2 : -2)) + math.sin(query.life_time * 215 + 38) * 2"
 					]
 				},
 				"bone3": {
@@ -321,31 +368,31 @@
 					"rotation": [
 						"-30 + math.sin(query.life_time * 430 + -126) * 9",
 						0,
-						"(variable.kc_cloak6 ? 2.4 : 4) + math.sin(query.life_time * 215 + -46) * 4"
+						"(variable.kc_cloak7 ? 2.67 : (variable.kc_cloak6 ? 2.4 : 4)) + math.sin(query.life_time * 215 + -46) * 4"
 					]
 				},
 				"bone5": {
 					"rotation": [
 						"-8 + math.sin(query.life_time * 430 + -168) * 10.5",
 						0,
-						"(variable.kc_cloak6 ? 3.6 : 6) + math.sin(query.life_time * 215 + -88) * 5"
+						"(variable.kc_cloak7 ? 4 : (variable.kc_cloak6 ? 3.6 : 6)) + math.sin(query.life_time * 215 + -88) * 5"
 					]
 				},
 				"bone6": {
 					"rotation": [
 						"-40 + math.sin(query.life_time * 430 + -210) * 12",
 						0,
-						"(variable.kc_cloak6 ? 3.6 : 6) + math.sin(query.life_time * 215 + -130) * 6"
+						"(variable.kc_cloak7 ? 4 : (variable.kc_cloak6 ? 3.6 : 6)) + math.sin(query.life_time * 215 + -130) * 6"
 					]
 				},
 				"cauda2": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -72.16 : -73) + math.sin(query.life_time * 430 + 67) * 3",
+						"(variable.kc_cloak7 ? -72.44 : (variable.kc_cloak6 ? -72.16 : -73)) + math.sin(query.life_time * 430 + 67) * 3",
 						"0 + math.sin(query.life_time * 0 + 107) * 0 - query.yaw_speed * 0.2",
-						"(variable.kc_cloak6 ? -9.2 : -23) + math.sin(query.life_time * 215 + 147) * 2"
+						"(variable.kc_cloak7 ? -15.32 : (variable.kc_cloak6 ? -9.2 : -23)) + math.sin(query.life_time * 215 + 147) * 2"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? -0.6 : -1.5)",
+						"(variable.kc_cloak7 ? -1 : (variable.kc_cloak6 ? -0.6 : -1.5))",
 						"-0.5",
 						"0"
 					]
@@ -354,7 +401,7 @@
 					"rotation": [
 						"-20 + math.sin(query.life_time * 430 + 25) * 6",
 						0,
-						"(variable.kc_cloak6 ? -0.4 : -1) + math.sin(query.life_time * 215 + 105) * 2"
+						"(variable.kc_cloak7 ? -0.67 : (variable.kc_cloak6 ? -0.4 : -1)) + math.sin(query.life_time * 215 + 105) * 2"
 					]
 				},
 				"bone8": {
@@ -368,31 +415,31 @@
 					"rotation": [
 						"-30 + math.sin(query.life_time * 430 + -59) * 9",
 						0,
-						"(variable.kc_cloak6 ? 0.8 : 2) + math.sin(query.life_time * 215 + 21) * 4"
+						"(variable.kc_cloak7 ? 1.33 : (variable.kc_cloak6 ? 0.8 : 2)) + math.sin(query.life_time * 215 + 21) * 4"
 					]
 				},
 				"bone10": {
 					"rotation": [
 						"-8 + math.sin(query.life_time * 430 + -101) * 10.5",
 						0,
-						"(variable.kc_cloak6 ? 1.2 : 3) + math.sin(query.life_time * 215 + -21) * 5"
+						"(variable.kc_cloak7 ? 2 : (variable.kc_cloak6 ? 1.2 : 3)) + math.sin(query.life_time * 215 + -21) * 5"
 					]
 				},
 				"bone11": {
 					"rotation": [
 						"-40 + math.sin(query.life_time * 430 + -143) * 12",
 						0,
-						"(variable.kc_cloak6 ? 1.2 : 3) + math.sin(query.life_time * 215 + -63) * 6"
+						"(variable.kc_cloak7 ? 2 : (variable.kc_cloak6 ? 1.2 : 3)) + math.sin(query.life_time * 215 + -63) * 6"
 					]
 				},
 				"cauda3": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -72.16 : -73) + math.sin(query.life_time * 430 + 134) * 3",
+						"(variable.kc_cloak7 ? -72 : (variable.kc_cloak6 ? -72.16 : -73)) + math.sin(query.life_time * 430 + 134) * 3",
 						"0 + math.sin(query.life_time * 0 + 174) * 0 - query.yaw_speed * 0.2",
-						"(variable.kc_cloak6 ? 9.2 : 23) + math.sin(query.life_time * 215 + 214) * 2"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? 9.2 : 23)) + math.sin(query.life_time * 215 + 214) * 2"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? 0.6 : 1.5)",
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? 0.6 : 1.5))",
 						"-0.5",
 						"0"
 					]
@@ -401,7 +448,7 @@
 					"rotation": [
 						"-20 + math.sin(query.life_time * 430 + 92) * 6",
 						0,
-						"(variable.kc_cloak6 ? 0.4 : 1) + math.sin(query.life_time * 215 + 172) * 2"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? 0.4 : 1)) + math.sin(query.life_time * 215 + 172) * 2"
 					]
 				},
 				"bone13": {
@@ -415,31 +462,31 @@
 					"rotation": [
 						"-30 + math.sin(query.life_time * 430 + 8) * 9",
 						0,
-						"(variable.kc_cloak6 ? -0.8 : -2) + math.sin(query.life_time * 215 + 88) * 4"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -0.8 : -2)) + math.sin(query.life_time * 215 + 88) * 4"
 					]
 				},
 				"bone15": {
 					"rotation": [
 						"-8 + math.sin(query.life_time * 430 + -34) * 10.5",
 						0,
-						"(variable.kc_cloak6 ? -1.2 : -3) + math.sin(query.life_time * 215 + 46) * 5"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -1.2 : -3)) + math.sin(query.life_time * 215 + 46) * 5"
 					]
 				},
 				"bone16": {
 					"rotation": [
 						"-40 + math.sin(query.life_time * 430 + -76) * 12",
 						0,
-						"(variable.kc_cloak6 ? -1.2 : -3) + math.sin(query.life_time * 215 + 4) * 6"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -1.2 : -3)) + math.sin(query.life_time * 215 + 4) * 6"
 					]
 				},
 				"cauda4": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -73.44 : -76) + math.sin(query.life_time * 430 + 201) * 3",
+						"(variable.kc_cloak7 ? -72.44 : (variable.kc_cloak6 ? -73.44 : -76)) + math.sin(query.life_time * 430 + 201) * 3",
 						"0 + math.sin(query.life_time * 0 + 241) * 0 - query.yaw_speed * 0.2",
-						"(variable.kc_cloak6 ? 27.6 : 46) + math.sin(query.life_time * 215 + 281) * 2"
+						"(variable.kc_cloak7 ? 15.32 : (variable.kc_cloak6 ? 27.6 : 46)) + math.sin(query.life_time * 215 + 281) * 2"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? 1.8 : 3)",
+						"(variable.kc_cloak7 ? 1 : (variable.kc_cloak6 ? 1.8 : 3))",
 						"-0.5",
 						"0"
 					]
@@ -448,7 +495,7 @@
 					"rotation": [
 						"-20 + math.sin(query.life_time * 430 + 159) * 6",
 						0,
-						"(variable.kc_cloak6 ? 1.2 : 2) + math.sin(query.life_time * 215 + 239) * 2"
+						"(variable.kc_cloak7 ? 0.67 : (variable.kc_cloak6 ? 1.2 : 2)) + math.sin(query.life_time * 215 + 239) * 2"
 					]
 				},
 				"bone18": {
@@ -462,31 +509,31 @@
 					"rotation": [
 						"-30 + math.sin(query.life_time * 430 + 75) * 9",
 						0,
-						"(variable.kc_cloak6 ? -2.4 : -4) + math.sin(query.life_time * 215 + 155) * 4"
+						"(variable.kc_cloak7 ? -1.33 : (variable.kc_cloak6 ? -2.4 : -4)) + math.sin(query.life_time * 215 + 155) * 4"
 					]
 				},
 				"bone20": {
 					"rotation": [
 						"-8 + math.sin(query.life_time * 430 + 33) * 10.5",
 						0,
-						"(variable.kc_cloak6 ? -3.6 : -6) + math.sin(query.life_time * 215 + 113) * 5"
+						"(variable.kc_cloak7 ? -2 : (variable.kc_cloak6 ? -3.6 : -6)) + math.sin(query.life_time * 215 + 113) * 5"
 					]
 				},
 				"bone21": {
 					"rotation": [
 						"-40 + math.sin(query.life_time * 430 + -9) * 12",
 						0,
-						"(variable.kc_cloak6 ? -3.6 : -6) + math.sin(query.life_time * 215 + 71) * 6"
+						"(variable.kc_cloak7 ? -2 : (variable.kc_cloak6 ? -3.6 : -6)) + math.sin(query.life_time * 215 + 71) * 6"
 					]
 				},
 				"cauda5": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -76 : -72) + math.sin(query.life_time * 430 + 268) * 3",
+						"(variable.kc_cloak7 ? -76 : (variable.kc_cloak6 ? -76 : -72)) + math.sin(query.life_time * 430 + 268) * 3",
 						"0 + math.sin(query.life_time * 0 + 308) * 0 - query.yaw_speed * 0.2",
-						"(variable.kc_cloak6 ? -46 : 0) + math.sin(query.life_time * 215 + 348) * 2"
+						"(variable.kc_cloak7 ? -46 : (variable.kc_cloak6 ? -46 : 0)) + math.sin(query.life_time * 215 + 348) * 2"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? -3 : 0)",
+						"(variable.kc_cloak7 ? -3 : (variable.kc_cloak6 ? -3 : 0))",
 						"-0.5",
 						"0"
 					]
@@ -495,7 +542,7 @@
 					"rotation": [
 						"-20 + math.sin(query.life_time * 430 + 226) * 6",
 						0,
-						"(variable.kc_cloak6 ? -2 : 0) + math.sin(query.life_time * 215 + 306) * 2"
+						"(variable.kc_cloak7 ? -2 : (variable.kc_cloak6 ? -2 : 0)) + math.sin(query.life_time * 215 + 306) * 2"
 					]
 				},
 				"bone23": {
@@ -509,31 +556,31 @@
 					"rotation": [
 						"-30 + math.sin(query.life_time * 430 + 142) * 9",
 						0,
-						"(variable.kc_cloak6 ? 4 : 0) + math.sin(query.life_time * 215 + 222) * 4"
+						"(variable.kc_cloak7 ? 4 : (variable.kc_cloak6 ? 4 : 0)) + math.sin(query.life_time * 215 + 222) * 4"
 					]
 				},
 				"bone25": {
 					"rotation": [
 						"-8 + math.sin(query.life_time * 430 + 100) * 10.5",
 						0,
-						"(variable.kc_cloak6 ? 6 : 0) + math.sin(query.life_time * 215 + 180) * 5"
+						"(variable.kc_cloak7 ? 6 : (variable.kc_cloak6 ? 6 : 0)) + math.sin(query.life_time * 215 + 180) * 5"
 					]
 				},
 				"bone26": {
 					"rotation": [
 						"-40 + math.sin(query.life_time * 430 + 58) * 12",
 						0,
-						"(variable.kc_cloak6 ? 6 : 0) + math.sin(query.life_time * 215 + 138) * 6"
+						"(variable.kc_cloak7 ? 6 : (variable.kc_cloak6 ? 6 : 0)) + math.sin(query.life_time * 215 + 138) * 6"
 					]
 				},
 				"cauda6": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -76 : -72) + math.sin(query.life_time * 430 + 335) * 3",
+						"(variable.kc_cloak7 ? -73.78 : (variable.kc_cloak6 ? -76 : -72)) + math.sin(query.life_time * 430 + 335) * 3",
 						"0 + math.sin(query.life_time * 0 + 375) * 0 - query.yaw_speed * 0.2",
-						"(variable.kc_cloak6 ? 46 : 0) + math.sin(query.life_time * 215 + 415) * 2"
+						"(variable.kc_cloak7 ? 30.68 : (variable.kc_cloak6 ? 46 : 0)) + math.sin(query.life_time * 215 + 415) * 2"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? 3 : 0)",
+						"(variable.kc_cloak7 ? 2 : (variable.kc_cloak6 ? 3 : 0))",
 						"-0.5",
 						"0"
 					]
@@ -542,7 +589,7 @@
 					"rotation": [
 						"-20 + math.sin(query.life_time * 430 + 293) * 6",
 						0,
-						"(variable.kc_cloak6 ? 2 : 0) + math.sin(query.life_time * 215 + 373) * 2"
+						"(variable.kc_cloak7 ? 1.33 : (variable.kc_cloak6 ? 2 : 0)) + math.sin(query.life_time * 215 + 373) * 2"
 					]
 				},
 				"bone28": {
@@ -556,21 +603,68 @@
 					"rotation": [
 						"-30 + math.sin(query.life_time * 430 + 209) * 9",
 						0,
-						"(variable.kc_cloak6 ? -4 : 0) + math.sin(query.life_time * 215 + 289) * 4"
+						"(variable.kc_cloak7 ? -2.67 : (variable.kc_cloak6 ? -4 : 0)) + math.sin(query.life_time * 215 + 289) * 4"
 					]
 				},
 				"bone30": {
 					"rotation": [
 						"-8 + math.sin(query.life_time * 430 + 167) * 10.5",
 						0,
-						"(variable.kc_cloak6 ? -6 : 0) + math.sin(query.life_time * 215 + 247) * 5"
+						"(variable.kc_cloak7 ? -4 : (variable.kc_cloak6 ? -6 : 0)) + math.sin(query.life_time * 215 + 247) * 5"
 					]
 				},
 				"bone31": {
 					"rotation": [
 						"-40 + math.sin(query.life_time * 430 + 125) * 12",
 						0,
-						"(variable.kc_cloak6 ? -6 : 0) + math.sin(query.life_time * 215 + 205) * 6"
+						"(variable.kc_cloak7 ? -4 : (variable.kc_cloak6 ? -6 : 0)) + math.sin(query.life_time * 215 + 205) * 6"
+					]
+				},
+				"cauda7": {
+					"rotation": [
+						"(variable.kc_cloak7 ? -76 : (variable.kc_cloak6 ? -72 : -72)) + math.sin(query.life_time * 430 + 402) * 3",
+						"0 + math.sin(query.life_time * 0 + 442) * 0 - query.yaw_speed * 0.2",
+						"(variable.kc_cloak7 ? 46 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 215 + 482) * 2"
+					],
+					"position": [
+						"(variable.kc_cloak7 ? 3 : (variable.kc_cloak6 ? 0 : 0))",
+						"-0.5",
+						"0"
+					]
+				},
+				"bone32": {
+					"rotation": [
+						"-20 + math.sin(query.life_time * 430 + 360) * 6",
+						0,
+						"(variable.kc_cloak7 ? 2 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 215 + 440) * 2"
+					]
+				},
+				"bone33": {
+					"rotation": [
+						"-32 + math.sin(query.life_time * 430 + 318) * 7.5",
+						0,
+						"0 + math.sin(query.life_time * 215 + 398) * 3"
+					]
+				},
+				"bone34": {
+					"rotation": [
+						"-30 + math.sin(query.life_time * 430 + 276) * 9",
+						0,
+						"(variable.kc_cloak7 ? -4 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 215 + 356) * 4"
+					]
+				},
+				"bone35": {
+					"rotation": [
+						"-8 + math.sin(query.life_time * 430 + 234) * 10.5",
+						0,
+						"(variable.kc_cloak7 ? -6 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 215 + 314) * 5"
+					]
+				},
+				"bone36": {
+					"rotation": [
+						"-40 + math.sin(query.life_time * 430 + 192) * 12",
+						0,
+						"(variable.kc_cloak7 ? -6 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 215 + 272) * 6"
 					]
 				}
 			}
@@ -1315,38 +1409,38 @@
 				"cauda": {
 					"rotation": {
 						"0.0": [
-							"(variable.kc_cloak6 ? -82.88 : -72) + math.sin(query.life_time * 150 + 0) * 4",
-							"(variable.kc_cloak6 ? 20.4 : 34) + math.sin(query.life_time * 120 + 40) * 4",
+							"(variable.kc_cloak7 ? -81.44 : (variable.kc_cloak6 ? -82.88 : -72)) + math.sin(query.life_time * 150 + 0) * 4",
+							"(variable.kc_cloak7 ? 22.68 : (variable.kc_cloak6 ? 20.4 : 34)) + math.sin(query.life_time * 120 + 40) * 4",
 							"math.sin(query.life_time * 120 + 0) * 3"
 						],
 						"1.25": [
-							"(variable.kc_cloak6 ? -88.88 : -78) + math.sin(query.life_time * 150 + 0) * 4",
-							"(variable.kc_cloak6 ? 28.8 : 48) + math.sin(query.life_time * 120 + 40) * 4",
+							"(variable.kc_cloak7 ? -87.44 : (variable.kc_cloak6 ? -88.88 : -78)) + math.sin(query.life_time * 150 + 0) * 4",
+							"(variable.kc_cloak7 ? 32.02 : (variable.kc_cloak6 ? 28.8 : 48)) + math.sin(query.life_time * 120 + 40) * 4",
 							"math.sin(query.life_time * 120 + 0) * 3"
 						],
 						"4.0": [
-							"(variable.kc_cloak6 ? -96.88 : -86) + math.sin(query.life_time * 150 + 0) * 4",
-							"(variable.kc_cloak6 ? 32.4 : 54) + math.sin(query.life_time * 120 + 40) * 4",
+							"(variable.kc_cloak7 ? -95.44 : (variable.kc_cloak6 ? -96.88 : -86)) + math.sin(query.life_time * 150 + 0) * 4",
+							"(variable.kc_cloak7 ? 36.02 : (variable.kc_cloak6 ? 32.4 : 54)) + math.sin(query.life_time * 120 + 40) * 4",
 							"math.sin(query.life_time * 120 + 0) * 3"
 						],
 						"4.7083": [
-							"(variable.kc_cloak6 ? -98.88 : -88) + math.sin(query.life_time * 150 + 0) * 4",
-							"(variable.kc_cloak6 ? 33.6 : 56) + math.sin(query.life_time * 120 + 40) * 4",
+							"(variable.kc_cloak7 ? -97.44 : (variable.kc_cloak6 ? -98.88 : -88)) + math.sin(query.life_time * 150 + 0) * 4",
+							"(variable.kc_cloak7 ? 37.35 : (variable.kc_cloak6 ? 33.6 : 56)) + math.sin(query.life_time * 120 + 40) * 4",
 							"math.sin(query.life_time * 120 + 0) * 3"
 						],
 						"4.85": [
-							"(variable.kc_cloak6 ? -60.88 : -50) + math.sin(query.life_time * 150 + 0) * 4",
-							"(variable.kc_cloak6 ? 37.2 : 62) + math.sin(query.life_time * 120 + 40) * 4",
+							"(variable.kc_cloak7 ? -59.44 : (variable.kc_cloak6 ? -60.88 : -50)) + math.sin(query.life_time * 150 + 0) * 4",
+							"(variable.kc_cloak7 ? 41.35 : (variable.kc_cloak6 ? 37.2 : 62)) + math.sin(query.life_time * 120 + 40) * 4",
 							"math.sin(query.life_time * 120 + 0) * 3"
 						],
 						"5.5": [
-							"(variable.kc_cloak6 ? -74.88 : -64) + math.sin(query.life_time * 150 + 0) * 4",
-							"(variable.kc_cloak6 ? 30 : 50) + math.sin(query.life_time * 120 + 40) * 4",
+							"(variable.kc_cloak7 ? -73.44 : (variable.kc_cloak6 ? -74.88 : -64)) + math.sin(query.life_time * 150 + 0) * 4",
+							"(variable.kc_cloak7 ? 33.35 : (variable.kc_cloak6 ? 30 : 50)) + math.sin(query.life_time * 120 + 40) * 4",
 							"math.sin(query.life_time * 120 + 0) * 3"
 						]
 					},
 					"position": [
-						"(variable.kc_cloak6 ? -1.02 : -1.7)",
+						"(variable.kc_cloak7 ? -1.13 : (variable.kc_cloak6 ? -1.02 : -1.7))",
 						-3,
 						-0.5
 					]
@@ -1362,65 +1456,65 @@
 					"rotation": [
 						"math.sin(query.life_time * 150 + -70) * 4",
 						0,
-						"(variable.kc_cloak6 ? 1.8 : 3) + math.sin(query.life_time * 120 + -80) * 6"
+						"(variable.kc_cloak7 ? 2 : (variable.kc_cloak6 ? 1.8 : 3)) + math.sin(query.life_time * 120 + -80) * 6"
 					]
 				},
 				"bone4": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + -105) * 5",
 						0,
-						"(variable.kc_cloak6 ? 3 : 5) + math.sin(query.life_time * 120 + -120) * 7"
+						"(variable.kc_cloak7 ? 3.33 : (variable.kc_cloak6 ? 3 : 5)) + math.sin(query.life_time * 120 + -120) * 7"
 					]
 				},
 				"bone5": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + -140) * 6",
 						0,
-						"(variable.kc_cloak6 ? 3.6 : 6) + math.sin(query.life_time * 120 + -160) * 8"
+						"(variable.kc_cloak7 ? 4 : (variable.kc_cloak6 ? 3.6 : 6)) + math.sin(query.life_time * 120 + -160) * 8"
 					]
 				},
 				"bone6": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + -175) * 7",
 						0,
-						"(variable.kc_cloak6 ? 3.6 : 6) + math.sin(query.life_time * 120 + -200) * 9"
+						"(variable.kc_cloak7 ? 4 : (variable.kc_cloak6 ? 3.6 : 6)) + math.sin(query.life_time * 120 + -200) * 9"
 					]
 				},
 				"cauda2": {
 					"rotation": {
 						"0.0": [
-							"(variable.kc_cloak6 ? -88.32 : -84.75) + math.sin(query.life_time * 150 + 70) * 4",
-							"(variable.kc_cloak6 ? 6.8 : 17) + math.sin(query.life_time * 120 + 110) * 4",
+							"(variable.kc_cloak7 ? -87.11 : (variable.kc_cloak6 ? -88.32 : -84.75)) + math.sin(query.life_time * 150 + 70) * 4",
+							"(variable.kc_cloak7 ? 11.32 : (variable.kc_cloak6 ? 6.8 : 17)) + math.sin(query.life_time * 120 + 110) * 4",
 							"math.sin(query.life_time * 120 + 70) * 3"
 						],
 						"1.25": [
-							"(variable.kc_cloak6 ? -94.32 : -90.75) + math.sin(query.life_time * 150 + 70) * 4",
-							"(variable.kc_cloak6 ? 9.6 : 24) + math.sin(query.life_time * 120 + 110) * 4",
+							"(variable.kc_cloak7 ? -93.11 : (variable.kc_cloak6 ? -94.32 : -90.75)) + math.sin(query.life_time * 150 + 70) * 4",
+							"(variable.kc_cloak7 ? 15.98 : (variable.kc_cloak6 ? 9.6 : 24)) + math.sin(query.life_time * 120 + 110) * 4",
 							"math.sin(query.life_time * 120 + 70) * 3"
 						],
 						"4.0": [
-							"(variable.kc_cloak6 ? -102.32 : -98.75) + math.sin(query.life_time * 150 + 70) * 4",
-							"(variable.kc_cloak6 ? 10.8 : 27) + math.sin(query.life_time * 120 + 110) * 4",
+							"(variable.kc_cloak7 ? -101.11 : (variable.kc_cloak6 ? -102.32 : -98.75)) + math.sin(query.life_time * 150 + 70) * 4",
+							"(variable.kc_cloak7 ? 17.98 : (variable.kc_cloak6 ? 10.8 : 27)) + math.sin(query.life_time * 120 + 110) * 4",
 							"math.sin(query.life_time * 120 + 70) * 3"
 						],
 						"4.7083": [
-							"(variable.kc_cloak6 ? -104.32 : -100.75) + math.sin(query.life_time * 150 + 70) * 4",
-							"(variable.kc_cloak6 ? 11.2 : 28) + math.sin(query.life_time * 120 + 110) * 4",
+							"(variable.kc_cloak7 ? -103.11 : (variable.kc_cloak6 ? -104.32 : -100.75)) + math.sin(query.life_time * 150 + 70) * 4",
+							"(variable.kc_cloak7 ? 18.65 : (variable.kc_cloak6 ? 11.2 : 28)) + math.sin(query.life_time * 120 + 110) * 4",
 							"math.sin(query.life_time * 120 + 70) * 3"
 						],
 						"4.85": [
-							"(variable.kc_cloak6 ? -66.32 : -62.75) + math.sin(query.life_time * 150 + 70) * 4",
-							"(variable.kc_cloak6 ? 12.4 : 31) + math.sin(query.life_time * 120 + 110) * 4",
+							"(variable.kc_cloak7 ? -65.11 : (variable.kc_cloak6 ? -66.32 : -62.75)) + math.sin(query.life_time * 150 + 70) * 4",
+							"(variable.kc_cloak7 ? 20.65 : (variable.kc_cloak6 ? 12.4 : 31)) + math.sin(query.life_time * 120 + 110) * 4",
 							"math.sin(query.life_time * 120 + 70) * 3"
 						],
 						"5.5": [
-							"(variable.kc_cloak6 ? -80.32 : -76.75) + math.sin(query.life_time * 150 + 70) * 4",
-							"(variable.kc_cloak6 ? 10 : 25) + math.sin(query.life_time * 120 + 110) * 4",
+							"(variable.kc_cloak7 ? -79.11 : (variable.kc_cloak6 ? -80.32 : -76.75)) + math.sin(query.life_time * 150 + 70) * 4",
+							"(variable.kc_cloak7 ? 16.65 : (variable.kc_cloak6 ? 10 : 25)) + math.sin(query.life_time * 120 + 110) * 4",
 							"math.sin(query.life_time * 120 + 70) * 3"
 						]
 					},
 					"position": [
-						"(variable.kc_cloak6 ? -0.34 : -0.85)",
+						"(variable.kc_cloak7 ? -0.57 : (variable.kc_cloak6 ? -0.34 : -0.85))",
 						-3,
 						-0.5
 					]
@@ -1436,65 +1530,65 @@
 					"rotation": [
 						"math.sin(query.life_time * 150 + 0) * 4",
 						0,
-						"(variable.kc_cloak6 ? 0.6 : 1.5) + math.sin(query.life_time * 120 + -10) * 6"
+						"(variable.kc_cloak7 ? 1 : (variable.kc_cloak6 ? 0.6 : 1.5)) + math.sin(query.life_time * 120 + -10) * 6"
 					]
 				},
 				"bone9": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + -35) * 5",
 						0,
-						"(variable.kc_cloak6 ? 1 : 2.5) + math.sin(query.life_time * 120 + -50) * 7"
+						"(variable.kc_cloak7 ? 1.67 : (variable.kc_cloak6 ? 1 : 2.5)) + math.sin(query.life_time * 120 + -50) * 7"
 					]
 				},
 				"bone10": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + -70) * 6",
 						0,
-						"(variable.kc_cloak6 ? 1.2 : 3) + math.sin(query.life_time * 120 + -90) * 8"
+						"(variable.kc_cloak7 ? 2 : (variable.kc_cloak6 ? 1.2 : 3)) + math.sin(query.life_time * 120 + -90) * 8"
 					]
 				},
 				"bone11": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + -105) * 7",
 						0,
-						"(variable.kc_cloak6 ? 1.2 : 3) + math.sin(query.life_time * 120 + -130) * 9"
+						"(variable.kc_cloak7 ? 2 : (variable.kc_cloak6 ? 1.2 : 3)) + math.sin(query.life_time * 120 + -130) * 9"
 					]
 				},
 				"cauda3": {
 					"rotation": {
 						"0.0": [
-							"(variable.kc_cloak6 ? -88.32 : -84.75) + math.sin(query.life_time * 150 + 140) * 4",
-							"(variable.kc_cloak6 ? -6.8 : -17) + math.sin(query.life_time * 120 + 180) * 4",
+							"(variable.kc_cloak7 ? -89 : (variable.kc_cloak6 ? -88.32 : -84.75)) + math.sin(query.life_time * 150 + 140) * 4",
+							"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -6.8 : -17)) + math.sin(query.life_time * 120 + 180) * 4",
 							"math.sin(query.life_time * 120 + 140) * 3"
 						],
 						"1.25": [
-							"(variable.kc_cloak6 ? -94.32 : -90.75) + math.sin(query.life_time * 150 + 140) * 4",
-							"(variable.kc_cloak6 ? -9.6 : -24) + math.sin(query.life_time * 120 + 180) * 4",
+							"(variable.kc_cloak7 ? -95 : (variable.kc_cloak6 ? -94.32 : -90.75)) + math.sin(query.life_time * 150 + 140) * 4",
+							"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -9.6 : -24)) + math.sin(query.life_time * 120 + 180) * 4",
 							"math.sin(query.life_time * 120 + 140) * 3"
 						],
 						"4.0": [
-							"(variable.kc_cloak6 ? -102.32 : -98.75) + math.sin(query.life_time * 150 + 140) * 4",
-							"(variable.kc_cloak6 ? -10.8 : -27) + math.sin(query.life_time * 120 + 180) * 4",
+							"(variable.kc_cloak7 ? -103 : (variable.kc_cloak6 ? -102.32 : -98.75)) + math.sin(query.life_time * 150 + 140) * 4",
+							"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -10.8 : -27)) + math.sin(query.life_time * 120 + 180) * 4",
 							"math.sin(query.life_time * 120 + 140) * 3"
 						],
 						"4.7083": [
-							"(variable.kc_cloak6 ? -104.32 : -100.75) + math.sin(query.life_time * 150 + 140) * 4",
-							"(variable.kc_cloak6 ? -11.2 : -28) + math.sin(query.life_time * 120 + 180) * 4",
+							"(variable.kc_cloak7 ? -105 : (variable.kc_cloak6 ? -104.32 : -100.75)) + math.sin(query.life_time * 150 + 140) * 4",
+							"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -11.2 : -28)) + math.sin(query.life_time * 120 + 180) * 4",
 							"math.sin(query.life_time * 120 + 140) * 3"
 						],
 						"4.85": [
-							"(variable.kc_cloak6 ? -66.32 : -62.75) + math.sin(query.life_time * 150 + 140) * 4",
-							"(variable.kc_cloak6 ? -12.4 : -31) + math.sin(query.life_time * 120 + 180) * 4",
+							"(variable.kc_cloak7 ? -67 : (variable.kc_cloak6 ? -66.32 : -62.75)) + math.sin(query.life_time * 150 + 140) * 4",
+							"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -12.4 : -31)) + math.sin(query.life_time * 120 + 180) * 4",
 							"math.sin(query.life_time * 120 + 140) * 3"
 						],
 						"5.5": [
-							"(variable.kc_cloak6 ? -80.32 : -76.75) + math.sin(query.life_time * 150 + 140) * 4",
-							"(variable.kc_cloak6 ? -10 : -25) + math.sin(query.life_time * 120 + 180) * 4",
+							"(variable.kc_cloak7 ? -81 : (variable.kc_cloak6 ? -80.32 : -76.75)) + math.sin(query.life_time * 150 + 140) * 4",
+							"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -10 : -25)) + math.sin(query.life_time * 120 + 180) * 4",
 							"math.sin(query.life_time * 120 + 140) * 3"
 						]
 					},
 					"position": [
-						"(variable.kc_cloak6 ? 0.34 : 0.85)",
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? 0.34 : 0.85))",
 						-3,
 						-0.5
 					]
@@ -1510,65 +1604,65 @@
 					"rotation": [
 						"math.sin(query.life_time * 150 + 70) * 4",
 						0,
-						"(variable.kc_cloak6 ? -0.6 : -1.5) + math.sin(query.life_time * 120 + 60) * 6"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -0.6 : -1.5)) + math.sin(query.life_time * 120 + 60) * 6"
 					]
 				},
 				"bone14": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + 35) * 5",
 						0,
-						"(variable.kc_cloak6 ? -1 : -2.5) + math.sin(query.life_time * 120 + 20) * 7"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -1 : -2.5)) + math.sin(query.life_time * 120 + 20) * 7"
 					]
 				},
 				"bone15": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + 0) * 6",
 						0,
-						"(variable.kc_cloak6 ? -1.2 : -3) + math.sin(query.life_time * 120 + -20) * 8"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -1.2 : -3)) + math.sin(query.life_time * 120 + -20) * 8"
 					]
 				},
 				"bone16": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + -35) * 7",
 						0,
-						"(variable.kc_cloak6 ? -1.2 : -3) + math.sin(query.life_time * 120 + -60) * 9"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -1.2 : -3)) + math.sin(query.life_time * 120 + -60) * 9"
 					]
 				},
 				"cauda4": {
 					"rotation": {
 						"0.0": [
-							"(variable.kc_cloak6 ? -82.88 : -72) + math.sin(query.life_time * 150 + 210) * 4",
-							"(variable.kc_cloak6 ? -20.4 : -34) + math.sin(query.life_time * 120 + 250) * 4",
+							"(variable.kc_cloak7 ? -87.11 : (variable.kc_cloak6 ? -82.88 : -72)) + math.sin(query.life_time * 150 + 210) * 4",
+							"(variable.kc_cloak7 ? -11.32 : (variable.kc_cloak6 ? -20.4 : -34)) + math.sin(query.life_time * 120 + 250) * 4",
 							"math.sin(query.life_time * 120 + 210) * 3"
 						],
 						"1.25": [
-							"(variable.kc_cloak6 ? -88.88 : -78) + math.sin(query.life_time * 150 + 210) * 4",
-							"(variable.kc_cloak6 ? -28.8 : -48) + math.sin(query.life_time * 120 + 250) * 4",
+							"(variable.kc_cloak7 ? -93.11 : (variable.kc_cloak6 ? -88.88 : -78)) + math.sin(query.life_time * 150 + 210) * 4",
+							"(variable.kc_cloak7 ? -15.98 : (variable.kc_cloak6 ? -28.8 : -48)) + math.sin(query.life_time * 120 + 250) * 4",
 							"math.sin(query.life_time * 120 + 210) * 3"
 						],
 						"4.0": [
-							"(variable.kc_cloak6 ? -96.88 : -86) + math.sin(query.life_time * 150 + 210) * 4",
-							"(variable.kc_cloak6 ? -32.4 : -54) + math.sin(query.life_time * 120 + 250) * 4",
+							"(variable.kc_cloak7 ? -101.11 : (variable.kc_cloak6 ? -96.88 : -86)) + math.sin(query.life_time * 150 + 210) * 4",
+							"(variable.kc_cloak7 ? -17.98 : (variable.kc_cloak6 ? -32.4 : -54)) + math.sin(query.life_time * 120 + 250) * 4",
 							"math.sin(query.life_time * 120 + 210) * 3"
 						],
 						"4.7083": [
-							"(variable.kc_cloak6 ? -98.88 : -88) + math.sin(query.life_time * 150 + 210) * 4",
-							"(variable.kc_cloak6 ? -33.6 : -56) + math.sin(query.life_time * 120 + 250) * 4",
+							"(variable.kc_cloak7 ? -103.11 : (variable.kc_cloak6 ? -98.88 : -88)) + math.sin(query.life_time * 150 + 210) * 4",
+							"(variable.kc_cloak7 ? -18.65 : (variable.kc_cloak6 ? -33.6 : -56)) + math.sin(query.life_time * 120 + 250) * 4",
 							"math.sin(query.life_time * 120 + 210) * 3"
 						],
 						"4.85": [
-							"(variable.kc_cloak6 ? -60.88 : -50) + math.sin(query.life_time * 150 + 210) * 4",
-							"(variable.kc_cloak6 ? -37.2 : -62) + math.sin(query.life_time * 120 + 250) * 4",
+							"(variable.kc_cloak7 ? -65.11 : (variable.kc_cloak6 ? -60.88 : -50)) + math.sin(query.life_time * 150 + 210) * 4",
+							"(variable.kc_cloak7 ? -20.65 : (variable.kc_cloak6 ? -37.2 : -62)) + math.sin(query.life_time * 120 + 250) * 4",
 							"math.sin(query.life_time * 120 + 210) * 3"
 						],
 						"5.5": [
-							"(variable.kc_cloak6 ? -74.88 : -64) + math.sin(query.life_time * 150 + 210) * 4",
-							"(variable.kc_cloak6 ? -30 : -50) + math.sin(query.life_time * 120 + 250) * 4",
+							"(variable.kc_cloak7 ? -79.11 : (variable.kc_cloak6 ? -74.88 : -64)) + math.sin(query.life_time * 150 + 210) * 4",
+							"(variable.kc_cloak7 ? -16.65 : (variable.kc_cloak6 ? -30 : -50)) + math.sin(query.life_time * 120 + 250) * 4",
 							"math.sin(query.life_time * 120 + 210) * 3"
 						]
 					},
 					"position": [
-						"(variable.kc_cloak6 ? 1.02 : 1.7)",
+						"(variable.kc_cloak7 ? 0.57 : (variable.kc_cloak6 ? 1.02 : 1.7))",
 						-3,
 						-0.5
 					]
@@ -1584,65 +1678,65 @@
 					"rotation": [
 						"math.sin(query.life_time * 150 + 140) * 4",
 						0,
-						"(variable.kc_cloak6 ? -1.8 : -3) + math.sin(query.life_time * 120 + 130) * 6"
+						"(variable.kc_cloak7 ? -1 : (variable.kc_cloak6 ? -1.8 : -3)) + math.sin(query.life_time * 120 + 130) * 6"
 					]
 				},
 				"bone19": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + 105) * 5",
 						0,
-						"(variable.kc_cloak6 ? -3 : -5) + math.sin(query.life_time * 120 + 90) * 7"
+						"(variable.kc_cloak7 ? -1.67 : (variable.kc_cloak6 ? -3 : -5)) + math.sin(query.life_time * 120 + 90) * 7"
 					]
 				},
 				"bone20": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + 70) * 6",
 						0,
-						"(variable.kc_cloak6 ? -3.6 : -6) + math.sin(query.life_time * 120 + 50) * 8"
+						"(variable.kc_cloak7 ? -2 : (variable.kc_cloak6 ? -3.6 : -6)) + math.sin(query.life_time * 120 + 50) * 8"
 					]
 				},
 				"bone21": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + 35) * 7",
 						0,
-						"(variable.kc_cloak6 ? -3.6 : -6) + math.sin(query.life_time * 120 + 10) * 9"
+						"(variable.kc_cloak7 ? -2 : (variable.kc_cloak6 ? -3.6 : -6)) + math.sin(query.life_time * 120 + 10) * 9"
 					]
 				},
 				"cauda5": {
 					"rotation": {
 						"0.0": [
-							"(variable.kc_cloak6 ? -72 : -89) + math.sin(query.life_time * 150 + 280) * 4",
-							"(variable.kc_cloak6 ? 34 : 0) + math.sin(query.life_time * 120 + 320) * 4",
+							"(variable.kc_cloak7 ? -72 : (variable.kc_cloak6 ? -72 : -89)) + math.sin(query.life_time * 150 + 280) * 4",
+							"(variable.kc_cloak7 ? 34 : (variable.kc_cloak6 ? 34 : 0)) + math.sin(query.life_time * 120 + 320) * 4",
 							"math.sin(query.life_time * 120 + 280) * 3"
 						],
 						"1.25": [
-							"(variable.kc_cloak6 ? -78 : -95) + math.sin(query.life_time * 150 + 280) * 4",
-							"(variable.kc_cloak6 ? 48 : 0) + math.sin(query.life_time * 120 + 320) * 4",
+							"(variable.kc_cloak7 ? -78 : (variable.kc_cloak6 ? -78 : -95)) + math.sin(query.life_time * 150 + 280) * 4",
+							"(variable.kc_cloak7 ? 48 : (variable.kc_cloak6 ? 48 : 0)) + math.sin(query.life_time * 120 + 320) * 4",
 							"math.sin(query.life_time * 120 + 280) * 3"
 						],
 						"4.0": [
-							"(variable.kc_cloak6 ? -86 : -103) + math.sin(query.life_time * 150 + 280) * 4",
-							"(variable.kc_cloak6 ? 54 : 0) + math.sin(query.life_time * 120 + 320) * 4",
+							"(variable.kc_cloak7 ? -86 : (variable.kc_cloak6 ? -86 : -103)) + math.sin(query.life_time * 150 + 280) * 4",
+							"(variable.kc_cloak7 ? 54 : (variable.kc_cloak6 ? 54 : 0)) + math.sin(query.life_time * 120 + 320) * 4",
 							"math.sin(query.life_time * 120 + 280) * 3"
 						],
 						"4.7083": [
-							"(variable.kc_cloak6 ? -88 : -105) + math.sin(query.life_time * 150 + 280) * 4",
-							"(variable.kc_cloak6 ? 56 : 0) + math.sin(query.life_time * 120 + 320) * 4",
+							"(variable.kc_cloak7 ? -88 : (variable.kc_cloak6 ? -88 : -105)) + math.sin(query.life_time * 150 + 280) * 4",
+							"(variable.kc_cloak7 ? 56 : (variable.kc_cloak6 ? 56 : 0)) + math.sin(query.life_time * 120 + 320) * 4",
 							"math.sin(query.life_time * 120 + 280) * 3"
 						],
 						"4.85": [
-							"(variable.kc_cloak6 ? -50 : -67) + math.sin(query.life_time * 150 + 280) * 4",
-							"(variable.kc_cloak6 ? 62 : 0) + math.sin(query.life_time * 120 + 320) * 4",
+							"(variable.kc_cloak7 ? -50 : (variable.kc_cloak6 ? -50 : -67)) + math.sin(query.life_time * 150 + 280) * 4",
+							"(variable.kc_cloak7 ? 62 : (variable.kc_cloak6 ? 62 : 0)) + math.sin(query.life_time * 120 + 320) * 4",
 							"math.sin(query.life_time * 120 + 280) * 3"
 						],
 						"5.5": [
-							"(variable.kc_cloak6 ? -64 : -81) + math.sin(query.life_time * 150 + 280) * 4",
-							"(variable.kc_cloak6 ? 50 : 0) + math.sin(query.life_time * 120 + 320) * 4",
+							"(variable.kc_cloak7 ? -64 : (variable.kc_cloak6 ? -64 : -81)) + math.sin(query.life_time * 150 + 280) * 4",
+							"(variable.kc_cloak7 ? 50 : (variable.kc_cloak6 ? 50 : 0)) + math.sin(query.life_time * 120 + 320) * 4",
 							"math.sin(query.life_time * 120 + 280) * 3"
 						]
 					},
 					"position": [
-						"(variable.kc_cloak6 ? -1.7 : 0)",
+						"(variable.kc_cloak7 ? -1.7 : (variable.kc_cloak6 ? -1.7 : 0))",
 						-3,
 						-0.5
 					]
@@ -1658,65 +1752,65 @@
 					"rotation": [
 						"math.sin(query.life_time * 150 + 210) * 4",
 						0,
-						"(variable.kc_cloak6 ? 3 : 0) + math.sin(query.life_time * 120 + 200) * 6"
+						"(variable.kc_cloak7 ? 3 : (variable.kc_cloak6 ? 3 : 0)) + math.sin(query.life_time * 120 + 200) * 6"
 					]
 				},
 				"bone24": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + 175) * 5",
 						0,
-						"(variable.kc_cloak6 ? 5 : 0) + math.sin(query.life_time * 120 + 160) * 7"
+						"(variable.kc_cloak7 ? 5 : (variable.kc_cloak6 ? 5 : 0)) + math.sin(query.life_time * 120 + 160) * 7"
 					]
 				},
 				"bone25": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + 140) * 6",
 						0,
-						"(variable.kc_cloak6 ? 6 : 0) + math.sin(query.life_time * 120 + 120) * 8"
+						"(variable.kc_cloak7 ? 6 : (variable.kc_cloak6 ? 6 : 0)) + math.sin(query.life_time * 120 + 120) * 8"
 					]
 				},
 				"bone26": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + 105) * 7",
 						0,
-						"(variable.kc_cloak6 ? 6 : 0) + math.sin(query.life_time * 120 + 80) * 9"
+						"(variable.kc_cloak7 ? 6 : (variable.kc_cloak6 ? 6 : 0)) + math.sin(query.life_time * 120 + 80) * 9"
 					]
 				},
 				"cauda6": {
 					"rotation": {
 						"0.0": [
-							"(variable.kc_cloak6 ? -72 : -89) + math.sin(query.life_time * 150 + 350) * 4",
-							"(variable.kc_cloak6 ? -34 : 0) + math.sin(query.life_time * 120 + 390) * 4",
+							"(variable.kc_cloak7 ? -81.44 : (variable.kc_cloak6 ? -72 : -89)) + math.sin(query.life_time * 150 + 350) * 4",
+							"(variable.kc_cloak7 ? -22.68 : (variable.kc_cloak6 ? -34 : 0)) + math.sin(query.life_time * 120 + 390) * 4",
 							"math.sin(query.life_time * 120 + 350) * 3"
 						],
 						"1.25": [
-							"(variable.kc_cloak6 ? -78 : -95) + math.sin(query.life_time * 150 + 350) * 4",
-							"(variable.kc_cloak6 ? -48 : 0) + math.sin(query.life_time * 120 + 390) * 4",
+							"(variable.kc_cloak7 ? -87.44 : (variable.kc_cloak6 ? -78 : -95)) + math.sin(query.life_time * 150 + 350) * 4",
+							"(variable.kc_cloak7 ? -32.02 : (variable.kc_cloak6 ? -48 : 0)) + math.sin(query.life_time * 120 + 390) * 4",
 							"math.sin(query.life_time * 120 + 350) * 3"
 						],
 						"4.0": [
-							"(variable.kc_cloak6 ? -86 : -103) + math.sin(query.life_time * 150 + 350) * 4",
-							"(variable.kc_cloak6 ? -54 : 0) + math.sin(query.life_time * 120 + 390) * 4",
+							"(variable.kc_cloak7 ? -95.44 : (variable.kc_cloak6 ? -86 : -103)) + math.sin(query.life_time * 150 + 350) * 4",
+							"(variable.kc_cloak7 ? -36.02 : (variable.kc_cloak6 ? -54 : 0)) + math.sin(query.life_time * 120 + 390) * 4",
 							"math.sin(query.life_time * 120 + 350) * 3"
 						],
 						"4.7083": [
-							"(variable.kc_cloak6 ? -88 : -105) + math.sin(query.life_time * 150 + 350) * 4",
-							"(variable.kc_cloak6 ? -56 : 0) + math.sin(query.life_time * 120 + 390) * 4",
+							"(variable.kc_cloak7 ? -97.44 : (variable.kc_cloak6 ? -88 : -105)) + math.sin(query.life_time * 150 + 350) * 4",
+							"(variable.kc_cloak7 ? -37.35 : (variable.kc_cloak6 ? -56 : 0)) + math.sin(query.life_time * 120 + 390) * 4",
 							"math.sin(query.life_time * 120 + 350) * 3"
 						],
 						"4.85": [
-							"(variable.kc_cloak6 ? -50 : -67) + math.sin(query.life_time * 150 + 350) * 4",
-							"(variable.kc_cloak6 ? -62 : 0) + math.sin(query.life_time * 120 + 390) * 4",
+							"(variable.kc_cloak7 ? -59.44 : (variable.kc_cloak6 ? -50 : -67)) + math.sin(query.life_time * 150 + 350) * 4",
+							"(variable.kc_cloak7 ? -41.35 : (variable.kc_cloak6 ? -62 : 0)) + math.sin(query.life_time * 120 + 390) * 4",
 							"math.sin(query.life_time * 120 + 350) * 3"
 						],
 						"5.5": [
-							"(variable.kc_cloak6 ? -64 : -81) + math.sin(query.life_time * 150 + 350) * 4",
-							"(variable.kc_cloak6 ? -50 : 0) + math.sin(query.life_time * 120 + 390) * 4",
+							"(variable.kc_cloak7 ? -73.44 : (variable.kc_cloak6 ? -64 : -81)) + math.sin(query.life_time * 150 + 350) * 4",
+							"(variable.kc_cloak7 ? -33.35 : (variable.kc_cloak6 ? -50 : 0)) + math.sin(query.life_time * 120 + 390) * 4",
 							"math.sin(query.life_time * 120 + 350) * 3"
 						]
 					},
 					"position": [
-						"(variable.kc_cloak6 ? 1.7 : 0)",
+						"(variable.kc_cloak7 ? 1.13 : (variable.kc_cloak6 ? 1.7 : 0))",
 						-3,
 						-0.5
 					]
@@ -1732,28 +1826,102 @@
 					"rotation": [
 						"math.sin(query.life_time * 150 + 280) * 4",
 						0,
-						"(variable.kc_cloak6 ? -3 : 0) + math.sin(query.life_time * 120 + 270) * 6"
+						"(variable.kc_cloak7 ? -2 : (variable.kc_cloak6 ? -3 : 0)) + math.sin(query.life_time * 120 + 270) * 6"
 					]
 				},
 				"bone29": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + 245) * 5",
 						0,
-						"(variable.kc_cloak6 ? -5 : 0) + math.sin(query.life_time * 120 + 230) * 7"
+						"(variable.kc_cloak7 ? -3.33 : (variable.kc_cloak6 ? -5 : 0)) + math.sin(query.life_time * 120 + 230) * 7"
 					]
 				},
 				"bone30": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + 210) * 6",
 						0,
-						"(variable.kc_cloak6 ? -6 : 0) + math.sin(query.life_time * 120 + 190) * 8"
+						"(variable.kc_cloak7 ? -4 : (variable.kc_cloak6 ? -6 : 0)) + math.sin(query.life_time * 120 + 190) * 8"
 					]
 				},
 				"bone31": {
 					"rotation": [
 						"math.sin(query.life_time * 150 + 175) * 7",
 						0,
-						"(variable.kc_cloak6 ? -6 : 0) + math.sin(query.life_time * 120 + 150) * 9"
+						"(variable.kc_cloak7 ? -4 : (variable.kc_cloak6 ? -6 : 0)) + math.sin(query.life_time * 120 + 150) * 9"
+					]
+				},
+				"cauda7": {
+					"rotation": {
+						"0.0": [
+							"(variable.kc_cloak7 ? -72 : (variable.kc_cloak6 ? -89 : -89)) + math.sin(query.life_time * 150 + 420) * 4",
+							"(variable.kc_cloak7 ? -34 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 120 + 460) * 4",
+							"math.sin(query.life_time * 120 + 420) * 3"
+						],
+						"1.25": [
+							"(variable.kc_cloak7 ? -78 : (variable.kc_cloak6 ? -95 : -95)) + math.sin(query.life_time * 150 + 420) * 4",
+							"(variable.kc_cloak7 ? -48 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 120 + 460) * 4",
+							"math.sin(query.life_time * 120 + 420) * 3"
+						],
+						"4.0": [
+							"(variable.kc_cloak7 ? -86 : (variable.kc_cloak6 ? -103 : -103)) + math.sin(query.life_time * 150 + 420) * 4",
+							"(variable.kc_cloak7 ? -54 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 120 + 460) * 4",
+							"math.sin(query.life_time * 120 + 420) * 3"
+						],
+						"4.7083": [
+							"(variable.kc_cloak7 ? -88 : (variable.kc_cloak6 ? -105 : -105)) + math.sin(query.life_time * 150 + 420) * 4",
+							"(variable.kc_cloak7 ? -56 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 120 + 460) * 4",
+							"math.sin(query.life_time * 120 + 420) * 3"
+						],
+						"4.85": [
+							"(variable.kc_cloak7 ? -50 : (variable.kc_cloak6 ? -67 : -67)) + math.sin(query.life_time * 150 + 420) * 4",
+							"(variable.kc_cloak7 ? -62 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 120 + 460) * 4",
+							"math.sin(query.life_time * 120 + 420) * 3"
+						],
+						"5.5": [
+							"(variable.kc_cloak7 ? -64 : (variable.kc_cloak6 ? -81 : -81)) + math.sin(query.life_time * 150 + 420) * 4",
+							"(variable.kc_cloak7 ? -50 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 120 + 460) * 4",
+							"math.sin(query.life_time * 120 + 420) * 3"
+						]
+					},
+					"position": [
+						"(variable.kc_cloak7 ? 1.7 : (variable.kc_cloak6 ? 0 : 0))",
+						-3,
+						-0.5
+					]
+				},
+				"bone32": {
+					"rotation": [
+						"math.sin(query.life_time * 150 + 385) * 3",
+						0,
+						"0 + math.sin(query.life_time * 120 + 380) * 5"
+					]
+				},
+				"bone33": {
+					"rotation": [
+						"math.sin(query.life_time * 150 + 350) * 4",
+						0,
+						"(variable.kc_cloak7 ? -3 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 120 + 340) * 6"
+					]
+				},
+				"bone34": {
+					"rotation": [
+						"math.sin(query.life_time * 150 + 315) * 5",
+						0,
+						"(variable.kc_cloak7 ? -5 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 120 + 300) * 7"
+					]
+				},
+				"bone35": {
+					"rotation": [
+						"math.sin(query.life_time * 150 + 280) * 6",
+						0,
+						"(variable.kc_cloak7 ? -6 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 120 + 260) * 8"
+					]
+				},
+				"bone36": {
+					"rotation": [
+						"math.sin(query.life_time * 150 + 245) * 7",
+						0,
+						"(variable.kc_cloak7 ? -6 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 120 + 220) * 9"
 					]
 				}
 			}
@@ -1819,12 +1987,12 @@
 				},
 				"cauda": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -36.88 : -42) + math.sin(query.life_time * 150 + 0) * 3 - query.vertical_speed * 0.3",
+						"(variable.kc_cloak7 ? -37.56 : (variable.kc_cloak6 ? -36.88 : -42)) + math.sin(query.life_time * 150 + 0) * 3 - query.vertical_speed * 0.3",
 						"0 + math.sin(query.life_time * 0 + 40) * 0 - query.yaw_speed * 0.2",
-						"(variable.kc_cloak6 ? -24 : -40) + math.sin(query.life_time * 90 + 80) * 3"
+						"(variable.kc_cloak7 ? -26.68 : (variable.kc_cloak6 ? -24 : -40)) + math.sin(query.life_time * 90 + 80) * 3"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? -1.56 : -2.6)",
+						"(variable.kc_cloak7 ? -1.73 : (variable.kc_cloak6 ? -1.56 : -2.6))",
 						"-1",
 						"0"
 					]
@@ -1833,14 +2001,14 @@
 					"rotation": [
 						"-26 + math.sin(query.life_time * 150 + -34) * 3 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? -2.4 : -4) + math.sin(query.life_time * 90 + 46) * 2"
+						"(variable.kc_cloak7 ? -2.67 : (variable.kc_cloak6 ? -2.4 : -4)) + math.sin(query.life_time * 90 + 46) * 2"
 					]
 				},
 				"bone3": {
 					"rotation": [
 						"-30 + math.sin(query.life_time * 150 + -68) * 4.4 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? -2.4 : -4) + math.sin(query.life_time * 90 + 12) * 3.4"
+						"(variable.kc_cloak7 ? -2.67 : (variable.kc_cloak6 ? -2.4 : -4)) + math.sin(query.life_time * 90 + 12) * 3.4"
 					]
 				},
 				"bone4": {
@@ -1854,24 +2022,24 @@
 					"rotation": [
 						"-16 + math.sin(query.life_time * 150 + -136) * 7.199999999999999 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? 3.6 : 6) + math.sin(query.life_time * 90 + -56) * 6.199999999999999"
+						"(variable.kc_cloak7 ? 4 : (variable.kc_cloak6 ? 3.6 : 6)) + math.sin(query.life_time * 90 + -56) * 6.199999999999999"
 					]
 				},
 				"bone6": {
 					"rotation": [
 						"-46 + math.sin(query.life_time * 150 + -170) * 8.6 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? 4.8 : 8) + math.sin(query.life_time * 90 + -90) * 7.6"
+						"(variable.kc_cloak7 ? 5.34 : (variable.kc_cloak6 ? 4.8 : 8)) + math.sin(query.life_time * 90 + -90) * 7.6"
 					]
 				},
 				"cauda2": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -34.32 : -36) + math.sin(query.life_time * 150 + 67) * 3 - query.vertical_speed * 0.3",
+						"(variable.kc_cloak7 ? -34.89 : (variable.kc_cloak6 ? -34.32 : -36)) + math.sin(query.life_time * 150 + 67) * 3 - query.vertical_speed * 0.3",
 						"0 + math.sin(query.life_time * 0 + 107) * 0 - query.yaw_speed * 0.2",
-						"(variable.kc_cloak6 ? -8 : -20) + math.sin(query.life_time * 90 + 147) * 3"
+						"(variable.kc_cloak7 ? -13.32 : (variable.kc_cloak6 ? -8 : -20)) + math.sin(query.life_time * 90 + 147) * 3"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? -0.52 : -1.3)",
+						"(variable.kc_cloak7 ? -0.87 : (variable.kc_cloak6 ? -0.52 : -1.3))",
 						"-1",
 						"0"
 					]
@@ -1880,14 +2048,14 @@
 					"rotation": [
 						"-26 + math.sin(query.life_time * 150 + 33) * 3 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? -0.8 : -2) + math.sin(query.life_time * 90 + 113) * 2"
+						"(variable.kc_cloak7 ? -1.33 : (variable.kc_cloak6 ? -0.8 : -2)) + math.sin(query.life_time * 90 + 113) * 2"
 					]
 				},
 				"bone8": {
 					"rotation": [
 						"-30 + math.sin(query.life_time * 150 + -1) * 4.4 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? -0.8 : -2) + math.sin(query.life_time * 90 + 79) * 3.4"
+						"(variable.kc_cloak7 ? -1.33 : (variable.kc_cloak6 ? -0.8 : -2)) + math.sin(query.life_time * 90 + 79) * 3.4"
 					]
 				},
 				"bone9": {
@@ -1901,24 +2069,24 @@
 					"rotation": [
 						"-16 + math.sin(query.life_time * 150 + -69) * 7.199999999999999 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? 1.2 : 3) + math.sin(query.life_time * 90 + 11) * 6.199999999999999"
+						"(variable.kc_cloak7 ? 2 : (variable.kc_cloak6 ? 1.2 : 3)) + math.sin(query.life_time * 90 + 11) * 6.199999999999999"
 					]
 				},
 				"bone11": {
 					"rotation": [
 						"-46 + math.sin(query.life_time * 150 + -103) * 8.6 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? 1.6 : 4) + math.sin(query.life_time * 90 + -23) * 7.6"
+						"(variable.kc_cloak7 ? 2.66 : (variable.kc_cloak6 ? 1.6 : 4)) + math.sin(query.life_time * 90 + -23) * 7.6"
 					]
 				},
 				"cauda3": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -34.32 : -36) + math.sin(query.life_time * 150 + 134) * 3 - query.vertical_speed * 0.3",
+						"(variable.kc_cloak7 ? -34 : (variable.kc_cloak6 ? -34.32 : -36)) + math.sin(query.life_time * 150 + 134) * 3 - query.vertical_speed * 0.3",
 						"0 + math.sin(query.life_time * 0 + 174) * 0 - query.yaw_speed * 0.2",
-						"(variable.kc_cloak6 ? 8 : 20) + math.sin(query.life_time * 90 + 214) * 3"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? 8 : 20)) + math.sin(query.life_time * 90 + 214) * 3"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? 0.52 : 1.3)",
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? 0.52 : 1.3))",
 						"-1",
 						"0"
 					]
@@ -1927,14 +2095,14 @@
 					"rotation": [
 						"-26 + math.sin(query.life_time * 150 + 100) * 3 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? 0.8 : 2) + math.sin(query.life_time * 90 + 180) * 2"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? 0.8 : 2)) + math.sin(query.life_time * 90 + 180) * 2"
 					]
 				},
 				"bone13": {
 					"rotation": [
 						"-30 + math.sin(query.life_time * 150 + 66) * 4.4 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? 0.8 : 2) + math.sin(query.life_time * 90 + 146) * 3.4"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? 0.8 : 2)) + math.sin(query.life_time * 90 + 146) * 3.4"
 					]
 				},
 				"bone14": {
@@ -1948,24 +2116,24 @@
 					"rotation": [
 						"-16 + math.sin(query.life_time * 150 + -2) * 7.199999999999999 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? -1.2 : -3) + math.sin(query.life_time * 90 + 78) * 6.199999999999999"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -1.2 : -3)) + math.sin(query.life_time * 90 + 78) * 6.199999999999999"
 					]
 				},
 				"bone16": {
 					"rotation": [
 						"-46 + math.sin(query.life_time * 150 + -36) * 8.6 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? -1.6 : -4) + math.sin(query.life_time * 90 + 44) * 7.6"
+						"(variable.kc_cloak7 ? 0 : (variable.kc_cloak6 ? -1.6 : -4)) + math.sin(query.life_time * 90 + 44) * 7.6"
 					]
 				},
 				"cauda4": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -36.88 : -42) + math.sin(query.life_time * 150 + 201) * 3 - query.vertical_speed * 0.3",
+						"(variable.kc_cloak7 ? -34.89 : (variable.kc_cloak6 ? -36.88 : -42)) + math.sin(query.life_time * 150 + 201) * 3 - query.vertical_speed * 0.3",
 						"0 + math.sin(query.life_time * 0 + 241) * 0 - query.yaw_speed * 0.2",
-						"(variable.kc_cloak6 ? 24 : 40) + math.sin(query.life_time * 90 + 281) * 3"
+						"(variable.kc_cloak7 ? 13.32 : (variable.kc_cloak6 ? 24 : 40)) + math.sin(query.life_time * 90 + 281) * 3"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? 1.56 : 2.6)",
+						"(variable.kc_cloak7 ? 0.87 : (variable.kc_cloak6 ? 1.56 : 2.6))",
 						"-1",
 						"0"
 					]
@@ -1974,14 +2142,14 @@
 					"rotation": [
 						"-26 + math.sin(query.life_time * 150 + 167) * 3 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? 2.4 : 4) + math.sin(query.life_time * 90 + 247) * 2"
+						"(variable.kc_cloak7 ? 1.33 : (variable.kc_cloak6 ? 2.4 : 4)) + math.sin(query.life_time * 90 + 247) * 2"
 					]
 				},
 				"bone18": {
 					"rotation": [
 						"-30 + math.sin(query.life_time * 150 + 133) * 4.4 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? 2.4 : 4) + math.sin(query.life_time * 90 + 213) * 3.4"
+						"(variable.kc_cloak7 ? 1.33 : (variable.kc_cloak6 ? 2.4 : 4)) + math.sin(query.life_time * 90 + 213) * 3.4"
 					]
 				},
 				"bone19": {
@@ -1995,24 +2163,24 @@
 					"rotation": [
 						"-16 + math.sin(query.life_time * 150 + 65) * 7.199999999999999 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? -3.6 : -6) + math.sin(query.life_time * 90 + 145) * 6.199999999999999"
+						"(variable.kc_cloak7 ? -2 : (variable.kc_cloak6 ? -3.6 : -6)) + math.sin(query.life_time * 90 + 145) * 6.199999999999999"
 					]
 				},
 				"bone21": {
 					"rotation": [
 						"-46 + math.sin(query.life_time * 150 + 31) * 8.6 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? -4.8 : -8) + math.sin(query.life_time * 90 + 111) * 7.6"
+						"(variable.kc_cloak7 ? -2.66 : (variable.kc_cloak6 ? -4.8 : -8)) + math.sin(query.life_time * 90 + 111) * 7.6"
 					]
 				},
 				"cauda5": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -42 : -34) + math.sin(query.life_time * 150 + 268) * 3 - query.vertical_speed * 0.3",
+						"(variable.kc_cloak7 ? -42 : (variable.kc_cloak6 ? -42 : -34)) + math.sin(query.life_time * 150 + 268) * 3 - query.vertical_speed * 0.3",
 						"0 + math.sin(query.life_time * 0 + 308) * 0 - query.yaw_speed * 0.2",
-						"(variable.kc_cloak6 ? -40 : 0) + math.sin(query.life_time * 90 + 348) * 3"
+						"(variable.kc_cloak7 ? -40 : (variable.kc_cloak6 ? -40 : 0)) + math.sin(query.life_time * 90 + 348) * 3"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? -2.6 : 0)",
+						"(variable.kc_cloak7 ? -2.6 : (variable.kc_cloak6 ? -2.6 : 0))",
 						"-1",
 						"0"
 					]
@@ -2021,14 +2189,14 @@
 					"rotation": [
 						"-26 + math.sin(query.life_time * 150 + 234) * 3 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? -4 : 0) + math.sin(query.life_time * 90 + 314) * 2"
+						"(variable.kc_cloak7 ? -4 : (variable.kc_cloak6 ? -4 : 0)) + math.sin(query.life_time * 90 + 314) * 2"
 					]
 				},
 				"bone23": {
 					"rotation": [
 						"-30 + math.sin(query.life_time * 150 + 200) * 4.4 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? -4 : 0) + math.sin(query.life_time * 90 + 280) * 3.4"
+						"(variable.kc_cloak7 ? -4 : (variable.kc_cloak6 ? -4 : 0)) + math.sin(query.life_time * 90 + 280) * 3.4"
 					]
 				},
 				"bone24": {
@@ -2042,24 +2210,24 @@
 					"rotation": [
 						"-16 + math.sin(query.life_time * 150 + 132) * 7.199999999999999 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? 6 : 0) + math.sin(query.life_time * 90 + 212) * 6.199999999999999"
+						"(variable.kc_cloak7 ? 6 : (variable.kc_cloak6 ? 6 : 0)) + math.sin(query.life_time * 90 + 212) * 6.199999999999999"
 					]
 				},
 				"bone26": {
 					"rotation": [
 						"-46 + math.sin(query.life_time * 150 + 98) * 8.6 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? 8 : 0) + math.sin(query.life_time * 90 + 178) * 7.6"
+						"(variable.kc_cloak7 ? 8 : (variable.kc_cloak6 ? 8 : 0)) + math.sin(query.life_time * 90 + 178) * 7.6"
 					]
 				},
 				"cauda6": {
 					"rotation": [
-						"(variable.kc_cloak6 ? -42 : -34) + math.sin(query.life_time * 150 + 335) * 3 - query.vertical_speed * 0.3",
+						"(variable.kc_cloak7 ? -37.56 : (variable.kc_cloak6 ? -42 : -34)) + math.sin(query.life_time * 150 + 335) * 3 - query.vertical_speed * 0.3",
 						"0 + math.sin(query.life_time * 0 + 375) * 0 - query.yaw_speed * 0.2",
-						"(variable.kc_cloak6 ? 40 : 0) + math.sin(query.life_time * 90 + 415) * 3"
+						"(variable.kc_cloak7 ? 26.68 : (variable.kc_cloak6 ? 40 : 0)) + math.sin(query.life_time * 90 + 415) * 3"
 					],
 					"position": [
-						"(variable.kc_cloak6 ? 2.6 : 0)",
+						"(variable.kc_cloak7 ? 1.73 : (variable.kc_cloak6 ? 2.6 : 0))",
 						"-1",
 						"0"
 					]
@@ -2068,14 +2236,14 @@
 					"rotation": [
 						"-26 + math.sin(query.life_time * 150 + 301) * 3 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? 4 : 0) + math.sin(query.life_time * 90 + 381) * 2"
+						"(variable.kc_cloak7 ? 2.67 : (variable.kc_cloak6 ? 4 : 0)) + math.sin(query.life_time * 90 + 381) * 2"
 					]
 				},
 				"bone28": {
 					"rotation": [
 						"-30 + math.sin(query.life_time * 150 + 267) * 4.4 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? 4 : 0) + math.sin(query.life_time * 90 + 347) * 3.4"
+						"(variable.kc_cloak7 ? 2.67 : (variable.kc_cloak6 ? 4 : 0)) + math.sin(query.life_time * 90 + 347) * 3.4"
 					]
 				},
 				"bone29": {
@@ -2089,14 +2257,61 @@
 					"rotation": [
 						"-16 + math.sin(query.life_time * 150 + 199) * 7.199999999999999 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? -6 : 0) + math.sin(query.life_time * 90 + 279) * 6.199999999999999"
+						"(variable.kc_cloak7 ? -4 : (variable.kc_cloak6 ? -6 : 0)) + math.sin(query.life_time * 90 + 279) * 6.199999999999999"
 					]
 				},
 				"bone31": {
 					"rotation": [
 						"-46 + math.sin(query.life_time * 150 + 165) * 8.6 - query.vertical_speed * 0.5",
 						0,
-						"(variable.kc_cloak6 ? -8 : 0) + math.sin(query.life_time * 90 + 245) * 7.6"
+						"(variable.kc_cloak7 ? -5.34 : (variable.kc_cloak6 ? -8 : 0)) + math.sin(query.life_time * 90 + 245) * 7.6"
+					]
+				},
+				"cauda7": {
+					"rotation": [
+						"(variable.kc_cloak7 ? -42 : (variable.kc_cloak6 ? -34 : -34)) + math.sin(query.life_time * 150 + 402) * 3 - query.vertical_speed * 0.3",
+						"0 + math.sin(query.life_time * 0 + 442) * 0 - query.yaw_speed * 0.2",
+						"(variable.kc_cloak7 ? 40 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 90 + 482) * 3"
+					],
+					"position": [
+						"(variable.kc_cloak7 ? 2.6 : (variable.kc_cloak6 ? 0 : 0))",
+						"-1",
+						"0"
+					]
+				},
+				"bone32": {
+					"rotation": [
+						"-26 + math.sin(query.life_time * 150 + 368) * 3 - query.vertical_speed * 0.5",
+						0,
+						"(variable.kc_cloak7 ? 4 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 90 + 448) * 2"
+					]
+				},
+				"bone33": {
+					"rotation": [
+						"-30 + math.sin(query.life_time * 150 + 334) * 4.4 - query.vertical_speed * 0.5",
+						0,
+						"(variable.kc_cloak7 ? 4 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 90 + 414) * 3.4"
+					]
+				},
+				"bone34": {
+					"rotation": [
+						"-38 + math.sin(query.life_time * 150 + 300) * 5.8 - query.vertical_speed * 0.5",
+						0,
+						"0 + math.sin(query.life_time * 90 + 380) * 4.8"
+					]
+				},
+				"bone35": {
+					"rotation": [
+						"-16 + math.sin(query.life_time * 150 + 266) * 7.199999999999999 - query.vertical_speed * 0.5",
+						0,
+						"(variable.kc_cloak7 ? -6 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 90 + 346) * 6.199999999999999"
+					]
+				},
+				"bone36": {
+					"rotation": [
+						"-46 + math.sin(query.life_time * 150 + 232) * 8.6 - query.vertical_speed * 0.5",
+						0,
+						"(variable.kc_cloak7 ? -8 : (variable.kc_cloak6 ? 0 : 0)) + math.sin(query.life_time * 90 + 312) * 7.6"
 					]
 				}
 			}

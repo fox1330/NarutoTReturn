@@ -1,0 +1,16 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.braco_kurama.esfera": {
+			"geometry": "Geometry.esfera",
+			"materials": [
+				{
+					"*": "Material.esfera"
+				}
+			],
+			"textures": [
+				"Texture.esfera"
+			]
+		}
+	}
+}

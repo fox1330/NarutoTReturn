@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:kurama_braco",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Bijuu Chakura Aamu"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "kurama_braco",
+			"minecraft:cooldown": {
+				"category": "kurama_braco",
+				"duration": 4
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

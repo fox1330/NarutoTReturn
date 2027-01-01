@@ -20,6 +20,15 @@
 			"textures": {
 				"selo": "textures/entity/jutsus/areia/selo_barriga",
 				"selo_kurama": "textures/entity/jutsus/selo_kurama",
+				"kurama_corpo": "textures/modos/kurama/corpo",
+				"kurama_cabelo": "textures/modos/kurama/cabelo",
+				"kurama_brilho": "textures/modos/kurama/brilho",
+				"kurama_faixas": "textures/modos/kurama/faixas",
+				"kurama_bandana_konoha": "textures/modos/kurama/bandana_konoha",
+				"kurama_bandana_suna": "textures/modos/kurama/bandana_suna",
+				"kurama_bandana_kiri": "textures/modos/kurama/bandana_kiri",
+				"kurama_bandana_kumo": "textures/modos/kurama/bandana_kumo",
+				"kurama_bandana_iwa": "textures/modos/kurama/bandana_iwa",
 				"default": "textures/entity/steve",
 				//skills
 
@@ -88,9 +97,11 @@
 				"kc_cloak4": "geometry.kc_cloak4",
 				"kc_cloak5": "geometry.kc_cloak5",
 				"kc_cloak6": "geometry.kc_cloak6",
+				"kc_cloak7": "geometry.kc_cloak7",
 				//a ossada dos mantos 5 e 6, por cima do corpo
 				"kc_cloak5_ossos": "geometry.kc_cloak5_ossos",
 				"kc_cloak6_ossos": "geometry.kc_cloak6_ossos",
+				"kc_cloak7_ossos": "geometry.kc_cloak7_ossos",
 				//camadas dos mantos 1 a 3 por cima das roupas
 				"chakra_roupa_akatsuki": "geometry.chakra_roupa_akatsuki",
 				"chakra_roupa_jonin": "geometry.chakra_roupa_jonin",
@@ -144,6 +155,8 @@
 				"chakra_cabelo_coques_mascara_bandana": "geometry.chakra_cabelo_coques_mascara_bandana",
 				"chakra_cabelo_obito_mascara_bandana": "geometry.chakra_cabelo_obito_mascara_bandana",
 				"smode": "geometry.smode1",
+				"kurama_brilho": "geometry.kurama_brilho",
+				"kurama_faixas": "geometry.kurama_faixas",
 				"headLayer": "geometry.headLayer",
 				"mangekyou": "geometry.mangekyou",
 				"rinnegan_esquerdo": "geometry.rinnegan_esquerdo",
@@ -253,6 +266,7 @@
 				"manto_chakra_particula": "animation.particula.manto_chakra",
 				"manto_bestial_particula": "animation.particula.manto_bestial",
 				"cauda5_particula": "animation.particula.cauda5",
+				"cauda7_particula": "animation.particula.cauda7",
 				"cauda6_particula": "animation.particula.cauda6",
 				"manto_walk": "animation.kc_cloak1.walk",
 
@@ -271,6 +285,8 @@
 				"manto_idle4": "animation.kc_cloak4.idle",
 				"smode_cauda": "animation.smode.cauda1",
 				"smode_base": "animation.smode.base",
+				"kurama_faixas": "animation.kurama.faixas",
+				"kurama_particula": "animation.particula.kurama",
 				"smode_base_pernas": "animation.smode.base_pernas",
 				"cauda": "animation.kc_cloak1.cauda",
 				"cauda2": "animation.kc_cloak2.cauda",
@@ -362,7 +378,7 @@
 				"tooting_goat_horn": "animation.humanoid.tooting_goat_horn"
 			},
 			"scripts": {
-				"scale": "variable.susanoop || variable.kamui_oculto ? 0.0 : 0.9375 * variable.kamui_tam",
+				"scale": "variable.susanoop || variable.kamui_oculto ? 0.0 : 0.9375 * variable.kamui_tam * (variable.kc_cloak7 && !variable.is_first_person ? 1.1 : 1.0)",
 				"initialize": [
 					"variable.manto_ant = -1.0;",
 					"variable.manto_de = 0.0;",
@@ -460,7 +476,7 @@
 					"variable.kamui_giro = 360.0 * variable.kamui_u * variable.kamui_u;",
 					//variaveis que o Minecraft 1.26 espera do jogador
 					//jutsus são invisíveis na mão: em primeira pessoa aparece o braço
-					"variable.segura_jutsu = query.get_equipped_item_name(0, 1) == 'rin_bastoes' || query.get_equipped_item_name(0, 1) == 'rin_ningendo' || query.get_equipped_item_name(0, 1) == 'rin_tengai' || query.get_equipped_item_name(0, 1) == 'rin_naraka' || query.get_equipped_item_name(0, 1) == 'rin_preta' || query.get_equipped_item_name(0, 1) == 'mokuton_dragao' || query.get_equipped_item_name(0, 1) == 'mk_amaterasu' || query.get_equipped_item_name(0, 1) == 'mk_kamui' || query.get_equipped_item_name(0, 1) == 'manto_garras' || query.get_equipped_item_name(0, 1) == 'manto_braco' || query.get_equipped_item_name(0, 1) == 'manto_vento' || query.get_equipped_item_name(0, 1) == 'manto_maos' || query.get_equipped_item_name(0, 1) == 'manto_agarrao' || query.get_equipped_item_name(0, 1) == 'bijudama_item' || query.get_equipped_item_name(0, 1) == 'dragao_agua_item' || query.get_equipped_item_name(0, 1) == 'fireball_item' || query.get_equipped_item_name(0, 1) == 'goukamekkyaku_item' || query.get_equipped_item_name(0, 1) == 'hosenka_item' || query.get_equipped_item_name(0, 1) == 'jutsu_daitoppa' || query.get_equipped_item_name(0, 1) == 'jutsu_doryuheki' || query.get_equipped_item_name(0, 1) == 'jutsu_doryuso' || query.get_equipped_item_name(0, 1) == 'jutsu_kamaitachi' || query.get_equipped_item_name(0, 1) == 'jutsu_shinku' || query.get_equipped_item_name(0, 1) == 'jutsu_suijinheki' || query.get_equipped_item_name(0, 1) == 'jutsu_suiro' || query.get_equipped_item_name(0, 1) == 'jutsu_teppodama' || query.get_equipped_item_name(0, 1) == 'jutsu_yominuma' || query.get_equipped_item_name(0, 1) == 'rasengan' || query.get_equipped_item_name(0, 1) == 'rin_bansho' || query.get_equipped_item_name(0, 1) == 'rin_chibaku' || query.get_equipped_item_name(0, 1) == 'rin_shinra' || query.get_equipped_item_name(0, 1) == 'raiton_garra' || query.get_equipped_item_name(0, 1) == 'raiton_mare' || query.get_equipped_item_name(0, 1) == 'raiton_lanca' || query.get_equipped_item_name(0, 1) == 'raiton_serpente' || query.get_equipped_item_name(0, 1) == 'areia_caixao' || query.get_equipped_item_name(0, 1) == 'areia_escudo' || query.get_equipped_item_name(0, 1) == 'areia_chuva' || query.get_equipped_item_name(0, 1) == 'areia_onda' || query.get_equipped_item_name(0, 1) == 'areia_rajada' || query.get_equipped_item_name(0, 1) == 'areia_voo' || query.get_equipped_item_name(0, 1) == 'chaleira_selamento' || query.get_equipped_item_name(0, 1) == 'chaleira_shukaku' || query.get_equipped_item_name(0, 1) == 'kongou_fuusa';",
+					"variable.segura_jutsu = query.get_equipped_item_name(0, 1) == 'rin_bastoes' || query.get_equipped_item_name(0, 1) == 'rin_ningendo' || query.get_equipped_item_name(0, 1) == 'rin_tengai' || query.get_equipped_item_name(0, 1) == 'rin_naraka' || query.get_equipped_item_name(0, 1) == 'rin_preta' || query.get_equipped_item_name(0, 1) == 'mokuton_dragao' || query.get_equipped_item_name(0, 1) == 'mk_amaterasu' || query.get_equipped_item_name(0, 1) == 'mk_kamui' || query.get_equipped_item_name(0, 1) == 'manto_garras' || query.get_equipped_item_name(0, 1) == 'manto_braco' || query.get_equipped_item_name(0, 1) == 'manto_vento' || query.get_equipped_item_name(0, 1) == 'manto_maos' || query.get_equipped_item_name(0, 1) == 'manto_agarrao' || query.get_equipped_item_name(0, 1) == 'kurama_braco' || query.get_equipped_item_name(0, 1) == 'kurama_rasenrangan' || query.get_equipped_item_name(0, 1) == 'kurama_shunshin' || query.get_equipped_item_name(0, 1) == 'bijudama_item' || query.get_equipped_item_name(0, 1) == 'dragao_agua_item' || query.get_equipped_item_name(0, 1) == 'fireball_item' || query.get_equipped_item_name(0, 1) == 'goukamekkyaku_item' || query.get_equipped_item_name(0, 1) == 'hosenka_item' || query.get_equipped_item_name(0, 1) == 'jutsu_daitoppa' || query.get_equipped_item_name(0, 1) == 'jutsu_doryuheki' || query.get_equipped_item_name(0, 1) == 'jutsu_doryuso' || query.get_equipped_item_name(0, 1) == 'jutsu_kamaitachi' || query.get_equipped_item_name(0, 1) == 'jutsu_shinku' || query.get_equipped_item_name(0, 1) == 'jutsu_suijinheki' || query.get_equipped_item_name(0, 1) == 'jutsu_suiro' || query.get_equipped_item_name(0, 1) == 'jutsu_teppodama' || query.get_equipped_item_name(0, 1) == 'jutsu_yominuma' || query.get_equipped_item_name(0, 1) == 'rasengan' || query.get_equipped_item_name(0, 1) == 'rin_bansho' || query.get_equipped_item_name(0, 1) == 'rin_chibaku' || query.get_equipped_item_name(0, 1) == 'rin_shinra' || query.get_equipped_item_name(0, 1) == 'raiton_garra' || query.get_equipped_item_name(0, 1) == 'raiton_mare' || query.get_equipped_item_name(0, 1) == 'raiton_lanca' || query.get_equipped_item_name(0, 1) == 'raiton_serpente' || query.get_equipped_item_name(0, 1) == 'areia_caixao' || query.get_equipped_item_name(0, 1) == 'areia_escudo' || query.get_equipped_item_name(0, 1) == 'areia_chuva' || query.get_equipped_item_name(0, 1) == 'areia_onda' || query.get_equipped_item_name(0, 1) == 'areia_rajada' || query.get_equipped_item_name(0, 1) == 'areia_voo' || query.get_equipped_item_name(0, 1) == 'chaleira_selamento' || query.get_equipped_item_name(0, 1) == 'chaleira_shukaku' || query.get_equipped_item_name(0, 1) == 'kongou_fuusa';",
 					"variable.mainhand_map_or_photo = query.get_equipped_item_name('main_hand') == 'filled_map' || query.get_equipped_item_name('main_hand') == 'photo_item';",
 					"variable.offhand_map_or_photo = query.get_equipped_item_name('off_hand') == 'filled_map' || query.get_equipped_item_name('off_hand') == 'photo_item';",
 					"variable.two_handed_map = variable.mainhand_map_or_photo && query.get_equipped_item_name('off_hand') == '';",
@@ -480,8 +496,8 @@
 					"variable.ataque_corpo = !variable.tem_jogador ? 0 : ((query.property('fox:ataque_corpo')=='soco1') * 1 + (query.property('fox:ataque_corpo')=='soco2') * 2 + (query.property('fox:ataque_corpo')=='chute1') * 3 + (query.property('fox:ataque_corpo')=='chute2') * 4 + (query.property('fox:ataque_corpo')=='chute3') * 5);",
 					//o soco do jogo fica só para as transformações e para usar algo ou quebrar com ferramenta
 					//jutsus (ninja/seals.js): 1 = selos de mão, antes do jutsu; 2 = soltando o jutsu pela boca. Os mantos 4 a 6 têm animações próprias
-					"variable.jutsu_pose = !variable.tem_jogador || query.property('fox:modes')=='kc_cloak4' || query.property('fox:modes')=='kc_cloak5' || query.property('fox:modes')=='kc_cloak6' ? 0 : ((query.property('fox:jutsu')=='selos') * 1 + (query.property('fox:jutsu')=='sopro') * 2);",
-					"variable.soco_padrao = variable.tem_jogador && variable.jutsu_pose == 0 && (query.property('fox:modes')!='none' || query.property('fox:ataque_corpo')=='padrao');",
+					"variable.jutsu_pose = !variable.tem_jogador || query.property('fox:modes')=='kc_cloak4' || query.property('fox:modes')=='kc_cloak5' || query.property('fox:modes')=='kc_cloak6' || query.property('fox:modes')=='kc_cloak7' ? 0 : ((query.property('fox:jutsu')=='selos') * 1 + (query.property('fox:jutsu')=='sopro') * 2);",
+					"variable.soco_padrao = variable.tem_jogador && variable.jutsu_pose == 0 && (query.property('fox:modes')!='none' && query.property('fox:modes')!='kurama_mode' || query.property('fox:ataque_corpo')=='padrao');",
 					//fora isso, zera o balanço na origem: as animações do jogo que dependem dele ficam paradas
 					"variable.attack_time = variable.tem_jogador && !variable.soco_padrao && !variable.is_first_person && !query.is_in_ui ? 0.0 : variable.attack_time;",
 					//durante o golpe, o balanço de andar e correr some (0) em 0,06 s e volta (1) aos poucos nos últimos 0,25 s da animação.
@@ -513,6 +529,8 @@
 
 					//modes
 					"variable.smode = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='smode';",
+					//modo Kurama: o corpo inteiro vira chakra. Troca a pele, o cabelo e a bandana, e esconde o que estiver vestido
+					"variable.kurama = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kurama_mode';",
 					"variable.susanoo_t1 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='susanoot1';",
 					"variable.susanoo = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='susanoo';",
 					"variable.susanooAwak = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='psusanoo';",
@@ -523,13 +541,14 @@
 					"variable.susanoop = variable.tem_jogador && !variable.kamui_oculto && !query.is_in_ui && query.property('fox:modes')=='susanoop';",
 					"variable.kc_cloak5 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kc_cloak5';",
 					"variable.kc_cloak6 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kc_cloak6';",
-					//os mantos 5 e 6 são o 4 com mais caudas e ossos: kc_cloak4 vale para os três
-					"variable.kc_cloak4 = variable.kc_cloak5 || variable.kc_cloak6 || (variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kc_cloak4');",
-					"variable.none = !variable.tem_jogador || variable.kamui_oculto || query.property('fox:modes')=='none';",
+					"variable.kc_cloak7 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kc_cloak7';",
+					//os mantos 5 a 7 são o 4 com mais caudas e ossos: kc_cloak4 vale para os quatro
+					"variable.kc_cloak4 = variable.kc_cloak5 || variable.kc_cloak6 || variable.kc_cloak7 || (variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='kc_cloak4');",
+					"variable.none = !variable.tem_jogador || variable.kamui_oculto || query.property('fox:modes')=='none' || variable.kurama;",
 					"variable.pm4 = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:modes')=='pm4';",
 					"variable.AnyMantos = variable.kc_cloak1||variable.kc_cloak2||variable.kc_cloak3||variable.kc_cloak4||variable.pm4;",
 					//que manto é e qual era o anterior: as caudas novas crescem em vez de aparecer prontas (animation.mantos.caudas_nascem)
-					"variable.manto_num = variable.kc_cloak6 ? 6.0 : (variable.kc_cloak5 ? 5.0 : (variable.kc_cloak4 ? 4.0 : ((variable.kc_cloak3 || variable.pm4) ? 3.0 : (variable.kc_cloak2 ? 2.0 : (variable.kc_cloak1 ? 1.0 : 0.0)))));",
+					"variable.manto_num = variable.kc_cloak7 ? 7.0 : (variable.kc_cloak6 ? 6.0 : (variable.kc_cloak5 ? 5.0 : (variable.kc_cloak4 ? 4.0 : ((variable.kc_cloak3 || variable.pm4) ? 3.0 : (variable.kc_cloak2 ? 2.0 : (variable.kc_cloak1 ? 1.0 : 0.0))))));",
 					"variable.manto_de = !variable.tem_jogador || variable.manto_ant < 0.0 ? variable.manto_num : (variable.manto_num != variable.manto_ant ? variable.manto_ant : variable.manto_de);",
 					"variable.manto_tempo = variable.manto_num != variable.manto_ant ? 0.0 : variable.manto_tempo + query.delta_time;",
 					"variable.manto_ant = variable.tem_jogador ? variable.manto_num : -1.0;",
@@ -549,15 +568,15 @@
 					//kamui sugando: a distorção em espiral no olho direito
 					"variable.kamui = variable.tem_jogador && query.property('fox:kamui');",
 					//personalização: uma variável por item
-					"variable.piercings = variable.tem_jogador && query.property('fox:rosto')=='piercings';",
-					"variable.roupa_jonin = variable.tem_jogador && query.property('fox:roupa')=='jonin';",
-					"variable.roupa_traje_obito = variable.tem_jogador && query.property('fox:roupa')=='traje_obito';",
-					"variable.roupa_traje_madara = variable.tem_jogador && query.property('fox:roupa')=='traje_madara';",
+					"variable.piercings = variable.tem_jogador && !variable.kurama && query.property('fox:rosto')=='piercings';",
+					"variable.roupa_jonin = variable.tem_jogador && !variable.kurama && query.property('fox:roupa')=='jonin';",
+					"variable.roupa_traje_obito = variable.tem_jogador && !variable.kurama && query.property('fox:roupa')=='traje_obito';",
+					"variable.roupa_traje_madara = variable.tem_jogador && !variable.kurama && query.property('fox:roupa')=='traje_madara';",
 					//bandana: 0 = nenhuma; o número é a posição da textura em controller.render.bandana
 					"variable.bandana = !variable.tem_jogador ? 0 : ((query.property('fox:bandana')=='konoha') * 1 + (query.property('fox:bandana')=='suna') * 2 + (query.property('fox:bandana')=='kiri') * 3 + (query.property('fox:bandana')=='kumo') * 4 + (query.property('fox:bandana')=='iwa') * 5);",
-					"variable.roupa_akatsuki = variable.tem_jogador && query.property('fox:manto')=='akatsuki';",
+					"variable.roupa_akatsuki = variable.tem_jogador && !variable.kurama && query.property('fox:manto')=='akatsuki';",
 					//máscara: 0 = nenhuma; o número é a posição do modelo e da textura em controller.render.mascara
-					"variable.mascara = !variable.tem_jogador ? 0 : ((query.property('fox:mascara')=='guerra') * 1 + (query.property('fox:mascara')=='tobi') * 2 + (query.property('fox:mascara')=='obito') * 3 + (query.property('fox:mascara')=='anbu') * 4);",
+					"variable.mascara = !variable.tem_jogador || variable.kurama ? 0 : ((query.property('fox:mascara')=='guerra') * 1 + (query.property('fox:mascara')=='tobi') * 2 + (query.property('fox:mascara')=='obito') * 3 + (query.property('fox:mascara')=='anbu') * 4);",
 					//cabelo: 0 = nenhum (a máscara da guerra, 1, cobre a cabeça toda e esconde o cabelo); o número é a posição do modelo em controller.render.cabelo
 					"variable.cabelo = (!variable.tem_jogador || variable.mascara == 1) ? 0 : ((query.property('fox:cabelo')=='espetado') * 1 + (query.property('fox:cabelo')=='rebelde') * 2 + (query.property('fox:cabelo')=='inclinado') * 3 + (query.property('fox:cabelo')=='juba') * 4 + (query.property('fox:cabelo')=='liso') * 5 + (query.property('fox:cabelo')=='rabo') * 6 + (query.property('fox:cabelo')=='curto') * 7 + (query.property('fox:cabelo')=='coques') * 8 + (query.property('fox:cabelo')=='obito') * 9);",
 					"variable.cor_cabelo = variable.cabelo > 0 ? query.property('fox:cor_cabelo') : 0;",
@@ -640,7 +659,7 @@
 					"variable.item_use_normalized = query.main_hand_item_use_duration / query.main_hand_item_max_duration;",
 					"variable.em_pe = variable.tem_jogador && query.property('fox:em_pe');",
 					"variable.selo = math.clamp(variable.selo + (variable.tem_jogador && query.property('fox:selo') ? 1.0 : -1.0) * query.delta_time * 1.4, 0.0, 1.0);",
-					"variable.selo_kurama = variable.tem_jogador && query.property('fox:selo_kurama');"
+					"variable.selo_kurama = variable.tem_jogador && !variable.kurama && query.property('fox:selo_kurama');"
 				],
 				"animate": [
 					"root",
@@ -662,6 +681,12 @@
 					},
 					{
 						"manto_balanco": "(variable.roupa_akatsuki || variable.roupa_traje_obito || variable.roupa_traje_madara) && !variable.is_first_person"
+					},
+					{
+						"kurama_faixas": "variable.kurama && !variable.is_first_person"
+					},
+					{
+						"kurama_particula": "variable.kurama && !variable.is_first_person"
 					},
 					{
 						//só em terceira pessoa: em primeira, estas poses balançariam a mão na tela
@@ -723,15 +748,22 @@
 						"manto_bestial_particula": "variable.kc_cloak4 && !variable.is_first_person"
 					},
 					{
-						"cauda5_particula": "(variable.kc_cloak5 || variable.kc_cloak6) && !variable.is_first_person"
+						"cauda5_particula": "(variable.kc_cloak5 || variable.kc_cloak6 || variable.kc_cloak7) && !variable.is_first_person"
 					},
 					{
-						"cauda6_particula": "variable.kc_cloak6 && !variable.is_first_person"
+						"cauda6_particula": "(variable.kc_cloak6 || variable.kc_cloak7) && !variable.is_first_person"
+					},
+					{
+						"cauda7_particula": "variable.kc_cloak7 && !variable.is_first_person"
 					}
 				]
 			},
 			"particle_effects": {
 				"bub": "fox:bubbles",
+				"dk_fogo_cabeca": "fox:dk_fogo_cabeca",
+				"dk_fogo_tronco": "fox:dk_fogo_tronco",
+				"dk_fogo_membro": "fox:dk_fogo_membro",
+				"dk_fagulha": "fox:dk_fagulha",
 				"mc_lingua": "fox:mc_lingua",
 				"mc_fagulha": "fox:mc_fagulha",
 				"mb_corpo": "fox:mb_corpo",
@@ -757,17 +789,23 @@
 			"render_controllers": [
 				"controller.render.locator",
 				{
-					"controller.render.player.first_person": "variable.is_first_person&&!variable.domu"
+					"controller.render.player.first_person": "!variable.kurama&&variable.is_first_person&&!variable.domu"
 				},
 				{
-					"controller.render.player.first_person_domu": "variable.is_first_person&&variable.domu"
+					"controller.render.player.first_person_domu": "!variable.kurama&&variable.is_first_person&&variable.domu"
 				},
 				{
-					"controller.render.player.third_person": "!variable.domu&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+					"controller.render.player.third_person": "!variable.kurama&&!variable.domu&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
 				},
 				//Domu: a pele endurecida, escura
 				{
-					"controller.render.player.third_person_domu": "variable.domu&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+					"controller.render.player.third_person_domu": "!variable.kurama&&variable.domu&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+				},
+				{
+					"controller.render.kurama_braco": "variable.kurama&&variable.is_first_person"
+				},
+				{
+					"controller.render.kurama_corpo": "variable.kurama&&!variable.is_first_person&&!variable.map_face_icon"
 				},
 				{
 					"controller.render.rinnegan": "variable.rinnegan&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
@@ -816,13 +854,28 @@
 					"controller.render.mascara": "variable.mascara > 0&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
 				},
 				{
-					"controller.render.bandana": "variable.bandana > 0&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+					"controller.render.bandana": "!variable.kurama&&variable.bandana > 0&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
 				},
 				{
-					"controller.render.cabelo": "variable.cabelo > 0&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
+					"controller.render.cabelo": "!variable.kurama&&variable.cabelo > 0&&!variable.is_first_person&&!variable.map_face_icon&&!v.kc_cloak4&&!v.susanoop"
 				},
 				{
 					"controller.render.player.map": "variable.map_face_icon"
+				},
+				{
+					"controller.render.kurama_cabelo": "variable.cabelo > 0&&variable.kurama&&!variable.is_first_person&&!variable.map_face_icon"
+				},
+				{
+					"controller.render.kurama_bandana": "variable.kurama&&!variable.is_first_person&&!variable.map_face_icon"
+				},
+				{
+					"controller.render.kurama_faixas": "variable.kurama&&!variable.is_first_person&&!variable.map_face_icon"
+				},
+				{
+					"controller.render.kurama_brilho": "variable.kurama&&!variable.is_first_person&&!variable.map_face_icon"
+				},
+				{
+					"controller.render.kurama_brilho_cabelo": "variable.cabelo > 0&&variable.kurama&&!variable.is_first_person&&!variable.map_face_icon"
 				},
 				{
 					"controller.render.kc_cloak1": "variable.kc_cloak1&&!variable.is_first_person"
@@ -859,7 +912,7 @@
 					"controller.render.kc_cloak4": "variable.kc_cloak4&&!variable.is_first_person"
 				},
 				{
-					"controller.render.ossos_manto": "(variable.kc_cloak5||variable.kc_cloak6)&&!variable.is_first_person"
+					"controller.render.ossos_manto": "(variable.kc_cloak5||variable.kc_cloak6||variable.kc_cloak7)&&!variable.is_first_person"
 				},
 				{
 					"controller.render.smode": "variable.smode&&!variable.is_first_person"

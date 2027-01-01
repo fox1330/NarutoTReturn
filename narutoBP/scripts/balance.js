@@ -56,7 +56,13 @@
 //   uzumaki_drain_reduction_percent: quanto a barra desce mais devagar para o clã Uzumaki.
 // - kurama_boss: attacks_first: 1 = ela ataca quem chega perto; 0 = só quem bate nela. As opções exhausted são iguais às do shukaku_boss.
 // - Kc_cloak 4, 5 and 6: transformation_knockback é o empurrão do estouro. rise_seconds_from_smaller_cloak: quanto leva para subir de um manto de fera para este.
-// - Kc_cloak 6: release_ é a liberação de energia ao entrar nele. release_damage é no centro (na borda chega 60%). release_breaks_blocks: 0 = não abre cratera
+// - Kc_cloak 6 e 7: release_ é a liberação de energia ao entrar no manto. release_damage é no centro (na borda chega 60%). release_breaks_blocks: 0 = não abre cratera
+// - Kurama Mode: transformation_seconds é quanto o chakra leva para se fechar no corpo até ele acender.
+//   must_beat_kurama_at_the_gate: 1 = só tem o modo quem vencer a Kurama no Portão do Selo (agachar e tocar no portão); 0 = basta ter ela selada.
+//   gate_fight: ela tem a vida e os golpes do kurama_boss e enfraquece com kurama_weakens_below_health_percent da vida. Depois vem o cabo de guerra pelo chakra, igual ao do
+//   Kongou Fuusa. Quem perde volta ao mundo e espera seconds_to_try_again.
+// - Jutsus do Kurama Mode: o Bijuu Chakura Aamu puxa o alvo; agachado, arremessa (e dá throw_damage). Rasenrangan: cada Rasengan vai num inimigo, e os que sobram repetem até
+//   max_rasengans_per_target. Shunshin: untouchable_seconds é quanto tempo nada o acerta. Negative Emotions Sensing: range 0 desliga.
 //   (e nunca abre com a regra mobGriefing desligada). release_outside_camera: 0 = a câmera não sai dos seus olhos. release_red_sky: 0 = o céu não fica vermelho.
 // - Kc_cloak 4 unsealed: o manto 4 de quem solta o selo no Portão do Selo (tocando no portão). can_unseal_at_the_gate: 0 = não dá para soltar.
 //   damage_buff_percent é o corpo a corpo e jutsu_damage_buff_percent, qualquer jutsu. duration_seconds: 0 = dura até você sair do manto.
@@ -103,13 +109,6 @@ export default {
     },
     "roulette": {
         "mokuton_chance_percent": 16.67
-    },
-    "dash": {
-        "strength": 5,
-        "beast_cloak_strength": 10,
-        "upward_strength": 0.5,
-        "chakra_cost": 5,
-        "cooldown_seconds": 1.5
     },
     "super_jump": {
         "height_blocks": 8,
@@ -247,6 +246,47 @@ export default {
             "speed_level": 0,
             "jump_level": 0,
             "chakra_cost_per_second": 0
+        },
+        "Kc_cloak 7": {
+            "damage_buff_percent": 115,
+            "rasengan_extra_buff_percent": 115,
+            "max_health": 160,
+            "health_regeneration_per_second": 4,
+            "resistance_level": 2,
+            "speed_level": 0,
+            "jump_level": 0,
+            "chakra_cost_per_second": 0,
+            "only_cloak_jutsus": 1,
+            "rise_seconds_from_smaller_cloak": 4.5,
+            "release_damage": 32,
+            "release_radius": 18,
+            "release_knockback": 7,
+            "release_breaks_blocks": 1,
+            "release_crater_depth": 5,
+            "release_outside_camera": 1,
+            "release_red_sky": 1
+        },
+        "Kurama Mode": {
+            "damage_buff_percent": 100,
+            "rasengan_extra_buff_percent": 80,
+            "max_health": 100,
+            "health_regeneration_per_second": 3,
+            "resistance_level": 2,
+            "speed_level": 2,
+            "jump_level": 2,
+            "chakra_cost_per_second": 0,
+            "transformation_seconds": 1.2,
+            "must_beat_kurama_at_the_gate": 1,
+            "gate_fight": {
+                "kurama_weakens_below_health_percent": 50,
+                "seconds_to_try_again": 60,
+                "bar_start_percent": 35,
+                "bar_percent_per_click": 4,
+                "bar_drain_percent_per_second": 16,
+                "drain_multiplier_when_she_pulls": 2.2,
+                "uzumaki_drain_reduction_percent": 30,
+                "seconds_to_absorb_her_chakra": 4.5
+            }
         }
     },
     "jutsus": {
@@ -741,6 +781,43 @@ export default {
                 "clone_health": 30,
                 "mob_damage_per_second": 2
             }
+        },
+        "Kurama Mode": {
+            "Bijuu Chakura Aamu": {
+                "chakra_cost": 30,
+                "cooldown_seconds": 4,
+                "grab_damage": 8,
+                "throw_damage": 6,
+                "range": 24,
+                "grab_radius": 1.5,
+                "arm_blocks_per_second": 64,
+                "pull_blocks_per_second": 48,
+                "throw_knockback": 3,
+                "throw_height": 0.7
+            },
+            "Rasenrangan": {
+                "chakra_cost": 90,
+                "cooldown_seconds": 14,
+                "damage_per_rasengan": 14,
+                "rasengans": 6,
+                "range": 14,
+                "seconds_to_form": 1,
+                "arm_blocks_per_second": 52,
+                "explosion_radius": 1.8,
+                "knockback": 2.2,
+                "max_rasengans_per_target": 3
+            },
+            "Shunshin no Jutsu": {
+                "chakra_cost": 15,
+                "cooldown_seconds": 2,
+                "range": 16,
+                "untouchable_seconds": 0.6
+            },
+            "Negative Emotions Sensing": {
+                "range": 32,
+                "max_enemies_shown": 16,
+                "player_stays_hostile_seconds": 30
+            }
         }
     },
     "training_dummy": {
@@ -821,5 +898,12 @@ export default {
         "exhausted_seconds": 20,
         "health_percent_when_he_gets_up": 35,
         "can_be_hurt_while_exhausted": 0
+    },
+    "dash": {
+        "strength": 5,
+        "beast_cloak_strength": 10,
+        "upward_strength": 0.5,
+        "chakra_cost": 5,
+        "cooldown_seconds": 1.5
     }
 }

@@ -5,6 +5,7 @@ import { awaken, closeCocoon, openingBurst, stopAwakening } from "./awakening.js
 import { auraKcCloak4, unleashKcCloak4 } from "../transformation.js"
 import { BEAST, PAPER, dropPaper, insideGate, leaveGate, loosenBeast, spotInGate } from "./sealGate.js"
 import { isTransformed, revertForm } from "./forms.js"
+import { inTrial, startTrial, trialHint } from "./kuramaTrial.js"
 import { lockMovement } from "./inputLock.js"
 import { KURAMA } from "./jinchuuriki.js"
 import { UNSEALED } from "./config.js"
@@ -37,7 +38,7 @@ const releasing = new Set() // ids de quem está soltando o selo agora
 const UNFINISHED = "fox:selo_no_meio" // gravado nele do fim do portão até o casulo se abrir: quem fecha o mundo aí não fica com o manto pela metade
 const returning = new Set() // desses, os que já saíram do portão e ainda não chegaram ao mundo
 
-const canRelease = player => RULES.enabled > 0 && insideGate(player) && KURAMA.isHolder(player) && !isUnsealed(player) && !releasing.has(player.id)
+const canRelease = player => RULES.enabled > 0 && insideGate(player) && KURAMA.isHolder(player) && !isUnsealed(player) && !releasing.has(player.id) && !inTrial(player)
 const alive = player => player.isValid() && player.getComponent("minecraft:health").currentValue > 0
 
 //-----------------NO PORTÃO------------------------//
@@ -109,6 +110,7 @@ function undoHalfway(player) {
 mc.world.afterEvents.playerSpawn.subscribe(({ player }) => undoHalfway(player))
 
 function start(player) {
+    if (player.isSneaking && !releasing.has(player.id) && startTrial(player)) return // enfrentar a Kurama
     if (!canRelease(player)) return
     const { id } = player, steps = release(player)
     releasing.add(id)
@@ -172,7 +174,10 @@ mc.system.runInterval(() => {
     const now = mc.system.currentTick
     for (const player of mc.world.getAllPlayers()) {
         try {
-            if (canRelease(player) && Math.abs(player.location.z) < HINT) player.onScreenDisplay.setActionBar(msg("§c", text("unseal.hint")))
+            if (insideGate(player) && Math.abs(player.location.z) < HINT) {
+                const hints = [canRelease(player) && msg("§c", text("unseal.hint")), !releasing.has(player.id) && trialHint(player)].filter(Boolean)
+                if (hints.length) player.onScreenDisplay.setActionBar(hints.length > 1 ? msg(hints[0], "\n", hints[1]) : hints[0])
+            }
             if (!isUnsealed(player)) continue
             if (!arrivedAt.has(player.id)) arrivedAt.set(player.id, now) // voltou ao mundo ainda solto
             const passed = now - arrivedAt.get(player.id)

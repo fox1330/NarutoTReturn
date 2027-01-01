@@ -14,7 +14,8 @@ const ENEMIES = ["monster", "bijuus", "boneco"]
 const isEnemy = (target, player) => target.id !== player.id && !isUnseen(target)
     && (target instanceof mc.Player || ENEMIES.some(family => target.matches({ families: [family] }))) && target.hasComponent("minecraft:health")
 
-function glow(player, target) {
+/** Desenha uma partícula em volta do alvo, só para este jogador. Atrás de uma parede, ela vem para a frente, do tamanho que teria de longe */
+export function glow(player, target, particle, color) {
     const eyes = player.getHeadLocation(), { x, y, z } = target.location, height = heightOf(target), width = widthOf(target)
     const d = { x: x - eyes.x, y: y + height / 2 - eyes.y, z: z - eyes.z }, far = Math.hypot(d.x, d.y, d.z)
     if (far < 1) return
@@ -31,8 +32,8 @@ function glow(player, target) {
     vars.setFloat("variable.tam", height * scale)
     vars.setFloat("variable.larg", width * scale)
     vars.setFloat("variable.raso", wall ? 0.35 : 1) // na parede, o brilho é chato, para não entrar nela
-    vars.setColorRGB("variable.cor", target instanceof mc.Player ? COLORS.player : COLORS.enemy)
-    player.spawnParticle("fox:sh_chakra", { x: eyes.x + dir.x * at, y: eyes.y + dir.y * at, z: eyes.z + dir.z * at }, vars)
+    if (color) vars.setColorRGB("variable.cor", color)
+    player.spawnParticle(particle, { x: eyes.x + dir.x * at, y: eyes.y + dir.y * at, z: eyes.z + dir.z * at }, vars)
 }
 
 mc.system.runInterval(() => {
@@ -40,6 +41,6 @@ mc.system.runInterval(() => {
     for (const player of mc.world.getAllPlayers()) {
         if (!hasSharinganOn(player)) continue
         const found = player.dimension.getEntities({ location: player.location, maxDistance: SIGHT.range, closest: 40 }).filter(target => isEnemy(target, player))
-        for (const target of found.slice(0, SIGHT.most)) try { glow(player, target) } catch { } // pode sumir ou estar em chunk não carregado
+        for (const target of found.slice(0, SIGHT.most)) try { glow(player, target, "fox:sh_chakra", target instanceof mc.Player ? COLORS.player : COLORS.enemy) } catch { } // pode sumir ou estar em chunk não carregado
     }
 }, SIGHT.every)

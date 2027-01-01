@@ -9,7 +9,7 @@ const PROPERTY = "fox:ataque_corpo"
 const MOVING = "fox:movendo" // durante um soco, diz se as pernas continuam andando ou correndo
 
 // Valores de fox:modes em que o combo vale. As transformações ficam de fora porque têm postura ou golpe próprios
-const MODES = ["none"]
+const MODES = ["none", "kurama_mode"]
 
 // Golpes, em ticks (20 = 1 s). next: duração do golpe, a partir de quando o próximo já pode cortá-lo;
 // ticks: a animação inteira, que toca até o fim se o jogador não atacar de novo

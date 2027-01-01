@@ -4,41 +4,42 @@ import { devastate, throwDebris } from "../jutsus/destruction.js"
 import { lockMovement } from "./inputLock.js"
 import { tune } from "./loadBalance.js"
 
-// O que se vê na transformação dos mantos 4 a 6 (transformation.js diz quando cada parte começa).
-// Carga: o chakra ferve no corpo, racha o chão, levanta pedras e se fecha numa esfera que gira em volta dele.
-// Estouro: a esfera comprime e se abre numa coluna de chakra. No manto 6 vem a liberação: um domo varre tudo em volta e abre uma cratera.
-// Modelos: fox:esfera_manto e fox:liberacao_manto. Partículas: mt_ (particles/mantos).
+// O que se vê na transformação dos mantos 4 a 7 (transformation.js diz quando cada parte começa).
+// Carga: o chakra ferve no corpo, racha o chão, levanta pedras e sobe do chão girando até se fechar numa esfera em volta dele.
+// Estouro: a esfera comprime e se abre num raio de chakra que vai até o céu. Nos mantos 6 e 7 vem a liberação: um domo varre tudo em volta e abre uma cratera.
+// Tudo é feito de partículas mt_ (particles/mantos). mt_tufo e mt_fita correm pela casca de uma esfera; mt_jato sobe num raio.
 
-const POWER = { kc_cloak4: 1, kc_cloak5: 1.25, kc_cloak6: 1.6 } // tamanho dos efeitos em cada manto
+const POWER = { kc_cloak4: 1, kc_cloak5: 1.25, kc_cloak6: 1.6, kc_cloak7: 1.75 } // tamanho dos efeitos em cada manto
 const PUSH = { kc_cloak4: 4, kc_cloak5: 5 } // força da onda do estouro
 for (const [cloak, name] of [["kc_cloak4", "Kc_cloak 4"], ["kc_cloak5", "Kc_cloak 5"]]) tune(["modes", name], { transformation_knockback: [PUSH, cloak, { max: 30 }] })
-// A liberação do manto 6. damage: no centro; na borda chega a 60% dele. breaks e crater: se abre uma cratera, e a profundidade dela
-const RELEASE = { damage: 25, radius: 16, knockback: 6, breaks: 1, crater: 4, camera: 1, sky: 1 }
-tune(["modes", "Kc_cloak 6"], {
-    release_damage: [RELEASE, "damage"],
-    release_radius: [RELEASE, "radius", { min: 4, max: 48 }],
-    release_knockback: [RELEASE, "knockback", { max: 30 }],
-    release_breaks_blocks: [RELEASE, "breaks", { max: 1, integer: true }],
-    release_crater_depth: [RELEASE, "crater", { max: 20 }],
-    release_outside_camera: [RELEASE, "camera", { max: 1, integer: true }],
-    release_red_sky: [RELEASE, "sky", { max: 1, integer: true }],
+// A liberação dos mantos 6 e 7. damage: no centro; na borda chega a 60% dele. breaks e crater: se abre uma cratera, e a profundidade dela
+const RELEASE = {
+    kc_cloak6: { damage: 25, radius: 16, knockback: 6, breaks: 1, crater: 4, camera: 1, sky: 1 },
+    kc_cloak7: { damage: 32, radius: 18, knockback: 7, breaks: 1, crater: 5, camera: 1, sky: 1 },
+}
+for (const cloak in RELEASE) tune(["modes", `Kc_cloak ${cloak.at(-1)}`], {
+    release_damage: [RELEASE[cloak], "damage"],
+    release_radius: [RELEASE[cloak], "radius", { min: 4, max: 48 }],
+    release_knockback: [RELEASE[cloak], "knockback", { max: 30 }],
+    release_breaks_blocks: [RELEASE[cloak], "breaks", { max: 1, integer: true }],
+    release_crater_depth: [RELEASE[cloak], "crater", { max: 20 }],
+    release_outside_camera: [RELEASE[cloak], "camera", { max: 1, integer: true }],
+    release_red_sky: [RELEASE[cloak], "sky", { max: 1, integer: true }],
 })
+// O raio que sobe no estouro. ticks: até quando ele é alimentado; depois se solta do chão e vai embora
+const BEAM = {
+    kc_cloak4: { height: 26, radius: 0.95, ticks: 24 },
+    kc_cloak5: { height: 32, radius: 1.2, ticks: 30 },
+    kc_cloak6: { height: 54, radius: 2.1, ticks: 52 },
+    kc_cloak7: { height: 60, radius: 2.4, ticks: 56 },
+}
+const SPHERE = 3 // raio da esfera no manto 4, em blocos
 
 const BURST = 60, RELEASING = 104 // ticks depois do estouro: nos mantos 4 e 5, e no 6
+const SWEEP = 15 // ticks que o domo leva para chegar ao tamanho inteiro
 const HELD = 74 // na liberação, ele fica no lugar até aqui
 const WHOLE_WORLD = new Set(["overworld", "nether", "the_end"].map(id => `minecraft:${id}`)) // nas dimensões do addon nada quebra
-const MODELS = ["fox:esfera_manto", "fox:liberacao_manto"], owned = new Set() // ids das que estão em uso
-function spawnModel(dim, type, pos) {
-    const model = dim.spawnEntity(type, pos)
-    owned.add(model.id)
-    return model
-}
-function removeModel(model) {
-    if (!model) return
-    owned.delete(model.id)
-    if (model.isValid()) model.remove()
-}
-const isSix = cloak => cloak === "kc_cloak6"
+const smooth = part => { const p = Math.min(1, Math.max(0, part)); return p * p * (3 - 2 * p) }
 const random = (a, b) => a + Math.random() * (b - a)
 const around = (pos, angle, radius) => ({ x: pos.x + Math.cos(angle) * radius, y: pos.y, z: pos.z + Math.sin(angle) * radius })
 
@@ -55,6 +56,23 @@ function crack(dim, pos, size) {
 }
 function shock(dim, pos, radius, seconds, height = 0.25) {
     fx(dim, "onda", up(pos, height), { raio: radius, vida: seconds })
+}
+
+// Chakra que corre pela casca de uma esfera. amount: quanto da casca é alimentado; radius vira end enquanto as partículas vivem.
+// body: quanto do miolo escuro acompanha as correntes. low e top: de que altura até que altura ela existe (-1 embaixo, 1 no topo); rise: quantos blocos ela ganha de altura ao se desfazer
+function shell(dim, center, { amount, radius, end = radius, low = -0.35, top = 1, floor = -radius, spin, rise = 0, size, seconds, light = 1, body = 1 }) {
+    const shape = { raio: radius, raio2: end, baixo: low, teto: top, chao: floor, sobe: rise, luz: light }
+    fx(dim, "tufo", center, { ...shape, num: 38 * amount * body, giro: spin, tam: size, vida: seconds })
+    fx(dim, "fita", center, { ...shape, num: 24 * amount, giro: spin * 1.35, tam: size * 1.1, vida: seconds * 0.9 })
+}
+// Um passo do raio, t ticks depois do estouro
+function beam(dim, pos, { height, radius, ticks }, t, from = 0) {
+    const leaving = Math.max(0, (t - ticks) / 12)
+    if (t % 2 || leaving >= 1) return
+    const wide = radius * (1 + 0.9 * Math.exp(-t / 4)) * (1 - leaving * 0.75)
+    const shape = { raio: wide, piso: Math.max(from, height * leaving * 0.8), alto: height * Math.min(1, (t + 3) / 9), topo: height, vel: height * 0.65, vida: 0.5, fase: t * 16 }
+    fx(dim, "jato", pos, { ...shape, num: 34 * (1 - leaving * 0.6), tam: 0.6 + radius * 0.65 })
+    fx(dim, "jato_luz", pos, { ...shape, num: 6, tam: 0.8 + radius * 0.8 })
 }
 
 //-----------------CÉU VERMELHO------------------------//
@@ -105,15 +123,12 @@ export function surge(player) {
  *   stop() desfaz tudo o que ainda estiver ligado; pode ser chamado a qualquer momento, e de novo.
  */
 export function cloakEffects(player, cloak) {
-    const force = POWER[cloak], six = isSix(cloak), sky = new Set()
-    let sphere, release, outside = false, crater
+    const force = POWER[cloak], release = RELEASE[cloak], sky = new Set() // release: só nos mantos 6 e 7
+    const sphere = SPHERE * (1 + (force - 1) * 0.35)
+    let outside = false, crater
 
-    const removeSphere = () => {
-        removeModel(sphere)
-        sphere = undefined
-    }
     function lookFromOutside(reach) {
-        const view = RELEASE.camera > 0 && wideView(player, reach)
+        const view = release.camera > 0 && wideView(player, reach)
         if (!view) return
         player.camera.setCamera("minecraft:free", view)
         outside = true
@@ -125,7 +140,7 @@ export function cloakEffects(player, cloak) {
 
     function charge(t, total) {
         const { dimension: dim, location: pos } = player, p = Math.min(1, t / total), left = total - t
-        const closing = Math.round(total * 0.42), squeeze = 16 // quando a esfera começa a se fechar; ticks comprimida antes do estouro
+        const rising = Math.round(total * 0.28), squeeze = 16 // quando o chakra começa a subir do chão; ticks da esfera comprimida antes do estouro
         if (t === 0) { // o primeiro sinal
             fx(dim, "surto", pos, { num: 12, raio: 0.9, tam: 0.3, vel: 3, fora: 0.5 })
             shock(dim, pos, 4 * force, 0.5)
@@ -150,34 +165,34 @@ export function cloakEffects(player, cloak) {
                 sound(dim, "random.explode", pos, 0.7, 1.5 - p * 0.5)
             }
         }
-        // a esfera se fecha em volta dele
-        if (t === closing && !sphere) {
-            sphere = spawnModel(dim, "fox:esfera_manto", pos)
-            sphere.setProperty("fox:ritmo", Math.min(5, 20 / Math.max(4, total - squeeze - closing)))
+        // o chakra sobe do chão girando em volta dele até se fechar em cima; no fim, comprime e gira cada vez mais depressa
+        if (t === rising) {
             sound(dim, "mob.enderdragon.flap", pos, 3, 0.5)
             sound(dim, "mob.ravager.roar", pos, 2, 0.5)
         }
-        if (sphere?.isValid() && Math.hypot(sphere.location.x - pos.x, sphere.location.y - pos.y, sphere.location.z - pos.z) > 0.05) sphere.teleport(pos)
+        if (t >= rising && t % 2 === 0) {
+            const center = up(pos, 1), closed = smooth((t - rising) / (total - squeeze - rising)), squeezed = Math.max(0, 1 - left / squeeze)
+            const radiusAt = part => sphere * (0.72 + 0.28 * closed) * (1 - 0.45 * smooth(part)) * (1 + 0.04 * Math.sin(t * 0.4))
+            shell(dim, center, {
+                amount: 0.15 + 0.85 * closed + squeezed * 0.3, radius: radiusAt(squeezed), end: radiusAt(Math.min(1, squeezed && squeezed + 0.5)),
+                top: -0.25 + 1.25 * closed, floor: -0.85, spin: 150 + 70 * closed + 420 * squeezed * squeezed, size: 0.7 * (1 + (force - 1) * 0.35), seconds: squeezed ? 0.5 : 0.75, light: 1.2 + squeezed * 0.5,
+            })
+        }
         if (left === squeeze) {
-            if (sphere?.isValid()) sphere.setProperty("fox:fase", 1)
             sound(dim, "mob.warden.sonic_charge", pos, 3, 1.3)
-            if (six) lookFromOutside(26)
+            if (release) lookFromOutside(release.radius + 10)
         }
         if (left < squeeze && t % 2 === 0) fx(dim, "risco", up(pos, 0.6), { num: 12, raio: 7 * force })
-        if (six && RELEASE.sky > 0 && p > 0.35 && t % 10 === 0) paintSky(dim, pos, sky)
+        if (release?.sky > 0 && p > 0.35 && t % 10 === 0) paintSky(dim, pos, sky)
         if (outside) lockMovement(player, 4)
     }
 
     function burst() {
         const { dimension: dim, location: pos } = player
-        if (sphere?.isValid()) sphere.setProperty("fox:fase", 2)
-        mc.system.runTimeout(removeSphere, 10)
-        release = spawnModel(dim, "fox:liberacao_manto", pos)
-        release.setProperty("fox:nivel", Number(cloak.at(-1)))
-        release.setProperty("fox:raio", RELEASE.radius)
         player.playAnimation("animation.kc_cloak4.ruge", { blendOutTime: 0.2 })
 
         const reach = 6 * force
+        shell(dim, up(pos, 1), { amount: 2.6, body: 0.4, radius: sphere * 0.6, end: reach * 1.05, floor: -0.85, spin: 260, rise: 2.5 * force, size: 0.9 * force, seconds: 0.55, light: 1.5 }) // a esfera se rasga para fora
         fx(dim, "clarao", up(pos, 1.2), { tam: 3 * force, vida: 0.35 })
         fx(dim, "casca", up(pos, 1), { raio: reach * 1.2, vida: 0.5 })
         shock(dim, pos, reach * 2, 0.7)
@@ -192,9 +207,9 @@ export function cloakEffects(player, cloak) {
         sound(dim, "mob.warden.sonic_boom", pos, 4, 0.7)
         sound(dim, "ambient.weather.thunder", pos, 4, 0.8)
         shakeCamera(player, Math.min(4, 2.4 * force).toFixed(2), 1.4)
-        if (six) {
+        if (release) {
             const ground = onGround(dim, pos, 1, 6)
-            crater = { ground, steps: sweep(player, ground), done: false }
+            crater = { ground, steps: sweep(player, ground, release), done: false }
             player.addEffect("slow_falling", HELD, { showParticles: false }) // o chão some debaixo dele
         } else for (const target of targetsIn(player, dim, up(pos, 1), reach)) {
             const away = { x: target.location.x - pos.x, z: target.location.z - pos.z }, far = Math.hypot(away.x, away.z) || 1
@@ -204,26 +219,35 @@ export function cloakEffects(player, cloak) {
 
     // false quando acabou
     function after(t) {
-        const { dimension: dim, location: pos } = player, total = six ? RELEASING : BURST, p = 1 - t / total
+        const { dimension: dim, location: pos } = player, total = release ? RELEASING : BURST, p = 1 - t / total
+        beam(dim, pos, BEAM[cloak], t, release && t > 12 ? release.radius * 0.8 : 0) // dentro do domo ele não aparece
         if (t === 4) sound(dim, "mob.enderdragon.growl", pos, 4, 0.6)
         if (t === 7) sound(dim, "mob.ravager.roar", pos, 4, 0.5)
         if (t === 6 || t === 13) shock(dim, pos, (t === 6 ? 9 : 6) * force, 0.6, t * 0.1)
         if (t % 3 === 0) fx(dim, "lingua", pos, { num: 3 + p * 12, raio: (0.9 + p * 0.9) * force, tam: (0.25 + p * 0.35) * force, vel: 2 + p * 4, fora: 0.25 })
         if (t % 5 === 0) fx(dim, "brasa", pos, { num: 6 + p * 12, raio: 5 * force, alto: 4 })
         if (t > 8 && t % 4 === 0 && p > 0.25) fx(dim, "gota", pos, { num: 10 * force, raio: 5 * force, alto: 9 })
-        if (!six && t > 14 && t % 6 === 0 && p > 0.15) fx(dim, "fumaca", pos, { num: 4 * force, raio: 3 * force, tam: 1.1 * force })
+        if (!release && t > 14 && t % 6 === 0 && p > 0.15) fx(dim, "fumaca", pos, { num: 4 * force, raio: 3 * force, tam: 1.1 * force })
         if (t % 8 === 0 && p > 0.3) shakeCamera(player, Math.min(3, p * 1.5 * force).toFixed(2), 0.6)
-        if (six) releaseStep(dim, pos, t)
+        if (release) releaseStep(dim, pos, t)
         if (t < total) return true
         stop()
         return false
     }
 
     function releaseStep(dim, pos, t) {
-        const { ground } = crater, { radius } = RELEASE
+        const { ground } = crater, { radius } = release
         if (t < HELD) lockMovement(player, 4)
         if (!crater.done) crater.done = crater.steps.next().done
-        if (RELEASE.sky > 0 && t < 70 && t % 10 === 0) paintSky(dim, ground, sky)
+        if (release.sky > 0 && t < 70 && t % 10 === 0) paintSky(dim, ground, sky)
+        // o domo acompanha a onda que varre o chão, gira e, no fim, se rasga subindo
+        if (t < 60 && t % 2 === 0) {
+            const frontAt = tick => Math.min(radius, radius / SWEEP * (tick + 1)), torn = t >= 50
+            shell(dim, ground, {
+                amount: torn ? 1.1 - (t - 50) * 0.09 : 1.25, body: torn ? 0.3 : 1, radius: frontAt(t), end: torn ? radius * 1.3 : frontAt(t + 17) * (t === 18 || t === 34 ? 1.1 : 1),
+                low: -0.03, floor: 0, spin: 46, rise: torn ? radius * 0.6 : 0, size: radius * (0.07 + 0.065 * frontAt(t) / radius), seconds: 0.85, light: 1.25,
+            })
+        }
         if (t === 2) fx(dim, "casca", up(ground, 1), { raio: radius * 1.5, vida: 0.8 })
         if (t === 18 || t === 34) { // o domo pulsa: outra onda passa por cima do que sobrou
             shock(dim, ground, radius * 2, 0.9, 1)
@@ -258,21 +282,18 @@ export function cloakEffects(player, cloak) {
     }
 
     function stop() {
-        removeSphere()
-        removeModel(release)
-        release = undefined
         lookBack()
         clearSky(sky)
     }
     return { charge, burst, after, stop }
 }
 
-//-----------------LIBERAÇÃO DO MANTO 6------------------------//
+//-----------------LIBERAÇÃO DOS MANTOS 6 E 7------------------------//
 // A borda do domo, um passo por tick: fere e arremessa quem ela alcança, abre a cratera e levanta o que estava no chão
-function* sweep(player, ground) {
-    const dim = player.dimension, { radius, damage, knockback } = RELEASE, hit = new Set(), speed = radius / 15
-    const digs = RELEASE.breaks > 0 && RELEASE.crater > 0 && WHOLE_WORLD.has(dim.id)
-    const fronts = digs ? devastate(dim, ground, radius, RELEASE.crater, speed) : plain(radius, speed)
+function* sweep(player, ground, release) {
+    const dim = player.dimension, { radius, damage, knockback } = release, hit = new Set(), speed = radius / SWEEP
+    const digs = release.breaks > 0 && release.crater > 0 && WHOLE_WORLD.has(dim.id)
+    const fronts = digs ? devastate(dim, ground, radius, release.crater, speed) : plain(radius, speed)
     fx(dim, "poeira", ground, { num: 70, raio: radius * 1.25, tam: 2.1, vida: 0.95 })
     let t = 0
     for (const front of fronts) {
@@ -299,13 +320,3 @@ function* sweep(player, ground) {
 function* plain(radius, speed) {
     for (let r = speed; r < radius + speed; r += speed) yield Math.min(r, radius)
 }
-
-// Esferas e colunas sem dono: do mundo que foi fechado no meio da transformação
-const isLost = entity => entity.isValid() && MODELS.includes(entity.typeId) && !owned.has(entity.id)
-mc.world.afterEvents.entityLoad.subscribe(({ entity }) => {
-    // no tick seguinte: o evento também pode vir de uma que acabou de ser criada aqui, antes de entrar na lista
-    if (entity.isValid() && MODELS.includes(entity.typeId)) mc.system.run(() => { if (isLost(entity)) entity.remove() })
-})
-mc.system.run(() => {
-    for (const id of WHOLE_WORLD) for (const type of MODELS) for (const entity of mc.world.getDimension(id).getEntities({ type })) if (isLost(entity)) entity.remove()
-})

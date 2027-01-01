@@ -329,6 +329,64 @@
 			}
 		]
 	},
+	"face_forma_bijuu": {
+		"type": "image",
+		"texture": "$textura",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 1,
+		"controls": [
+			{
+				"figura@fox_telas.imagem": {
+					"size": [
+						21,
+						21
+					],
+					"offset": [
+						4,
+						3
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2
+				}
+			},
+			{
+				"escrito": {
+					"type": "label",
+					"text": "#form_button_text",
+					"text_alignment": "left",
+					"shadow": true,
+					"color": [
+						1,
+						1,
+						1
+					],
+					"size": [
+						68,
+						27
+					],
+					"offset": [
+						29,
+						0
+					],
+					"anchor_from": "top_left",
+					"anchor_to": "top_left",
+					"layer": 2,
+					"bindings": [
+						{
+							"binding_name": "#form_button_text",
+							"binding_type": "collection",
+							"binding_collection_name": "form_buttons"
+						}
+					],
+					"font_scale_factor": 0.85
+				}
+			}
+		]
+	},
 	"forma@common.button": {
 		"size": [
 			"100%",
@@ -354,6 +412,36 @@
 			},
 			{
 				"pressed@fox_telas.face_forma": {
+					"$textura": "textures/ui/fox/forma_apertada"
+				}
+			}
+		]
+	},
+	"forma_bijuu@common.button": {
+		"size": [
+			"100%",
+			"100%"
+		],
+		"$pressed_button_name": "button.form_button_click",
+		"bindings": [
+			{
+				"binding_type": "collection_details",
+				"binding_collection_name": "form_buttons"
+			}
+		],
+		"controls": [
+			{
+				"default@fox_telas.face_forma_bijuu": {
+					"$textura": "textures/ui/fox/forma"
+				}
+			},
+			{
+				"hover@fox_telas.face_forma_bijuu": {
+					"$textura": "textures/ui/fox/forma_sobre"
+				}
+			},
+			{
+				"pressed@fox_telas.face_forma_bijuu": {
 					"$textura": "textures/ui/fox/forma_apertada"
 				}
 			}
@@ -458,12 +546,12 @@
 			{
 				"figura@fox_telas.imagem": {
 					"size": [
-						30,
-						30
+						25,
+						25
 					],
 					"offset": [
-						5,
-						3
+						7,
+						2
 					],
 					"anchor_from": "top_left",
 					"anchor_to": "top_left",
@@ -482,11 +570,11 @@
 						1
 					],
 					"size": [
-						66,
-						37
+						68,
+						29
 					],
 					"offset": [
-						40,
+						38,
 						0
 					],
 					"anchor_from": "top_left",
@@ -498,7 +586,8 @@
 							"binding_type": "collection",
 							"binding_collection_name": "form_buttons"
 						}
-					]
+					],
+					"font_scale_factor": 0.85
 				}
 			}
 		]
@@ -7468,11 +7557,11 @@
 								"collection_name": "form_buttons",
 								"size": [
 									108,
-									37
+									29
 								],
 								"offset": [
 									146,
-									58
+									56
 								],
 								"anchor_from": "top_left",
 								"anchor_to": "top_left",
@@ -7492,11 +7581,11 @@
 								"collection_name": "form_buttons",
 								"size": [
 									108,
-									37
+									29
 								],
 								"offset": [
 									146,
-									58
+									56
 								],
 								"anchor_from": "top_left",
 								"anchor_to": "top_left",
@@ -7517,11 +7606,11 @@
 								"collection_name": "form_buttons",
 								"size": [
 									108,
-									37
+									29
 								],
 								"offset": [
 									260,
-									58
+									56
 								],
 								"anchor_from": "top_left",
 								"anchor_to": "top_left",
@@ -7541,11 +7630,11 @@
 								"collection_name": "form_buttons",
 								"size": [
 									108,
-									37
+									29
 								],
 								"offset": [
 									260,
-									58
+									56
 								],
 								"anchor_from": "top_left",
 								"anchor_to": "top_left",
@@ -7566,11 +7655,11 @@
 								"collection_name": "form_buttons",
 								"size": [
 									108,
-									37
+									29
 								],
 								"offset": [
 									146,
-									98
+									86
 								],
 								"anchor_from": "top_left",
 								"anchor_to": "top_left",
@@ -7590,11 +7679,11 @@
 								"collection_name": "form_buttons",
 								"size": [
 									108,
-									37
+									29
 								],
 								"offset": [
 									146,
-									98
+									86
 								],
 								"anchor_from": "top_left",
 								"anchor_to": "top_left",
@@ -7615,11 +7704,11 @@
 								"collection_name": "form_buttons",
 								"size": [
 									108,
-									37
+									29
 								],
 								"offset": [
 									260,
-									98
+									86
 								],
 								"anchor_from": "top_left",
 								"anchor_to": "top_left",
@@ -7639,11 +7728,11 @@
 								"collection_name": "form_buttons",
 								"size": [
 									108,
-									37
+									29
 								],
 								"offset": [
 									260,
-									98
+									86
 								],
 								"anchor_from": "top_left",
 								"anchor_to": "top_left",
@@ -7664,11 +7753,11 @@
 								"collection_name": "form_buttons",
 								"size": [
 									108,
-									37
+									29
 								],
 								"offset": [
 									146,
-									138
+									116
 								],
 								"anchor_from": "top_left",
 								"anchor_to": "top_left",
@@ -7688,11 +7777,11 @@
 								"collection_name": "form_buttons",
 								"size": [
 									108,
-									37
+									29
 								],
 								"offset": [
 									146,
-									138
+									116
 								],
 								"anchor_from": "top_left",
 								"anchor_to": "top_left",
@@ -7713,11 +7802,11 @@
 								"collection_name": "form_buttons",
 								"size": [
 									108,
-									37
+									29
 								],
 								"offset": [
 									260,
-									138
+									116
 								],
 								"anchor_from": "top_left",
 								"anchor_to": "top_left",
@@ -7737,11 +7826,11 @@
 								"collection_name": "form_buttons",
 								"size": [
 									108,
-									37
+									29
 								],
 								"offset": [
 									260,
-									138
+									116
 								],
 								"anchor_from": "top_left",
 								"anchor_to": "top_left",
@@ -7750,6 +7839,55 @@
 									{
 										"dado@fox_telas.imagem": {
 											"collection_index": 18,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_manto7": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									108,
+									29
+								],
+								"offset": [
+									146,
+									146
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_manto": {
+											"collection_index": 19
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_manto7_marca": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									108,
+									29
+								],
+								"offset": [
+									146,
+									146
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 20,
 											"layer": 9
 										}
 									}
@@ -8108,7 +8246,7 @@
 								"type": "collection_panel",
 								"collection_name": "form_buttons",
 								"size": [
-									222,
+									100,
 									27
 								],
 								"offset": [
@@ -8120,7 +8258,7 @@
 								"layer": 4,
 								"controls": [
 									{
-										"dado@fox_telas.forma_larga": {
+										"dado@fox_telas.forma_bijuu": {
 											"collection_index": 13
 										}
 									}
@@ -8132,7 +8270,7 @@
 								"type": "collection_panel",
 								"collection_name": "form_buttons",
 								"size": [
-									222,
+									100,
 									27
 								],
 								"offset": [
@@ -8146,6 +8284,55 @@
 									{
 										"dado@fox_telas.imagem": {
 											"collection_index": 14,
+											"layer": 9
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_kurama": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									100,
+									27
+								],
+								"offset": [
+									268,
+									149
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.forma_bijuu": {
+											"collection_index": 15
+										}
+									}
+								]
+							}
+						},
+						{
+							"slot_kurama_marca": {
+								"type": "collection_panel",
+								"collection_name": "form_buttons",
+								"size": [
+									100,
+									27
+								],
+								"offset": [
+									268,
+									149
+								],
+								"anchor_from": "top_left",
+								"anchor_to": "top_left",
+								"layer": 4,
+								"controls": [
+									{
+										"dado@fox_telas.imagem": {
+											"collection_index": 16,
 											"layer": 9
 										}
 									}

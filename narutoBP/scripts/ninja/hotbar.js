@@ -1,13 +1,13 @@
 import * as mc from "@minecraft/server"
-import { isJutsu, equipped } from "./jutsuChoice.js"
+import { PLACES, equipped, isJutsu, pageOf, setPage } from "./jutsuChoice.js"
 import { msg, t } from "./text.js"
 
-// Agachar duas vezes troca a hotbar pelos jutsus escolhidos no pergaminho, e de novo devolve os itens.
+// Agachar duas vezes passa da hotbar de itens para os jutsus escolhidos no pergaminho: itens > jutsus 1 > jutsus 2 > itens.
+// O segundo inventário de jutsus só aparece quando há mais de 8.
 //
 // Os itens ficam num segundo inventário: uma entidade invisível (fox:cofre) salva como estrutura do mundo.
 // Assim eles mantêm encantamentos, nomes e conteúdo, e sobrevivem a sair do mundo e fechar o jogo.
 // Nada sai da hotbar antes de o cofre salvo ser aberto e conferido.
-export const PLACES = 8 // o slot 9 é do pergaminho
 const VAULT = "fox:cofre"
 const TAP = 9 // ticks entre uma agachada e outra
 const PROPERTY = "fox:hotbar_guardada"
@@ -15,7 +15,13 @@ const PROPERTY = "fox:hotbar_guardada"
 const keyOf = player => `fox:hotbar_${player.id.replace("-", "n")}`
 const backpackOf = player => player.getComponent("minecraft:inventory")?.container
 export const holdingJutsus = player => player.getDynamicProperty(PROPERTY) === true
-const notify = (player, color, key) => player.onScreenDisplay.setActionBar(msg(color, t(`hotbar.${key}`)))
+const notify = (player, color, key, ...rest) => player.onScreenDisplay.setActionBar(msg(color, t(`hotbar.${key}`), ...rest))
+
+// Os jutsus do inventário que está na mão. Sem o bastante para o segundo (entrou num manto, desmarcou), vale o primeiro
+const pagesOf = player => Math.ceil(equipped(player).length / PLACES)
+const currentPage = player => Math.max(0, Math.min(pageOf(player), pagesOf(player) - 1))
+const inHand = player => equipped(player).slice(currentPage(player) * PLACES, (currentPage(player) + 1) * PLACES)
+const notifyPage = player => notify(player, "§d", "jutsus", pagesOf(player) > 1 ? ` ${currentPage(player) + 1}` : "")
 
 //-----------------COFRE------------------------//
 // Lugar no topo do mundo, acima do jogador, sem nenhuma outra entidade que pudesse ser salva junto
@@ -76,9 +82,9 @@ function newJutsuItem({ id }) {
 
 const isJutsuSlot = item => item.lockMode === mc.ItemLockMode.slot && isJutsu(item.typeId)
 
-// Põe os jutsus escolhidos nos slots. Devolve o que o jogador tinha pego do chão nesse meio-tempo
+// Põe os jutsus do inventário atual nos slots. Devolve o que o jogador tinha pego do chão nesse meio-tempo
 function putJutsus(player, backpack) {
-    const pickedUp = readHotbar(backpack).filter(item => item && !isJutsuSlot(item)), jutsus = equipped(player)
+    const pickedUp = readHotbar(backpack).filter(item => item && !isJutsuSlot(item)), jutsus = inHand(player)
     for (let i = 0; i < PLACES; i++) backpack.setItem(i, jutsus[i] && newJutsuItem(jutsus[i]))
     return pickedUp
 }
@@ -110,9 +116,19 @@ async function showJutsus(player) {
     if (!sameItems(items, readHotbar(backpack))) return notify(player, "§e", "items_changed")
 
     player.setDynamicProperty(PROPERTY, true)
+    setPage(player, 0)
     putJutsus(player, backpack) // os itens que estavam aqui já estão no cofre
-    notify(player, "§d", "jutsus")
+    notifyPage(player)
     player.playSound("respawn_anchor.charge", { pitch: 0.7 })
+}
+
+// Do inventário de jutsus 1 para o 2: os itens continuam no cofre
+function nextPage(player) {
+    setPage(player, currentPage(player) + 1)
+    const backpack = backpackOf(player)
+    storeInBackpack(player, backpack, putJutsus(player, backpack))
+    notifyPage(player)
+    player.playSound("respawn_anchor.charge", { pitch: 0.85 })
 }
 
 async function returnItems(player) {
@@ -123,6 +139,7 @@ async function returnItems(player) {
     // o que foi pego do chão com os jutsus na mão vai para a mochila
     const pickedUp = readHotbar(backpack).filter(item => item && !isJutsuSlot(item))
     player.setDynamicProperty(PROPERTY, undefined)
+    setPage(player, 0)
     savedItems.forEach((item, i) => backpack.setItem(i, item))
     mc.world.structureManager.delete(keyOf(player))
     storeInBackpack(player, backpack, pickedUp)
@@ -157,7 +174,7 @@ function detectTap(player) {
         latest = double ? -100 : now
         // voando ou montado, agachar já serve para descer
         if (double && !player.isFlying && !player.getComponent("minecraft:riding")) {
-            if (holdingJutsus(player)) swap(player, returnItems)
+            if (holdingJutsus(player)) swap(player, currentPage(player) + 1 < pagesOf(player) ? nextPage : returnItems)
             else if (equipped(player).length) swap(player, showJutsus)
             else notify(player, "§e", "pick_jutsus")
         }
@@ -178,7 +195,7 @@ mc.system.runInterval(() => {
             })
         } else if (check && holdingJutsus(player)) {
             // ganhou ou perdeu algum (entrou no manto 4 ou saiu dele, trocou de elemento, tirou o rinnegan): refaz a hotbar
-            const expected = equipped(player).slice(0, PLACES).map(({ id }) => `fox:${id}`)
+            const expected = inHand(player).map(({ id }) => `fox:${id}`)
             const currentItems = readHotbar(backpackOf(player)).flatMap(item => item && isJutsuSlot(item) ? [item.typeId] : [])
             if (expected.length !== currentItems.length || currentItems.some(id => !expected.includes(id))) updateJutsus(player)
         }

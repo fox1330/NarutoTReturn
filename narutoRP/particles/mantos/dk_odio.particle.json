@@ -1,0 +1,72 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "fox:dk_odio",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particles/dk_bolha"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": "math.clamp(4+variable.tam*1.6,5,14)"
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.1
+			},
+			"minecraft:emitter_shape_box": {
+				"offset": [
+					0,
+					"variable.tam*0.06",
+					0
+				],
+				"half_dimensions": [
+					"variable.larg*0.34*variable.raso",
+					"variable.tam*0.26",
+					"variable.larg*0.34*variable.raso"
+				],
+				"direction": [
+					0,
+					1,
+					0
+				]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "math.random(0.4,0.7)"
+			},
+			"minecraft:particle_initial_speed": "variable.tam*math.random(0.05,0.2)",
+			"minecraft:particle_motion_dynamic": {},
+			"minecraft:particle_appearance_billboard": {
+				"size": [
+					"variable.tam*0.17*(0.6+0.9*v.particle_random_1)*math.min(1,(v.particle_age/v.particle_lifetime)*5)*(1-0.5*(v.particle_age/v.particle_lifetime))",
+					"variable.tam*0.17*(0.6+0.9*v.particle_random_1)*math.min(1,(v.particle_age/v.particle_lifetime)*5)*(1-0.5*(v.particle_age/v.particle_lifetime))"
+				],
+				"facing_camera_mode": "lookat_xyz",
+				"uv": {
+					"texture_width": 32,
+					"texture_height": 32,
+					"uv": [
+						0,
+						0
+					],
+					"uv_size": [
+						32,
+						32
+					]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "(v.particle_age/v.particle_lifetime)",
+					"gradient": {
+						"0.0": "#00FF3A1E",
+						"0.15": "#C8F0281A",
+						"0.5": "#B08A0614",
+						"1.0": "#00200008"
+					}
+				}
+			}
+		}
+	}
+}

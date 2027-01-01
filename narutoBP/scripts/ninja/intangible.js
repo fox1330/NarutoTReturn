@@ -8,12 +8,24 @@ const active = new Map() // id do jogador -> { player, until, since, hidden }
 export const isIntangible = entity => active.has(entity.id)
 /** Sumido pelo Kamui (jutsus/selfKamui.js): além de intangível, ninguém o vê */
 export const isHidden = entity => !!active.get(entity.id)?.hidden
+// No instante do Shunshin (jutsus/kuramaSkills.js): nada o acerta, mas ele continua à vista e pode atacar
+const flickering = new Map() // id do jogador -> a espera que acaba com isso
+export function flicker(player, ticks) {
+    const { id } = player
+    if (ticks <= 0) return
+    if (flickering.has(id)) mc.system.clearRun(flickering.get(id))
+    player.setProperty(PROPERTY, true)
+    flickering.set(id, mc.system.runTimeout(() => {
+        flickering.delete(id)
+        if (player.isValid() && !active.has(id)) player.setProperty(PROPERTY, false)
+    }, ticks))
+}
 // Desfeito em corvos (crowVeil.js): ninguém o vê, e nada o acerta. id do jogador -> { player, until }
 export const veiled = new Map()
 /** Ninguém o vê, pelo Kamui ou pelos corvos */
 export const isUnseen = entity => isHidden(entity) || veiled.has(entity.id)
-/** Nenhum jutsu o acerta nem o prende, pelo Kamui ou pelos corvos */
-export const isUntouchable = entity => isIntangible(entity) || veiled.has(entity.id)
+/** Nenhum jutsu o acerta nem o prende, pelo Kamui, pelos corvos ou pelo Shunshin */
+export const isUntouchable = entity => isIntangible(entity) || veiled.has(entity.id) || flickering.has(entity.id)
 export const intangiblePlayers = () => [...active.values()]
 
 export function startIntangible(player, ticks, hidden = false) {
@@ -25,7 +37,7 @@ export function startIntangible(player, ticks, hidden = false) {
 /** false se ele já estava sólido */
 export function stopIntangible(player) {
     if (!active.delete(player.id)) return false
-    if (player.isValid()) player.setProperty(PROPERTY, false)
+    if (player.isValid() && !flickering.has(player.id)) player.setProperty(PROPERTY, false)
     return true
 }
 

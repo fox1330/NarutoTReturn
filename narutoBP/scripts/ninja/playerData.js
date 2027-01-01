@@ -1,5 +1,5 @@
 import * as mc from "@minecraft/server"
-import { CHAKRA, CLANS, DOUJUTSU, ELEMENTS, FORMS, JUTSUS, MAX_LEVEL, PER_LEVEL, UNSEALED } from "./config.js"
+import { BEAST_CLOAKS, CHAKRA, CLANS, DOUJUTSU, ELEMENTS, FORMS, JUTSUS, MAX_LEVEL, PER_LEVEL, UNSEALED } from "./config.js"
 import { onChange } from "./loadBalance.js"
 
 export const ATTRIBUTES = ["vida", "chakra", "forca", "ninjutsu"]
@@ -9,13 +9,20 @@ const MAX_DURATION = 20000000
 const findById = (list, id) => list.find(option => option.id === id)
 export const clanOf = player => findById(CLANS, player.getDynamicProperty("fox:cla"))
 export const elementOf = player => findById(ELEMENTS, player.getDynamicProperty("fox:elemento"))
-// Quem soltou o selo no portão (unseal.js): fica gravado, e o Kc_cloak 4 dele vale mais
+// Quem soltou o selo no portão (unseal.js): fica gravado, e os mantos 4 a 7 dele valem mais
 export const isUnsealed = player => player.getDynamicProperty("fox:selo_solto") === true
 export const markUnsealed = (player, active) => player.setDynamicProperty("fox:selo_solto", active || undefined)
+// Solto, cada manto tem os números do UNSEALED mais a diferença entre ele e o Kc_cloak 4 comum: subir sempre segue o balance.js
+const GROWS = ["bonus", "rasenganBonus", "rasengan", "resistance", "regeneration", "speed", "jump", "health", "chakraPerSecond"]
+function unsealedForm(id) {
+    const cloak = findById(FORMS, id), first = findById(FORMS, "kc_cloak4"), form = { ...UNSEALED, id, gameHealth: cloak.gameHealth }
+    for (const name of GROWS) form[name] += cloak[name] - first[name]
+    return form
+}
 /** A forma ativa, com os números que valem para este jogador, ou undefined */
 export function activeForm(player) {
     const id = player.getProperty("fox:modes")
-    return id === "kc_cloak4" && isUnsealed(player) ? UNSEALED : findById(FORMS, id)
+    return BEAST_CLOAKS.includes(id) && isUnsealed(player) ? unsealedForm(id) : findById(FORMS, id)
 }
 export const isBorn = player => player.getDynamicProperty("fox:nasceu") === true
 

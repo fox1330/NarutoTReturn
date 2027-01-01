@@ -1,1 +1,48 @@
-{}
+{
+	"block_sounds": {
+		"normal": {
+			"events": {
+				"fly": {
+					"sound": "step.stone",
+					"volume": 0
+				}
+			}
+		},
+		"grass": {
+			"events": {
+				"heavy.step": {
+					"sound": "step.stone",
+					"volume": 0
+				},
+				"gallop": {
+					"sound": "step.stone",
+					"volume": 0
+				}
+			}
+		}
+	},
+	"interactive_sounds": {
+		"block_sounds": {
+			"normal": {
+				"events": {
+					"fly": {
+						"sound": "step.stone",
+						"volume": 0
+					}
+				}
+			},
+			"grass": {
+				"events": {
+					"heavy.step": {
+						"sound": "step.stone",
+						"volume": 0
+					},
+					"gallop": {
+						"sound": "step.stone",
+						"volume": 0
+					}
+				}
+			}
+		}
+	}
+}

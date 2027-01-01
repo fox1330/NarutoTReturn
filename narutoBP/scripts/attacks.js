@@ -6,6 +6,7 @@ import { burstRasengan, formRasengan } from "./jutsus/kcCloak.js"
 import { startCooldown } from "./jutsus/elements/base.js"
 import { dealDamage } from "./ninja/combat.js"
 import { BEAST_CLOAKS, JUTSU_BOOST } from "./ninja/config.js"
+import { asReturned, sendBack } from "./ninja/gunbai.js"
 import { lockMovement } from "./ninja/inputLock.js"
 import { isRising } from "./ninja/rising.js"
 import { isSealing } from "./ninja/seals.js"
@@ -14,7 +15,6 @@ import { msg, t } from "./ninja/text.js"
 const rasengans = new Map() // id do jogador -> espera que apaga o rasengan dele
 const charging = new Map() // id do jogador -> tick em que pode usar a bijudama de novo
 
-console.warn("attacks loaded")
 //variaveis 
 
 
@@ -105,15 +105,18 @@ mc.world.beforeEvents.worldInitialize.subscribe(
                     player.startItemCooldown("rasengan", Math.round(RASENGAN.cooldown * 20))
                     return
                 }
-                entity.applyKnockback(player.getViewDirection().x, player.getViewDirection().z, impulse, 0.2)
+                // com a Gunbai erguida, ele volta: quem é arremessado e ferido é quem o usou
+                const back = sendBack(entity, "rasengan", player) ? { owner: player.id, by: entity } : undefined, struck = back ? player : entity
+                const { x, z } = player.getViewDirection(), way = back ? -1 : 1
+                struck.applyKnockback(x * way, z * way, impulse, 0.2)
                 
                 player.startItemCooldown("rasengan", Math.round(RASENGAN.cooldown * 20))
                 const { sizeOf, multiplier } = formRasengan(player)
                 mc.system.runTimeout(() => {
                     if (player.isValid()) player.setProperty('fox:attacks', 'none')
-                    if (!entity.isValid()) return
-                    if (sizeOf > 1) burstRasengan(entity, sizeOf)
-                    if (player.isValid()) dealDamage(player, entity, RASENGAN.damage * (JUTSU_BOOST.modes ? multiplier : 1), "rasengan")
+                    if (!struck.isValid()) return
+                    if (sizeOf > 1) burstRasengan(struck, sizeOf)
+                    if (player.isValid()) asReturned(back, () => dealDamage(player, struck, RASENGAN.damage * (JUTSU_BOOST.modes ? multiplier : 1), "rasengan"))
                 }, 5)
             }
         })
@@ -125,7 +128,6 @@ let testing = false
 
 mc.system.afterEvents.scriptEventReceive.subscribe((script) => {
     if (script.id == "fox:damageOn") {
-        console.warn("scriptreceived")
         testing = !testing
     }
 })

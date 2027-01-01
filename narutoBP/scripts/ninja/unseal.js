@@ -2,19 +2,22 @@ import * as mc from "@minecraft/server"
 import { addVec, effect, shakeCamera, sound, up } from "../jutsus/elements/base.js"
 import { river } from "../boss/chainSealing.js"
 import { awaken, closeCocoon, openingBurst, stopAwakening } from "./awakening.js"
-import { auraKcCloak4, unleashKcCloak4 } from "../transformation.js"
+import { auraKcCloak4, transformKcCloak4, unleashKcCloak4 } from "../transformation.js"
 import { BEAST, PAPER, dropPaper, insideGate, leaveGate, loosenBeast, spotInGate } from "./sealGate.js"
 import { isTransformed, revertForm } from "./forms.js"
 import { inTrial, startTrial, trialHint } from "./kuramaTrial.js"
 import { lockMovement } from "./inputLock.js"
 import { KURAMA } from "./jinchuuriki.js"
-import { UNSEALED } from "./config.js"
+import { BEAST_CLOAKS, UNSEALED } from "./config.js"
 import { tune } from "./loadBalance.js"
 import { applyHealth, isUnsealed, markUnsealed } from "./playerData.js"
+import { isRising } from "./rising.js"
+import { isCasting } from "./seals.js"
 import { msg, t as text } from "./text.js"
 
 // Soltar o selo: no portão do selo (sealGate.js), tocar nas grades arranca o papel, o chakra da Kurama entra no jinchuuriki
-// e ele volta ao mundo já no Kc_cloak 4, bem mais forte (UNSEALED, em config.js). O selo se fecha de novo quando o manto acaba.
+// e ele volta ao mundo já no Kc_cloak 4, bem mais forte (UNSEALED, em config.js).
+// Com o selo solto, o chakra não para de crescer: a cada UNSEALED.climb segundos ele sobe um manto, até o 7. O selo se fecha de novo quando o manto acaba.
 const RULES = { enabled: 1, camera: 1 }
 tune(["modes", "Kc_cloak 4 unsealed"], {
     can_unseal_at_the_gate: [RULES, "enabled", { max: 1, integer: true }],
@@ -28,6 +31,8 @@ tune(["modes", "Kc_cloak 4 unsealed"], {
     jump_level: [UNSEALED, "jump", { max: 30, integer: true }],
     chakra_cost_per_second: [UNSEALED, "chakraPerSecond"],
     duration_seconds: [UNSEALED, "seconds", { max: 86400 }],
+    seconds_until_next_cloak: [UNSEALED, "climb", { max: 86400 }],
+    last_cloak: [UNSEALED, "last", { min: 4, max: 7, integer: true }],
     starts_with_full_health_and_chakra: [UNSEALED, "refill", { max: 1, integer: true }],
 })
 
@@ -45,12 +50,16 @@ const alive = player => player.isValid() && player.getComponent("minecraft:healt
 function* release(player) {
     const dim = player.dimension, gate = { ...PAPER, z: -0.8 }
     if (isTransformed(player)) revertForm(player)
+    let warned = false
     sound(dim, "random.anvil_land", gate, 3, 0.5)
     player.playAnimation("animation.jutsu.invocar", { blendOutTime: 0.2 })
     for (let t = 0; t < FLOOD; t++) {
         if (!alive(player) || !insideGate(player)) return
         lockMovement(player, 4)
-        awaken(player, t, TEAR, FLOOD) // o corpo dele, lá no mundo
+        try { awaken(player, t, TEAR, FLOOD) } catch (error) { // o corpo dele, lá no mundo: é só o visual, nunca impede de soltar o selo
+            if (!warned) console.warn(`[awakening] ${error}`)
+            warned = true
+        }
         const part = t / FLOOD, belly = up(player.location, 1)
         if (t < TEAR) { // o papel treme e solta brasas
             if (t % 3 === 0) effect(dim, "fox:ku_brasas", addVec(gate, { x: (Math.random() - 0.5) * 6, y: Math.random() * 12, z: 0 }), 4, { x: 0, y: 0.4, z: -1 })
@@ -141,6 +150,7 @@ mc.world.beforeEvents.playerInteractWithBlock.subscribe(({ player, block, itemSt
 
 //-----------------DE VOLTA AO MUNDO------------------------//
 const arrivedAt = new Map() // id do jogador -> tick em que voltou com o selo solto
+const climbs = new Map() // id do jogador -> { cloak, since }: o manto em que está e desde quando conta o tempo para o próximo
 function arrive(player) {
     const { id } = player
     returning.delete(id)
@@ -154,6 +164,7 @@ function unleash(player) {
     player.setDynamicProperty(UNFINISHED, undefined)
     markUnsealed(player, true)
     arrivedAt.set(player.id, mc.system.currentTick)
+    climbs.delete(player.id)
     unleashKcCloak4(player, () => {
         if (!UNSEALED.refill) return
         applyHealth(player, true)
@@ -166,8 +177,28 @@ function unleash(player) {
 function close(player) { // o manto acabou, por qualquer motivo: o selo se fecha
     markUnsealed(player, false)
     arrivedAt.delete(player.id)
+    climbs.delete(player.id)
     player.onScreenDisplay.setActionBar(msg("§6", text("unseal.closed")))
     sound(player.dimension, "beacon.deactivate", player.location, 1.2, 0.7)
+}
+
+// Espera ele terminar o jutsu em que está, e nunca sobe num lugar à parte (portão do selo, Kamui, genjutsu)
+const canClimb = player => alive(player) && !isRising(player) && !isCasting(player) && player.getProperty("fox:attacks") === "none"
+    && player.inputPermissions.movementEnabled && !player.dimension.id.startsWith("fox:")
+
+function climb(player, cloak, now) {
+    const state = climbs.get(player.id), next = BEAST_CLOAKS[BEAST_CLOAKS.indexOf(cloak) + 1]
+    if (!state) return climbs.set(player.id, { cloak, since: now })
+    if (state.cloak !== cloak) { // chegou em outro manto: se foi pelo pergaminho, o tempo recomeça daqui
+        if (state.next !== cloak) state.since = now
+        state.cloak = cloak
+        state.next = undefined
+    }
+    if (!next || !(UNSEALED.climb > 0) || Number(next.at(-1)) > UNSEALED.last) return
+    if (now - state.since < UNSEALED.climb * 20 || !canClimb(player)) return
+    state.since = now // conta do começo da subida: a transformação não atrasa o próximo manto
+    state.next = next
+    transformKcCloak4(player, next)
 }
 
 mc.system.runInterval(() => {
@@ -181,13 +212,18 @@ mc.system.runInterval(() => {
             if (!isUnsealed(player)) continue
             if (!arrivedAt.has(player.id)) arrivedAt.set(player.id, now) // voltou ao mundo ainda solto
             const passed = now - arrivedAt.get(player.id)
-            if (passed > 20 && player.getProperty("fox:modes") !== "kc_cloak4") close(player)
+            const cloak = player.getProperty("fox:modes"), inCloak = BEAST_CLOAKS.includes(cloak)
+            if (passed > 20 && !inCloak) close(player)
             else if (UNSEALED.seconds > 0 && passed >= UNSEALED.seconds * 20) revertForm(player)
-            else if (now % 10 === 0) auraKcCloak4(player)
+            else {
+                if (now % 10 === 0) auraKcCloak4(player)
+                if (inCloak) climb(player, cloak, now)
+            }
         } catch (error) { console.warn(`[unseal] ${error}`) }
     }
 }, 5)
 mc.world.afterEvents.playerLeave.subscribe(({ playerId }) => {
     arrivedAt.delete(playerId)
+    climbs.delete(playerId)
     releasing.delete(playerId)
 })

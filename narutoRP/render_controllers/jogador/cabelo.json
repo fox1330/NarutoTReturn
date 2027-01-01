@@ -40,7 +40,16 @@
 						"Geometry.cabelo_rabo_mascara_bandana",
 						"Geometry.cabelo_curto_mascara_bandana",
 						"Geometry.cabelo_coques_mascara_bandana",
-						"Geometry.cabelo_obito_mascara_bandana"
+						"Geometry.cabelo_obito_mascara_bandana",
+						"Geometry.cabelo_espetado_smode",
+						"Geometry.cabelo_rebelde_smode",
+						"Geometry.cabelo_inclinado_smode",
+						"Geometry.cabelo_juba_smode",
+						"Geometry.cabelo_liso_smode",
+						"Geometry.cabelo_rabo_smode",
+						"Geometry.cabelo_curto_smode",
+						"Geometry.cabelo_coques_smode",
+						"Geometry.cabelo_obito_smode"
 					]
 				},
 				"textures": {
@@ -64,7 +73,7 @@
 					]
 				}
 			},
-			"geometry": "Array.modelo[variable.cabelo - 1 + (variable.bandana > 0 ? 9 : 0) + ((variable.mascara == 2 || variable.mascara == 3) ? 18 : 0)]",
+			"geometry": "Array.modelo[variable.smode ? variable.cabelo + 35 : variable.cabelo - 1 + (variable.bandana > 0 ? 9 : 0) + ((variable.mascara == 2 || variable.mascara == 3) ? 18 : 0)]",
 			"materials": [
 				{
 					"*": "Material.default"

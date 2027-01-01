@@ -1,0 +1,147 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.gunbai.mao_primeira": {
+			"loop": true,
+			"bones": {
+				"gunbai": {
+					"rotation": [66.2, -38.7, 148.5],
+					"position": [4.7, 0.1, 5.9],
+					"scale": 0.8
+				},
+				"leque": {
+					"rotation": [-34.3702, 52.4585, -24.3368],
+					"position": [0.90068, -0.30114, 0.3132]
+				}
+			}
+		},
+		"animation.gunbai.mao_terceira": {
+			"loop": true,
+			"bones": {
+				"gunbai": {
+					"rotation": [62, 0, 0]
+				},
+				"leque": {
+					"rotation": [89.9997, -70.0002, -89.9997],
+					"position": [0, 2.01122, -1.8755]
+				}
+			}
+		},
+		"animation.player.gunbai_mao": {
+			"loop": true,
+			"bones": {
+				"rightItem": {
+					"rotation": ["variable.corrida_tronco * 108.0", 0, 0]
+				}
+			}
+		},
+		"animation.player.gunbai_guarda": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.15,
+			"bones": {
+				"rightArm": {
+					"rotation": [
+						"variable.is_first_person ? 0.0 : (-44.0 - this) * math.sin(90.0 * math.clamp(query.anim_time / 0.15, 0.0, 1.0))",
+						"variable.is_first_person ? 0.0 : (-24.0 - this) * math.sin(90.0 * math.clamp(query.anim_time / 0.15, 0.0, 1.0))",
+						"variable.is_first_person ? 0.0 : (0.0 - this) * math.sin(90.0 * math.clamp(query.anim_time / 0.15, 0.0, 1.0))"
+					]
+				},
+				"leftArm": {
+					"rotation": [
+						"variable.is_first_person ? 0.0 : (-52.0 - this) * math.sin(90.0 * math.clamp(query.anim_time / 0.15, 0.0, 1.0))",
+						"variable.is_first_person ? 0.0 : (44.0 - this) * math.sin(90.0 * math.clamp(query.anim_time / 0.15, 0.0, 1.0))",
+						"variable.is_first_person ? 0.0 : (0.0 - this) * math.sin(90.0 * math.clamp(query.anim_time / 0.15, 0.0, 1.0))"
+					]
+				},
+				"rightItem": {
+					"rotation": [
+						"(variable.is_first_person ? -36.5 : 16.7 - this) * math.sin(90.0 * math.clamp(query.anim_time / 0.15, 0.0, 1.0))",
+						"(variable.is_first_person ? -17.5 : -32.5 - this) * math.sin(90.0 * math.clamp(query.anim_time / 0.15, 0.0, 1.0))",
+						"(variable.is_first_person ? -10.5 : -33.1 - this) * math.sin(90.0 * math.clamp(query.anim_time / 0.15, 0.0, 1.0))"
+					],
+					"position": [
+						"(variable.is_first_person ? 3.6 : -1.5) * math.sin(90.0 * math.clamp(query.anim_time / 0.15, 0.0, 1.0))",
+						"(variable.is_first_person ? 4.3 : -2.0) * math.sin(90.0 * math.clamp(query.anim_time / 0.15, 0.0, 1.0))",
+						"(variable.is_first_person ? -2.1 : 3.7) * math.sin(90.0 * math.clamp(query.anim_time / 0.15, 0.0, 1.0))"
+					]
+				}
+			}
+		},
+		"animation.player.gunbai_baixa": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.25,
+			"bones": {
+				"rightArm": {
+					"rotation": [
+						"variable.is_first_person ? 0.0 : (-44.0 - this) * math.sin(90.0 * math.clamp(1.0 - query.anim_time / 0.25, 0.0, 1.0))",
+						"variable.is_first_person ? 0.0 : (-24.0 - this) * math.sin(90.0 * math.clamp(1.0 - query.anim_time / 0.25, 0.0, 1.0))",
+						"variable.is_first_person ? 0.0 : (0.0 - this) * math.sin(90.0 * math.clamp(1.0 - query.anim_time / 0.25, 0.0, 1.0))"
+					]
+				},
+				"leftArm": {
+					"rotation": [
+						"variable.is_first_person ? 0.0 : (-52.0 - this) * math.sin(90.0 * math.clamp(1.0 - query.anim_time / 0.25, 0.0, 1.0))",
+						"variable.is_first_person ? 0.0 : (44.0 - this) * math.sin(90.0 * math.clamp(1.0 - query.anim_time / 0.25, 0.0, 1.0))",
+						"variable.is_first_person ? 0.0 : (0.0 - this) * math.sin(90.0 * math.clamp(1.0 - query.anim_time / 0.25, 0.0, 1.0))"
+					]
+				},
+				"rightItem": {
+					"rotation": [
+						"(variable.is_first_person ? -36.5 : 16.7 - this) * math.sin(90.0 * math.clamp(1.0 - query.anim_time / 0.25, 0.0, 1.0))",
+						"(variable.is_first_person ? -17.5 : -32.5 - this) * math.sin(90.0 * math.clamp(1.0 - query.anim_time / 0.25, 0.0, 1.0))",
+						"(variable.is_first_person ? -10.5 : -33.1 - this) * math.sin(90.0 * math.clamp(1.0 - query.anim_time / 0.25, 0.0, 1.0))"
+					],
+					"position": [
+						"(variable.is_first_person ? 3.6 : -1.5) * math.sin(90.0 * math.clamp(1.0 - query.anim_time / 0.25, 0.0, 1.0))",
+						"(variable.is_first_person ? 4.3 : -2.0) * math.sin(90.0 * math.clamp(1.0 - query.anim_time / 0.25, 0.0, 1.0))",
+						"(variable.is_first_person ? -2.1 : 3.7) * math.sin(90.0 * math.clamp(1.0 - query.anim_time / 0.25, 0.0, 1.0))"
+					]
+				}
+			}
+		},
+		"animation.player.gunbai_devolve": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.4,
+			"bones": {
+				"rightArm": {
+					"rotation": {
+						"0.00": [0, 0, 0],
+						"0.06": ["variable.is_first_person ? 0.0 : 12.0", 0, 0],
+						"0.16": ["variable.is_first_person ? 0.0 : -26.0", 0, 0],
+						"0.40": [0, 0, 0]
+					}
+				},
+				"leftArm": {
+					"rotation": {
+						"0.00": [0, 0, 0],
+						"0.06": ["variable.is_first_person ? 0.0 : 10.0", 0, 0],
+						"0.16": ["variable.is_first_person ? 0.0 : -20.0", 0, 0],
+						"0.40": [0, 0, 0]
+					}
+				},
+				"waist": {
+					"rotation": {
+						"0.00": [0, 0, 0],
+						"0.06": ["variable.is_first_person ? 0.0 : -5.0", 0, 0],
+						"0.16": ["variable.is_first_person ? 0.0 : 9.0", 0, 0],
+						"0.40": [0, 0, 0]
+					}
+				},
+				"rightItem": {
+					"rotation": {
+						"0.00": [0, 0, 0],
+						"0.06": ["variable.is_first_person ? 0.0 : -8.0", 0, 0],
+						"0.16": ["variable.is_first_person ? 0.0 : 42.0", 0, 0],
+						"0.40": [0, 0, 0]
+					},
+					"position": {
+						"0.00": [0, 0, 0],
+						"0.06": [0, "variable.is_first_person ? 1.5 : 0.0", 0],
+						"0.16": [0, "variable.is_first_person ? -5.0 : 0.0", 0],
+						"0.40": [0, 0, 0]
+					}
+				}
+			}
+		}
+	}
+}

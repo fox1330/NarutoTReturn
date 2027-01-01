@@ -1,5 +1,5 @@
 import * as mc from "@minecraft/server"
-import { addVec, aimedTarget, aimPoint, canHurt, distanceBetween, effect, force, frontOf, groundAt, hurt, isAbsorbed, normalize, overpower, priceAgainst, projectileJutsu, register, shakeCamera, sound, spendMore, targetsIn, up, yawOf } from "./base.js"
+import { addVec, aimedTarget, aimPoint, canHurt, distanceBetween, effect, force, frontOf, groundAt, hurt, grabStopped, isAbsorbed, normalize, overpower, priceAgainst, projectileJutsu, register, shakeCamera, sound, spendMore, targetsIn, up, yawOf } from "./base.js"
 import { breakGround, dust, newPatch, spawnEarth } from "./earthShapes.js"
 import { STRIKE, between, crumble, phase } from "./sandWave.js"
 import { canDestroy } from "../destruction.js"
@@ -7,6 +7,7 @@ import { DOMU, harden, isHardened } from "../../ninja/domu.js"
 import { isHidden } from "../../ninja/intangible.js"
 import { inSusanoo } from "../../ninja/perfectSusanoo.js"
 import { blockHit } from "../../ninja/shield.js"
+import { asReturned, currentReturn } from "../../ninja/gunbai.js"
 import { heightOf, holdStill, widthOf } from "../../ninja/strength.js"
 import { fail } from "../../ninja/text.js"
 
@@ -20,15 +21,15 @@ function hitPool(player) {
     const hits = new Map()
     return {
         add(target, damage) {
-            const hit = hits.get(target.id) ?? { target, damage: 0, free: 0 }
+            const hit = hits.get(target.id) ?? { target, damage: 0, free: 0, back: currentReturn() } // back: a bala voltou com a Gunbai
             hit.damage += damage
             hits.set(target.id, hit)
         },
         flush(t, all = false) {
             for (const [id, hit] of hits) {
                 if (!hit.damage || (!all && t < hit.free)) continue
-                if (!canHurt(hit.target, player)) { hits.delete(id); continue }
-                hurt(player, hit.target, hit.damage)
+                if (!asReturned(hit.back, () => canHurt(hit.target, player))) { hits.delete(id); continue }
+                asReturned(hit.back, () => hurt(player, hit.target, hit.damage))
                 hit.damage = 0
                 hit.free = t + 10
             }
@@ -258,7 +259,7 @@ register({
                 if (t % 2 === 0) sound(dim, "dig.gravel", pos, 1.6, 0.6)
                 yield 1
             }
-            if (!target.isValid() || isAbsorbed(target)) return
+            if (!target.isValid() || grabStopped(player, target, BURIAL.damage)) return
             top = { ...target.location, y: groundAt(dim, target.location, 1.5, 4) ?? target.location.y }
             const height = heightOf(target), size = Math.max(0.75, widthOf(target) / 0.95)
             if (blockHit(target, 0, player)) return breakGround(dim, top, 1.4)

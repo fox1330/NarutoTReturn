@@ -75,7 +75,6 @@ export function apply(values) {
         }
         for (const player of mc.world.getAllPlayers()) report(player) // depois de um /reload
     })
-    console.warn(`[balance] ${readCount} values read, ${changedCount} different from the original`)
 }
 
 const report = player => {

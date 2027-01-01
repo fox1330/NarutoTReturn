@@ -29,6 +29,9 @@
 		"manto_braco": {
 			"textures": "textures/items/manto_braco"
 		},
+		"manto_barragem": {
+			"textures": "textures/items/manto_barragem"
+		},
 		"manto_vento": {
 			"textures": "textures/items/manto_vento"
 		},
@@ -43,6 +46,18 @@
 		},
 		"kurama_shunshin": {
 			"textures": "textures/items/kurama_shunshin"
+		},
+		"shukaku_renkuudan": {
+			"textures": "textures/items/shukaku_renkuudan"
+		},
+		"shukaku_hoko": {
+			"textures": "textures/items/shukaku_hoko"
+		},
+		"shukaku_fuuin": {
+			"textures": "textures/items/shukaku_fuuin"
+		},
+		"shukaku_neiri": {
+			"textures": "textures/items/shukaku_neiri"
 		},
 		"manto_agarrao": {
 			"textures": "textures/items/manto_agarrao"
@@ -139,6 +154,9 @@
 		},
 		"pergaminho_raio": {
 			"textures": "textures/items/pergaminho_raio"
+		},
+		"gunbai": {
+			"textures": "textures/items/gunbai"
 		},
 		"pergaminho": {
 			"textures": "textures/items/pergaminho"

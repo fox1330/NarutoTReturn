@@ -8,6 +8,7 @@ import { activeForm, MANGEKYOUS, SHARINGAN_LEVELS, applyHealth, setRinnegan, can
 import { justLeft, susanooColorOf, endSusanoo, summonSusanoo, switchSusanooColor } from "./perfectSusanoo.js"
 import { isRising } from "./rising.js"
 import { cancelTransformation, transformKcCloak4 } from "../transformation.js"
+import { shukakuBody } from "./shukakuBody.js"
 import { surge } from "./cloakEffects.js"
 import { awakenKurama, hasKuramaMode } from "./kuramaMode.js"
 import { msg, t } from "./text.js"
@@ -167,6 +168,14 @@ mc.system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
 // Cada clique passa ao próximo nível: 1, 2, 3 tomoe e desligado. Com o mangekyou ativo, volta para os 3 tomoe.
 // Quem tem o rinnegan fica com ele no olho esquerdo; desligar o sharingan devolve o rinnegan aos dois
 // Só muda os olhos, então funciona junto com qualquer forma
+// Cada tomoe soma uma habilidade às do anterior; quem confere o nível é o arquivo de cada uma:
+// dodge.js e perception.js (1), sharinganCopy.js (2) e jutsus/genjutsu.js (3)
+const SHARINGAN_SKILLS = [["vision", 1], ["dodge", 1], ["copy", 2], ["genjutsu", 3]]
+function showSharinganSkills(player, tomoe) {
+    const names = SHARINGAN_SKILLS.filter(([, needed]) => tomoe >= needed).map(([id]) => t(`sharingan.skill.${id}`))
+    player.onScreenDisplay.setActionBar(msg("§c", t("sharingan.skills", tomoe), "§f ", ...names.flatMap((name, i) => i ? [" + ", name] : [name])))
+}
+
 function advanceSharingan(player) {
     if (!canUseSharingan(player)) {
         player.playSound("note.bass", { pitch: 0.7 })
@@ -175,6 +184,7 @@ function advanceSharingan(player) {
     const tomoe = mangekyouOf(player) ? 3 : (tomoeOf(player) + 1) % SHARINGAN_LEVELS.length
     player.setProperty("fox:doujutsu", tomoe ? SHARINGAN_LEVELS[tomoe] : restingEyes(player))
     player.playSound("random.orb", { pitch: tomoe ? 0.5 + tomoe * 0.15 : 1.2 })
+    if (tomoe) showSharinganSkills(player, tomoe)
 }
 
 // Clicar no que já está ativo volta para os 3 tomoe
@@ -230,6 +240,8 @@ export function enterKuramaMode(player) {
 
 export function toggleForm(player) {
     // no meio da animação de um manto ou do susanoo, trocar misturaria os dois estados
+    const body = shukakuBody(player)
+    if (body) return body.wake() // dormindo na cabeça do Shukaku, destransformar é acordar
     if (justLeft(player)) return // o mesmo aperto que desfez o susanoo perfeito não pode invocá-lo de novo
     const modeId = player.getProperty("fox:modes")
     if (modeId === "psusanoo" || isRising(player)) return

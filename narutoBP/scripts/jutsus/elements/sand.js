@@ -1,9 +1,10 @@
 import * as mc from "@minecraft/server"
-import { addVec, aimedTarget, aimPoint, canHurt, damageOf, distanceBetween, effect, force, frontOf, groundAt, hurt, isAbsorbed, mountOf, normalize, overpower, priceAgainst, register, shakeCamera, sound, spendMore, startUseCooldown, targetsIn, up, yawOf } from "./base.js"
+import { addVec, aimedTarget, aimPoint, canHurt, damageOf, distanceBetween, effect, force, frontOf, groundAt, hurt, grabStopped, mountOf, normalize, overpower, priceAgainst, register, shakeCamera, sound, spendMore, startUseCooldown, targetsIn, up, yawOf } from "./base.js"
 import { STRIKE, GONE, between, burst, crumble, gatherSand, phase, removeLater, sandRing, spawnSand } from "./sandWave.js"
 import { chakraLeft, rechargeBlocked } from "../../chakra.js"
 import { isHidden } from "../../ninja/intangible.js"
 import { inSusanoo } from "../../ninja/perfectSusanoo.js"
+import { inShukaku } from "../../ninja/shukakuBody.js"
 import { blockHit, isShielded, lowerShield, raiseShield } from "../../ninja/shield.js"
 import { heightOf, holdStill, isHeld, widthOf } from "../../ninja/strength.js"
 import { fail, msg, t as text } from "../../ninja/text.js"
@@ -59,7 +60,7 @@ register({
                 if (i % 2 === 0) sound(dim, "dig.sand", ground, 1.5, 0.7)
                 yield 1
             }
-            if (!target.isValid() || target.dimension.id !== dim.id || isAbsorbed(target)) return
+            if (!target.isValid() || target.dimension.id !== dim.id || grabStopped(player, target, COFFIN.grab + COFFIN.crush)) return
             const spot = { ...target.location }, size = Math.max(0.55, heightOf(target) / 2, widthOf(target) / 1.25), middle = up(spot, size)
             if (blockHit(target, damageOf(player, COFFIN.grab), player)) { // o domo ou o escudo dele aguenta: a areia só escorre
                 burst(dim, up(spot, 0.3), size, [["coroa", 1.2], ["graos", 1.5], ["nuvem", 1.2]])
@@ -160,7 +161,7 @@ register({
             sound(dim, "dig.sand", player.location, 3, 0.5)
             sound(dim, "mob.warden.dig", player.location, 1, 1.4)
             for (let t = 0; !state.again; t++) {
-                if (inSusanoo(player)) return
+                if (inSusanoo(player) || inShukaku(player)) return
                 if (dim.id !== player.dimension.id) dim = player.dimension
                 rechargeBlocked.add(id) // agachado o chakra volta depressa demais: o escudo não acabaria nunca
                 if (!isShielded(player)) raiseShield(player, onHit) // o domo do Mokuton tinha tomado o lugar dele
@@ -366,7 +367,7 @@ register({
                     for (const target of targetsIn(player, dim, up(addVec({ ...p, y: section.y }, front, 1), 1.6), 2.7)) {
                         if (touched.has(target.id)) continue
                         touched.add(target.id)
-                        if (isAbsorbed(target)) return
+                        if (grabStopped(player, target, WAVE.damage)) return
                         hurt(player, target, WAVE.damage)
                         if (isShielded(target) || !target.isValid() || !overpower(player, target)) {
                             burst(dim, up(target.location, 1), 1.2, [["graos", 1], ["nuvem", 1]])
@@ -494,7 +495,7 @@ register({
                 if (!cloud.isValid()) return
                 // agachar desce: o jogo tira do assento, e o voo acaba
                 out = mountOf(player) === cloud.id ? 0 : out + 1
-                if (out > 6 || inSusanoo(player)) return
+                if (out > 6 || inSusanoo(player) || inShukaku(player)) return
                 rechargeBlocked.add(id)
                 spendMore(player, RIDE.perSecond / 20)
                 if (chakraLeft(player) <= 0) {

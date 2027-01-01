@@ -7,7 +7,7 @@
 				"livre": {
 					"transitions": [
 						{
-							"golpe": "query.property('fox:modes') == 'susanoop' && variable.attack_time > 0.0"
+							"golpe": "(query.property('fox:modes') == 'susanoop' || query.property('fox:em_pe') && query.is_riding) && variable.attack_time > 0.0"
 						}
 					]
 				},
@@ -17,7 +17,7 @@
 					],
 					"transitions": [
 						{
-							"livre": "query.property('fox:modes') != 'susanoop' || variable.attack_time <= 0.0"
+							"livre": "variable.attack_time <= 0.0"
 						}
 					]
 				}

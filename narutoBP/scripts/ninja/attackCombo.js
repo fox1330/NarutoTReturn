@@ -1,6 +1,8 @@
 import * as mc from "@minecraft/server"
 import { isUnseen } from "./intangible.js"
+import { holdsGunbai } from "./gunbai.js"
 import { isCasting } from "./seals.js"
+import { inShukaku } from "./shukakuBody.js"
 
 // Combo de socos e chutes do ataque comum. Só sai ao acertar uma entidade: em blocos e no ar fica o balanço do jogo. Cuida da animação e do impulso para a frente: o dano continua em modes.js.
 // A propriedade fox:ataque_corpo diz qual golpe toca, e o resource pack faz o resto
@@ -66,6 +68,7 @@ function syncMoving(player) {
 
 function strike(player) {
     if (player.getProperty("fox:dash")) return // dash.js
+    if (holdsGunbai(player)) return allowDefault(player) // quem bate é o leque, com o balanço do jogo
     const now = mc.system.currentTick, last = states.get(player.id)
     if (last && now < last.since + COMBO[last.step].next) {
         if (now >= last.since + COMBO[last.step].next - BUFFER) last.queued = true
@@ -88,7 +91,7 @@ export function interruptCombo(player) {
 
 // Bater em blocos ou no ar, colocar e arremessar não são ataques: continuam com o balanço do jogo
 function allowDefault(player) {
-    if (states.get(player.id)?.active || isCasting(player) || !MODES.includes(String(player.getProperty("fox:modes")))) return
+    if (states.get(player.id)?.active || isCasting(player) || inShukaku(player) || !MODES.includes(String(player.getProperty("fox:modes")))) return
     if (!defaults.has(player.id)) player.setProperty(PROPERTY, "padrao")
     defaults.set(player.id, { player, until: mc.system.currentTick + DEFAULT_TICKS })
 }

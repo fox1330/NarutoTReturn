@@ -6,6 +6,7 @@ import { openPocket, POCKET, pocketReady, sendToPocket } from "./pocket.js"
 import { canVanish, SELF, takeOver, UNBREAKABLE, vanish } from "./selfKamui.js"
 import { absorbHit } from "../ninja/absorb.js"
 import { dealExact } from "../ninja/combat.js"
+import { asReturned, fanOnPath, turnBack } from "../ninja/gunbai.js"
 import { intangiblePlayers, isHidden, isIntangible, startIntangible, stopIntangible } from "../ninja/intangible.js"
 import { mangekyouName, mangekyouOf } from "../ninja/playerData.js"
 import { bodyOf, heightOf as sizeOf, isGiant, widthOf } from "../ninja/strength.js"
@@ -58,13 +59,18 @@ register({
     },
     prepare: player => missingEye(player, "sasuke") ?? {},
     *execute(player) {
-        const dim = player.dimension, dir = player.getViewDirection(), caught = new Set()
-        let pos = addVec(player.getHeadLocation(), dir, 0.5), left = BLACK_FIRE.reach
+        const dim = player.dimension, dir = { ...player.getViewDirection() }, caught = new Set()
+        let pos = addVec(player.getHeadLocation(), dir, 0.5), left = BLACK_FIRE.reach, back // back: voltou com a Gunbai
         sound(dim, "respawn_anchor.charge", pos, 1.2, 0.5)
         sound(dim, "mob.blaze.shoot", pos, 1.8, 0.5)
         while (left > 0) {
             for (let moved = 0; moved < BLACK_FIRE.speed && left > 0; moved++) { // bloco a bloco, para não pular ninguém
-                const step = Math.min(1, left, BLACK_FIRE.speed - moved)
+                const step = Math.min(1, left, BLACK_FIRE.speed - moved), shooter = back?.by ?? player, guard = fanOnPath(dim, pos, dir, step, shooter, BLACK_FIRE.radius, "mk_amaterasu")
+                if (guard) {
+                    back = turnBack(guard, player, shooter, pos, dir)
+                    left = BLACK_FIRE.reach
+                    caught.clear()
+                }
                 if (dim.getBlockFromRay(pos, dir, { maxDistance: step + 0.3, includePassableBlocks: false })) left = 0
                 else {
                     pos = addVec(pos, dir, step)
@@ -72,12 +78,12 @@ register({
                 }
                 if (BLACK_FIRE.reach - left > 2) effect(dim, "fox:mk_rastro", pos, 1, dir) // colado no rosto, taparia a tela
                 if (endedAbsorbed()) return // Caminho Preta
-                for (const target of nearFlame(player, dim, pos)) {
+                for (const target of asReturned(back, () => [...nearFlame(player, dim, pos)])) {
                     if (caught.has(target.id)) continue
                     // depois do primeiro, ainda anda um pouco: pega quem está junto dele, e acaba
                     if (!caught.size) left = Math.min(left, BLACK_FIRE.radius)
                     caught.add(target.id)
-                    setAlight(player, target)
+                    setAlight(back?.by ?? player, target)
                 }
             }
             effect(dim, "fox:mk_bola", pos, 1, dir)
@@ -114,7 +120,7 @@ const GHOST = { chakra: 15, seconds: 10, cooldown: 8, walls: 4 }
 const NAME = "mk_kamui_intangivel" // a recarga da intangibilidade é separada da do vórtice
 
 // Chefes, o susanoo, quem está montado ou carregando alguém: grandes demais para passar
-const GIANTS = new Set(["minecraft:ender_dragon", "minecraft:wither", "fox:shukaku", "fox:kurama", "fox:susanoo_perfeito", "fox:boneco_treino"])
+const GIANTS = new Set(["minecraft:ender_dragon", "minecraft:wither", "fox:shukaku", "fox:kurama", "fox:susanoo_perfeito", "fox:shukaku_tanuki", "fox:boneco_treino"])
 const resists = target => GIANTS.has(target.typeId) || target.matches({ families: ["bijuus"] }) || !!target.getComponent("minecraft:riding")
     || (target.getComponent("minecraft:rideable")?.getRiders?.() ?? []).length > 0
 

@@ -15,7 +15,7 @@ import { fail, msg, t } from "../ninja/text.js"
 // ficam parados com os corvos em volta, e a ilusão os fere aos poucos.
 const CAST = { hold: 20, reach: 18, chakra: 70, veilWait: 20, trapWait: 45, mobDamage: 2 }
 const ITEM = "sh_genjutsu"
-const IMMUNE = new Set(["fox:shukaku", "fox:kurama", "fox:susanoo_perfeito", "minecraft:ender_dragon", "minecraft:wither"])
+const IMMUNE = new Set(["fox:shukaku", "fox:kurama", "fox:susanoo_perfeito", "fox:shukaku_tanuki", "minecraft:ender_dragon", "minecraft:wither"])
 const canUse = player => tomoeOf(player) >= 3 || !!mangekyouOf(player)
 const tell = (player, color, key, ...args) => player.onScreenDisplay.setActionBar(msg(color, t(`genjutsu.${key}`, ...args)))
 

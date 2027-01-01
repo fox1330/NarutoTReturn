@@ -1,10 +1,11 @@
 import * as mc from "@minecraft/server"
 import { blockRecharge, freeRecharge, rechargeWait } from "../chakra.js"
-import { addVec, aimPoint, canHurt, damageOf, distanceBetween, effect, frontOf, groundAt, hurt, hurtShare, isAbsorbed, normalize, projectileJutsu, register, shakeCamera, shove, sound, spendMore, targetsIn, up, yawOf, overpower } from "./elements/base.js"
+import { addVec, aimPoint, canHurt, damageOf, distanceBetween, effect, frontOf, groundAt, hurt, hurtShare, grabStopped, normalize, projectileJutsu, register, shakeCamera, shove, sound, spendMore, targetsIn, up, yawOf, overpower } from "./elements/base.js"
 import { devastate, dustBlast } from "./destruction.js"
 import { putOutBlackFire } from "./mangekyou.js"
 import { waveFront } from "./rinnegan.js"
 import { COMBAT } from "../ninja/config.js"
+import { asReturned, currentReturn } from "../ninja/gunbai.js"
 import { lockMovement } from "../ninja/inputLock.js"
 import { isIntangible } from "../ninja/intangible.js"
 import { lifeFraction } from "../ninja/lifeShare.js"
@@ -56,7 +57,7 @@ register({
     cost: 25, cooldown: 8, noSeals: true, gesture: "estender",
     prepare: player => hasRinnegan(player) ? {} : NEEDS_RINNEGAN,
     *execute(player) {
-        const dim = player.dimension, rods = new Set(), pinned = new Map() // id do alvo -> { target, spot, until }
+        const dim = player.dimension, rods = new Set(), pinned = new Map() // id do alvo -> { target, spot, until, back }
         try {
             yield 5
             for (let t = 0; ; t++) {
@@ -66,8 +67,8 @@ register({
                     remove(rod.entity)
                     rods.delete(rod)
                 }
-                for (const [id, { target, spot, until }] of pinned) {
-                    if (mc.system.currentTick >= until || !isHere(target, player, dim)) { pinned.delete(id); continue }
+                for (const [id, { target, spot, until, back }] of pinned) {
+                    if (mc.system.currentTick >= until || !asReturned(back, () => isHere(target, player, dim))) { pinned.delete(id); continue }
                     holdStill(target, spot)
                     const wait = isPlayer(target) && t % 10 === 0 && rechargeWait(target)
                     if (wait) target.onScreenDisplay.setActionBar(msg("§5", text("rods.sealed", Math.ceil(wait / 20))))
@@ -117,7 +118,7 @@ function throwRod(player, dim, index, pinned) {
             if (!free) return left = 0 // o domo desvia
             host = target
             relative = addVec(end, target.location, -1)
-            if (RODS.pin > 0 && overpower(player, body)) pinned.set(body.id, { target: body, spot: pinned.get(body.id)?.spot ?? { ...body.location }, until: mc.system.currentTick + RODS.pin })
+            if (RODS.pin > 0 && overpower(player, body)) pinned.set(body.id, { target: body, spot: pinned.get(body.id)?.spot ?? { ...body.location }, until: mc.system.currentTick + RODS.pin, back: currentReturn() }) // back: o bastão voltou com a Gunbai
             const victim = isPlayer(target) ? target : body.getComponent("minecraft:rideable")?.getRiders?.()[0]
             if (RODS.seal > 0 && victim && isPlayer(victim)) blockRecharge(victim, RODS.seal)
         },
@@ -169,7 +170,7 @@ register({
                 hold()
                 yield 1
             }
-            if (isAbsorbed(target)) return
+            if (grabStopped(player, target, HUMAN.damage)) return
             sound(dim, "mob.evocation_illager.prepare_summon", target.location, 1.2, 1.3)
             soul = dim.spawnEntity("fox:alma", spot)
             soul.setProperty("fox:tamanho", size)

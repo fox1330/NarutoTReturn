@@ -3,14 +3,16 @@ import { chakraDownRate, chakraLeft } from "../../chakra.js"
 import { absorb, absorberNear, canAbsorb, isAbsorbing, rememberCost } from "../../ninja/absorb.js"
 import { dealDamage, dealLifeShare, expectedDamage } from "../../ninja/combat.js"
 import { tryDodge } from "../../ninja/dodge.js"
+import { asReturned, attackerOf, currentReturn, fanOnPath, isGuarded, turnBack } from "../../ninja/gunbai.js"
 import { announceJutsu } from "../../ninja/jutsuEvents.js"
 import { isHidden, isUntouchable } from "../../ninja/intangible.js"
 import { isRising } from "../../ninja/rising.js"
 import { awayFromWave, waveAt } from "../../ninja/repel.js"
 import { blow, isSealing, makeSeals, SEAL_TICKS } from "../../ninja/seals.js"
 import { isShielded } from "../../ninja/shield.js"
+import { inShukaku } from "../../ninja/shukakuBody.js"
 import { isOwnWood } from "../../ninja/woodLife.js"
-import { bodyOf, canBeHeld, extraPercent, launch, mountOn, stopFor } from "../../ninja/strength.js"
+import { bodyOf, canBeHeld, extraPercent, isSealedIn, launch, mountOn, stopFor } from "../../ninja/strength.js"
 import { tune, tuneJutsu } from "../../ninja/loadBalance.js"
 import { fail, msg, t } from "../../ninja/text.js"
 
@@ -64,7 +66,8 @@ export const mountOf = player => mountOn(player)?.id
 // O que os próprios jutsus criam (família "jutsu") não é alvo: as lanças do Doryuusou se empurravam para o alto
 const madeByJutsu = target => !!target.getComponent("minecraft:type_family")?.hasTypeFamily("jutsu")
 
-export function canHurt(target, player) {
+export function canHurt(target, owner) {
+    const player = attackerOf(owner) // um jutsu devolvido pela Gunbai é de quem o devolveu
     return target.isValid() && !isUntouchable(target) && target.id !== player.id && target.id !== mountOf(player) && target.hasComponent("minecraft:health") && !madeByJutsu(target) && !isOwnWood(target, player)
 }
 
@@ -101,8 +104,10 @@ function checkAbsorb(dim, pos) {
     const wave = current.jutsu === "areia_rajada" ? undefined : waveAt(dim, pos, current.player.id)
     if (wave && wave !== current.turned && distanceBetween(pos, current.player.location) > 4) current.absorbed = true
 }
-/** true se este jutsu já foi absorvido, ou se acaba de ser, por ter chegado no alvo */
-export function isAbsorbed(target) {
+/** true se este jutsu não pega neste alvo: foi absorvido pelo Caminho Preta, ou o alvo está atrás da Gunbai erguida */
+export const isAbsorbed = target => absorbedBy(target) || (current !== NONE && isGuarded(target, current.jutsu, attackerOf(current.player)))
+// true se este jutsu já foi absorvido, ou se acaba de ser, por ter chegado no alvo
+function absorbedBy(target) {
     if (current === NONE) return isAbsorbing(target) // empurrão que vem de fora de um jutsu
     if (!canAbsorb(current.jutsu)) return false
     if (!current.absorbed && target.id !== current.player.id && isAbsorbing(target)) takeAway(target, up(target.location, 1))
@@ -130,7 +135,7 @@ export function priceAgainst(player, cost, target, bySize = true) {
 export function overpower(player, target) {
     const body = bodyOf(target)
     if (!canBeHeld(body)) return false
-    const extra = current === NONE ? 0 : strongCost(current.cost, body)
+    const extra = current === NONE || currentReturn() ? 0 : strongCost(current.cost, body)
     if (extra <= 0) return true
     const paid = current.paid ??= new Map()
     if (!paid.has(body.id)) {
@@ -156,12 +161,19 @@ export const damageOf = (player, damage) => expectedDamage(player, damage, curre
 
 // jutsu: id do que feriu, só para quem não passa por register
 export function hurt(player, target, damage, jutsu = current.jutsu) {
-    if (current === NONE || !isAbsorbed(target)) dealDamage(player, target, damage, jutsu)
+    if (current === NONE || !absorbedBy(target)) dealDamage(player, target, damage, jutsu)
+}
+
+/** isAbsorbed para os que agarram. Se foi a Gunbai que segurou, o que ele faria no total (damage) volta para quem o usou */
+export function grabStopped(player, target, damage) {
+    if (!isAbsorbed(target)) return false
+    hurt(player, target, damage) // no Caminho Preta, não faz nada
+    return true
 }
 
 /** Tira uma parte da vida atual do alvo, em %. Nada aumenta nem diminui */
 export function hurtShare(player, target, percent, jutsu = current.jutsu) {
-    if (current === NONE || !isAbsorbed(target)) dealLifeShare(player, target, percent, jutsu)
+    if (current === NONE || !absorbedBy(target)) dealLifeShare(player, target, percent, jutsu)
 }
 
 export function ignite(target, seconds) {
@@ -205,9 +217,10 @@ export function aimedTarget(player, reach, radius, accept = () => true) {
 }
 
 // Esfera que voa em linha reta até bater em alguém, em um bloco ou no alcance máximo.
-// Uma onda que repele (ninja/repel.js) muda dir, o mesmo objeto de quem chamou, e avisa em onTurn
+// Uma onda que repele (ninja/repel.js) ou a Gunbai (ninja/gunbai.js) mudam dir, o mesmo objeto de quem chamou, e avisam em onTurn.
+// No fim, devolve o estado para asReturned, se ele voltou com a Gunbai
 export function* projectileJutsu(player, { dim, pos, dir, speed, reach, radius, onFly, onHit, onTurn }) {
-    let turned
+    let turned, back
     const dodged = new Set() // quem desviou com o sharingan: o projétil passa por ele
     const canHit = target => !dodged.has(target.id) && (!tryDodge(target, dir) || !dodged.add(target.id))
     const meetWave = () => {
@@ -218,20 +231,36 @@ export function* projectileJutsu(player, { dim, pos, dir, speed, reach, radius, 
         sound(dim, "dig.sand", pos, 2, 0.6)
         onTurn?.()
     }
-    for (let traveled = 0, t = 0; traveled < reach; traveled += speed, t++) {
+    // um passo do voo. true quando ele acaba
+    const fly = t => {
         meetWave()
         const impactHit = dim.getBlockFromRay(pos, dir, { maxDistance: speed + 0.3, includePassableBlocks: false })
         // o raio acerta a caixa de colisão inteira (chefes largos); a esfera perdoa tiros de raspão
         const free = impactHit ? distanceBetween(pos, addVec(impactHit.block.location, { x: 0.5, y: 0.5, z: 0.5 })) : speed
         const target = dim.getEntitiesFromRay(pos, dir, { maxDistance: Math.min(speed, free) }).map(r => r.entity).find(e => canHurt(e, player) && canHit(e))
             ?? [0, 0.5, 1].filter(f => speed * f <= free).flatMap(f => targetsIn(player, dim, addVec(pos, dir, speed * f), radius)).find(canHit)
-        if (target || impactHit) return onHit(pos, target)
+        if (target || impactHit) {
+            onHit(pos, target)
+            return true
+        }
         pos = addVec(pos, dir, speed)
         meetWave()
         onFly(pos, t)
+        return false
+    }
+    for (let traveled = 0, t = 0; traveled < reach; traveled += speed, t++) {
+        const shooter = back?.by ?? player, guard = fanOnPath(dim, pos, dir, speed, shooter, radius, current.jutsu)
+        if (guard) {
+            back = turnBack(guard, player, shooter, pos, dir)
+            traveled = 0
+            dodged.clear()
+            onTurn?.()
+        }
+        if (asReturned(back, () => fly(t))) return back
         yield 1
     }
-    onHit(pos)
+    asReturned(back, () => onHit(pos))
+    return back
 }
 
 const isAlive = player => player.isValid() && player.getComponent("minecraft:health").currentValue > 0
@@ -288,6 +317,7 @@ const runningJutsus = new Set() // "id do jogador item" dos jutsus com cooldownA
  * tuneAt (opcional): onde fica no balance.js, para o que não é um jutsu da lista de config.js (as chaleiras do selamento).
  * gesture (opcional): animation.jutsu.* que toca quando o jutsu sai, depois dos selos de mão.
  * breath (opcional): só para jutsus que saem da boca, no lugar do gesture. Ticks do começo ao fim do sopro, ou uma função que os devolve.
+ * inBody (opcional): true para os que também saem com o Shukaku no controle (jutsus/tanukiNeiri.js). Os outros não.
  * noSeals (opcional): true para o que não usa selos de mão (olhos e mantos) e por isso sai na hora.
  * settings (opcional): o que mais pode ser mudado no balance.js, além do custo e da recarga (ver tune em ninja/loadBalance.js).
  */
@@ -372,6 +402,8 @@ function* perform(player, jutsu, context, charge) {
 function use(player, itemStack) {
     const jutsu = JUTSUS.get(itemStack.typeId)
     if (!jutsu || jutsu.takeOver?.(player) || isHidden(player) || isRising(player)) return
+    if (inShukaku(player) && !jutsu.inBody) return
+    if (isSealedIn(player)) return player.onScreenDisplay.setActionBar(msg("§c", t("shukaku.no_jutsu")))
     if (jutsu.sneakUse && player.isSneaking) return useSneaking(player, jutsu)
     const inUse = charges.get(player.id)
     if (inUse && jutsu.holdable) { // o mesmo aperto ainda está valendo

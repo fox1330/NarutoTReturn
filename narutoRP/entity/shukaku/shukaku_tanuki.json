@@ -1,0 +1,58 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:shukaku_tanuki",
+			"materials": {
+				"default": "entity_emissive_alpha",
+				"corrente": "susanoo_energia"
+			},
+			"textures": {
+				"default": "textures/entity/shukaku/shukaku",
+				"corrente": "textures/entity/jutsus/areia/corrente"
+			},
+			"geometry": {
+				"default": "geometry.shukaku"
+			},
+			"render_controllers": [
+				"controller.render.shukaku",
+				{
+					"controller.render.shukaku_areia": "v.selo > 0.005"
+				}
+			],
+			"animations": {
+				"idle": "animation.shukaku_tanuki.idle",
+				"walk": "animation.shukaku_tanuki.walk",
+				"erguer": "animation.shukaku_tanuki.erguer",
+				"garra_esq": "animation.shukaku_tanuki.garra_esq",
+				"garra_dir": "animation.shukaku_tanuki.garra_dir",
+				"renkuudan": "animation.shukaku_tanuki.renkuudan",
+				"hoko": "animation.shukaku_tanuki.hoko",
+				"fuuin": "animation.shukaku_tanuki.fuuin",
+				"desfazer": "animation.shukaku_tanuki.desfazer",
+				"root": "controller.animation.shukaku_tanuki",
+				"olhar": "animation.shukaku_tanuki.olhar"
+			},
+			"scripts": {
+				"animate": [
+					"root",
+					"olhar"
+				],
+				"initialize": [
+					"v.selo = q.property('fox:areia');",
+					"v.olhar_x = 0.0;",
+					"v.olhar_y = 0.0;",
+					"v.giro = 0.0;"
+				],
+				"pre_animation": [
+					"v.selo = v.selo + (q.property('fox:areia') - v.selo) * math.min(1, q.delta_time * 5);",
+					"v.giro = q.property('fox:olhar_y') - q.body_y_rotation;",
+					"v.giro = v.giro - 360.0 * math.floor((v.giro + 180.0) / 360.0);",
+					"v.livre = q.property('fox:ataque') != 'erguer' && q.property('fox:ataque') != 'desfazer';",
+					"v.olhar_x = v.olhar_x + ((v.livre ? math.clamp(q.property('fox:olhar_x'), -30.0, 30.0) : 0.0) - v.olhar_x) * math.min(1.0, q.delta_time * 8.0);",
+					"v.olhar_y = v.olhar_y + ((v.livre ? math.clamp(v.giro, -60.0, 60.0) : 0.0) - v.olhar_y) * math.min(1.0, q.delta_time * 8.0);"
+				]
+			}
+		}
+	}
+}

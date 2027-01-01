@@ -1,6 +1,7 @@
 import * as mc from "@minecraft/server"
+import { inShukaku } from "../../ninja/shukakuBody.js"
 import { clash } from "../clash.js"
-import { targetsIn, groundAt, up, damageOf, distanceBetween, effect, shove, hurt, frontOf, yawOf, paralyze, normalize, canHurt, aimPoint, ignite, register, sound, addVec, shakeCamera } from "./base.js"
+import { targetsIn, groundAt, up, damageOf, distanceBetween, effect, shove, grabStopped, hurt, frontOf, yawOf, paralyze, normalize, canHurt, aimPoint, ignite, register, sound, addVec, shakeCamera } from "./base.js"
 import { fail } from "../../ninja/text.js"
 
 // Raiton: os raios são desenhados ponto a ponto, então nunca saem iguais.
@@ -81,7 +82,7 @@ register({
                 if (t > 2 && player.getProperty("fox:attacks") !== "garra") return
                 const target = hits.get(player.id)
                 if (target) {
-                    if (canHurt(target, player)) yield* (willBeLethal(player, target) ? pierce(player, target) : discharge(player, target))
+                    if (canHurt(target, player) && !grabStopped(player, target, CHIDORI.damage)) yield* (willBeLethal(player, target) ? pierce(player, target) : discharge(player, target))
                     return
                 }
                 const dim = player.dimension, front = frontOf(player)
@@ -167,7 +168,7 @@ function willBeLethal(player, target) {
     const height = target.getHeadLocation().y - target.location.y
     if (!isHumanoid(target) || height < 1 || height > 2.6) return false
     if (target instanceof mc.Player) {
-        if (target.getGameMode() === mc.GameMode.creative || target.getProperty("fox:modes") === "susanoop") return false
+        if (target.getGameMode() === mc.GameMode.creative || target.getProperty("fox:modes") === "susanoop" || inShukaku(target)) return false
         const armor = target.getComponent("minecraft:equippable")
         if (["Mainhand", "Offhand"].some(hand => armor?.getEquipment(/** @type {mc.EquipmentSlot} */ (hand))?.typeId === "minecraft:totem_of_undying")) return false
     }

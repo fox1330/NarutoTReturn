@@ -1,5 +1,6 @@
 import { targetsIn, groundAt, up, distanceBetween, effect, shove, hurt, frontOf, normalize, canHurt, aimPoint, projectileJutsu, ignite, register, sound, addVec, shakeCamera } from "./base.js"
 import { tryDodge } from "../../ninja/dodge.js"
+import { asReturned, fanOnPath, turnBack } from "../../ninja/gunbai.js"
 
 const mouthOf = player => addVec(player.getHeadLocation(), player.getViewDirection(), 1.2)
 
@@ -107,18 +108,26 @@ register({
                 flames.push({ pos, t: 0, dodged: new Set(), target: targets[i % (targets.length || 1)], dir: normalize(addVec(up(aim, 0.12 + (i % 2) * 0.16), side, fan)) })
                 sound(dim, "mob.blaze.shoot", pos, 1, 1.1 + i * 0.06)
             }
-            for (let i = flames.length - 1; i >= 0; i--) if (fly(flames[i])) flames.splice(i, 1)
+            for (let i = flames.length - 1; i >= 0; i--) if (meetFan(flames[i]), asReturned(flames[i].back, () => fly(flames[i]))) flames.splice(i, 1)
             for (const [id, strike] of hits) {
                 if (!strike.damage || t < strike.free) continue
-                if (canHurt(strike.target, player)) {
-                    hurt(player, strike.target, strike.damage)
-                    ignite(strike.target, PHOENIX.burnSeconds)
+                if (asReturned(strike.back, () => canHurt(strike.target, player))) {
+                    asReturned(strike.back, () => {
+                        hurt(player, strike.target, strike.damage)
+                        ignite(strike.target, PHOENIX.burnSeconds)
+                    })
                     strike.damage = 0
                     strike.free = t + 10
                 } else hits.delete(id)
             }
             if (t / 2 >= PHOENIX.fireballs && !flames.length && ![...hits.values()].some(strike => strike.damage)) return
             yield 1
+        }
+
+        // A Gunbai devolve a chama, que passa a perseguir quem a lançou
+        function meetFan(flame) {
+            const shooter = flame.back?.by ?? player, guard = fanOnPath(dim, flame.pos, flame.dir, PHOENIX.speed, shooter, PHOENIX.radius, "hosenka_item")
+            if (guard) Object.assign(flame, { back: turnBack(guard, player, shooter, flame.pos, flame.dir), target: shooter, t: 0, dodged: new Set() })
         }
 
         // Devolve true quando a chama acaba
@@ -135,7 +144,7 @@ register({
                 blast(dim, flame.pos, 0.55)
                 sound(dim, "random.explode", flame.pos, 0.6, 1.7)
                 if (struck) {
-                    const strike = hits.get(struck.id) ?? { target: struck, damage: 0, free: 0 }
+                    const strike = hits.get(struck.id) ?? { target: struck, damage: 0, free: 0, back: flame.back }
                     strike.damage += PHOENIX.damage
                     hits.set(struck.id, strike)
                 }

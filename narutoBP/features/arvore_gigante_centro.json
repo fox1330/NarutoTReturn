@@ -1,0 +1,13 @@
+{
+	"format_version": "1.13.0",
+	"minecraft:scatter_feature": {
+		"description": {
+			"identifier": "fox:arvore_gigante_centro"
+		},
+		"places_feature": "fox:arvore_gigante_sorteio",
+		"iterations": 1,
+		"x": -10,
+		"y": -4,
+		"z": -10
+	}
+}

@@ -1,0 +1,42 @@
+{
+	"format_version": "1.13.0",
+	"minecraft:weighted_random_feature": {
+		"description": {
+			"identifier": "fox:arvore_gigante_sorteio"
+		},
+		"features": [
+			[
+				"fox:arvore_gigante_1",
+				1
+			],
+			[
+				"fox:arvore_gigante_2",
+				1
+			],
+			[
+				"fox:arvore_gigante_3",
+				1
+			],
+			[
+				"fox:arvore_gigante_4",
+				1
+			],
+			[
+				"fox:arvore_gigante_5",
+				1
+			],
+			[
+				"fox:arvore_gigante_6",
+				1
+			],
+			[
+				"fox:arvore_gigante_7",
+				1
+			],
+			[
+				"fox:arvore_gigante_8",
+				1
+			]
+		]
+	}
+}

@@ -1,19 +1,24 @@
 import * as mc from "@minecraft/server"
 import { chakraDownRate } from "../chakra.js"
 import { effect, shove, sound, up } from "../jutsus/elements/base.js"
+import { MAX_LEVEL } from "./config.js"
 import { tune } from "./loadBalance.js"
+import { levelOf } from "./playerData.js"
 
-// Super pulo: agachado no chão, apertar pular. Andando, o salto vai para o lado em que o jogador anda.
+// Super pulo: agachado no chão, apertar pular. Precisa ser aprendido no pergaminho, e cada nível sobe mais. Andando, o salto vai para o lado em que o jogador anda.
 // A queda do próprio salto não machuca: fox:super_jump liga isso no damage_sensor do entities/jogador/player.json.
 
-// height: blocos. forward: impulso para o lado, 0 = só para cima. cooldown: segundos
-const SUPER_JUMP = { height: 8, forward: 0.8, cost: 0, cooldown: 1 }
+// height: blocos no nível máximo. first: blocos no nível 1. forward: impulso para o lado, 0 = só para cima. cooldown: segundos
+const SUPER_JUMP = { height: 8, first: 3, forward: 0.8, cost: 0, cooldown: 1 }
 tune(["super_jump"], {
     height_blocks: [SUPER_JUMP, "height", { min: 1, max: 60 }],
+    level_1_height_blocks: [SUPER_JUMP, "first", { min: 1, max: 60 }],
     forward_strength: [SUPER_JUMP, "forward", { max: 10 }],
     chakra_cost: [SUPER_JUMP, "cost"],
     cooldown_seconds: [SUPER_JUMP, "cooldown", { max: 600 }],
 })
+/** Blocos que o salto sobe em um nível; 0 para quem não aprendeu */
+export const jumpHeight = level => level < 1 ? 0 : SUPER_JUMP.first + (SUPER_JUMP.height - SUPER_JUMP.first) * (level - 1) / (MAX_LEVEL.super_pulo - 1)
 const PROPERTY = "fox:super_jump"
 const PROTECTED = 5 // ticks em que a proteção continua depois de tocar o chão
 
@@ -33,7 +38,7 @@ function launchSpeed(height) {
 const states = new Map() // id do jogador -> { pressed, grounded, readyAt, since, landedAt }
 const pressingJump = player => player.isJumping || player.inputInfo.getButtonState(mc.InputButton.Jump) === mc.ButtonState.Pressed
 
-const canJump = player => player.isSneaking && !player.isFlying && !player.isGliding && !player.isInWater && !player.isClimbing
+const canJump = player => player.isSneaking && levelOf(player, "super_pulo") > 0 && !player.isFlying && !player.isGliding && !player.isInWater && !player.isClimbing
     && player.getProperty("fox:modes") !== "susanoop" && player.getProperty("fox:pose") === "none"
     && player.inputPermissions.movementEnabled && !player.getComponent("minecraft:riding")
 
@@ -52,7 +57,7 @@ function launch(player, state, now) {
     const dir = moveDirection(player)
     if (SUPER_JUMP.cost > 0) chakraDownRate(player, SUPER_JUMP.cost)
     player.setProperty(PROPERTY, true)
-    shove(player, dir, dir.x || dir.z ? SUPER_JUMP.forward : 0, launchSpeed(SUPER_JUMP.height))
+    shove(player, dir, dir.x || dir.z ? SUPER_JUMP.forward : 0, launchSpeed(jumpHeight(levelOf(player, "super_pulo"))))
     dust(player, 1)
     sound(player.dimension, "mob.enderdragon.flap", player.location, 1, 1.5)
     Object.assign(state, { since: now, landedAt: undefined, readyAt: now + SUPER_JUMP.cooldown * 20 })

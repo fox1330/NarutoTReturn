@@ -1,0 +1,13 @@
+{
+	"format_version": "1.13.0",
+	"minecraft:aggregate_feature": {
+		"description": {
+			"identifier": "fox:arvore_gigante_cabe"
+		},
+		"early_out": "first_success",
+		"features": [
+			"fox:arvore_gigante_centro",
+			"fox:arvore_gigante_fina_centro"
+		]
+	}
+}

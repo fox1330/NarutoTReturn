@@ -213,7 +213,7 @@ function digHole(player, dim, spot, height) {
         for (let i = 1; i <= deep; i++) {
             const block = dim.getBlock({ x, y: y - i, z })
             // baús e outros blocos com itens dentro ficam como estão, e o que não se quebra também
-            if (!block || block.isAir || block.isLiquid || block.getComponent("minecraft:inventory") || /bedrock|barrier|portal|command|door|bed$|sign|shulker|structure/.test(block.typeId)) return
+            if (!block || block.isAir || block.isLiquid || block.getComponent("minecraft:inventory") || /bedrock|barrier|portal|command|door|bed$|sign|shulker|structure|agua_firme/.test(block.typeId)) return
             blocks.push(block)
         }
         const patch = newPatch(dim, player)

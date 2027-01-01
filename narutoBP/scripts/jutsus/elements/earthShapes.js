@@ -1,4 +1,5 @@
 import * as mc from "@minecraft/server"
+import { FIRM_WATER } from "../../ninja/config.js"
 import { effect, up } from "./base.js"
 
 // O que os jutsus de terra (earth.js e earthAttacks.js) têm em comum: os modelos de rocha e os blocos que voltam a ser o que eram.
@@ -30,6 +31,7 @@ export function newPatch(dim, owner) {
     return {
         key, cells,
         put(block, typeId) {
+            if (block.typeId === FIRM_WATER) block.setType("minecraft:water") // não pode voltar como bloco firme
             const { x, y, z } = block.location
             cells.push([x, y, z, block.typeId, typeId])
             before.set(`${x},${y},${z}`, block.permutation)

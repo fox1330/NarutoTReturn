@@ -112,6 +112,7 @@ export default {
     },
     "super_jump": {
         "height_blocks": 8,
+        "level_1_height_blocks": 3,
         "forward_strength": 0.8,
         "chakra_cost": 0,
         "cooldown_seconds": 1
@@ -900,7 +901,7 @@ export default {
         "can_be_hurt_while_exhausted": 0
     },
     "dash": {
-        "strength": 5,
+        "strength": 3,
         "beast_cloak_strength": 10,
         "upward_strength": 0.5,
         "chakra_cost": 5,

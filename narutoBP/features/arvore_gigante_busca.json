@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.40",
+	"minecraft:search_feature": {
+		"description": {
+			"identifier": "fox:arvore_gigante_busca"
+		},
+		"places_feature": "fox:arvore_gigante",
+		"search_volume": {
+			"min": [
+				0,
+				-36,
+				0
+			],
+			"max": [
+				0,
+				0,
+				0
+			]
+		},
+		"search_axis": "-y",
+		"required_successes": 1
+	}
+}

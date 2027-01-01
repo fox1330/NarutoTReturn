@@ -1,0 +1,52 @@
+{
+	"format_version": "1.21.40",
+	"minecraft:single_block_feature": {
+		"description": {
+			"identifier": "fox:arvore_gigante_solo"
+		},
+		"places_block": [
+			{
+				"block": "minecraft:short_grass",
+				"weight": 1
+			}
+		],
+		"may_replace": [
+			"minecraft:air",
+			"minecraft:short_grass",
+			"minecraft:tall_grass",
+			"minecraft:fern",
+			"minecraft:large_fern",
+			"minecraft:leaf_litter",
+			"minecraft:wildflowers",
+			"minecraft:bush",
+			"minecraft:firefly_bush",
+			"minecraft:vine",
+			"minecraft:snow_layer",
+			"minecraft:poppy",
+			"minecraft:dandelion",
+			"minecraft:brown_mushroom",
+			"minecraft:red_mushroom",
+			"minecraft:lily_of_the_valley",
+			"minecraft:cornflower",
+			"minecraft:allium",
+			"minecraft:azure_bluet",
+			"minecraft:oxeye_daisy",
+			"minecraft:orange_tulip",
+			"minecraft:pink_tulip",
+			"minecraft:red_tulip",
+			"minecraft:white_tulip",
+			"minecraft:rose_bush",
+			"minecraft:peony",
+			"minecraft:lilac"
+		],
+		"may_attach_to": {
+			"min_sides_must_attach": 1,
+			"bottom": [
+				"minecraft:grass_block",
+				"minecraft:podzol"
+			]
+		},
+		"enforce_placement_rules": false,
+		"enforce_survivability_rules": false
+	}
+}

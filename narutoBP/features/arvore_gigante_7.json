@@ -1,0 +1,55 @@
+{
+	"format_version": "1.26.10",
+	"minecraft:structure_template_feature": {
+		"description": {
+			"identifier": "fox:arvore_gigante_7"
+		},
+		"structure_name": "fox:arvore_gigante_7",
+		"adjustment_radius": 0,
+		"facing_direction": "south",
+		"constraints": {
+			"block_intersection": {
+				"only_check_intersection_for_motion_blocking_blocks": false,
+				"block_allowlist": [
+					"minecraft:air",
+					{
+						"tags": "query.any_tag('dirt', 'sand', 'gravel')"
+					},
+					{
+						"tags": "query.any_tag('minecraft:leaves')"
+					},
+					"minecraft:stone",
+					"minecraft:granite",
+					"minecraft:diorite",
+					"minecraft:andesite",
+					"minecraft:short_grass",
+					"minecraft:tall_grass",
+					"minecraft:fern",
+					"minecraft:large_fern",
+					"minecraft:leaf_litter",
+					"minecraft:wildflowers",
+					"minecraft:bush",
+					"minecraft:firefly_bush",
+					"minecraft:vine",
+					"minecraft:snow_layer",
+					"minecraft:poppy",
+					"minecraft:dandelion",
+					"minecraft:brown_mushroom",
+					"minecraft:red_mushroom",
+					"minecraft:lily_of_the_valley",
+					"minecraft:cornflower",
+					"minecraft:allium",
+					"minecraft:azure_bluet",
+					"minecraft:oxeye_daisy",
+					"minecraft:orange_tulip",
+					"minecraft:pink_tulip",
+					"minecraft:red_tulip",
+					"minecraft:white_tulip",
+					"minecraft:rose_bush",
+					"minecraft:peony",
+					"minecraft:lilac"
+				]
+			}
+		}
+	}
+}

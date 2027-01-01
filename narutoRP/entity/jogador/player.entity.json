@@ -418,6 +418,7 @@
 					"variable.dash_forca = 0.0;",
 					"variable.dash_ar = 0.0;",
 					"variable.dash_novo = 0.0;",
+					"variable.dash_visto = 0.0;",
 					"variable.dash_tempo = 1.0;",
 					"variable.corrida_lado = 0.0;",
 					"variable.corrida_troca = 0.0;",
@@ -599,7 +600,8 @@
 					"variable.pulo_vy = query.vertical_speed;",
 					"variable.pulo_solto = variable.tem_jogador && !query.is_on_ground && !query.is_in_water && !query.is_swimming && !query.is_riding && !query.is_gliding && !query.is_sleeping;",
 					//dash: usa a pose do pulo correndo, mesmo parado ou de lado, do começo até tocar o chão (no máximo 0,8 s)
-					"variable.dash_novo = !query.is_in_ui && variable.pulo_solto && variable.dash && !variable.dash_ar;",
+					"variable.dash_novo = !query.is_in_ui && variable.pulo_solto && variable.dash && !variable.dash_visto;",
+					"variable.dash_visto = query.is_in_ui ? variable.dash_visto : variable.pulo_solto && variable.dash;",
 					"variable.dash_ar = query.is_in_ui ? variable.dash_ar : variable.pulo_solto && (variable.dash_ar || variable.dash);",
 					"variable.dash_tempo = variable.dash_novo ? 0.0 : math.min(variable.dash_tempo + variable.quadro, 1.0);",
 					//no ar, a gravidade muda a velocidade o tempo todo. Velocidade constante por 0,25 s é voo ou escada: nada de poses até tocar o chão ou cair de verdade

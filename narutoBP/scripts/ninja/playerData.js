@@ -3,6 +3,7 @@ import { CHAKRA, CLANS, DOUJUTSU, ELEMENTS, FORMS, JUTSUS, MAX_LEVEL, PER_LEVEL,
 import { onChange } from "./loadBalance.js"
 
 export const ATTRIBUTES = ["vida", "chakra", "forca", "ninjutsu"]
+export const MOVEMENT = ["dash", "super_pulo"] // evoluem do mesmo jeito, na outra aba da tela de atributos
 const MAX_DURATION = 20000000
 
 const findById = (list, id) => list.find(option => option.id === id)

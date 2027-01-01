@@ -5,16 +5,18 @@ import { interruptCombo } from "./ninja/attackCombo.js"
 import { BEAST_CLOAKS } from "./ninja/config.js"
 import { isUnseen } from "./ninja/intangible.js"
 import { tune } from "./ninja/loadBalance.js"
+import { levelOf } from "./ninja/playerData.js"
 import { isRising } from "./ninja/rising.js"
 import { isCasting } from "./ninja/seals.js"
 import { moveDirection } from "./ninja/superJump.js"
 import { msg, t } from "./ninja/text.js"
 
 // Apertar pular de novo no ar. Andando para algum lado, é um dash para lá; sem direção nenhuma, é um pulo duplo.
-// Cada um vale uma vez por salto, em qualquer ordem. Com o pulo duplo já usado, sem direção sai o dash para onde o jogador olha.
+// O pulo duplo vale uma vez por salto, e o dash, quantas vezes for o nível dele no pergaminho (0 a 3), em qualquer ordem.
+// Com o pulo duplo já usado, sem direção sai o dash para onde o jogador olha.
 // A propriedade fox:dash avisa o resource pack, que toca running_air até o jogador cair no chão
 
-// strength: impulso para o lado; cloak: o mesmo nos mantos de fera; height: impulso para cima. cooldown: segundos
+// strength: impulso para o lado; cloak: o mesmo nos mantos de fera; height: impulso para cima. cooldown: segundos do último dash de um salto até o primeiro do próximo
 const DASH = { strength: 5, cloak: 10, height: 0.5, cost: 5, cooldown: 1.5 }
 tune(["dash"], {
     strength: [DASH, "strength", { max: 30 }],
@@ -31,13 +33,14 @@ tune(["double_jump"], {
 })
 const PROPERTY = "fox:dash"
 const TICKS = 6 // duração do rastro. Enquanto isso, atacar não faz nada: o impulso do golpe frearia o dash
+const GAP = TICKS + 2 // entre dois dashes do mesmo salto: fox:dash precisa desligar antes, para a animação recomeçar
 const MIN_AIR = 3 // ticks no ar antes de valer, para o próprio pulo não contar como o segundo aperto
 const FLY_TAP = 8 // no criativo, dois apertos mais próximos que isto são para voar, e não para o dash
 
 // Formas em que o dash não funciona: susanoo 1, a transição para o 2, susanoo 2 e susanoo perfeito
 const NO_DASH = ["susanoot1", "psusanoo", "susanoo", "susanoop"]
 
-const states = new Map() // id do jogador -> { pressed, pressedAt, air, dashed, doubled, readyAt, until }
+const states = new Map() // id do jogador -> { pressed, pressedAt, air, dashes, doubled, readyAt, nextAt, until }
 const pressingJump = player => player.isJumping || player.inputInfo.getButtonState(mc.InputButton.Jump) === mc.ButtonState.Pressed
 // com o élitro, pular no ar é para planar
 const hasElytra = player => player.getComponent("minecraft:equippable")?.getEquipment(mc.EquipmentSlot.Chest)?.typeId === "minecraft:elytra"
@@ -76,7 +79,7 @@ function dash(player, state, now, dir) {
     interruptCombo(player)
     player.applyKnockback(dir.x, dir.z, strength, DASH.height)
     player.setProperty(PROPERTY, true)
-    Object.assign(state, { dashed: true, readyAt: now + DASH.cooldown * 20, until: now + TICKS })
+    Object.assign(state, { dashes: state.dashes + 1, readyAt: now + DASH.cooldown * 20, nextAt: now + GAP, until: now + TICKS })
     if (isUnseen(player)) return
     effect(player.dimension, "fox:fx_poeira", up(player.location, 0.2), 0.8)
     effect(player.dimension, "fox:fx_vento", up(player.location, 0.9), 0.4)
@@ -85,7 +88,7 @@ function dash(player, state, now, dir) {
 
 function update(player, now) {
     let state = states.get(player.id)
-    if (!state) states.set(player.id, state = { pressed: true, pressedAt: 0, air: 0, dashed: false, doubled: false, readyAt: 0, until: undefined })
+    if (!state) states.set(player.id, state = { pressed: true, pressedAt: 0, air: 0, dashes: 0, doubled: false, readyAt: 0, nextAt: 0, until: undefined })
     if (state.until !== undefined) {
         if (now >= state.until) {
             state.until = undefined
@@ -94,7 +97,8 @@ function update(player, now) {
     }
     if (player.isOnGround || player.isInWater || player.isClimbing) {
         state.air = 0
-        state.dashed = state.doubled = false
+        state.dashes = 0
+        state.doubled = false
     } else state.air++
     const pressed = pressingJump(player)
     if (pressed && !state.pressed) {
@@ -103,7 +107,7 @@ function update(player, now) {
         if (state.air >= MIN_AIR && !toFly && canDash(player)) {
             const walk = moveDirection(player), still = !walk.x && !walk.z
             if (still && !state.doubled) doubleJump(player, state)
-            else if (!state.dashed && now >= state.readyAt) dash(player, state, now, still ? frontOf(player) : walk)
+            else if (state.dashes < levelOf(player, "dash") && now >= (state.dashes ? state.nextAt : state.readyAt)) dash(player, state, now, still ? frontOf(player) : walk)
         }
     }
     state.pressed = pressed

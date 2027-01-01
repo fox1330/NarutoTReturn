@@ -20,7 +20,8 @@ export const ELEMENTS = [
 ]
 
 // Atributos. "forca" é o Taijutsu: o id antigo continua para ninguém perder os níveis que já tinha.
-export const MAX_LEVEL = { vida: 20, chakra: 20, forca: 20, ninjutsu: 40 }
+// dash: quantos por salto (dash.js); super_pulo: a altura (superJump.js). Os dois começam no 0, sem poder usar.
+export const MAX_LEVEL = { vida: 20, chakra: 20, forca: 20, ninjutsu: 40, dash: 3, super_pulo: 5 }
 
 // Níveis de XP para subir do nível atual para o próximo. O último nível custa o mesmo em todos
 export const levelCost = (attribute, level) => 5 + Math.floor(level * 40 / MAX_LEVEL[attribute])
@@ -197,6 +198,9 @@ export const FORM_JUTSUS = [
     { id: "mk_kamui", eyes: "obito", name: "Kamui", icon: "mk_kamui" },
     { id: "sh_genjutsu", tomoes: 3, name: "Genjutsu: Sharingan", icon: "sh_genjutsu" }, // jutsus/genjutsu.js
 ]
+
+// A superfície da água debaixo de quem anda sobre ela (waterWalk.js, blocks/agua_firme.json)
+export const FIRM_WATER = "fox:agua_firme"
 
 // O dano é o mesmo para qualquer alvo: a conta está em ninja/combat.js, e o dano base de cada jutsu, no arquivo dele.
 export const COMBAT = {

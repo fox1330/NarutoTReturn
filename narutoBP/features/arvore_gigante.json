@@ -1,0 +1,12 @@
+{
+	"format_version": "1.13.0",
+	"minecraft:sequence_feature": {
+		"description": {
+			"identifier": "fox:arvore_gigante"
+		},
+		"features": [
+			"fox:arvore_gigante_solo",
+			"fox:arvore_gigante_cabe"
+		]
+	}
+}

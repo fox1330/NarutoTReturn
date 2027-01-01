@@ -37,6 +37,7 @@ import "./ninja/dummy.js"
 import "./ninja/unseal.js"
 import "./ninja/kuramaTrial.js"
 import "./ninja/superJump.js"
+import "./ninja/waterWalk.js"
 import "./ninja/healthBar.js"
 import { loadBalance } from "./ninja/loadBalance.js"
 

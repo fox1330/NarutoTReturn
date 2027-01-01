@@ -5,6 +5,7 @@ import { clanOf, setClan, setElement, setRinnegan, elementOf, isBorn, prepareAtt
 import { revertForm, isTransformed } from "./forms.js"
 import { showTitle } from "./hud.js"
 import { tune } from "./loadBalance.js"
+import { forgetElement, forgetJutsus } from "./mastery.js"
 import { ensureScroll } from "./scroll.js"
 import { msg, t } from "./text.js"
 
@@ -100,12 +101,14 @@ mc.system.afterEvents.scriptEventReceive.subscribe(({ id, message, sourceEntity 
     if (id !== "fox:elemento" || !(sourceEntity instanceof mc.Player)) return
     const element = ELEMENTS.find(option => option.id === message.trim().toLowerCase())
     if (!element) return sourceEntity.sendMessage(msg("§c", t("error.use_one_of", ELEMENTS.map(option => option.id).join(", "))))
+    const before = elementOf(sourceEntity)?.id
+    if (before && before !== element.id) forgetElement(sourceEntity, before)
     setElement(sourceEntity, element.id)
     sourceEntity.sendMessage(nature(element))
 })
 
 // Volta à roleta: /function roleta (ou /scriptevent fox:renascer). Os atributos continuam;
-// a forma ativa e o Rinnegan, não: eles dependem do clã que sair
+// a forma ativa e o Rinnegan, não: eles dependem do clã que sair. Os jutsus e a maestria também recomeçam
 mc.system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
     if (id !== "fox:renascer" || !(sourceEntity instanceof mc.Player)) return
     if (openScreens.has(sourceEntity.id)) return
@@ -115,5 +118,6 @@ mc.system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
     sourceEntity.setDynamicProperty("fox:nasceu", undefined)
     setClan(sourceEntity, undefined)
     setElement(sourceEntity, undefined)
+    forgetJutsus(sourceEntity)
     beBorn(sourceEntity)
 })

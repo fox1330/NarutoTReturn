@@ -125,6 +125,21 @@
 		"dragao_agua": {
 			"textures": "textures/items/dragao_agua"
 		},
+		"pergaminho_vento": {
+			"textures": "textures/items/pergaminho_vento"
+		},
+		"pergaminho_fogo": {
+			"textures": "textures/items/pergaminho_fogo"
+		},
+		"pergaminho_terra": {
+			"textures": "textures/items/pergaminho_terra"
+		},
+		"pergaminho_agua": {
+			"textures": "textures/items/pergaminho_agua"
+		},
+		"pergaminho_raio": {
+			"textures": "textures/items/pergaminho_raio"
+		},
 		"pergaminho": {
 			"textures": "textures/items/pergaminho"
 		},

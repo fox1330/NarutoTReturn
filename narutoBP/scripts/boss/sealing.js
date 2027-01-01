@@ -2,6 +2,7 @@ import * as mc from "@minecraft/server"
 import { addVec, distanceBetween, effect, frontOf, groundAt, normalize, register, shakeCamera, sound, up, yawOf } from "../jutsus/elements/base.js"
 import { canHoldAnother, hasRoom, holderNames, isJinchuuriki, setJinchuuriki } from "../ninja/jinchuuriki.js"
 import { lockMovement } from "../ninja/inputLock.js"
+import { rewardSealing } from "../ninja/points.js"
 import { fail, msg, t as text } from "../ninja/text.js"
 import { dissolve, exhaustedNear, lyingSpot, takeAway } from "./shukaku.js"
 
@@ -121,6 +122,7 @@ register({
             for (let i = 0; i < 5; i++) river(dim, up(base, 0.4 + i * 0.5), mouth)
             effect(dim, "fox:ar_onda", up(base, 0.3), 9)
             effect(dim, "fox:ar_anel", up(base, 0.4), 10)
+            rewardSealing(boss, player)
             takeAway(boss)
             seal.setProperty("fox:fase", 1)
             yield 9

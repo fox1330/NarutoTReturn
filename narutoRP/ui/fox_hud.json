@@ -108,7 +108,7 @@
 			{
 				"nivel_palavra": {
 					"type": "label",
-					"text": "fox.level",
+					"text": "fox.hud.points",
 					"text_alignment": "right",
 					"color": [
 						1,
@@ -142,7 +142,7 @@
 					"shadow": true,
 					"localize": false,
 					"size": [
-						25,
+						28,
 						9
 					],
 					"offset": [

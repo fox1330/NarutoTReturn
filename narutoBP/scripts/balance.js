@@ -55,6 +55,9 @@
 //   o tempo todo, multiplicado por drain_multiplier_when_she_pulls nos puxões da Kurama. Zerou, as correntes arrebentam; encheu, ela é selada em seconds_to_seal.
 //   uzumaki_drain_reduction_percent: quanto a barra desce mais devagar para o clã Uzumaki.
 // - kurama_boss: attacks_first: 1 = ela ataca quem chega perto; 0 = só quem bate nela. As opções exhausted são iguais às do shukaku_boss.
+//   wind_ é a onda de choque que ela sopra de longe; a espera cai para 80% e 60% nas fases 2 e 3.
+//   bijuudama_ é o ataque especial, que sai abaixo de bijuudama_below_health_percent da vida: beam_damage é cada golpe do jato (dois por segundo) e explosion_damage, o estouro do fim.
+//   bijuudama_breaks_blocks: 0 = não abre crateras (e nunca abre com a regra mobGriefing desligada). cinematic_camera, impact_flashes e red_sky: 0 desliga a câmera, os clarões e o céu vermelho.
 // - Kc_cloak 4, 5 and 6: transformation_knockback é o empurrão do estouro. rise_seconds_from_smaller_cloak: quanto leva para subir de um manto de fera para este.
 // - Kc_cloak 6 e 7: release_ é a liberação de energia ao entrar no manto. release_damage é no centro (na borda chega 60%). release_breaks_blocks: 0 = não abre cratera
 // - Kurama Mode: transformation_seconds é quanto o chakra leva para se fechar no corpo até ele acender.
@@ -68,6 +71,25 @@
 //   damage_buff_percent é o corpo a corpo e jutsu_damage_buff_percent, qualquer jutsu. duration_seconds: 0 = dura até você sair do manto.
 //   outside_camera_on_return: 1 = ao voltar do portão, a câmera mostra você de fora enquanto o casulo se abre; 0 = continua nos seus olhos.
 //   starts_with_full_health_and_chakra: 1 = volta ao mundo com a vida e o chakra cheios.
+// - points: derrotar um inimigo dá points_per_max_health por ponto da vida máxima dele (0.5: zumbi 10, enderman 20), a quem deu o último golpe.
+//   wither, ender_dragon, shukaku e kurama têm valor próprio, inteiro para cada um que os feriu; selar vale o mesmo que matar.
+//   last_attribute_level_cost é o preço do último nível de qualquer atributo; os anteriores custam proporcionalmente menos.
+//   same_enemy_: depois de same_enemy_kills_at_full_value mortes do mesmo tipo em same_enemy_window_seconds, cada uma a mais rende
+//   same_enemy_drop_percent_per_kill a menos, até same_enemy_minimum_percent. Para testar: /function pontos.
+// - scroll_jutsus: os jutsus que podem sair no sorteio de quem desperta cada elemento (ao nascer e, depois, pelo pergaminho). Para adicionar um, escreva uma linha
+//   com o nome dele, igual ao da seção jutsus: "Gian": 1. Para tirar, apague a linha. O número é a chance em relação aos outros: 2 sai duas vezes mais que 1.
+//   Prefira jutsus que dão dano: sem acertar inimigos a maestria sobe mais devagar. Com a lista de um elemento vazia, sai o primeiro jutsu dele.
+// - mastery: percent_per_jutsu_that_hits é quanto a maestria sobe por jutsu que acerta um monstro ou chefe (uma vez por uso).
+//   percent_of_gain_without_hitting é quanto desse ganho vem se ele não acertar ninguém: 50 = metade; 0 = nada.
+//   percent_per_jutsu_that_hits_other_elements é o mesmo ganho num elemento que não é o de nascença. Nele o dano começa em other_elements_starting_damage_percent
+//   e chega a 100% com a maestria cheia.
+// - element_scrolls: awaken_chance_percent é a chance de o pergaminho despertar o elemento. from_ é quantos pergaminhos cada um que feriu o chefe ganha, e
+//   _drop_percent, a chance de quem derrotou aquele inimigo ganhar um.
+// - ninja_merchant: scroll_price é o preço em pontos; different_scrolls_per_day (1 a 3), quantos elementos ele vende por dia (sem limite de compra).
+//   visits_players: 0 = ele não aparece sozinho, só pelo ovo.
+// - mastery_needed: a maestria, em %, para aprender o 2º, o 3º... jutsu do elemento (jutsu_2, jutsu_3). O primeiro é o do sorteio.
+// - jutsu_prices: quantos pontos custa aprender cada jutsu no pergaminho ninja, depois de a maestria o liberar.
+//   Para testar: /function jutsus_max, /function jutsus_zero, /scriptevent fox:maestria 50 e /scriptevent fox:despertar agua.
 export default {
     "general": {
         "damage_multiplier": 1,
@@ -81,9 +103,144 @@ export default {
         "extra_chakra_percent_per_block_of_size": 5,
         "max_extra_chakra_percent": 400
     },
+    "points": {
+        "points_per_max_health": 0.5,
+        "wither": 1000,
+        "ender_dragon": 1000,
+        "shukaku": 2000,
+        "kurama": 3000,
+        "last_attribute_level_cost": 400,
+        "same_enemy_kills_at_full_value": 20,
+        "same_enemy_window_seconds": 300,
+        "same_enemy_drop_percent_per_kill": 10,
+        "same_enemy_minimum_percent": 10
+    },
+    "scroll_jutsus": {
+        "katon": {
+            "Goukakyuu no Jutsu": 1,
+            "Housenka no Jutsu": 1
+        },
+        "fuuton": {
+            "Daitoppa": 1,
+            "Daikamaitachi no Jutsu": 1
+        },
+        "doton": {
+            "Doryuusou": 1,
+            "Doryuudan": 1
+        },
+        "suiton": {
+            "Teppoudama": 1,
+            "Suirou no Jutsu": 1
+        },
+        "raiton": {
+            "Chidori": 1,
+            "Chidori Nagashi": 1
+        },
+        "mokuton": {
+            "Sashiki no Jutsu": 1
+        }
+    },
+    "mastery": {
+        "percent_per_jutsu_that_hits": 0.5,
+        "percent_per_jutsu_that_hits_other_elements": 0.25,
+        "percent_of_gain_without_hitting": 50,
+        "other_elements_starting_damage_percent": 70
+    },
+    "element_scrolls": {
+        "awaken_chance_percent": 5,
+        "from_wither": 1,
+        "from_ender_dragon": 1,
+        "from_shukaku": 2,
+        "from_kurama": 3,
+        "evoker_drop_percent": 15,
+        "ravager_drop_percent": 15,
+        "vindicator_drop_percent": 3,
+        "pillager_drop_percent": 1,
+        "elder_guardian_drop_percent": 50,
+        "warden_drop_percent": 100
+    },
+    "ninja_merchant": {
+        "scroll_price": 250,
+        "different_scrolls_per_day": 3,
+        "visits_players": 1
+    },
+    "mastery_needed": {
+        "katon": {
+            "jutsu_2": 15,
+            "jutsu_3": 50
+        },
+        "fuuton": {
+            "jutsu_2": 15,
+            "jutsu_3": 50
+        },
+        "doton": {
+            "jutsu_2": 5,
+            "jutsu_3": 15,
+            "jutsu_4": 25,
+            "jutsu_5": 40,
+            "jutsu_6": 55,
+            "jutsu_7": 70,
+            "jutsu_8": 90
+        },
+        "suiton": {
+            "jutsu_2": 10,
+            "jutsu_3": 30,
+            "jutsu_4": 60
+        },
+        "raiton": {
+            "jutsu_2": 10,
+            "jutsu_3": 30,
+            "jutsu_4": 60
+        },
+        "mokuton": {
+            "jutsu_2": 10,
+            "jutsu_3": 30,
+            "jutsu_4": 60
+        }
+    },
+    "jutsu_prices": {
+        "katon": {
+            "Goukakyuu no Jutsu": 100,
+            "Housenka no Jutsu": 200,
+            "Gouka Mekkyaku": 800
+        },
+        "fuuton": {
+            "Daitoppa": 100,
+            "Daikamaitachi no Jutsu": 250,
+            "Shinkuu Taigyoku": 600
+        },
+        "doton": {
+            "Doryuuheki": 100,
+            "Doryuusou": 150,
+            "Yomi Numa": 250,
+            "Doryuudan": 350,
+            "Doryou Dango": 450,
+            "Shinjuu Zanshu no Jutsu": 500,
+            "Domu": 650,
+            "Sando no Jutsu": 1200
+        },
+        "suiton": {
+            "Teppoudama": 150,
+            "Suirou no Jutsu": 300,
+            "Suijinheki": 450,
+            "Suiryuudan no Jutsu": 800
+        },
+        "raiton": {
+            "Chidori": 150,
+            "Chidori Nagashi": 300,
+            "Gian": 450,
+            "Kirin": 1000
+        },
+        "mokuton": {
+            "Sashiki no Jutsu": 200,
+            "Houbi no Jutsu": 400,
+            "Kajukai Kourin": 700,
+            "Mokuryuu no Jutsu": 1200
+        }
+    },
     "attributes": {
         "health_per_level": 10,
-        "taijutsu_damage_percent_per_level": 12,
+        "taijutsu_damage_percent_per_level": 36,
         "taijutsu_increases_jutsus": 0,
         "modes_increase_jutsus": 0,
         "ninjutsu_damage_percent_per_level": 2,
@@ -865,11 +1022,16 @@ export default {
         "attacks_first": 1,
         "claw_damage": 20,
         "stomp_damage": 20,
-        "tails_damage": 24,
-        "bijuudama_damage": 50,
-        "bijuudama_barrage_damage": 24,
-        "damage_to_interrupt_bijuudama": 40,
-        "damage_she_takes_when_interrupted": 60,
+        "wind_damage": 18,
+        "wind_cooldown_seconds": 8,
+        "bijuudama_beam_damage": 30,
+        "bijuudama_explosion_damage": 60,
+        "bijuudama_below_health_percent": 20,
+        "bijuudama_cooldown_seconds": 45,
+        "bijuudama_breaks_blocks": 1,
+        "bijuudama_cinematic_camera": 1,
+        "bijuudama_impact_flashes": 1,
+        "bijuudama_red_sky": 1,
         "exhausted_instead_of_dying": 1,
         "exhausted_below_health_percent": 10,
         "exhausted_seconds": 25,

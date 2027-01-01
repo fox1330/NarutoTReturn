@@ -11,12 +11,15 @@
 					"type": "enum",
 					"values": [
 						"none",
-						"garra",
-						"patada",
-						"caudas",
-						"rugido",
+						"parada1",
+						"parada2",
+						"andando1",
+						"andando2",
 						"bijudama",
-						"rajada",
+						"vento",
+						"pulo",
+						"pulo_dir",
+						"pulo_esq",
 						"exausta",
 						"presa"
 					],
@@ -49,6 +52,26 @@
 						1.0
 					],
 					"default": 0.35,
+					"client_sync": true
+				},
+				"fox:marcha": {
+					"type": "enum",
+					"values": [
+						"parada",
+						"andar",
+						"correr",
+						"recuar"
+					],
+					"default": "parada",
+					"client_sync": true
+				},
+				"fox:carga": {
+					"type": "float",
+					"range": [
+						0.0,
+						1.0
+					],
+					"default": 0.0,
 					"client_sync": true
 				}
 			}

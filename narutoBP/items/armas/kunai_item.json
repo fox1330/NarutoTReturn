@@ -3,7 +3,9 @@
 	"minecraft:item": {
 		"description": {
 			"identifier": "fox:kunai_item",
-			"category": "equipment"
+			"menu_category": {
+				"category": "equipment"
+			}
 		},
 		"components": {
 			"minecraft:max_stack_size": 64,

@@ -1,7 +1,8 @@
 import { FORMS, JUTSUS, FORM_JUTSUS } from "./config.js"
 import { copiedJutsu } from "./copied.js"
 import { isJinchuuriki } from "./jinchuuriki.js"
-import { elementOf, hasRinnegan, mangekyouOf, tomoeOf } from "./playerData.js"
+import { knows } from "./mastery.js"
+import { hasRinnegan, mangekyouOf, tomoeOf } from "./playerData.js"
 
 // Quem pode usar cada jutsu, e quais vão para a hotbar.
 export const PLACES = 8 // jutsus por inventário: o slot 9 é do pergaminho
@@ -17,14 +18,14 @@ export const isJutsu = typeId => {
 }
 
 //-----------------ESCOLHA------------------------//
-// Os que não dependem do elemento da roleta, e sim de uma condição do jogador
+// Os que não dependem de aprender, e sim de uma condição do jogador
 const SPECIAL = { rinnegan: hasRinnegan, areia: isJinchuuriki }
-export const available = (player, jutsu) => SPECIAL[jutsu.element]?.(player) ?? jutsu.element === elementOf(player)?.id
+export const available = (player, jutsu) => SPECIAL[jutsu.element]?.(player) ?? knows(player, jutsu)
 
-// Sem escolha feita, valem os do rinnegan e os de areia: aparecem assim que o jogador puder usá-los
+// Sem escolha feita, valem todos os que o jogador pode usar, com os do rinnegan e os de areia primeiro
 function chosenIds(player) {
     const saved = player.getDynamicProperty("fox:jutsus")
-    return typeof saved === "string" ? saved.split(",") : JUTSUS.filter(jutsu => jutsu.element in SPECIAL && available(player, jutsu)).slice(0, CAPACITY).map(jutsu => jutsu.id)
+    return typeof saved === "string" ? saved.split(",") : JUTSUS.filter(jutsu => available(player, jutsu)).sort((a, b) => (b.element in SPECIAL) - (a.element in SPECIAL)).slice(0, CAPACITY).map(jutsu => jutsu.id)
 }
 export const isChosen = (player, jutsu) => chosenIds(player).includes(jutsu.id)
 const modeOf = player => String(player.getProperty("fox:modes"))
@@ -46,4 +47,10 @@ export function toggleJutsu(player, jutsu) {
     const before = chosenIds(player), had = before.includes(jutsu.id)
     player.setDynamicProperty("fox:jutsus", (had ? before.filter(id => id !== jutsu.id) : [...before, jutsu.id]).join(","))
     return !had
+}
+
+/** O recém-aprendido já entra na hotbar, se couber. Sem escolha feita, ele entra sozinho (chosenIds) */
+export function chooseNew(player, jutsu) {
+    if (typeof player.getDynamicProperty("fox:jutsus") !== "string" || isChosen(player, jutsu)) return
+    if (equipped(player).length < CAPACITY) toggleJutsu(player, jutsu)
 }

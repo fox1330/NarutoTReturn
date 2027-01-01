@@ -12,10 +12,10 @@
 				"texture.default"
 			],
 			"overlay_color": {
-				"r": "1.0",
-				"g": "0.45",
-				"b": "0.1",
-				"a": "math.clamp(v.selo * 1.1, 0.0, 0.85)"
+				"r": "v.selo > 0.005 ? 1.0 : 0.8",
+				"g": "v.selo > 0.005 ? 0.45 : 0.08",
+				"b": "v.selo > 0.005 ? 0.1 : 0.65",
+				"a": "v.selo > 0.005 ? math.clamp(v.selo * 1.1, 0.0, 0.85) : math.clamp(v.brilho * (0.42 + 0.16 * math.sin(q.life_time * 1100)), 0.0, 0.7)"
 			}
 		},
 		"controller.render.kurama_correntes": {

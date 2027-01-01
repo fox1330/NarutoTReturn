@@ -4,7 +4,7 @@
 		"description": {
 			"identifier": "fox:kurama_selada",
 			"materials": {
-				"default": "entity_alphatest",
+				"default": "entity_emissive_alpha",
 				"corrente": "susanoo_energia"
 			},
 			"textures": {
@@ -20,24 +20,26 @@
 				"controller.render.kurama_correntes"
 			],
 			"animations": {
-				"deitada": "animation.kurama.deitada",
-				"caudas_chao": "animation.kurama.caudas_chao",
-				"correntes_jaula": "animation.kurama.correntes_jaula",
+				"dominada": "animation.kurama.dominada",
+				"correntes": "animation.kurama.correntes",
 				"correntes_sair": "animation.kurama.correntes_sair"
 			},
 			"scripts": {
 				"initialize": [
 					"v.selo = 0;",
+					"v.brilho = 0;",
+					"v.luta = 0;",
 					"v.corrente = 1;"
 				],
 				"animate": [
-					"deitada",
-					"caudas_chao",
-					"correntes_jaula",
+					"dominada",
+					"correntes",
 					"correntes_sair"
 				],
 				"pre_animation": [
-					"v.corrente = math.clamp(v.corrente + (q.property('fox:solta') ? -1.0 : 0.7) * q.delta_time, 0.0, 1.0);"
+					"v.corrente = math.clamp(v.corrente + (q.property('fox:solta') ? -1.0 : 0.7) * q.delta_time, 0.0, 1.0);",
+					"v.luta = v.luta + 0.22 * q.delta_time;",
+					"v.luta = v.luta - math.floor(v.luta);"
 				]
 			}
 		}

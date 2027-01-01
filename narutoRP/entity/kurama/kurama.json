@@ -4,7 +4,7 @@
 		"description": {
 			"identifier": "fox:kurama",
 			"materials": {
-				"default": "entity_alphatest",
+				"default": "entity_emissive_alpha",
 				"corrente": "susanoo_energia"
 			},
 			"textures": {
@@ -27,58 +27,54 @@
 			"animations": {
 				"parada": "animation.kurama.parada",
 				"andar": "animation.kurama.andar",
-				"caudas": "animation.kurama.caudas",
-				"olhar": "animation.kurama.olhar",
-				"corpo": "controller.animation.kurama.corpo",
-				"garra": "animation.kurama.garra",
-				"patada": "animation.kurama.patada",
-				"rugido": "animation.kurama.rugido",
-				"caudas_corpo": "animation.kurama.caudas_corpo",
+				"correr": "animation.kurama.correr",
+				"parada1": "animation.kurama.parada1",
+				"parada2": "animation.kurama.parada2",
+				"andando1": "animation.kurama.andando1",
+				"andando2": "animation.kurama.andando2",
+				"pulo": "animation.kurama.pulo",
+				"pulo_dir": "animation.kurama.pulo_dir",
+				"pulo_esq": "animation.kurama.pulo_esq",
 				"bijudama": "animation.kurama.bijudama",
-				"rajada": "animation.kurama.rajada",
-				"exausta": "animation.kurama.exausta",
-				"presa_alto": "animation.kurama.presa_alto",
-				"presa_baixo": "animation.kurama.presa_baixo",
-				"caudas_presas": "animation.kurama.caudas_presas",
-				"caudas_chao": "animation.kurama.caudas_chao",
-				"caudas_golpe": "animation.kurama.caudas_golpe",
-				"caudas_bijudama": "animation.kurama.caudas_bijudama",
-				"caudas_rajada": "animation.kurama.caudas_rajada",
-				"correntes_alto": "animation.kurama.correntes_alto",
-				"correntes_baixo": "animation.kurama.correntes_baixo",
+				"vento": "animation.kurama.vento",
+				"dominada": "animation.kurama.dominada",
+				"olhar": "animation.kurama.olhar",
+				"correntes": "animation.kurama.correntes",
 				"correntes_sair": "animation.kurama.correntes_sair",
 				"selada": "animation.kurama.selada",
-				"rabos": "controller.animation.kurama.rabos"
+				"corpo": "controller.animation.kurama.corpo"
 			},
 			"scripts": {
 				"initialize": [
-					"v.anda = 0;",
-					"v.giro = 0;",
-					"v.lado = q.body_y_rotation;",
+					"v.passo = 0;",
+					"v.ritmo = 0;",
+					"v.luta = 0;",
+					"v.olhar = 1;",
+					"v.brilho = 0;",
 					"v.corrente = 0;",
 					"v.selo = 0;",
 					"v.forca = 0.35;"
 				],
 				"pre_animation": [
-					"v.anda = v.anda + (math.clamp(q.ground_speed / 3, 0, 1) - v.anda) * math.clamp(q.delta_time * 1.5, 0, 1);",
-					"t.vira = math.clamp(math.min_angle(q.body_y_rotation - v.lado) / math.max(q.delta_time, 0.005) / 60, -1.5, 1.5);",
-					"v.giro = v.giro + (t.vira - v.giro) * math.clamp(q.delta_time * 1.8, 0, 1);",
-					"v.lado = q.body_y_rotation;",
+					"t.ritmo = q.property('fox:marcha') == 'correr' ? math.clamp(q.ground_speed / 14, 0.65, 1.15) : (q.property('fox:marcha') == 'andar' ? math.clamp(q.ground_speed / 6, 0.55, 1.1) : (q.property('fox:marcha') == 'recuar' ? -math.clamp(q.ground_speed / 6, 0.5, 0.9) : 0.0));",
+					"v.ritmo = v.ritmo + (t.ritmo - v.ritmo) * math.min(1, q.delta_time * 6);",
+					"v.passo = v.passo + v.ritmo * q.delta_time;",
+					"v.passo = v.passo - math.floor(v.passo);",
+					"v.olhar = v.olhar + ((q.property('fox:ataque') == 'none' ? 1.0 : 0.0) - v.olhar) * math.min(1, q.delta_time * 5);",
+					"v.brilho = v.brilho + (q.property('fox:carga') - v.brilho) * math.min(1, q.delta_time * 6);",
 					"v.corrente = math.clamp(v.corrente + (q.property('fox:ataque') == 'presa' ? 0.6 : -2.0) * q.delta_time, 0.0, 1.0);",
 					"v.selo = v.selo + (q.property('fox:selo') - v.selo) * math.min(1, q.delta_time * 6);",
-					"v.forca = v.forca + (q.property('fox:forca') - v.forca) * math.min(1, q.delta_time * 3);"
+					"v.forca = v.forca + (q.property('fox:forca') - v.forca) * math.min(1, q.delta_time * 3);",
+					"v.luta = v.luta + (q.property('fox:ataque') == 'presa' ? 1.1 - v.forca * 0.6 : 0.22) * q.delta_time;",
+					"v.luta = v.luta - math.floor(v.luta);"
 				],
 				"animate": [
 					"corpo",
-					"rabos",
 					{
-						"olhar": "q.property('fox:ataque') == 'none' ? 1.0 : 0.0"
+						"olhar": "v.olhar > 0.01"
 					},
 					{
-						"correntes_alto": "v.corrente > 0.0 ? 1.0 - v.forca : 0.0"
-					},
-					{
-						"correntes_baixo": "v.corrente > 0.0 ? v.forca : 0.0"
+						"correntes": "v.corrente > 0.0"
 					},
 					{
 						"correntes_sair": "v.corrente > 0.0"

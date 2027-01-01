@@ -8,6 +8,7 @@ import { isReleasing } from "./unseal.js"
 import { isStruggling } from "./kuramaTrial.js"
 import { openJutsus } from "./jutsuScreen.js"
 import { ATTRIBUTES, MOVEMENT, applyHealth, maxChakraOf, clanOf, eyeBonus, setLevel, elementOf, isBorn, levelOf } from "./playerData.js"
+import { pointsOf, spendPoints } from "./points.js"
 import { jumpHeight } from "./superJump.js"
 import { msg, t } from "./text.js"
 import { setWaterWalking, walksOnWater } from "./waterWalk.js"
@@ -24,7 +25,7 @@ const ROWS = {
 }
 
 // O título (fox:atributos0 ou 1) escolhe a aba em ui/fox_telas.json, e a ordem dos botões é a posição de cada
-// informação nela. Na aba de movimento, o lugar 2 é andar sobre a água, e o 3 fica vazio. 0-3 botões de subir, 4-7 nome e nível, 8-11 efeito, 12 jogador, 13 clã, 14 XP, 15 formas,
+// informação nela. Na aba de movimento, o lugar 2 é andar sobre a água, e o 3 fica vazio. 0-3 botões de subir, 4-7 nome e nível, 8-11 efeito, 12 jogador, 13 clã, 14 pontos, 15 formas,
 // 16 personalizar, 17 jutsus, 18 portão do selo (só aparece, em ui/fox_telas.json, quando tem texto), 19-20 abas
 const TABS = [{ id: "main", attributes: ATTRIBUTES }, { id: "movement", attributes: MOVEMENT }]
 const PLACES = 4, FIRST_TAB = 19, WATER = MOVEMENT.length
@@ -38,7 +39,7 @@ export async function openAttributes(player, tab = 0) {
     for (const attribute of attributes) {
         const level = levelOf(player, attribute), maxLevel = MAX_LEVEL[attribute]
         const cost = levelCost(attribute, level)
-        const text = level >= maxLevel ? msg("§6", t("max")) : `${player.level >= cost ? "§a" : "§c"}${cost} XP`
+        const text = level >= maxLevel ? msg("§6", t("max")) : msg(pointsOf(player) >= cost ? "§a" : "§c", t("points", cost))
         screen.button(text, `textures/ui/fox/barra_${attribute}_${onMovement ? level : Math.floor(level / maxLevel * BAR_STEPS)}`)
     }
     const onWater = walksOnWater(player)
@@ -50,7 +51,7 @@ export async function openAttributes(player, tab = 0) {
     const clan = clanOf(player), element = elementOf(player)
     screen.button(player.name)
     screen.button(msg(clan?.color ?? "", clan?.name ?? "?", " §8| ", element?.color ?? "", element ? t(`element.${element.id}`) : "?"))
-    screen.button(msg(t("your_xp"), ": §a", t("level"), ` ${player.level}`))
+    screen.button(msg(t("your_points"), `: §a${pointsOf(player)}`))
     screen.button(t("ui.forms"))
     screen.button(t("ui.customize"))
     screen.button(t("ui.jutsus"))
@@ -75,20 +76,19 @@ export async function openAttributes(player, tab = 0) {
 }
 
 function rise(player, attribute) {
-    // relê tudo: nível e XP podem ter mudado com a tela aberta
+    // relê tudo: nível e pontos podem ter mudado com a tela aberta
     const level = levelOf(player, attribute)
     const cost = levelCost(attribute, level)
-    if (level >= MAX_LEVEL[attribute] || player.level < cost) {
+    if (level >= MAX_LEVEL[attribute] || !spendPoints(player, cost)) {
         player.playSound("note.bass", { pitch: 0.7 })
         return
     }
-    player.addLevels(-cost)
     setLevel(player, attribute, level + 1)
     player.playSound("random.levelup", { pitch: 1.2 })
 }
 
 // Todos os atributos de uma vez, com as barras cheias: /function status_max e /function status_zero
-// (ou /scriptevent fox:status_max e fox:status_zero). O XP gasto não volta
+// (ou /scriptevent fox:status_max e fox:status_zero). Os pontos gastos não voltam
 const SET_ALL = {
     "fox:status_max": { levelFor: attribute => MAX_LEVEL[attribute], text: () => msg("§a", t("status_max")) },
     "fox:status_zero": { levelFor: () => 0, text: () => msg("§e", t("status_zero")) },

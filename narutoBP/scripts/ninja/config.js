@@ -23,8 +23,9 @@ export const ELEMENTS = [
 // dash: quantos por salto (dash.js); super_pulo: a altura (superJump.js). Os dois começam no 0, sem poder usar.
 export const MAX_LEVEL = { vida: 20, chakra: 20, forca: 20, ninjutsu: 40, dash: 3, super_pulo: 5 }
 
-// Níveis de XP para subir do nível atual para o próximo. O último nível custa o mesmo em todos
-export const levelCost = (attribute, level) => 5 + Math.floor(level * 40 / MAX_LEVEL[attribute])
+// Pontos (points.js) para subir do nível atual para o próximo. Cada nível custa mais, e o último custa o mesmo em todos
+export const POINT_COST = { last: 400 }
+export const levelCost = (attribute, level) => Math.max(1, Math.round(POINT_COST.last * (level + 1) / MAX_LEVEL[attribute]))
 
 export const PER_LEVEL = {
     health: 4,      // pontos de vida (4 = 2 corações); vem do efeito Vida Extra, que só anda de 4 em 4
@@ -137,6 +138,7 @@ export const HAIR_COLORS = 16
 
 // Jutsus da tela de jutsus e da segunda hotbar. id é o item, sem "fox:"; icon fica em textures/items.
 // legendary: dá para segurar o botão, e sobe de nível com menos usos.
+// Em cada elemento, a ordem é a de aprender: cada jutsu pede os anteriores (mastery.js)
 export const JUTSUS = [
     { id: "fireball_item", element: "fogo", name: "Goukakyuu no Jutsu", icon: "jutsu_goukakyuu" },
     { id: "hosenka_item", element: "fogo", name: "Housenka no Jutsu", icon: "jutsu_housenka" },
@@ -160,10 +162,10 @@ export const JUTSUS = [
     { id: "raiton_mare", element: "raio", name: "Chidori Nagashi", icon: "raiton_mare" },
     { id: "raiton_lanca", element: "raio", name: "Gian", icon: "raiton_lanca" },
     { id: "raiton_serpente", element: "raio", name: "Kirin", icon: "raiton_serpente" },
-    { id: "mokuton_dragao", element: "madeira", name: "Mokuryuu no Jutsu", icon: "mokuton_dragao" },
-    { id: "mokuton_floresta", element: "madeira", name: "Kajukai Kourin", icon: "mokuton_floresta" },
     { id: "mokuton_estaca", element: "madeira", name: "Sashiki no Jutsu", icon: "mokuton_estaca" },
     { id: "mokuton_domo", element: "madeira", name: "Houbi no Jutsu", icon: "mokuton_domo" },
+    { id: "mokuton_floresta", element: "madeira", name: "Kajukai Kourin", icon: "mokuton_floresta" },
+    { id: "mokuton_dragao", element: "madeira", name: "Mokuryuu no Jutsu", icon: "mokuton_dragao" },
     // só para o jinchuuriki do Shukaku (ninja/jinchuuriki.js)
     { id: "areia_caixao", element: "areia", name: "Sabaku Kyuu / Sabaku Sousou", icon: "areia_caixao" },
     { id: "areia_escudo", element: "areia", name: "Suna no Tate", icon: "areia_escudo" },

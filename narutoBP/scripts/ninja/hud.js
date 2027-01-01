@@ -1,13 +1,14 @@
 import * as mc from "@minecraft/server"
 import { clanOf, elementOf } from "./playerData.js"
+import { pointsOf } from "./points.js"
 
 // Painel do canto superior esquerdo. Os dados viajam em um título que ui/hud_screen.json esconde,
 // em campos de tamanho fixo, que ui/fox_hud.json recorta pela posição:
 // "fox:hud:" | barra de vida (3) | barra de chakra (3) | clã (1) | elemento (1)
-//            | texto da vida (16) | texto do chakra (16) | nível (8) | cabo de guerra (3) | nome
+//            | texto da vida (16) | texto do chakra (16) | pontos (8) | cabo de guerra (3) | nome
 // Nenhum campo pode começar com número: a interface o trataria como número e estragaria o texto. Por isso os ": ".
 // O cabo de guerra das correntes (boss/chainSealing.js) é uma barra no meio da tela; "n00" a esconde.
-// As palavras "Vida", "Chakra" e "Nv" ficam na interface, que as traduz.
+// As palavras "Vida", "Chakra" e "Pts" ficam na interface, que as traduz.
 const PREFIX = "fox:hud:"
 const STEPS = 50   // desenhos de cada barra: hud_vida_v00 a hud_vida_v50
 const RESEND = 40  // repete antes de o título expirar
@@ -22,6 +23,9 @@ export function showChainBar(player, part) {
 }
 
 const sent = new Map() // id do jogador -> { texto, tick, freeAt }
+
+// A plaquinha só tem lugar para uns 4 caracteres: 950, 1.2k, 12k
+const short = points => points < 1000 ? points : points < 10000 ? `${Math.floor(points / 100) / 10}k` : points < 1000000 ? `${Math.floor(points / 1000)}k` : `${Math.floor(points / 1000000)}M`
 
 const field = (text, size) => `: ${text}`.padEnd(size).slice(0, size)
 
@@ -41,7 +45,7 @@ function buildText(player) {
         + (CLAN[clanOf(player)?.id] ?? "n") + (ELEMENT[elementOf(player)?.id] ?? "n")
         + field(`${Math.ceil(health)}/${Math.round(maxHealthOf)}`, 16)
         + field(`${Math.floor(chakra)}/${Math.round(maxChakraOf)}`, 16)
-        + field(player.level, 8) + (struggles.has(player.id) ? bar(struggles.get(player.id), 1) : "n00") + player.name
+        + field(short(pointsOf(player)), 8) + (struggles.has(player.id) ? bar(struggles.get(player.id), 1) : "n00") + player.name
 }
 
 mc.system.runInterval(() => {

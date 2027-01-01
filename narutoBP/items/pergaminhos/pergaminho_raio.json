@@ -1,0 +1,18 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:pergaminho_raio",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "item.fox:pergaminho_raio"
+			},
+			"minecraft:max_stack_size": 64,
+			"minecraft:icon": "pergaminho_raio"
+		}
+	}
+}

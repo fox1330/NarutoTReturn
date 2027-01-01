@@ -3,18 +3,22 @@ import { absorbHit } from "./absorb.js"
 import { COMBAT, JUTSU_BOOST, JUTSUS, PER_LEVEL } from "./config.js"
 import { domuTaijutsu, soften } from "./domu.js"
 import { isUntouchable } from "./intangible.js"
+import { announceHit } from "./jutsuEvents.js"
 import { currentLife, takeLife } from "./lifeShare.js"
+import { natureBonus } from "./mastery.js"
 import { blockHit } from "./shield.js"
 import { activeForm, eyeBonus, levelOf } from "./playerData.js"
 
 // Quanto de dano um golpe causa, igual para jogador, bicho, chefe ou boneco de treino:
 //   jutsu:         dano base x ninjutsu x bônus dos olhos no ninjutsu x multiplicador geral (e x o do selo solto)
+//                  Os de um elemento que não é o de nascença saem mais fracos até ter maestria (mastery.js)
 //   corpo a corpo: dano base x taijutsu x bônus dos olhos no taijutsu x bônus da forma x multiplicador geral
 // O taijutsu e a forma só entram nos jutsus se o balance.js ligar (JUTSU_BOOST, em config.js).
 // Depois disso, só a armadura e a resistência do alvo diminuem o que chega nele.
 
 const MELEE = new Set(["punch", "susanoo_sword"]) // o resto é jutsu
 const LIGHTNING = new Set(JUTSUS.filter(({ element }) => element === "raio").map(({ id }) => id)) // quebram a pele do Domu
+const BY_ID = new Map(JUTSUS.map(jutsu => [jutsu.id, jutsu]))
 const plus = percent => 1 + percent / 100
 const taijutsuOf = player => player.getProperty("fox:statemultiplier") || 1
 
@@ -24,7 +28,7 @@ const formBonus = player => plus(activeForm(player)?.bonus ?? 0)
 const unsealedBonus = player => plus(activeForm(player)?.jutsuBonus ?? 0) // só com o selo solto (unseal.js)
 const multiplierOf = (player, jutsu) => MELEE.has(jutsu)
     ? taijutsuOf(player) * plus(eyeBonus(player).taijutsu) * formBonus(player) * plus(domuTaijutsu(player))
-    : ninjutsuOf(player) * unsealedBonus(player) * (JUTSU_BOOST.taijutsu ? taijutsuOf(player) : 1) * (JUTSU_BOOST.modes ? formBonus(player) : 1)
+    : ninjutsuOf(player) * natureBonus(player, BY_ID.get(jutsu)) * unsealedBonus(player) * (JUTSU_BOOST.taijutsu ? taijutsuOf(player) : 1) * (JUTSU_BOOST.modes ? formBonus(player) : 1)
 
 // O dano sai sempre inteiro, e o que falta fica para o próximo acerto. Arredondar cada um sozinho
 // multiplicaria os jutsus de muitos acertos fracos em níveis baixos
@@ -46,6 +50,7 @@ export const expectedDamage = (player, damage, jutsu) => damage * multiplierOf(p
 export function dealDamage(player, target, damage, jutsu) {
     if (isUntouchable(target) || (!MELEE.has(jutsu) && absorbHit(target, jutsu, player)) || blockHit(target, expectedDamage(player, damage, jutsu), player)) return
     if (target.typeId === "fox:boneco_treino") lastStrike.set(target.id, { player, jutsu, tick: mc.system.currentTick })
+    announceHit(player, target, jutsu) // antes do dano: o golpe que mata também conta
     if (LIGHTNING.has(jutsu)) soften(target, true)
     const total = integer(player, target, jutsu, expectedDamage(player, damage, jutsu))
     try { if (total > 0) target.applyDamage(total, { cause: mc.EntityDamageCause.entityAttack, damagingEntity: player }) } catch { }

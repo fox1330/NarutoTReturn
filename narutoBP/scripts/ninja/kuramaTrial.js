@@ -122,7 +122,7 @@ function* run(trial) {
         },
     })
     if (!won) {
-        if (boss.isValid()) snap(player, boss, "trial.broke_free")
+        if (boss.isValid()) snap(player, boss)
         for (let t = 0; t < 34; t++) {
             lockMovement(player, 3)
             yield

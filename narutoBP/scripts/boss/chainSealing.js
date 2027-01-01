@@ -6,6 +6,7 @@ import { showChainBar } from "../ninja/hud.js"
 import { lockMovement } from "../ninja/inputLock.js"
 import { clanOf } from "../ninja/playerData.js"
 import { fail, msg, t as text } from "../ninja/text.js"
+import { rewardSealing } from "../ninja/points.js"
 import { bindKurama, breakFree, dissolveKurama, exhaustedKurama, pullKurama, takeKurama } from "./kurama.js"
 
 // O selamento da Kurama, com ela exausta:
@@ -15,7 +16,7 @@ import { bindKurama, breakFree, dissolveKurama, exhaustedKurama, pullKurama, tak
 const ITEM = "kongou_fuusa"
 const CHAINS = { reach: 40, start: 35, perClick: 4, drain: 18, heave: 2.2, uzumaki: 30 }, SEAL = { ticks: 110 }
 const RISE = 40 // ticks das correntes saindo do chão e se fechando; a barra só começa a descer depois
-// Os puxões da animação dela (presa_alto e presa_baixo, em animations/kurama), em segundos, de uma volta de 6
+// Os trancos que ela dá nas correntes, em segundos, de uma volta de 6
 const HEAVES = [[0.35, 0.65], [2.25, 2.5], [4.05, 4.3]], LOOP = 6
 
 //-----------------CLIQUES------------------------//
@@ -154,7 +155,7 @@ export function* tugOfWar(player, boss, { rules = CHAINS, title = "Kongou Fuusa"
     }
 }
 
-export function snap(player, boss, shout) { // as correntes arrebentam
+export function snap(player, boss) { // as correntes arrebentam
     const dim = boss.dimension, base = boss.location
     for (const { pos } of holesOf(boss)) { // e o que sobrou delas volta para dentro da terra
         const middle = addVec(pos, addVec(up(base, 9), pos, -1), 0.6)
@@ -165,8 +166,7 @@ export function snap(player, boss, shout) { // as correntes arrebentam
     sound(dim, "random.anvil_break", base, 5, 0.6)
     sound(dim, "random.explode", base, 3, 0.9)
     shakeCamera(player, 2, 0.8)
-    if (!shout) player.onScreenDisplay.setActionBar(msg("§c§l", text("chains.broke")))
-    breakFree(boss, shout)
+    breakFree(boss)
 }
 
 //-----------------2: HAKKE NO FUUIN SHIKI------------------------//
@@ -241,6 +241,7 @@ register({
             sealed &&= KURAMA.hasRoom()
             if (!sealed) return
             const spot = player.location, belly = up(spot, 1)
+            rewardSealing(boss, player)
             takeKurama(boss)
             KURAMA.set(player, true)
             useUp(player)

@@ -1,0 +1,38 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:mercador",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/outros/mercador"
+			},
+			"geometry": {
+				"default": "geometry.mercador"
+			},
+			"render_controllers": [
+				"controller.render.default"
+			],
+			"spawn_egg": {
+				"base_color": "#262c42",
+				"overlay_color": "#cdaa5f"
+			},
+			"animations": {
+				"olhar": "animation.common.look_at_target",
+				"andar": "animation.mercador.andar",
+				"parado": "animation.mercador.parado"
+			},
+			"scripts": {
+				"animate": [
+					"olhar",
+					"parado",
+					{
+						"andar": "query.modified_move_speed"
+					}
+				]
+			}
+		}
+	}
+}

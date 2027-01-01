@@ -57,6 +57,8 @@
 // - kurama_boss: attacks_first: 1 = ela ataca quem chega perto; 0 = só quem bate nela. As opções exhausted são iguais às do shukaku_boss.
 // - Kc_cloak 4, 5 and 6: transformation_knockback é o empurrão do estouro. rise_seconds_from_smaller_cloak: quanto leva para subir de um manto de fera para este.
 // - Kc_cloak 6 e 7: release_ é a liberação de energia ao entrar no manto. release_damage é no centro (na borda chega 60%). release_breaks_blocks: 0 = não abre cratera
+// - Bijuu Barrage (mantos 4 a 7): damage_per_shot é em quem o tiro toca, e splash_damage, em quem está dentro da explosão dele. speed: blocos por tick
+//   (1 = 20 por segundo). spread_degrees: o quanto cada tiro desvia da mira; 0 = todos no mesmo ponto.
 // - Kurama Mode: transformation_seconds é quanto o chakra leva para se fechar no corpo até ele acender.
 //   must_beat_kurama_at_the_gate: 1 = só tem o modo quem vencer a Kurama no Portão do Selo (agachar e tocar no portão); 0 = basta ter ela selada.
 //   gate_fight: ela tem a vida e os golpes do kurama_boss e enfraquece com kurama_weakens_below_health_percent da vida. Depois vem o cabo de guerra pelo chakra, igual ao do
@@ -764,6 +766,20 @@ export default {
                 "slam_distance": 5,
                 "slam_height": 4.5,
                 "ninjutsu_increases_damage": 1
+            },
+            "Bijuu Barrage": {
+                "chakra_cost": 60,
+                "cooldown_seconds": 15,
+                "damage_per_shot": 2,
+                "splash_damage": 1,
+                "explosion_radius": 2.5,
+                "shots": 20,
+                "seconds_between_shots": 0.1,
+                "seconds_to_first_shot": 0.5,
+                "speed": 3,
+                "range": 64,
+                "spread_degrees": 1.2,
+                "knockback": 0.5
             }
         },
         "other": {

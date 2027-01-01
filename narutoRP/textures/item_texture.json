@@ -29,6 +29,9 @@
 		"manto_braco": {
 			"textures": "textures/items/manto_braco"
 		},
+		"manto_barragem": {
+			"textures": "textures/items/manto_barragem"
+		},
 		"manto_vento": {
 			"textures": "textures/items/manto_vento"
 		},

@@ -187,6 +187,7 @@ export const JUTSUS = [
 export const KURAMA_MODE = "kurama_mode" // ninja/kuramaMode.js
 export const FORM_JUTSUS = [
     { id: "bijudama_item", forms: BEAST_CLOAKS, name: "Bijuudama", icon: "bijuudama" },
+    { id: "manto_barragem", forms: BEAST_CLOAKS, name: "Bijuu Barrage", icon: "manto_barragem" }, // jutsus/bijuuBarrage.js
     { id: "manto_garras", forms: BEAST_CLOAKS, name: "Claw Strike", icon: "manto_garras" }, // jutsus/kcCloak.js
     { id: "manto_braco", forms: BEAST_CLOAKS, name: "Bijuu Chakura Aamu", icon: "manto_braco" },
     { id: "manto_vento", forms: BEAST_CLOAKS, name: "Wind Gust", icon: "manto_vento" },

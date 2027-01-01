@@ -1,17 +1,17 @@
 import * as mc from "@minecraft/server"
-import { addVec, aimedTarget, aimPoint, canHurt, distanceBetween, effect, frontOf, groundAt, hurt, normalize, projectileJutsu, register, shakeCamera, shove, paralyze, sound, targetsIn, up, yawOf, isAbsorbed, overpower, priceAgainst, spendMore } from "./base.js"
+import { addVec, aimedTarget, aimPoint, canHurt, distanceBetween, effect, frontOf, groundAt, hurt, normalize, projectileJutsu, register, shakeCamera, shove, paralyze, sound, targetsIn, up, yawOf, grabStopped, isAbsorbed, overpower, priceAgainst, spendMore } from "./base.js"
 import { chakraDownRate, rechargeBlocked } from "../../chakra.js"
 import { lockMovement } from "../../ninja/inputLock.js"
+import { asReturned } from "../../ninja/gunbai.js"
 import { blockHit, isShielded, lowerShield, raiseShield } from "../../ninja/shield.js"
 import { forgetWood, isBroken, trackWood } from "../../ninja/woodLife.js"
 import { isHidden } from "../../ninja/intangible.js"
 import { inSusanoo } from "../../ninja/perfectSusanoo.js"
-import { heightOf, holdStill, isGiant, stun, widthOf } from "../../ninja/strength.js"
+import { heightOf, holdStill, isGiant, isRidden, stun, widthOf } from "../../ninja/strength.js"
 import { fail, msg, t as text } from "../../ninja/text.js"
 
 // Mokuton: elemento raro da roleta (a chance está em ninja/birth.js).
 
-const SUSANOO = "fox:susanoo_perfeito"
 const isPlayer = entity => entity instanceof mc.Player
 const pitchOf = dir => Math.asin(Math.max(-1, Math.min(1, dir.y))) * 180 / Math.PI
 const isFree = (dim, pos) => { try { const block = dim.getBlock(pos); return !block || block.isAir || block.isLiquid } catch { return true } }
@@ -114,8 +114,8 @@ function* chase(player, dragon, target, front, size) {
 // Enrolado: segura o alvo no lugar e passa o chakra dele para quem usou, até acabar o tempo ou alguém quebrar a cabeça
 function* squeeze(player, dragon, target, size) {
     const dim = dragon.dimension, giant = isGiant(target)
-    const victim = target.typeId === SUSANOO ? target.getComponent("minecraft:rideable")?.getRiders?.()[0] : target
-    if (isAbsorbed(target) || blockHit(target, DRAGON.bite, player)) return // o domo aguenta o bote
+    const victim = isRidden(target) ? target.getComponent("minecraft:rideable")?.getRiders?.()[0] : target
+    if (grabStopped(player, target, DRAGON.bite) || blockHit(target, DRAGON.bite, player)) return // o domo aguenta o bote
     const caught = { ...target.location }, base = up(caught, giant ? heightOf(target) * 0.28 : 0)
     const headAt = side => up(addVec(base, side, COIL.ahead * size), COIL.above * size)
     // a cabeça fica onde o alvo consegue ver e bater: na frente dele, ou no primeiro lado sem parede
@@ -253,9 +253,9 @@ function breathe(player, dim, center, breath, immune) {
     const inside = new Set(), now = mc.system.currentTick
     for (const target of dim.getEntities({ location: center, maxDistance: FOREST.radius + FOREST.height })) {
         if (!canHurt(target, player) || target.typeId === "fox:arvore_flor" || target.typeId === "fox:dragao_madeira") continue
-        const { x, z } = target.location, y = target.typeId === SUSANOO ? center.y : target.location.y
+        const { x, z } = target.location, y = isRidden(target) ? center.y : target.location.y
         if (Math.hypot(x - center.x, z - center.z) > FOREST.radius || y < center.y - 4 || y > center.y + FOREST.height) continue
-        const victim = target.typeId === SUSANOO ? target.getComponent("minecraft:rideable")?.getRiders?.()[0] : target
+        const victim = isRidden(target) ? target.getComponent("minecraft:rideable")?.getRiders?.()[0] : target
         if (!victim || victim.id === player.id || inside.has(victim.id) || now < (immune.get(victim.id) ?? 0)) continue
         if (isAbsorbed(victim)) return // Caminho Preta
         if (!overpower(player, target)) continue // os fortes também desmaiam, por mais chakra
@@ -326,7 +326,7 @@ register({
             let end = pos
             /** @type {mc.Entity | undefined} */
             let host
-            yield* projectileJutsu(player, {
+            const back = yield* projectileJutsu(player, { // back: a estaca voltou com a Gunbai
                 dim, pos, dir, speed: STAKE.speed, reach: STAKE.reach, radius: 0.7,
                 onTurn: () => { if (stake.isValid()) stake.setProperty("fox:inclinacao", pitchOf(dir)) },
                 onFly(p, t) {
@@ -350,7 +350,7 @@ register({
             state.stuck = true
             chips(dim, addVec(end, dir, 0.6), 0.7)
             sound(dim, "item.trident.hit_ground", end, 2, 0.6)
-            if (host) hurt(player, host, STAKE.hit)
+            if (host) asReturned(back, () => hurt(player, host, STAKE.hit))
             for (let t = 0; t < STAKE.ticks && !state.detonate; t++) {
                 if (!stake.isValid() || player.dimension.id !== dim.id) return
                 if (host) { // vai junto com quem foi acertado; se ele morrer, fica onde estava
@@ -360,7 +360,7 @@ register({
                 if (t % 20 === 0) player.onScreenDisplay.setActionBar(msg("§2", text("wood.stake_ready", Math.ceil((STAKE.ticks - t) / 20))))
                 yield 1
             }
-            if (state.detonate) burstBranches(player, dim, end)
+            if (state.detonate) asReturned(back, () => burstBranches(player, dim, end))
             else chips(dim, end, 0.6)
         } finally {
             if (stakes.get(id) === state) stakes.delete(id)

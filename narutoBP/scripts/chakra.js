@@ -16,7 +16,6 @@ export const freeRecharge = player => blockedUntil.delete(player.id)
 export const rechargeWait = player => Math.max(0, (blockedUntil.get(player.id) ?? 0) - mc.system.currentTick)
 mc.world.afterEvents.playerLeave.subscribe(({ playerId }) => blockedUntil.delete(playerId))
 
-console.warn("chakra.js loaded successfully")
 
 
 initialize()

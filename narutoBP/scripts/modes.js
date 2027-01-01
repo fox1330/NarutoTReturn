@@ -2,11 +2,11 @@ import * as mc from "@minecraft/server"
 import { dealDamage } from "./ninja/combat.js"
 import { COMBAT } from "./ninja/config.js"
 import { toggleForm } from "./ninja/forms.js"
+import { weaponDamage } from "./ninja/gunbai.js"
 import { isHidden } from "./ninja/intangible.js"
 
 
 
-console.warn("main.js loaded successfully")
 
 
 
@@ -48,7 +48,7 @@ mc.world.afterEvents.entityHitEntity.subscribe(event => {
     // o chidori e o rasengan têm o golpe deles; somar este aqui mataria o alvo antes da animação, ou passaria do dano do rasengan
     const ownStrike = { garra: "fox:raiton_garra", rasengan: "fox:rasengan" }[String(player.getProperty("fox:attacks"))]
     if (ownStrike && player.getComponent("minecraft:inventory")?.container?.getItem(player.selectedSlotIndex)?.typeId === ownStrike) return;
-    if (player?.typeId === "minecraft:player" && target) dealDamage(player, target, COMBAT.punch, "punch")
+    if (player?.typeId === "minecraft:player" && target) dealDamage(player, target, COMBAT.punch, "punch", weaponDamage(player))
 })
 
 

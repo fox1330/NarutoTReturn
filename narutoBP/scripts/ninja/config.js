@@ -81,9 +81,11 @@ for (const form of FORMS) {
 export const BEAST_CLOAKS = ["kc_cloak4", "kc_cloak5", "kc_cloak6", "kc_cloak7"]
 // O Kc_cloak 4 de quem soltou o selo no portão (unseal.js): entra no lugar do comum. jutsuBonus: % a mais em qualquer jutsu.
 // seconds: quanto dura (0 = até sair do manto). refill: 1 = chega com a vida e o chakra cheios
+// climb: segundos em cada manto até subir para o próximo (0 = fica no 4). last: o último manto a que ele chega sozinho.
+// Nos mantos 5 a 7, soma-se a isto o que cada um tem a mais que o 4 comum (activeForm, em playerData.js)
 export const UNSEALED = {
     ...FORMS.find(form => form.id === "kc_cloak4"), bonus: 150, jutsuBonus: 80, resistance: 3, regeneration: 8, speed: 2, jump: 2,
-    health: 120, seconds: 0, refill: 1, rasengan: 2.8,
+    health: 120, seconds: 0, refill: 1, rasengan: 2.8, climb: 45, last: 7,
 }
 
 // Cores do susanoo perfeito. A posição na lista é o valor de fox:cor na entidade, e a mesma ordem está em
@@ -193,6 +195,10 @@ export const FORM_JUTSUS = [
     { id: "kurama_braco", forms: [KURAMA_MODE], name: "Bijuu Chakura Aamu", icon: "kurama_braco" }, // jutsus/kuramaSkills.js
     { id: "kurama_rasenrangan", forms: [KURAMA_MODE], name: "Rasenrangan", icon: "kurama_rasenrangan" },
     { id: "kurama_shunshin", forms: [KURAMA_MODE], name: "Shunshin no Jutsu", icon: "kurama_shunshin" },
+    { id: "shukaku_renkuudan", forms: ["smode"], name: "Fuuton: Renkuudan", icon: "shukaku_renkuudan" }, // jutsus/shukakuSkills.js
+    { id: "shukaku_hoko", forms: ["smode"], name: "Shukaku no Hoko", icon: "shukaku_hoko" },
+    { id: "shukaku_fuuin", forms: ["smode"], name: "Sabaku Soutaisou Fuuin", icon: "shukaku_fuuin" },
+    { id: "shukaku_neiri", forms: ["smode"], name: "Tanuki Neiri no Jutsu", icon: "shukaku_neiri" }, // jutsus/tanukiNeiri.js
     { id: "mk_amaterasu", eyes: "sasuke", name: "Amaterasu", icon: "mk_amaterasu" }, // jutsus/mangekyou.js
     { id: "mk_kamui", eyes: "obito", name: "Kamui", icon: "mk_kamui" },
     { id: "sh_genjutsu", tomoes: 3, name: "Genjutsu: Sharingan", icon: "sh_genjutsu" }, // jutsus/genjutsu.js

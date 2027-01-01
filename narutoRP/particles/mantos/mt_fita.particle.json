@@ -34,7 +34,7 @@
 				],
 				"facing_camera_mode": "lookat_direction",
 				"direction": {
-					"mode": "custom_direction",
+					"mode": "custom",
 					"custom_direction": [
 						"-math.sin((360*v.particle_random_1+variable.giro*(0.7+0.6*v.particle_random_3)*v.particle_age))",
 						"0.28",

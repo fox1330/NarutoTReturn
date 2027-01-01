@@ -5,7 +5,7 @@ import { FORM_JUTSUS, JUTSUS } from "./config.js"
 // Cada jutsu é cortado onde ele roda: os de register() em jutsus/elements/base.js, o dragão de água, a bijuudama e o
 // amaterasu nos arquivos deles. O dano que sobrar, de qualquer origem, para em absorbHit (ninja/combat.js e boss/common.js).
 // Os que não são chakra lançado no alvo não dá para absorver: eles acertam quem está com o Preta como qualquer outro.
-const UNABSORBABLE = new Set(["rin_chibaku", "rin_tengai", "rin_shinra", "rin_naraka", "rin_bastoes", "chaleira_selamento", "chaleira_shukaku", "kongou_fuusa", "manto6_liberacao", "sh_genjutsu"])
+const UNABSORBABLE = new Set(["rin_chibaku", "rin_tengai", "rin_shinra", "rin_naraka", "rin_bastoes", "chaleira_selamento", "chaleira_shukaku", "kongou_fuusa", "manto6_liberacao", "sh_genjutsu", "shukaku_hoko", "shukaku_neiri", "shukaku_garra"])
 export const canAbsorb = jutsu => !UNABSORBABLE.has(jutsu)
 
 const active = new Map() // id do jogador -> { player, radius, onAbsorb, taken }

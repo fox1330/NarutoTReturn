@@ -15,6 +15,7 @@
 			},
 			"textures": {
 				"selo_kurama": "textures/entity/jutsus/selo_kurama",
+				"gunbai": "textures/entity/armas/gunbai",
 				"kurama_corpo": "textures/modos/kurama/corpo",
 				"kurama_cabelo": "textures/modos/kurama/cabelo",
 				"kurama_brilho": "textures/modos/kurama/brilho",
@@ -75,6 +76,7 @@
 				"selo_kurama": "geometry.selo_kurama",
 				"default": "geometry.playerCustom",
 				"locators": "geometry.locators",
+				"gunbai": "geometry.gunbai",
 				"kc_cloak1": "geometry.kc_cloak1",
 				"kc_cloak2": "geometry.kc_cloak2",
 				"kc_cloak3": "geometry.kc_cloak3",
@@ -161,6 +163,15 @@
 				"bandana_curto": "geometry.bandana_curto",
 				"bandana_coques": "geometry.bandana_coques",
 				"bandana_obito": "geometry.bandana_obito",
+				"cabelo_espetado_smode": "geometry.cabelo_espetado_smode",
+				"cabelo_rebelde_smode": "geometry.cabelo_rebelde_smode",
+				"cabelo_inclinado_smode": "geometry.cabelo_inclinado_smode",
+				"cabelo_juba_smode": "geometry.cabelo_juba_smode",
+				"cabelo_liso_smode": "geometry.cabelo_liso_smode",
+				"cabelo_rabo_smode": "geometry.cabelo_rabo_smode",
+				"cabelo_curto_smode": "geometry.cabelo_curto_smode",
+				"cabelo_coques_smode": "geometry.cabelo_coques_smode",
+				"cabelo_obito_smode": "geometry.cabelo_obito_smode",
 				"cabelo_espetado": "geometry.cabelo_espetado",
 				"cabelo_rebelde": "geometry.cabelo_rebelde",
 				"cabelo_inclinado": "geometry.cabelo_inclinado",
@@ -256,7 +267,8 @@
 				"manto_bestial_particula": "animation.particula.manto_bestial",
 				"cauda5_particula": "animation.particula.cauda5",
 				"cauda7_particula": "animation.particula.cauda7",
-				"cauda6_particula": "animation.particula.cauda6"
+				"cauda6_particula": "animation.particula.cauda6",
+				"gunbai_terceira": "animation.gunbai.mao_terceira"
 			},
 			"scripts": {
 				"scale": "q.property('fox:modes') == 'kc_cloak7' ? 1.03125 : 0.9375",
@@ -319,9 +331,9 @@
 					"variable.roupa_jonin = variable.tem_jogador && !variable.kurama && query.property('fox:roupa')=='jonin';",
 					"variable.roupa_traje_obito = variable.tem_jogador && !variable.kurama && query.property('fox:roupa')=='traje_obito';",
 					"variable.roupa_traje_madara = variable.tem_jogador && !variable.kurama && query.property('fox:roupa')=='traje_madara';",
-					"variable.bandana = !variable.tem_jogador ? 0 : ((query.property('fox:bandana')=='konoha') * 1 + (query.property('fox:bandana')=='suna') * 2 + (query.property('fox:bandana')=='kiri') * 3 + (query.property('fox:bandana')=='kumo') * 4 + (query.property('fox:bandana')=='iwa') * 5);",
+					"variable.bandana = !variable.tem_jogador || variable.smode ? 0 : ((query.property('fox:bandana')=='konoha') * 1 + (query.property('fox:bandana')=='suna') * 2 + (query.property('fox:bandana')=='kiri') * 3 + (query.property('fox:bandana')=='kumo') * 4 + (query.property('fox:bandana')=='iwa') * 5);",
 					"variable.roupa_akatsuki = variable.tem_jogador && !variable.kurama && query.property('fox:manto')=='akatsuki';",
-					"variable.mascara = !variable.tem_jogador || variable.kurama ? 0 : ((query.property('fox:mascara')=='guerra') * 1 + (query.property('fox:mascara')=='tobi') * 2 + (query.property('fox:mascara')=='obito') * 3 + (query.property('fox:mascara')=='anbu') * 4);",
+					"variable.mascara = !variable.tem_jogador || variable.kurama || variable.smode ? 0 : ((query.property('fox:mascara')=='guerra') * 1 + (query.property('fox:mascara')=='tobi') * 2 + (query.property('fox:mascara')=='obito') * 3 + (query.property('fox:mascara')=='anbu') * 4);",
 					"variable.cabelo = (!variable.tem_jogador || variable.mascara == 1) ? 0 : ((query.property('fox:cabelo')=='espetado') * 1 + (query.property('fox:cabelo')=='rebelde') * 2 + (query.property('fox:cabelo')=='inclinado') * 3 + (query.property('fox:cabelo')=='juba') * 4 + (query.property('fox:cabelo')=='liso') * 5 + (query.property('fox:cabelo')=='rabo') * 6 + (query.property('fox:cabelo')=='curto') * 7 + (query.property('fox:cabelo')=='coques') * 8 + (query.property('fox:cabelo')=='obito') * 9);",
 					"variable.cor_cabelo = variable.cabelo > 0 ? query.property('fox:cor_cabelo') : 0;",
 					"variable.helmet_layer_visible = 1.0;",
@@ -340,6 +352,7 @@
 				],
 				"animate": [
 					"humanoid_base_pose",
+					"gunbai_terceira",
 					"look_at_target_default",
 					"holding",
 					"bob",
@@ -506,7 +519,7 @@
 					"controller.render.kurama_cabelo": "variable.cabelo > 0&&variable.kurama"
 				},
 				{
-					"controller.render.kurama_bandana": "variable.kurama"
+					"controller.render.kurama_bandana": "variable.bandana > 0&&variable.kurama"
 				},
 				{
 					"controller.render.kurama_faixas": "variable.kurama"
@@ -564,6 +577,9 @@
 				},
 				{
 					"controller.render.selo_kurama": "variable.selo_kurama && !v.kc_cloak4"
+				},
+				{
+					"controller.render.gunbai": "variable.tem_jogador && query.is_item_name_any('slot.weapon.mainhand', 'fox:gunbai') && !v.kc_cloak4"
 				}
 			],
 			"enable_attachables": true

@@ -289,6 +289,12 @@
 				},
 				{
 					"roupa_ombreiras": "!variable.roupa_akatsuki"
+				},
+				{
+					"roupa_ombreira_direita": "!variable.smode && !variable.roupa_akatsuki"
+				},
+				{
+					"rightArm": "!variable.smode"
 				}
 			]
 		},
@@ -368,13 +374,16 @@
 					"madara_gola_left": "!variable.roupa_akatsuki"
 				},
 				{
-					"madara_manga_right": "!variable.roupa_akatsuki"
+					"madara_manga_right": "!variable.smode && !variable.roupa_akatsuki"
 				},
 				{
-					"madara_ombro_right": "!variable.roupa_akatsuki"
+					"madara_ombro_right": "!variable.smode && !variable.roupa_akatsuki"
 				},
 				{
-					"madara_gola_right": "!variable.roupa_akatsuki"
+					"madara_gola_right": "!variable.smode && !variable.roupa_akatsuki"
+				},
+				{
+					"rightArm": "!variable.smode"
 				}
 			]
 		},
@@ -433,7 +442,7 @@
 					"obito_manga_left": "!variable.roupa_akatsuki"
 				},
 				{
-					"obito_manga_right": "!variable.roupa_akatsuki"
+					"obito_manga_right": "!variable.smode && !variable.roupa_akatsuki"
 				},
 				{
 					"manto_saia": "!variable.roupa_akatsuki"
@@ -458,6 +467,12 @@
 				},
 				{
 					"manto_abaR": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_gola_direita": "!variable.smode && !variable.roupa_akatsuki"
+				},
+				{
+					"rightArm": "!variable.smode"
 				}
 			]
 		},
@@ -498,6 +513,17 @@
 			],
 			"textures": [
 				"texture.roupa_akatsuki"
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"manto_gola_direita": "!variable.smode"
+				},
+				{
+					"rightArm": "!variable.smode"
+				}
 			]
 		},
 		"controller.render.roupa_akatsuki_braco": {

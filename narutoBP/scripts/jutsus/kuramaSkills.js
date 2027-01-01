@@ -1,4 +1,4 @@
-import { addVec, aimedTarget, aimPoint, distanceBetween, force, frontOf, groundAt, hurt, normalize, overpower, register, shakeCamera, shove, sound, targetsIn, up, yawOf } from "./elements/base.js"
+import { addVec, aimedTarget, aimPoint, distanceBetween, force, frontOf, grabStopped, groundAt, hurt, normalize, overpower, register, shakeCamera, shove, sound, targetsIn, up, yawOf } from "./elements/base.js"
 import { KURAMA_MODE } from "../ninja/config.js"
 import { lockMovement } from "../ninja/inputLock.js"
 import { flicker } from "../ninja/intangible.js"
@@ -113,6 +113,7 @@ register({
 })
 
 function* grabbed(player, dim, arm, caught) {
+    if (grabStopped(player, caught, ARM.damage + ARM.slam)) return
     const chest = chestOf(caught)
     arm.hand = chest
     arm.show(1)

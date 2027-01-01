@@ -94,7 +94,7 @@ export function transformKcCloak4(player, cloak = "kc_cloak4") {
         player.triggerEvent(`fox:${form}_stats`)
         player.setProperty("fox:modes", form)
     }
-    if (climbing) player.playAnimation("animation.kc_cloak4.sobe", { blendOutTime: 0.1, stopExpression: `q.property('fox:modes') != '${from}'` })
+    if (climbing) player.playAnimation("animation.kc_cloak4.sobe", { blendOutTime: 0.1, stopExpression: `q.has_property('fox:modes') ? q.property('fox:modes') != '${from}' : 1.0` })
     else { // a animação trava o jogador e troca para kc_cloak4 no final
         player.setProperty("fox:modes", "pm4")
         player.triggerEvent("fox:kc_cloak3_stats")

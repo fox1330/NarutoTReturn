@@ -2,10 +2,12 @@ import * as mc from "@minecraft/server"
 import { absorbHit } from "./absorb.js"
 import { COMBAT, JUTSU_BOOST, JUTSUS, PER_LEVEL } from "./config.js"
 import { domuTaijutsu, soften } from "./domu.js"
+import { attackerOf, returnedPower, sendBack } from "./gunbai.js"
 import { isUntouchable } from "./intangible.js"
 import { currentLife, takeLife } from "./lifeShare.js"
 import { blockHit } from "./shield.js"
 import { activeForm, eyeBonus, levelOf } from "./playerData.js"
+import { bodyOf } from "./strength.js"
 
 // Quanto de dano um golpe causa, igual para jogador, bicho, chefe ou boneco de treino:
 //   jutsu:         dano base x ninjutsu x bônus dos olhos no ninjutsu x multiplicador geral (e x o do selo solto)
@@ -42,13 +44,22 @@ export const lastStrike = new Map() // id do boneco -> { jogador, jutsu, tick }
 
 export const expectedDamage = (player, damage, jutsu) => damage * multiplierOf(player, jutsu) * COMBAT.global
 
-/** Fere o alvo. jutsu: id do que causou o dano. Acertos muito fracos podem não tirar nada, e somam no próximo */
-export function dealDamage(player, target, damage, jutsu) {
-    if (isUntouchable(target) || (!MELEE.has(jutsu) && absorbHit(target, jutsu, player)) || blockHit(target, expectedDamage(player, damage, jutsu), player)) return
-    if (target.typeId === "fox:boneco_treino") lastStrike.set(target.id, { player, jutsu, tick: mc.system.currentTick })
+// Quem ataca e quem é atacado de verdade. Com a Gunbai (gunbai.js), o jutsu pode ser de quem o devolveu, ou voltar agora para quem o usou.
+function sidesOf(player, target, jutsu) {
+    const attacker = attackerOf(player)
+    return !MELEE.has(jutsu) && !isUntouchable(target) && sendBack(target, jutsu, attacker) ? [target, bodyOf(attacker), true] : [attacker, target, false]
+}
+
+/** Fere o alvo. jutsu: id do que causou o dano. extra: soma direto no dano, sem aumento nenhum (a arma na mão).
+ *  Acertos muito fracos podem não tirar nada, e somam no próximo */
+export function dealDamage(player, hit, damage, jutsu, extra = 0) {
+    const [attacker, target, back] = sidesOf(player, hit, jutsu), full = expectedDamage(player, damage, jutsu) + extra // a força é sempre a de quem usou
+    const power = returnedPower(full, back)
+    if (isUntouchable(target) || (!MELEE.has(jutsu) && absorbHit(target, jutsu, attacker)) || blockHit(target, power, attacker)) return
+    if (target.typeId === "fox:boneco_treino") lastStrike.set(target.id, { player: attacker, jutsu, tick: mc.system.currentTick })
     if (LIGHTNING.has(jutsu)) soften(target, true)
-    const total = integer(player, target, jutsu, expectedDamage(player, damage, jutsu))
-    try { if (total > 0) target.applyDamage(total, { cause: mc.EntityDamageCause.entityAttack, damagingEntity: player }) } catch { }
+    const total = integer(attacker, target, jutsu, power)
+    try { if (total > 0) target.applyDamage(total, { cause: mc.EntityDamageCause.entityAttack, damagingEntity: attacker }) } catch { }
 }
 
 /** Tira uma parte da vida atual (percent), sem influência de atributo, olho ou modo (jutsus/sixPaths.js) */

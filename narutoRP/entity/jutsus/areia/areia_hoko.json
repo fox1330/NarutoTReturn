@@ -1,0 +1,41 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:areia_hoko",
+			"materials": {
+				"default": "entity_alphatest",
+				"corrente": "susanoo_energia"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/areia/areia_hoko",
+				"corrente": "textures/entity/jutsus/areia/corrente"
+			},
+			"geometry": {
+				"default": "geometry.areia_hoko",
+				"corrente": "geometry.areia_hoko_corrente"
+			},
+			"animations": {
+				"surgir": "animation.areia_hoko.surgir",
+				"vivo": "animation.areia_hoko.vivo",
+				"golpe": "animation.areia_hoko.golpe",
+				"sumir": "animation.areia_hoko.sumir",
+				"controle": "controller.animation.areia"
+			},
+			"scripts": {
+				"initialize": [
+					"v.corre = 1.2;",
+					"v.areia = 1;"
+				],
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.areia",
+				"controller.render.areia_corrente"
+			]
+		}
+	}
+}

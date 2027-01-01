@@ -44,6 +44,18 @@
 		"kurama_shunshin": {
 			"textures": "textures/items/kurama_shunshin"
 		},
+		"shukaku_renkuudan": {
+			"textures": "textures/items/shukaku_renkuudan"
+		},
+		"shukaku_hoko": {
+			"textures": "textures/items/shukaku_hoko"
+		},
+		"shukaku_fuuin": {
+			"textures": "textures/items/shukaku_fuuin"
+		},
+		"shukaku_neiri": {
+			"textures": "textures/items/shukaku_neiri"
+		},
 		"manto_agarrao": {
 			"textures": "textures/items/manto_agarrao"
 		},
@@ -124,6 +136,9 @@
 		},
 		"dragao_agua": {
 			"textures": "textures/items/dragao_agua"
+		},
+		"gunbai": {
+			"textures": "textures/items/gunbai"
 		},
 		"pergaminho": {
 			"textures": "textures/items/pergaminho"

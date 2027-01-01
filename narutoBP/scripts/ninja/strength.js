@@ -15,9 +15,12 @@ tune(["strong_enemies"], {
 })
 
 // Medidas em blocos do que aparece na tela: a caixa de colisão destes é bem menor que o modelo
-const SUSANOO = "fox:susanoo_perfeito"
+const SUSANOO = "fox:susanoo_perfeito", OWN_SHUKAKU = "fox:shukaku_tanuki" // o segundo é do Tanuki Neiri (jutsus/tanukiNeiri.js)
+const RIDDEN = new Set([SUSANOO, OWN_SHUKAKU])
+/** Corpos gigantes com um jogador na cabeça */
+export const isRidden = target => RIDDEN.has(target.typeId)
 const SIZES = {
-    "fox:shukaku": { height: 30, width: 16 }, "fox:kurama": { height: 22, width: 14 }, [SUSANOO]: { height: 18, width: 7 },
+    "fox:shukaku": { height: 30, width: 16 }, "fox:kurama": { height: 22, width: 14 }, [SUSANOO]: { height: 18, width: 7 }, [OWN_SHUKAKU]: { height: 24, width: 16 },
     "minecraft:ender_dragon": { height: 5, width: 10 }, "minecraft:wither": { height: 3.5, width: 2 }, "minecraft:warden": { height: 2.9, width: 1.2 },
 }
 
@@ -32,10 +35,10 @@ export function mountOn(target) {
     try { return target.getComponent("minecraft:riding")?.entityRidingOn } catch { }
 }
 
-/** Dentro do Susanoo Perfeito, quem conta é ele, e não o jogador na cabeça */
+/** Dentro do Susanoo Perfeito ou do próprio Shukaku, quem conta é ele, e não o jogador na cabeça */
 export function bodyOf(target) {
     const mount = mountOn(target)
-    return mount?.typeId === SUSANOO ? mount : target
+    return mount && isRidden(mount) ? mount : target
 }
 
 // O boneco de treino tem muita vida só para aguentar os testes
@@ -54,7 +57,7 @@ const resistsPush = target => !(target instanceof mc.Player) && lifeOf(target) >
 const bodies = new Map() // typeId -> { hold, launch, move }, para quem se move por conta própria (ninja/perfectSusanoo.js)
 export const setBody = (typeId, actions) => bodies.set(typeId, actions)
 
-const held = new Map(), stunned = new Map() // id -> tick em que acaba
+const held = new Map(), stunned = new Map(), sealed = new Map() // id -> tick em que acaba
 const until = (map, entity, ticks) => map.set(entity.id, Math.max(map.get(entity.id) ?? 0, mc.system.currentTick + ticks))
 const lasts = (map, entity) => {
     if (mc.system.currentTick < (map.get(entity.id) ?? 0)) return true
@@ -66,6 +69,9 @@ export const isHeld = entity => lasts(held, entity)
 /** Desmaiado: o chefe Shukaku também para de atacar */
 export const isStunned = entity => lasts(stunned, entity)
 export const stun = (entity, ticks) => until(stunned, entity, ticks)
+/** Selado dentro da pirâmide (jutsus/shukakuSkills.js): não usa jutsus */
+export const isSealedIn = entity => lasts(sealed, entity)
+export const sealIn = (entity, ticks) => until(sealed, entity, ticks)
 
 const dismount = target => {
     const mount = mountOn(target)
@@ -121,7 +127,7 @@ mc.world.afterEvents.entityLoad.subscribe(({ entity }) => {
 
 /** Leva o alvo para um ponto, preso */
 export function carry(target, spot) {
-    if (bodyOf(target).id !== target.id) return // vai junto com o Susanoo Perfeito
+    if (bodyOf(target).id !== target.id) return // vai junto com o corpo em que está
     until(held, target, 3)
     const own = bodies.get(target.typeId)
     if (own) return own.move(target, spot)
@@ -141,5 +147,5 @@ export function launch(target, dir, strength, height) {
 }
 
 mc.system.runInterval(() => { // os que já se foram
-    for (const map of [held, stunned]) for (const [id, end] of map) if (mc.system.currentTick >= end) map.delete(id)
+    for (const map of [held, stunned, sealed]) for (const [id, end] of map) if (mc.system.currentTick >= end) map.delete(id)
 }, 200)

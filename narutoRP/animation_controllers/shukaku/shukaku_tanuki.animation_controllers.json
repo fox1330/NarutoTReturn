@@ -1,0 +1,286 @@
+{
+	"format_version": "1.19.0",
+	"animation_controllers": {
+		"controller.animation.shukaku_tanuki": {
+			"initial_state": "a_erguer",
+			"states": {
+				"default": {
+					"animations": [
+						"idle"
+					],
+					"transitions": [
+						{
+							"a_erguer": "q.property('fox:ataque')=='erguer'"
+						},
+						{
+							"a_garra_esq": "q.property('fox:ataque')=='garra_esq'"
+						},
+						{
+							"a_garra_dir": "q.property('fox:ataque')=='garra_dir'"
+						},
+						{
+							"a_renkuudan": "q.property('fox:ataque')=='renkuudan'"
+						},
+						{
+							"a_hoko": "q.property('fox:ataque')=='hoko'"
+						},
+						{
+							"a_fuuin": "q.property('fox:ataque')=='fuuin'"
+						},
+						{
+							"a_desfazer": "q.property('fox:ataque')=='desfazer'"
+						},
+						{
+							"walk": "q.modified_move_speed>0.1"
+						}
+					],
+					"blend_transition": 0.25,
+					"blend_via_shortest_path": true
+				},
+				"walk": {
+					"animations": [
+						"walk"
+					],
+					"transitions": [
+						{
+							"a_erguer": "q.property('fox:ataque')=='erguer'"
+						},
+						{
+							"a_garra_esq": "q.property('fox:ataque')=='garra_esq'"
+						},
+						{
+							"a_garra_dir": "q.property('fox:ataque')=='garra_dir'"
+						},
+						{
+							"a_renkuudan": "q.property('fox:ataque')=='renkuudan'"
+						},
+						{
+							"a_hoko": "q.property('fox:ataque')=='hoko'"
+						},
+						{
+							"a_fuuin": "q.property('fox:ataque')=='fuuin'"
+						},
+						{
+							"a_desfazer": "q.property('fox:ataque')=='desfazer'"
+						},
+						{
+							"default": "q.modified_move_speed<0.1"
+						}
+					],
+					"blend_transition": 0.25,
+					"blend_via_shortest_path": true
+				},
+				"a_erguer": {
+					"animations": [
+						"erguer"
+					],
+					"transitions": [
+						{
+							"a_garra_esq": "q.property('fox:ataque')=='garra_esq'"
+						},
+						{
+							"a_garra_dir": "q.property('fox:ataque')=='garra_dir'"
+						},
+						{
+							"a_renkuudan": "q.property('fox:ataque')=='renkuudan'"
+						},
+						{
+							"a_hoko": "q.property('fox:ataque')=='hoko'"
+						},
+						{
+							"a_fuuin": "q.property('fox:ataque')=='fuuin'"
+						},
+						{
+							"a_desfazer": "q.property('fox:ataque')=='desfazer'"
+						},
+						{
+							"default": "q.property('fox:ataque')=='none'"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				},
+				"a_garra_esq": {
+					"animations": [
+						"garra_esq"
+					],
+					"transitions": [
+						{
+							"a_erguer": "q.property('fox:ataque')=='erguer'"
+						},
+						{
+							"a_garra_dir": "q.property('fox:ataque')=='garra_dir'"
+						},
+						{
+							"a_renkuudan": "q.property('fox:ataque')=='renkuudan'"
+						},
+						{
+							"a_hoko": "q.property('fox:ataque')=='hoko'"
+						},
+						{
+							"a_fuuin": "q.property('fox:ataque')=='fuuin'"
+						},
+						{
+							"a_desfazer": "q.property('fox:ataque')=='desfazer'"
+						},
+						{
+							"default": "q.property('fox:ataque')=='none'"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				},
+				"a_garra_dir": {
+					"animations": [
+						"garra_dir"
+					],
+					"transitions": [
+						{
+							"a_erguer": "q.property('fox:ataque')=='erguer'"
+						},
+						{
+							"a_garra_esq": "q.property('fox:ataque')=='garra_esq'"
+						},
+						{
+							"a_renkuudan": "q.property('fox:ataque')=='renkuudan'"
+						},
+						{
+							"a_hoko": "q.property('fox:ataque')=='hoko'"
+						},
+						{
+							"a_fuuin": "q.property('fox:ataque')=='fuuin'"
+						},
+						{
+							"a_desfazer": "q.property('fox:ataque')=='desfazer'"
+						},
+						{
+							"default": "q.property('fox:ataque')=='none'"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				},
+				"a_renkuudan": {
+					"animations": [
+						"renkuudan"
+					],
+					"transitions": [
+						{
+							"a_erguer": "q.property('fox:ataque')=='erguer'"
+						},
+						{
+							"a_garra_esq": "q.property('fox:ataque')=='garra_esq'"
+						},
+						{
+							"a_garra_dir": "q.property('fox:ataque')=='garra_dir'"
+						},
+						{
+							"a_hoko": "q.property('fox:ataque')=='hoko'"
+						},
+						{
+							"a_fuuin": "q.property('fox:ataque')=='fuuin'"
+						},
+						{
+							"a_desfazer": "q.property('fox:ataque')=='desfazer'"
+						},
+						{
+							"default": "q.property('fox:ataque')=='none'"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				},
+				"a_hoko": {
+					"animations": [
+						"hoko"
+					],
+					"transitions": [
+						{
+							"a_erguer": "q.property('fox:ataque')=='erguer'"
+						},
+						{
+							"a_garra_esq": "q.property('fox:ataque')=='garra_esq'"
+						},
+						{
+							"a_garra_dir": "q.property('fox:ataque')=='garra_dir'"
+						},
+						{
+							"a_renkuudan": "q.property('fox:ataque')=='renkuudan'"
+						},
+						{
+							"a_fuuin": "q.property('fox:ataque')=='fuuin'"
+						},
+						{
+							"a_desfazer": "q.property('fox:ataque')=='desfazer'"
+						},
+						{
+							"default": "q.property('fox:ataque')=='none'"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				},
+				"a_fuuin": {
+					"animations": [
+						"fuuin"
+					],
+					"transitions": [
+						{
+							"a_erguer": "q.property('fox:ataque')=='erguer'"
+						},
+						{
+							"a_garra_esq": "q.property('fox:ataque')=='garra_esq'"
+						},
+						{
+							"a_garra_dir": "q.property('fox:ataque')=='garra_dir'"
+						},
+						{
+							"a_renkuudan": "q.property('fox:ataque')=='renkuudan'"
+						},
+						{
+							"a_hoko": "q.property('fox:ataque')=='hoko'"
+						},
+						{
+							"a_desfazer": "q.property('fox:ataque')=='desfazer'"
+						},
+						{
+							"default": "q.property('fox:ataque')=='none'"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				},
+				"a_desfazer": {
+					"animations": [
+						"desfazer"
+					],
+					"transitions": [
+						{
+							"a_erguer": "q.property('fox:ataque')=='erguer'"
+						},
+						{
+							"a_garra_esq": "q.property('fox:ataque')=='garra_esq'"
+						},
+						{
+							"a_garra_dir": "q.property('fox:ataque')=='garra_dir'"
+						},
+						{
+							"a_renkuudan": "q.property('fox:ataque')=='renkuudan'"
+						},
+						{
+							"a_hoko": "q.property('fox:ataque')=='hoko'"
+						},
+						{
+							"a_fuuin": "q.property('fox:ataque')=='fuuin'"
+						},
+						{
+							"default": "q.property('fox:ataque')=='none'"
+						}
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true
+				}
+			}
+		}
+	}
+}

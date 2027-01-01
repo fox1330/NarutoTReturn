@@ -1,0 +1,36 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:areia_piramide",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/areia/areia_piramide"
+			},
+			"geometry": {
+				"default": "geometry.areia_piramide"
+			},
+			"animations": {
+				"surgir": "animation.areia_piramide.surgir",
+				"vivo": "animation.areia_piramide.vivo",
+				"golpe": "animation.areia_piramide.golpe",
+				"sumir": "animation.areia_piramide.sumir",
+				"controle": "controller.animation.areia"
+			},
+			"scripts": {
+				"initialize": [
+					"v.areia = 1;"
+				],
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.areia"
+			]
+		}
+	}
+}

@@ -38,6 +38,15 @@
 			"arrays": {
 				"geometries": {
 					"Array.modelo": [
+						"Geometry.cabelo_espetado",
+						"Geometry.cabelo_rebelde",
+						"Geometry.cabelo_inclinado",
+						"Geometry.cabelo_juba",
+						"Geometry.cabelo_liso",
+						"Geometry.cabelo_rabo",
+						"Geometry.cabelo_curto",
+						"Geometry.cabelo_coques",
+						"Geometry.cabelo_obito",
 						"Geometry.cabelo_espetado_bandana",
 						"Geometry.cabelo_rebelde_bandana",
 						"Geometry.cabelo_inclinado_bandana",
@@ -50,7 +59,7 @@
 					]
 				}
 			},
-			"geometry": "Array.modelo[variable.cabelo - 1]",
+			"geometry": "Array.modelo[variable.cabelo - 1 + (variable.bandana > 0 ? 9 : 0)]",
 			"materials": [
 				{
 					"*": "Material.alpha_2"
@@ -93,7 +102,7 @@
 				}
 			],
 			"textures": [
-				"Array.textura[math.max(variable.bandana - 1, 0)]"
+				"Array.textura[variable.bandana - 1]"
 			]
 		},
 		"controller.render.kurama_faixas": {
@@ -122,6 +131,15 @@
 			"arrays": {
 				"geometries": {
 					"Array.modelo": [
+						"Geometry.chakra_cabelo_espetado",
+						"Geometry.chakra_cabelo_rebelde",
+						"Geometry.chakra_cabelo_inclinado",
+						"Geometry.chakra_cabelo_juba",
+						"Geometry.chakra_cabelo_liso",
+						"Geometry.chakra_cabelo_rabo",
+						"Geometry.chakra_cabelo_curto",
+						"Geometry.chakra_cabelo_coques",
+						"Geometry.chakra_cabelo_obito",
 						"Geometry.chakra_cabelo_espetado_bandana",
 						"Geometry.chakra_cabelo_rebelde_bandana",
 						"Geometry.chakra_cabelo_inclinado_bandana",
@@ -134,7 +152,7 @@
 					]
 				}
 			},
-			"geometry": "Array.modelo[variable.cabelo - 1]",
+			"geometry": "Array.modelo[variable.cabelo - 1 + (variable.bandana > 0 ? 9 : 0)]",
 			"materials": [
 				{
 					"*": "Material.susanoo"

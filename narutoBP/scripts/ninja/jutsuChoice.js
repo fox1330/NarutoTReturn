@@ -2,6 +2,7 @@ import { FORMS, JUTSUS, FORM_JUTSUS } from "./config.js"
 import { copiedJutsu } from "./copied.js"
 import { isJinchuuriki } from "./jinchuuriki.js"
 import { elementOf, hasRinnegan, mangekyouOf, tomoeOf } from "./playerData.js"
+import { inShukaku } from "./shukakuBody.js"
 
 // Quem pode usar cada jutsu, e quais vão para a hotbar.
 export const PLACES = 8 // jutsus por inventário: o slot 9 é do pergaminho
@@ -28,11 +29,12 @@ function chosenIds(player) {
 }
 export const isChosen = (player, jutsu) => chosenIds(player).includes(jutsu.id)
 const modeOf = player => String(player.getProperty("fox:modes"))
-const formJutsus = player => FORM_JUTSUS.filter(({ forms }) => forms?.includes(modeOf(player)))
+const formJutsus = (player, form = modeOf(player)) => FORM_JUTSUS.filter(({ forms }) => forms?.includes(form))
 const eyeJutsus = player => FORM_JUTSUS.filter(({ eyes, tomoes }) => eyes ? eyes === mangekyouOf(player) : tomoes && (tomoeOf(player) >= tomoes || mangekyouOf(player)))
 // Os 8 primeiros são o inventário 1 e o resto, o 2. Os escolhidos ficam na ordem em que foram marcados no pergaminho.
 // Os da forma e os do mangekyou vêm primeiro, para nunca ficarem de fora; em formas com onlyOwnJutsus, são os únicos
 export function equipped(player) {
+    if (inShukaku(player)) return formJutsus(player, "smode") // com o Shukaku no controle, só os dele: o jogador está sem forma nenhuma
     const own = formJutsus(player)
     if (own.length && FORMS.find(form => form.id === modeOf(player))?.onlyOwnJutsus) return own
     const chosen = chosenIds(player).map(id => BY_ID.get(id)).filter(jutsu => jutsu && available(player, jutsu))

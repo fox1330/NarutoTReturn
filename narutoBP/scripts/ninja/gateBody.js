@@ -38,7 +38,9 @@ export function copyLook(player, { body, worn, mode }) {
         const item = equipment?.getEquipment(slot)?.typeId ?? "air"
         if (worn[slot] === item) continue
         worn[slot] = item
-        try { body.runCommand(`replaceitem entity @s ${place} 0 ${item}`) } catch (error) { console.warn(`[corpo] ${error}`) }
+        const give = id => body.runCommand(`replaceitem entity @s ${place} 0 ${id}`)
+        // os comandos do jogo não conhecem os itens fora do inventário criativo (rinnegan, mangekyou...): com eles, a mão fica vazia
+        try { give(item) } catch { try { give("air") } catch (error) { console.warn(`[corpo] ${error}`) } }
     }
 }
 

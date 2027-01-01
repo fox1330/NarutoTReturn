@@ -1,0 +1,201 @@
+{
+	"format_version": "1.21.90",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "fox:shukaku_tanuki",
+			"is_spawnable": false,
+			"is_summonable": true,
+			"properties": {
+				"fox:ataque": {
+					"type": "enum",
+					"values": [
+						"none",
+						"erguer",
+						"garra_esq",
+						"garra_dir",
+						"renkuudan",
+						"hoko",
+						"fuuin",
+						"desfazer"
+					],
+					"default": "erguer",
+					"client_sync": true
+				},
+				"fox:areia": {
+					"type": "float",
+					"range": [
+						0.0,
+						1.0
+					],
+					"default": 1.0,
+					"client_sync": true
+				},
+				"fox:olhar_x": {
+					"type": "float",
+					"range": [
+						-90.0,
+						90.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"fox:olhar_y": {
+					"type": "float",
+					"range": [
+						-180.0,
+						180.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				}
+			}
+		},
+		"component_groups": {
+			"fox:assento": {
+				"minecraft:rideable": {
+					"seat_count": 1,
+					"crouching_skip_interact": true,
+					"pull_in_entities": false,
+					"family_types": [
+						"player"
+					],
+					"seats": [
+						{
+							"position": [
+								0,
+								23.528,
+								8.165
+							],
+							"third_person_camera_radius": 30,
+							"camera_relax_distance_smoothing": 6
+						}
+					]
+				}
+			},
+			"fox:assento_escalado": {
+				"minecraft:rideable": {
+					"seat_count": 1,
+					"crouching_skip_interact": true,
+					"pull_in_entities": false,
+					"family_types": [
+						"player"
+					],
+					"seats": [
+						{
+							"position": [
+								0,
+								4.7056,
+								1.633
+							],
+							"third_person_camera_radius": 30,
+							"camera_relax_distance_smoothing": 6
+						}
+					]
+				}
+			},
+			"fox:terra": {
+				"minecraft:input_ground_controlled": {}
+			}
+		},
+		"components": {
+			"minecraft:type_family": {
+				"family": [
+					"shukaku_tanuki",
+					"inanimate"
+				]
+			},
+			"minecraft:scale": {
+				"value": 5
+			},
+			"minecraft:collision_box": {
+				"width": 0.5,
+				"height": 1.3
+			},
+			"minecraft:health": {
+				"value": 1000,
+				"max": 1000
+			},
+			"minecraft:knockback_resistance": {
+				"value": 1
+			},
+			"minecraft:fire_immune": {},
+			"minecraft:pushable": {
+				"is_pushable": false,
+				"is_pushable_by_piston": false
+			},
+			"minecraft:movement": {
+				"value": 0.26
+			},
+			"minecraft:movement.basic": {},
+			"minecraft:jump.static": {},
+			"minecraft:variable_max_auto_step": {
+				"base_value": 3.1,
+				"controlled_value": 3.1,
+				"jump_prevented_value": 3.1
+			},
+			"minecraft:breathable": {
+				"total_supply": 15,
+				"suffocate_time": 0,
+				"breathes_air": true,
+				"breathes_water": true
+			},
+			"minecraft:damage_sensor": {
+				"triggers": [
+					{
+						"cause": "fall",
+						"deals_damage": "no"
+					},
+					{
+						"cause": "suffocation",
+						"deals_damage": "no"
+					},
+					{
+						"cause": "lava",
+						"deals_damage": "no"
+					}
+				]
+			},
+			"minecraft:physics": {}
+		},
+		"events": {
+			"fox:assento": {
+				"remove": {
+					"component_groups": [
+						"fox:assento_escalado"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"fox:assento"
+					]
+				}
+			},
+			"fox:assento_escalado": {
+				"remove": {
+					"component_groups": [
+						"fox:assento"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"fox:assento_escalado"
+					]
+				}
+			},
+			"fox:andar": {
+				"add": {
+					"component_groups": [
+						"fox:terra"
+					]
+				}
+			},
+			"fox:parar": {
+				"remove": {
+					"component_groups": [
+						"fox:terra"
+					]
+				}
+			}
+		}
+	}
+}

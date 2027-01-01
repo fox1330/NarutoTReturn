@@ -1,5 +1,5 @@
 import * as mc from "@minecraft/server"
-import { aimedTarget, force, overpower, targetsIn, groundAt, up, distanceBetween, effect, shove, hurt, damageOf, frontOf, yawOf, normalize, aimPoint, register, sound, addVec, shakeCamera } from "./elements/base.js"
+import { aimedTarget, force, isAbsorbed, overpower, targetsIn, groundAt, up, distanceBetween, effect, shove, hurt, damageOf, frontOf, yawOf, normalize, aimPoint, register, sound, addVec, shakeCamera } from "./elements/base.js"
 import { BEAST_CLOAKS, COMBAT, FORM_JUTSUS } from "../ninja/config.js"
 import { activeForm } from "../ninja/playerData.js"
 import { lockMovement } from "../ninja/inputLock.js"
@@ -189,7 +189,7 @@ register({
             shakeCamera(player, 0.9, 0.5)
             yield 2
             const reached = () => targetsIn(player, dim, up(pos, 1.2), ARMS.radius)
-            const chosen = nearest(reached().map(bodyOf).filter(canBeHeld), pos), caught = chosen && overpower(player, chosen) ? chosen : undefined
+            const chosen = nearest(reached().map(bodyOf).filter(target => canBeHeld(target) && !isAbsorbed(target)), pos), caught = chosen && overpower(player, chosen) ? chosen : undefined
             // dentro da garra, sem enfiar o alvo no teto
             const ceiling = dim.getBlockFromRay(up(pos, 0.5), { x: 0, y: 1, z: 0 }, { maxDistance: 6, includePassableBlocks: false })
             const lift = caught ? Math.max(0, Math.min(ARMS.palm - halfHeight(caught), ceiling ? ceiling.block.location.y - pos.y - halfHeight(caught) * 2 - 0.2 : 9)) : 0
@@ -427,7 +427,8 @@ register({
                 tear(dim, chest, [35, -35], 1)
                 effect(dim, "fox:ma_jorro", chest, 1)
                 sound(dim, "mob.ravager.bite", chest, 1.8, 0.7)
-                if (!overpower(player, caught)) { // no criativo, ou sem chakra para erguer alguém tão forte: leva uma pancada
+                if (isAbsorbed(caught)) strike(player, caught, GRAB.damage * GRAB.slams, GRAB.strengthened) // com a Gunbai erguida, tudo volta; no Caminho Preta, nada
+                else if (!overpower(player, caught)) { // no criativo, ou sem chakra para erguer alguém tão forte: leva uma pancada
                     strike(player, caught, GRAB.damage, GRAB.strengthened)
                     sound(dim, "mob.irongolem.crack", chest, 1.6, 0.7)
                     shakeCamera(player, 0.5, 0.3)

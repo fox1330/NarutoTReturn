@@ -6,6 +6,7 @@ import { tuneJutsu } from "../ninja/loadBalance.js"
 import { absorb, absorberNear, absorbHit, hitKey, rememberCost } from "../ninja/absorb.js"
 import { dealDamage } from "../ninja/combat.js"
 import { announceJutsu } from "../ninja/jutsuEvents.js"
+import { asReturned, attackerOf, fanOnPath, isGuarded, turnBack } from "../ninja/gunbai.js"
 import { awayFromWave, waveAt } from "../ninja/repel.js"
 import { msg, t } from "../ninja/text.js"
 import { isUntouchable } from "../ninja/intangible.js"
@@ -61,13 +62,16 @@ function shakeCamera(player, strength, seconds) {
     try { player.runCommand(`camerashake add @a[r=30] ${strength} ${seconds} positional`) } catch { }
 }
 
-function canHurt(target, player) {
+function canHurt(target, owner) {
+    const player = attackerOf(owner) // devolvido pela Gunbai, ele é de quem o devolveu
     return target.isValid() && !isUntouchable(target) && target.id !== player.id && target.id !== mountOf(player) && target.hasComponent("minecraft:health")
 }
 
 function hurt(player, target, damage, dir, knockback, height) {
-    if (absorbHit(target, "dragao_agua_item", player)) return
+    const attacker = attackerOf(player), guarded = isGuarded(target, "dragao_agua_item", attacker)
+    if (absorbHit(target, "dragao_agua_item", attacker)) return
     dealDamage(player, target, damage, "dragao_agua_item")
+    if (guarded) return // o golpe voltou
     try {
         target.extinguishFire()
         target.applyKnockback(dir.x, dir.z, knockback, height)
@@ -241,7 +245,14 @@ function summon(player) {
                         flight.turned = wave
                         flight.dir = awayFromWave(wave, flight.pos)
                     }
-                    ended = chargeStep(player, dragon, flight, t)
+                    const shooter = flight.back?.by ?? player, guard = fanOnPath(player.dimension, flight.pos, flight.dir, USE.speed + 2, shooter, 1.5, "dragao_agua_item")
+                    if (guard) { // a Gunbai o devolve inteiro
+                        flight.back = turnBack(guard, player, shooter, flight.pos, flight.dir)
+                        flight.traveled = 0
+                        flight.hitTargets.clear()
+                        dragon.setProperty("fox:inclinacao", Math.asin(Math.max(-1, Math.min(1, flight.dir.y))) * 180 / Math.PI)
+                    }
+                    ended = asReturned(flight.back, () => chargeStep(player, dragon, flight, t))
                 }
                 t++
             }

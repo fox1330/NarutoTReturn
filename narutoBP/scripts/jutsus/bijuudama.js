@@ -2,6 +2,7 @@ import { absorb, absorberNear } from "../ninja/absorb.js"
 import * as mc from "@minecraft/server"
 import { targetsIn, groundAt, up, effect, shove, hurt, frontOf, normalize, sound, addVec, shakeCamera } from "./elements/base.js"
 import { BEAST_CLOAKS } from "../ninja/config.js"
+import { asReturned, attackerOf, fanOnPath, isGuarded, turnBack } from "../ninja/gunbai.js"
 import { tuneJutsu } from "../ninja/loadBalance.js"
 import { explodeBijuudama } from "./explosion.js"
 import { createBall } from "./bijuudamaBall.js"
@@ -113,21 +114,38 @@ export function trackBijuudama(player, bijuudama) {
     flying.set(bijuudama.id, { player, bijuudama, dim: bijuudama.dimension, pos: { ...bijuudama.location }, t: 0 })
 }
 
-function explode(id, pos) {
+// A Gunbai devolve a bijuudama: a mesma esfera volta, e explode em quem a lançou
+function meetFan(state, now, step, farAway) {
+    const { player, bijuudama, dim } = state, shooter = state.back?.by ?? player
+    if (farAway < 0.05 || !player.isValid()) return false
+    const dir = normalize(step), guard = fanOnPath(dim, up(now, 0.5), dir, farAway, shooter, BIJUUDAMA.near, "bijudama_item")
+    if (!guard) return false
+    state.back = turnBack(guard, player, shooter, up(now, 0.5), dir)
+    const projectile = bijuudama.getComponent("minecraft:projectile")
+    if (projectile) projectile.owner = guard // senão ela não toca em quem a lançou
+    bijuudama.clearVelocity()
+    bijuudama.applyImpulse({ x: dir.x * farAway, y: dir.y * farAway, z: dir.z * farAway })
+    Object.assign(state, { pos: now, t: 0 })
+    return true
+}
+
+const explode = (id, pos) => asReturned(flying.get(id)?.back, () => burstAt(id, pos))
+function burstAt(id, pos) {
     const state = flying.get(id)
     if (!state) return // já explodiu
     flying.delete(id)
     const { player, bijuudama, dim } = state
     try { if (bijuudama.isValid()) bijuudama.remove() } catch { }
     // chegou em quem está com o Caminho Preta: é sugada antes de explodir
-    const absorber = absorberNear(dim, pos, player.id, Math.max(1.5, BIJUUDAMA.near))
-    if (absorber) return absorb(absorber, state, "bijudama_item", undefined, pos, player)
+    const absorber = absorberNear(dim, pos, attackerOf(player).id, Math.max(1.5, BIJUUDAMA.near))
+    if (absorber) return absorb(absorber, state, "bijudama_item", undefined, pos, attackerOf(player))
     explodeBijuudama(dim, pos, BIJUUDAMA.radius)
     if (!player.isValid()) return
     for (const target of targetsIn(player, dim, pos, BIJUUDAMA.radius)) {
         const d = addVec(target.location, pos, -1), near = 1 - Math.min(1, Math.hypot(d.x, d.y, d.z) / BIJUUDAMA.radius)
+        const guarded = isGuarded(target, "bijudama_item", attackerOf(player)) // explodiu na frente do leque: só o dano volta
         hurt(player, target, BIJUUDAMA.damage * (0.35 + 0.65 * near), "bijudama_item")
-        shove(target, normalize({ ...d, y: 0 }), 3 + near * 2, 0.9)
+        if (!guarded) shove(target, normalize({ ...d, y: 0 }), 3 + near * 2, 0.9)
     }
 }
 
@@ -153,7 +171,7 @@ function nearestPass({ player, bijuudama, dim, pos, t }, step, farAway) {
 mc.world.afterEvents.projectileHitBlock.subscribe(({ projectile, location }) => { if (projectile) explode(projectile.id, location) })
 mc.world.afterEvents.projectileHitEntity.subscribe(event => {
     const { projectile, location } = event, state = projectile && flying.get(projectile.id)
-    if (state && event.getEntityHit()?.entity?.id !== state.player.id) explode(projectile.id, location)
+    if (state && event.getEntityHit()?.entity?.id !== (state.back?.by ?? state.player).id) explode(projectile.id, location)
 })
 
 mc.system.runInterval(() => {
@@ -166,11 +184,12 @@ mc.system.runInterval(() => {
                 continue
             }
             const now = { ...bijuudama.location }, step = addVec(now, pos, -1), farAway = Math.hypot(step.x, step.y, step.z)
-            if (state.player.isValid() && absorberNear(dim, now, state.player.id)) { // entrou no campo do Caminho Preta
+            if (meetFan(state, now, step, farAway)) continue
+            if (state.player.isValid() && absorberNear(dim, now, (state.back?.by ?? state.player).id)) { // entrou no campo do Caminho Preta
                 explode(id, now)
                 continue
             }
-            const close = nearestPass(state, step, farAway)
+            const close = asReturned(state.back, () => nearestPass(state, step, farAway))
             if (close) {
                 explode(id, close)
                 continue

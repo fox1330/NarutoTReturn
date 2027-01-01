@@ -64,10 +64,18 @@
 // - Jutsus do Kurama Mode: o Bijuu Chakura Aamu puxa o alvo; agachado, arremessa (e dá throw_damage). Rasenrangan: cada Rasengan vai num inimigo, e os que sobram repetem até
 //   max_rasengans_per_target. Shunshin: untouchable_seconds é quanto tempo nada o acerta. Negative Emotions Sensing: range 0 desliga.
 //   (e nunca abre com a regra mobGriefing desligada). release_outside_camera: 0 = a câmera não sai dos seus olhos. release_red_sky: 0 = o céu não fica vermelho.
+// - Jutsus do Shukaku Mode: extra_damage_inside_shukaku_percent é o dano a mais dos jutsus enquanto o Shukaku está no controle (Tanuki Neiri). O Shukaku no Hoko atravessa
+//   escudos, armadura e resistência. Sabaku Soutaisou Fuuin: damage_per_layer sai três vezes, e quem está selado não usa jutsus. Tanuki Neiri: shukaku_health é a vida do corpo
+//   dele, health_lost_per_head_hit é quanto ele perde quando um golpe comum acerta quem dorme, e attacks_on_its_own: 0 = ele só dá garradas quando você clica.
 // - Kc_cloak 4 unsealed: o manto 4 de quem solta o selo no Portão do Selo (tocando no portão). can_unseal_at_the_gate: 0 = não dá para soltar.
 //   damage_buff_percent é o corpo a corpo e jutsu_damage_buff_percent, qualquer jutsu. duration_seconds: 0 = dura até você sair do manto.
 //   outside_camera_on_return: 1 = ao voltar do portão, a câmera mostra você de fora enquanto o casulo se abre; 0 = continua nos seus olhos.
 //   starts_with_full_health_and_chakra: 1 = volta ao mundo com a vida e o chakra cheios.
+//   seconds_until_next_cloak: com o selo solto, de quantos em quantos segundos você sobe um manto sozinho (0 = fica no 4). last_cloak: o último a que chega (4 a 7).
+//   Nos mantos 5 a 7 do selo solto, estes números somam o que cada manto tem a mais que o Kc_cloak 4 comum.
+// - weapons, Gunbai: extra_hit_damage soma direto em cada golpe com o leque na mão, sem aumento nenhum. Ao usar, ele fica erguido por reflect_seconds e devolve os
+//   jutsus que chegam pela frente (reflect_angle: 180 = tudo o que vem da frente; 360 = também pelas costas) a até reflect_distance blocos do corpo.
+//   reflected_damage_percent: o dano com que o jutsu volta (100 = o mesmo). reflect_cooldown_seconds conta a partir do uso.
 export default {
     "general": {
         "damage_multiplier": 1,
@@ -191,6 +199,25 @@ export default {
             "release_outside_camera": 1,
             "release_red_sky": 1
         },
+        "Kc_cloak 7": {
+            "damage_buff_percent": 115,
+            "rasengan_extra_buff_percent": 115,
+            "max_health": 160,
+            "health_regeneration_per_second": 4,
+            "resistance_level": 2,
+            "speed_level": 0,
+            "jump_level": 0,
+            "chakra_cost_per_second": 0,
+            "only_cloak_jutsus": 1,
+            "rise_seconds_from_smaller_cloak": 4.5,
+            "release_damage": 32,
+            "release_radius": 18,
+            "release_knockback": 7,
+            "release_breaks_blocks": 1,
+            "release_crater_depth": 5,
+            "release_outside_camera": 1,
+            "release_red_sky": 1
+        },
         "Kc_cloak 4 unsealed": {
             "can_unseal_at_the_gate": 1,
             "outside_camera_on_return": 1,
@@ -203,7 +230,9 @@ export default {
             "jump_level": 2,
             "chakra_cost_per_second": 0,
             "duration_seconds": 0,
-            "starts_with_full_health_and_chakra": 1
+            "starts_with_full_health_and_chakra": 1,
+            "seconds_until_next_cloak": 45,
+            "last_cloak": 7
         },
         "Susanoo I": {
             "damage_buff_percent": 20,
@@ -247,25 +276,7 @@ export default {
             "jump_level": 0,
             "chakra_cost_per_second": 0
         },
-        "Kc_cloak 7": {
-            "damage_buff_percent": 115,
-            "rasengan_extra_buff_percent": 115,
-            "max_health": 160,
-            "health_regeneration_per_second": 4,
-            "resistance_level": 2,
-            "speed_level": 0,
-            "jump_level": 0,
-            "chakra_cost_per_second": 0,
-            "only_cloak_jutsus": 1,
-            "rise_seconds_from_smaller_cloak": 4.5,
-            "release_damage": 32,
-            "release_radius": 18,
-            "release_knockback": 7,
-            "release_breaks_blocks": 1,
-            "release_crater_depth": 5,
-            "release_outside_camera": 1,
-            "release_red_sky": 1
-        },
+
         "Kurama Mode": {
             "damage_buff_percent": 100,
             "rasengan_extra_buff_percent": 80,
@@ -818,6 +829,49 @@ export default {
                 "max_enemies_shown": 16,
                 "player_stays_hostile_seconds": 30
             }
+        },
+        "Shukaku Mode": {
+            "extra_damage_inside_shukaku_percent": 60,
+            "Fuuton: Renkuudan": {
+                "chakra_cost": 45,
+                "cooldown_seconds": 5,
+                "damage": 14,
+                "splash_damage": 8,
+                "explosion_radius": 4.5,
+                "range": 50,
+                "speed": 1.7,
+                "knockback": 2.6
+            },
+            "Shukaku no Hoko": {
+                "chakra_cost": 80,
+                "cooldown_seconds": 18,
+                "damage": 40,
+                "range": 64,
+                "speed": 2.8,
+                "hit_width": 1.2,
+                "max_targets": 5
+            },
+            "Sabaku Soutaisou Fuuin": {
+                "chakra_cost": 90,
+                "cooldown_seconds": 25,
+                "damage_per_layer": 5,
+                "final_damage": 20,
+                "sealed_duration_seconds": 7,
+                "range": 30
+            },
+            "Tanuki Neiri no Jutsu": {
+                "chakra_cost": 150,
+                "cooldown_seconds": 120,
+                "duration_seconds": 40,
+                "shukaku_health": 400,
+                "chakra_per_second": 0,
+                "health_lost_per_head_hit": 10,
+                "claw_damage": 12,
+                "claw_knockback": 3,
+                "attacks_on_its_own": 1,
+                "own_attack_every_seconds": 2.3,
+                "own_attack_range": 24
+            }
         }
     },
     "training_dummy": {
@@ -909,5 +963,15 @@ export default {
     "double_jump": {
         "upward_strength": 0.6,
         "chakra_cost": 5
+    },
+    "weapons": {
+        "Gunbai": {
+            "extra_hit_damage": 10,
+            "reflect_seconds": 1.5,
+            "reflect_cooldown_seconds": 4,
+            "reflect_distance": 2.5,
+            "reflect_angle": 180,
+            "reflected_damage_percent": 100
+        }
     }
 }

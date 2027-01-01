@@ -16,7 +16,7 @@ tune(["training_dummy"], {
     seconds_to_reset_total: [DUMMY, "resetAfter", { min: 0.5, max: 600, x: 20 }],
 })
 
-const NAMES = { punch: "Taijutsu", rasengan: "Rasengan", clash: "Rasengan vs Chidori", susanoo_sword: "Susanoo Sword" }
+const NAMES = { punch: "Taijutsu", rasengan: "Rasengan", clash: "Rasengan vs Chidori", susanoo_sword: "Susanoo Sword", shukaku_garra: "Shukaku Claw" }
 for (const { id, name } of [...JUTSUS, ...FORM_JUTSUS]) NAMES[id] = name
 const CAUSES = { fireTick: "Fire", fire: "Fire", lava: "Lava", magic: "Magic", wither: "Wither", projectile: "Projectile", lightning: "Lightning" }
 

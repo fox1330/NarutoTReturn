@@ -1,0 +1,35 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.selos": {
+			"initial_state": "parado",
+			"states": {
+				"parado": {
+					"transitions": [
+						{
+							"fazendo": "variable.jutsu_bracos > 0.0"
+						}
+					]
+				},
+				"fazendo": {
+					"animations": [
+						{
+							"jutsu_selos": "variable.is_first_person ? 0.0 : variable.selos"
+						},
+						{
+							"jutsu_sopro": "variable.is_first_person ? 0.0 : variable.sopro"
+						},
+						{
+							"jutsu_maos_livres": "variable.is_first_person ? 0.0 : variable.jutsu_bracos"
+						}
+					],
+					"transitions": [
+						{
+							"parado": "variable.jutsu_bracos <= 0.0"
+						}
+					]
+				}
+			}
+		}
+	}
+}

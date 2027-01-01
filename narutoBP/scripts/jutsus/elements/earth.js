@@ -34,7 +34,7 @@ register({
         duration_seconds: [WALL, "seconds", { min: 1, max: 300, integer: true }] },
     cost: 30, cooldown: 14, gesture: "chao",
     *execute(player) {
-        yield 8
+        yield 2
         const dim = player.dimension, front = frontOf(player), side = { x: -front.z, y: 0, z: front.x }
         const middle = addVec(player.location, front, WALL.distanceBetween)
         const columns = new Map()
@@ -85,7 +85,7 @@ register({
     settings: { damage: [SPIKES, "damage"], spike_count: [SPIKES, "count", { min: 1, max: 40, integer: true }], radius: [SPIKES, "radius", { min: 0.5, max: 10 }] },
     cost: 35, cooldown: 6, gesture: "chao",
     *execute(player) {
-        yield 8
+        yield 2
         const dim = player.dimension, dir = frontOf(player), hitTargets = new Set()
         let pos = addVec(player.location, dir, 0.8)
         for (let i = 0; i < SPIKES.count; i++) {
@@ -124,7 +124,7 @@ register({
         return y === undefined ? fail("aim_ground") : { ...aim, y }
     },
     *execute(player, center) {
-        yield 8
+        yield 2
         const dim = player.dimension
         sound(dim, "mob.warden.dig", center, 1.5, 1.2)
         shakeCamera(player, 0.3, 0.8)

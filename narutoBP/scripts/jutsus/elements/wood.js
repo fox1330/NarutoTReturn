@@ -47,7 +47,7 @@ register({
     },
     *execute(player, { target, extra }) {
         if (extra) spendMore(player, extra)
-        yield 6
+        yield 2
         if (!target.isValid()) return
         const size = dragonSize(target)
         const dim = player.dimension, front = frontOf(player)
@@ -189,7 +189,7 @@ register({
         return spots.length ? { center, spots } : fail("aim_ground")
     },
     *execute(player, { center, spots }) {
-        yield 8
+        yield 2
         const dim = player.dimension, ids = []
         let trees = []
         const wilt = tree => {
@@ -315,7 +315,7 @@ register({
         stakes.set(id, state)
         let stake
         try {
-            yield 4
+            yield 2
             const pos = addVec(player.getHeadLocation(), player.getViewDirection(), 0.8), dir = normalize(addVec(aimPoint(player, STAKE.reach), pos, -1))
             stake = dim.spawnEntity("fox:estaca", pos)
             const point = (where, options) => stake.isValid() && stake.teleport(where, options)

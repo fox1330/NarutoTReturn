@@ -5,9 +5,9 @@ const GUST = { damage: 2, reach: 14, knockback: 5, spread: 0.6 } // spread: 1 = 
 register({
     item: "jutsu_daitoppa",
     settings: { damage: [GUST, "damage"], range: [GUST, "reach", { min: 2, max: 50 }], knockback: [GUST, "knockback", { max: 30 }] },
-    cost: 25, cooldown: 4, gesture: "soprar",
+    cost: 25, cooldown: 4, breath: 14,
     *execute(player) {
-        yield 7
+        yield 3
         const dim = player.dimension, mouth = player.getHeadLocation(), dir = player.getViewDirection()
         sound(dim, "mob.enderdragon.flap", mouth, 2, 0.7)
         sound(dim, "item.trident.riptide_2", mouth, 1, 0.8)
@@ -40,7 +40,7 @@ register({
     settings: { damage_per_slash: [WEASEL, "damage"], radius: [WEASEL, "radius", { min: 1, max: 20 }], duration_seconds: [WEASEL, "ticks", { min: 0.5, max: 60, x: 20 }] },
     cost: 45, cooldown: 10, gesture: "estender",
     *execute(player) {
-        yield 8
+        yield 2
         const dim = player.dimension, dir = frontOf(player)
         let pos = addVec(player.location, dir, 2)
         sound(dim, "item.trident.riptide_3", pos, 2, 0.6)
@@ -83,7 +83,7 @@ register({
     item: "jutsu_shinku",
     settings: { damage: [VACUUM, "damage"], splash_damage: [VACUUM, "splashDamage"], explosion_radius: [VACUUM, "radius", { min: 1, max: 40 }],
         range: [VACUUM, "reach", { min: 2, max: 100 }], speed: [VACUUM, "speed", { min: 0.1, max: 5 }] },
-    cost: 40, cooldown: 7, gesture: "soprar",
+    cost: 40, cooldown: 7, breath: 18,
     *execute(player) {
         const dim = player.dimension
         for (let t = 0; t < 12; t += 2) { // puxa o ar antes de soltar

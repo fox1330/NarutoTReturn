@@ -1,0 +1,44 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.pulo": {
+			"initial_state": "parado",
+			"states": {
+				"parado": {
+					"transitions": [
+						{
+							"no_ar": "variable.pulo > 0.0"
+						}
+					]
+				},
+				"no_ar": {
+					"animations": [
+						{
+							"pulo_sobe": "variable.pulo_tronco * variable.pulo_fase_sobe"
+						},
+						{
+							"pulo_sobe_pernas": "variable.pulo_pernas * variable.pulo_fase_sobe"
+						},
+						{
+							"pulo_desce": "variable.pulo_tronco * variable.pulo_fase_desce"
+						},
+						{
+							"pulo_desce_pernas": "variable.pulo_pernas * variable.pulo_fase_desce"
+						},
+						{
+							"pulo_queda": "variable.pulo_tronco * variable.pulo_fase_queda"
+						},
+						{
+							"pulo_queda_pernas": "variable.pulo_pernas * variable.pulo_fase_queda"
+						}
+					],
+					"transitions": [
+						{
+							"parado": "variable.pulo <= 0.0"
+						}
+					]
+				}
+			}
+		}
+	}
+}

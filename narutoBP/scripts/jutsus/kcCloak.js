@@ -30,7 +30,7 @@ register({
     item: "manto_garras",
     settings: { damage_first_slash: [SLASHES[0], "damage"], damage_second_slash: [SLASHES[1], "damage"], damage_third_slash: [SLASHES[2], "damage"],
         radius: [CLAWS, "radius", { min: 1, max: 15 }] },
-    cost: 12, cooldown: 2.5,
+    cost: 12, cooldown: 2.5, noSeals: true,
     prepare: player => missingForm(player, "manto_garras"),
     *execute(player) {
         player.playAnimation("animation.kc_cloak4.garras", { blendOutTime: 0.15 })
@@ -116,7 +116,7 @@ register({
         hold_seconds: [ARMS, "hold", { min: 0.5, max: 15, x: 20 }], range: [ARMS, "reach", { min: 4, max: 80 }], radius: [ARMS, "radius", { min: 1, max: 10 }],
         throw_knockback: [ARMS, "knockback", { max: 30 }], ninjutsu_increases_damage: [ARMS, "strengthened", BONUS],
     },
-    cost: 35, cooldown: 8, cooldownAtEnd: true,
+    cost: 35, cooldown: 8, noSeals: true, cooldownAtEnd: true,
     prepare(player) {
         const missing = missingForm(player, "manto_braco")
         if (missing) return missing
@@ -251,7 +251,7 @@ register({
         damage: [BREATH, "damage"], range: [BREATH, "reach", { min: 3, max: 60 }], knockback: [BREATH, "knockback", { max: 50 }], knockback_height: [BREATH, "lift", { max: 5 }],
         ninjutsu_increases_damage: [BREATH, "strengthened", BONUS],
     },
-    cost: 30, cooldown: 6,
+    cost: 30, cooldown: 6, noSeals: true,
     prepare: player => missingForm(player, "manto_vento"),
     *execute(player) {
         const mouthOf = () => addVec(up(player.location, 1.25), frontOf(player), 1.2)
@@ -306,7 +306,7 @@ register({
         seconds_between_hands: [HANDS, "delay", { min: 0.05, max: 3, x: 20 }], hand_radius: [HANDS, "radius", { min: 0.5, max: 8 }], knockback_height: [HANDS, "lift", { max: 5 }],
         max_hands_per_target: [HANDS, "perTarget", { min: 1, max: 40, integer: true }], ninjutsu_increases_damage: [HANDS, "strengthened", BONUS],
     },
-    cost: 45, cooldown: 10, cooldownAtEnd: true,
+    cost: 45, cooldown: 10, noSeals: true, cooldownAtEnd: true,
     prepare: player => player.isOnGround || groundAt(player.dimension, player.location, 0.5, 3) !== undefined ? missingForm(player, "manto_maos") : fail("aim_ground"),
     *execute(player) {
         slamHands(player)
@@ -373,7 +373,7 @@ register({
         slam_distance: [GRAB, "distance", { min: 3, max: 12 }], slam_height: [GRAB, "height", { min: 1, max: 12 }],
         ninjutsu_increases_damage: [GRAB, "strengthened", BONUS],
     },
-    cost: 50, cooldown: 12, cooldownAtEnd: true,
+    cost: 50, cooldown: 12, noSeals: true, cooldownAtEnd: true,
     prepare: player => missingForm(player, "manto_agarrao"),
     *execute(player) {
         const { dimension: dim } = player

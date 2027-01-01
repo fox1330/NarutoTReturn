@@ -50,7 +50,7 @@ function setAlight(player, target) {
 }
 
 register({
-    item: "mk_amaterasu", cost: 60, cooldown: 20,
+    item: "mk_amaterasu", cost: 60, cooldown: 20, noSeals: true,
     settings: {
         damage_per_burn: [BLACK_FIRE, "damage"], burning_seconds: [BLACK_FIRE, "burn", { max: 3600 }],
         seconds_between_burns: [BLACK_FIRE, "every", { min: 0.5, max: 60 }], range: [BLACK_FIRE, "reach", { min: 3, max: 100 }],
@@ -195,7 +195,7 @@ function* pullAhead(player) {
 }
 
 register({
-    item: "mk_kamui", cost: 60, cooldown: 25,
+    item: "mk_kamui", cost: 60, cooldown: 25, noSeals: true,
     settings: {
         range: [VORTEX, "reach", { min: 3, max: 40 }], suction_seconds: [VORTEX, "ticks", { min: 0.5, max: 20, x: 20 }],
         damage_to_giants: [VORTEX, "giantDamage"], player_trapped_seconds: [POCKET, "seconds", { min: 1, max: 600 }],

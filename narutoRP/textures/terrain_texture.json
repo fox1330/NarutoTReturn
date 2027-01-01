@@ -8,22 +8,7 @@
 			"textures": "textures/blocks/agua_selo"
 		},
 		"fox_portao": {
-			"textures": {
-				"variations": [
-					{
-						"path": "textures/blocks/portao_0",
-						"weight": 5
-					},
-					{
-						"path": "textures/blocks/portao_1",
-						"weight": 2
-					},
-					{
-						"path": "textures/blocks/portao_2",
-						"weight": 1
-					}
-				]
-			}
+			"textures": "textures/blocks/portao_0"
 		},
 		"fox_portao_topo": {
 			"textures": "textures/blocks/portao_topo"

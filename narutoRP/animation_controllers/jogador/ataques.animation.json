@@ -1,0 +1,185 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.ataque_corpo": {
+			"initial_state": "parado",
+			"states": {
+				"parado": {
+					"transitions": [
+						{
+							"soco1": "variable.ataque_corpo == 1"
+						},
+						{
+							"soco2": "variable.ataque_corpo == 2"
+						},
+						{
+							"chute1": "variable.ataque_corpo == 3"
+						},
+						{
+							"chute2": "variable.ataque_corpo == 4"
+						},
+						{
+							"chute3": "variable.ataque_corpo == 5"
+						}
+					],
+					"blend_transition": 0.04
+				},
+				"soco1": {
+					"animations": [
+						{
+							"ataque_soco1": "variable.is_first_person ? 0.0 : variable.ataque_peso"
+						},
+						{
+							"ataque_soco1_pernas": "variable.is_first_person ? 0.0 : variable.ataque_peso * (1.0 - variable.pernas)"
+						}
+					],
+					"transitions": [
+						{
+							"parado": "variable.ataque_corpo == 0"
+						},
+						{
+							"soco2": "variable.ataque_corpo == 2"
+						},
+						{
+							"chute1": "variable.ataque_corpo == 3"
+						},
+						{
+							"chute2": "variable.ataque_corpo == 4"
+						},
+						{
+							"chute3": "variable.ataque_corpo == 5"
+						}
+					],
+					"blend_transition": 0.06
+				},
+				"soco2": {
+					"animations": [
+						{
+							"ataque_soco2": "variable.is_first_person ? 0.0 : variable.ataque_peso"
+						},
+						{
+							"ataque_soco2_pernas": "variable.is_first_person ? 0.0 : variable.ataque_peso * (1.0 - variable.pernas)"
+						}
+					],
+					"transitions": [
+						{
+							"parado": "variable.ataque_corpo == 0"
+						},
+						{
+							"soco1": "variable.ataque_corpo == 1"
+						},
+						{
+							"chute1": "variable.ataque_corpo == 3"
+						},
+						{
+							"chute2": "variable.ataque_corpo == 4"
+						},
+						{
+							"chute3": "variable.ataque_corpo == 5"
+						}
+					],
+					"blend_transition": 0.06
+				},
+				"chute1": {
+					"animations": [
+						{
+							"ataque_chute1": "variable.is_first_person ? 0.0 : variable.ataque_peso"
+						}
+					],
+					"transitions": [
+						{
+							"parado": "variable.ataque_corpo == 0"
+						},
+						{
+							"soco1": "variable.ataque_corpo == 1"
+						},
+						{
+							"soco2": "variable.ataque_corpo == 2"
+						},
+						{
+							"chute2": "variable.ataque_corpo == 4"
+						},
+						{
+							"chute3": "variable.ataque_corpo == 5"
+						}
+					],
+					"blend_transition": 0.06
+				},
+				"chute2": {
+					"animations": [
+						{
+							"ataque_chute2": "variable.is_first_person ? 0.0 : variable.ataque_peso"
+						}
+					],
+					"transitions": [
+						{
+							"parado": "variable.ataque_corpo == 0"
+						},
+						{
+							"soco1": "variable.ataque_corpo == 1"
+						},
+						{
+							"soco2": "variable.ataque_corpo == 2"
+						},
+						{
+							"chute1": "variable.ataque_corpo == 3"
+						},
+						{
+							"chute3": "variable.ataque_corpo == 5"
+						}
+					],
+					"blend_transition": 0.06
+				},
+				"chute3": {
+					"animations": [
+						{
+							"ataque_chute3": "variable.is_first_person ? 0.0 : variable.ataque_peso"
+						}
+					],
+					"transitions": [
+						{
+							"parado": "variable.ataque_corpo == 0"
+						},
+						{
+							"soco1": "variable.ataque_corpo == 1"
+						},
+						{
+							"soco2": "variable.ataque_corpo == 2"
+						},
+						{
+							"chute1": "variable.ataque_corpo == 3"
+						},
+						{
+							"chute2": "variable.ataque_corpo == 4"
+						}
+					],
+					"blend_transition": 0.06
+				}
+			}
+		},
+		"controller.animation.ataque_padrao": {
+			"initial_state": "desligado",
+			"states": {
+				"desligado": {
+					"transitions": [
+						{
+							"ligado": "variable.soco_padrao"
+						}
+					],
+					"blend_transition": 0.04
+				},
+				"ligado": {
+					"animations": [
+						"ataque_padrao"
+					],
+					"transitions": [
+						{
+							"desligado": "!variable.soco_padrao"
+						}
+					],
+					"blend_transition": 0.04
+				}
+			}
+		}
+	}
+}

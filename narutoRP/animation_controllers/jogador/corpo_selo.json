@@ -14,7 +14,8 @@
 				},
 				"soltando": {
 					"animations": [
-						"soltar"
+						"soltar",
+						"soltar_tremor"
 					],
 					"transitions": [
 						{

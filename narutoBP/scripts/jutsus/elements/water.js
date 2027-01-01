@@ -10,9 +10,9 @@ register({
     item: "jutsu_teppodama",
     settings: { damage_per_shot: [BULLETS, "damage"], shot_count: [BULLETS, "count", { min: 1, max: 40, integer: true }], range: [BULLETS, "reach", { min: 2, max: 100 }],
         speed: [BULLETS, "speed", { min: 0.1, max: 5 }] },
-    cost: 25, cooldown: 4, gesture: "soprar",
+    cost: 25, cooldown: 4, breath: () => 9 + (BULLETS.count - 1) * BULLETS.interval,
     *execute(player) {
-        yield 6
+        yield 3
         const flying = []
         const last = (BULLETS.count - 1) * BULLETS.interval
         for (let t = 0; t <= last || flying.length; t++) {
@@ -63,7 +63,7 @@ register({
     },
     *execute(player, { target, extra }) {
         if (extra) spendMore(player, extra)
-        yield 6
+        yield 2
         if (!target.isValid()) return
         const radius = sphereRadius(target), size = radius / 1.7, giant = isGiant(target)
         const dim = target.dimension, caught = up(target.location, 0.4)
@@ -96,7 +96,7 @@ register({
     settings: { damage_per_hit: [CURTAIN, "damage"], radius: [CURTAIN, "radius", { min: 1, max: 15 }], duration_seconds: [CURTAIN, "ticks", { min: 0.5, max: 60, x: 20 }] },
     cost: 40, cooldown: 15, gesture: "chao",
     *execute(player) {
-        yield 6
+        yield 2
         splash(player.dimension, player.location, 1.6)
         shakeCamera(player, 0.3, 0.4)
         for (let t = 0; t < CURTAIN.ticks; t++) {

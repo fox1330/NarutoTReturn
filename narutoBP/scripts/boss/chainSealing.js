@@ -1,6 +1,7 @@
 import * as mc from "@minecraft/server"
 import { addVec, distanceBetween, effect, frontOf, groundAt, normalize, register, shakeCamera, sound, up, yawOf } from "../jutsus/elements/base.js"
 import { KURAMA, canHoldAnother } from "../ninja/jinchuuriki.js"
+import { setHandsBusy } from "../ninja/seals.js"
 import { showChainBar } from "../ninja/hud.js"
 import { lockMovement } from "../ninja/inputLock.js"
 import { clanOf } from "../ninja/playerData.js"
@@ -218,6 +219,8 @@ register({
         const dim = player.dimension
         let sealed = false, won = false
         selfFace(player, boss.location)
+        const { id } = player
+        setHandsBusy(id, true) // os cliques puxam as correntes, não dão socos
         try {
             won = yield* tugOfWar(player, boss)
             if (!won) return
@@ -238,6 +241,7 @@ register({
             mc.world.sendMessage(msg("§6", text("jinchuuriki_kurama.sealed", player.name)))
             player.onScreenDisplay.setActionBar(msg("§6", text("jinchuuriki_kurama.now")))
         } finally {
+            setHandsBusy(id, false)
             if (!sealed && boss.isValid()) snap(player, boss)
         }
     },

@@ -36,7 +36,7 @@ register({
     item: "fireball_item",
     settings: { damage: [FIREBALL, "damage"], splash_damage: [FIREBALL, "splashDamage"], explosion_radius: [FIREBALL, "radius", { min: 1, max: 40 }],
         range: [FIREBALL, "reach", { min: 2, max: 100 }], speed: [FIREBALL, "speed", { min: 0.1, max: 5 }], burning_seconds: [FIREBALL, "burnSeconds", { max: 60 }] },
-    cost: 20, cooldown: 5, gesture: "soprar",
+    cost: 20, cooldown: 5, breath: 18,
     *execute(player) {
         const dim = player.dimension
         yield* inhale(player, 12)
@@ -90,7 +90,7 @@ register({
     item: "hosenka_item",
     settings: { damage_per_fireball: [PHOENIX, "damage"], fireball_count: [PHOENIX, "fireballs", { min: 1, max: 40, integer: true }], range: [PHOENIX, "reach", { min: 2, max: 100 }],
         speed: [PHOENIX, "speed", { min: 0.1, max: 5 }], burning_seconds: [PHOENIX, "burnSeconds", { max: 60 }] },
-    cost: 30, cooldown: 6, gesture: "soprar",
+    cost: 30, cooldown: 6, breath: () => 12 + PHOENIX.fireballs * 2,
     *execute(player) {
         const dim = player.dimension
         yield* inhale(player, 8)
@@ -154,7 +154,7 @@ register({
     item: "goukamekkyaku_item",
     settings: { damage: [FIRE_SEA, "damage"], ground_fire_damage: [FIRE_SEA, "groundFire"], range: [FIRE_SEA, "reach", { min: 3, max: 50 }],
         burning_seconds: [FIRE_SEA, "burnSeconds", { max: 60 }] },
-    cost: 60, cooldown: 18, gesture: "soprar",
+    cost: 60, cooldown: 18, breath: 16 + FIRE_SEA.breath,
     *execute(player) {
         const dim = player.dimension
         yield* inhale(player, 16)

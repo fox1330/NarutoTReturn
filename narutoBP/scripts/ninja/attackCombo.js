@@ -1,0 +1,152 @@
+import * as mc from "@minecraft/server"
+import { isHidden } from "./intangible.js"
+import { isCasting } from "./seals.js"
+
+// Combo de socos e chutes do ataque comum. Cuida da animação e do impulso para a frente: o dano continua em modes.js.
+// A propriedade fox:ataque_corpo diz qual golpe toca, e o resource pack faz o resto
+// (animation_controllers/jogador/ataques.animation.json e animations/jogador/ataques.animation.json)
+const PROPERTY = "fox:ataque_corpo"
+const MOVING = "fox:movendo" // durante um soco, diz se as pernas continuam andando ou correndo
+
+// Valores de fox:modes em que o combo vale. As transformações ficam de fora porque têm postura ou golpe próprios
+const MODES = ["none"]
+
+// Golpes, em ticks (20 = 1 s). next: duração do golpe, a partir de quando o próximo já pode cortá-lo;
+// ticks: a animação inteira, que toca até o fim se o jogador não atacar de novo
+const COMBO = [
+    { id: "soco1", ticks: 15, next: 6 },
+    { id: "soco2", ticks: 14, next: 6 },
+    { id: "chute1", ticks: 20, next: 10 },
+    { id: "chute2", ticks: 19, next: 9 },
+    { id: "chute3", ticks: 19, next: 9 },
+]
+const PUNCH_1 = 0, PUNCH_2 = 1, KICKS = [2, 3, 4] // posições em COMBO
+const KICK_CHANCE = 0.4 // a cada sorteio: chute ou a dupla de socos. Com 0.4, um em cada quatro golpes é chute
+const LUNGE = 0.35 // força do impulso para a frente em cada golpe; para comparar, o dash usa 5
+const BUFFER = 3 // um ataque até estes ticks antes da hora fica guardado e sai assim que puder
+const DEFAULT_TICKS = 12 // quanto o soco do jogo continua liberado depois de cada balanço com ferramenta ou item
+const BLOCK_REACH = 5 // com uma ferramenta na mão e um bloco até esta distância, o braço está quebrando, não atacando
+const TOOLS = ["minecraft:is_pickaxe", "minecraft:is_axe", "minecraft:is_shovel", "minecraft:is_hoe"]
+
+const states = new Map() // id do jogador -> { player, step, since, active, queued }
+const defaults = new Map() // id do jogador -> { player, until }: quebrando ou usando algo, com o soco do jogo
+const lastUse = new Map() // id do jogador -> tick em que usou um item, o que também balança o braço
+
+function canStrike(player) {
+    return MODES.includes(String(player.getProperty("fox:modes")))
+        && player.getProperty("fox:attacks") === "none" // rasengan e chidori têm a pose deles
+        && player.getProperty("fox:pose") === "none"
+        && !isHidden(player)
+        && !player.isSwimming && !player.isGliding && !player.isSleeping
+        && !player.getComponent("minecraft:riding")
+        && (player.getComponent("minecraft:health")?.currentValue ?? 0) > 0
+}
+
+// Sem ordem fixa, a não ser o soco 2, que sempre vem depois do soco 1
+function nextStep(last) {
+    if (last === PUNCH_1) return PUNCH_2
+    if (Math.random() >= KICK_CHANCE) return PUNCH_1
+    // nunca o mesmo golpe seguido: a propriedade não mudaria, e a animação não recomeçaria
+    const kicks = KICKS.filter(kick => kick !== last)
+    return kicks[Math.floor(Math.random() * kicks.length)]
+}
+
+// Pela direção do corpo, e não da mira: olhando para cima ou para baixo, o impulso é o mesmo.
+// No ar, mantém a velocidade vertical, para não travar o pulo nem a queda
+function lunge(player) {
+    const yaw = player.getRotation().y * Math.PI / 180
+    try { player.applyKnockback(-Math.sin(yaw), Math.cos(yaw), LUNGE, player.isOnGround ? 0 : player.getVelocity().y) } catch { }
+}
+
+// Pelo comando do jogador, e não pela velocidade: o impulso do golpe também move quem está parado
+function syncMoving(player) {
+    const { x, y } = player.inputInfo.getMovementVector(), moving = Math.hypot(x, y) > 0.1
+    if (player.getProperty(MOVING) !== moving) player.setProperty(MOVING, moving)
+}
+
+function strike(player) {
+    if (player.getProperty("fox:dash")) return // dash.js
+    const now = mc.system.currentTick, last = states.get(player.id)
+    if (last && now < last.since + COMBO[last.step].next) {
+        if (now >= last.since + COMBO[last.step].next - BUFFER) last.queued = true
+        return
+    }
+    if (!canStrike(player) || isCasting(player)) return
+    const step = nextStep(last?.step)
+    states.set(player.id, { player, step, since: now, active: true, queued: false })
+    defaults.delete(player.id)
+    syncMoving(player)
+    player.setProperty(PROPERTY, COMBO[step].id)
+    lunge(player)
+}
+
+/** Solta o golpe no meio. A propriedade fica com ele: quem some com a animação é o resource pack (variable.dash) */
+export function interruptCombo(player) {
+    const state = states.get(player.id)
+    if (state) Object.assign(state, { since: -100, active: false, queued: false })
+}
+
+// Quebrar, colocar e arremessar não são ataques: continuam com o balanço do jogo
+function allowDefault(player) {
+    if (states.get(player.id)?.active || isCasting(player) || !MODES.includes(String(player.getProperty("fox:modes")))) return
+    if (!defaults.has(player.id)) player.setProperty(PROPERTY, "padrao")
+    defaults.set(player.id, { player, until: mc.system.currentTick + DEFAULT_TICKS })
+}
+
+function isMining(player) {
+    const hand = player.getComponent("minecraft:inventory")?.container?.getItem(player.selectedSlotIndex)
+    return !!hand && TOOLS.some(tag => hand.hasTag(tag)) && !!player.getBlockFromViewDirection({ maxDistance: BLOCK_REACH })
+}
+
+// Acertou alguém
+mc.world.afterEvents.entityHitEntity.subscribe(({ damagingEntity }) => {
+    strike(/** @type {mc.Player} */ (damagingEntity))
+}, { entityTypes: ["minecraft:player"] })
+
+// Golpe no ar: enviado pelo animation controller do jogador (ataque_corpo) quando ele balança o braço
+mc.system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
+    if (id !== "fox:ataque_corpo" || !(sourceEntity instanceof mc.Player)) return
+    if (mc.system.currentTick - (lastUse.get(sourceEntity.id) ?? -100) <= 5 || isMining(sourceEntity)) return allowDefault(sourceEntity)
+    strike(sourceEntity)
+})
+mc.world.afterEvents.itemUse.subscribe(({ source }) => { lastUse.set(source.id, mc.system.currentTick) })
+// colocar blocos, abrir portas: antes do evento, para chegar aqui primeiro que o balanço
+mc.world.beforeEvents.playerInteractWithBlock.subscribe(({ player }) => { lastUse.set(player.id, mc.system.currentTick) })
+
+// A animação termina sozinha no resource pack (variable.ataque_peso), e a propriedade fica com o último golpe:
+// mudá-la no fim dava um tranco no jogador. Só volta a "none" se algo interrompe o golpe, como se transformar
+mc.system.runInterval(() => {
+    const now = mc.system.currentTick
+    for (const [id, state] of states) {
+        const { player, step, since, active, queued } = state
+        if (!player.isValid()) { states.delete(id); continue }
+        if (queued && now >= since + COMBO[step].next) {
+            state.queued = false
+            strike(player)
+            if (states.get(id) !== state) continue
+        }
+        if (!active) continue
+        if (now - since >= COMBO[step].ticks) state.active = false
+        else if (!canStrike(player)) {
+            player.setProperty(PROPERTY, "none")
+            state.active = false
+        } else syncMoving(player)
+    }
+    for (const [id, { player, until }] of defaults) {
+        if (player.isValid() && now < until) continue
+        defaults.delete(id)
+        if (player.isValid()) player.setProperty(PROPERTY, "none")
+    }
+})
+
+// A propriedade fica salva: quem saiu do mundo no meio de um golpe voltaria nele
+mc.world.afterEvents.playerSpawn.subscribe(({ player }) => {
+    states.delete(player.id)
+    defaults.delete(player.id)
+    if (player.getProperty(PROPERTY) !== "none") player.setProperty(PROPERTY, "none")
+})
+mc.world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+    states.delete(playerId)
+    defaults.delete(playerId)
+    lastUse.delete(playerId)
+})

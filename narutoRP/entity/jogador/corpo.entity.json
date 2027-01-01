@@ -190,6 +190,7 @@
 				"bob": "animation.player.bob",
 				"selo_controller": "controller.animation.corpo_selo",
 				"soltar": "animation.corpo_selo.soltar",
+				"soltar_tremor": "animation.corpo_selo.tremor",
 				"cabelo_balanco": "animation.cabelo.balanco",
 				"manto_balanco": "animation.manto.balanco",
 				"smode_base": "animation.smode.base",

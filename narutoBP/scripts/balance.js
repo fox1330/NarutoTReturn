@@ -14,6 +14,7 @@
 // - Depois de salvar, digite /reload no chat, ou saia do mundo e entre de novo. O chat avisa se um número não servir.
 // - Cuidado com vírgulas, aspas e chaves: se faltar uma, nenhum script do addon liga. O registro do jogo mostra a linha.
 // - super_jump: agachar e pular. height_blocks é a altura em blocos.
+// - dash: pular de novo no ar. beast_cloak_strength é a força nos mantos 4, 5 e 6.
 // - health_bar_above_players: 1 mostra a barra de vida em cima dos jogadores, 0 esconde.
 // - max_health dos modos anda de 4 em 4 a partir do original. Abaixo do original, só desce o que o jogador já evoluiu de vida.
 // - Amaterasu: damage_per_burn sai sempre exatamente assim: nem ninjutsu, nem armadura mudam. burning_seconds é por quanto tempo o alvo queima; 0 = até ele morrer.
@@ -85,6 +86,13 @@ export default {
     },
     "roulette": {
         "mokuton_chance_percent": 16.67
+    },
+    "dash": {
+        "strength": 5,
+        "beast_cloak_strength": 10,
+        "upward_strength": 0.5,
+        "chakra_cost": 5,
+        "cooldown_seconds": 1.5
     },
     "super_jump": {
         "height_blocks": 8,

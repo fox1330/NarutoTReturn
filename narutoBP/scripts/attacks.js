@@ -8,6 +8,7 @@ import { dealDamage } from "./ninja/combat.js"
 import { BEAST_CLOAKS, JUTSU_BOOST } from "./ninja/config.js"
 import { lockMovement } from "./ninja/inputLock.js"
 import { isRising } from "./ninja/rising.js"
+import { isSealing } from "./ninja/seals.js"
 import { msg, t } from "./ninja/text.js"
 
 const rasengans = new Map() // id do jogador -> espera que apaga o rasengan dele
@@ -83,6 +84,7 @@ mc.world.beforeEvents.worldInitialize.subscribe(
                 const player = data.source
                 const item = data.itemStack
                 if (isRising(player)) return
+                if (isSealing(player)) return // as mãos estão nos selos de outro jutsu
                 player.setProperty('fox:attacks', "rasengan")
                 // só o último uso apaga, e só se ainda for o rasengan que está na mão
                 if (rasengans.has(player.id)) mc.system.clearRun(rasengans.get(player.id))

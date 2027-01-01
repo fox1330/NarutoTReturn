@@ -296,7 +296,38 @@
 				"holding_spyglass": "animation.humanoid.holding_spyglass",
 				"charging": "animation.humanoid.charging",
 				"attack.positions": "animation.player.attack.positions",
-				"attack.rotations": "animation.player.attack.rotations",
+				//o soco do jogo só toca quando variable.soco_padrao deixa (controller.animation.ataque_padrao)
+				"attack.rotations": "controller.animation.ataque_padrao",
+				"ataque_padrao": "animation.player.attack.rotations",
+				"ataque_corpo": "controller.animation.ataque_corpo",
+				"ataque_soco1": "animation.player.meele1",
+				"ataque_soco2": "animation.player.meele2",
+				"ataque_soco1_pernas": "animation.player.meele1_pernas",
+				"ataque_soco2_pernas": "animation.player.meele2_pernas",
+				"ataque_chute1": "animation.player.kick1",
+				"ataque_chute2": "animation.player.kick2",
+				"ataque_chute3": "animation.player.kick3",
+				"jutsu_controller": "controller.animation.selos",
+				"jutsu_selos": "animation.player.jutsu",
+				"jutsu_sopro": "animation.player.jutsuThrow1",
+				"jutsu_maos_livres": "animation.player.jutsu_maos_livres",
+				"correr": "animation.player.running",
+				"correr_pernas": "animation.player.running_pernas",
+				"andar_pernas": "animation.player.andar_pernas",
+				"correr_ar1": "animation.player.running_air",
+				"correr_ar1_pernas": "animation.player.running_air_pernas",
+				"correr_ar2": "animation.player.running_air2",
+				"correr_ar2_pernas": "animation.player.running_air2_pernas",
+				"pulo_sobe": "animation.player.jumpUp",
+				"pulo_sobe_pernas": "animation.player.jumpUp_pernas",
+				"pulo_desce": "animation.player.jumpDown",
+				"pulo_desce_pernas": "animation.player.jumpDown_pernas",
+				"pulo_queda": "animation.player.falling",
+				"pulo_queda_pernas": "animation.player.falling_pernas",
+				"pulo_impulso": "animation.player.jump_overlay",
+				"pulo_pouso": "animation.player.fall",
+				"pulo_controller": "controller.animation.pulo",
+				"correr_controller": "controller.animation.correr",
 				"bob": "animation.player.bob",
 				"damage_nearby_mobs": "animation.humanoid.damage_nearby_mobs",
 				"bow_and_arrow": "animation.humanoid.bow_and_arrow",
@@ -338,6 +369,59 @@
 					"variable.last_blink_time = 0.0;",
 					"variable.hand_bob = 0.0;",
 					"variable.segura_jutsu = 0.0;",
+					"variable.ataque_corpo = 0.0;",
+					"variable.soco_padrao = 0.0;",
+					"variable.ataque_passo = 1.0;",
+					"variable.ataque_peso = 0.0;",
+					"variable.ataque_fase = 0.0;",
+					"variable.ataque_duracao = 0.0;",
+					"variable.ataque_inicio = 0.0;",
+					"variable.quadro = 0.0;",
+					"variable.jutsu_pose = 0.0;",
+					"variable.jutsu_bracos = 0.0;",
+					"variable.selos = 0.0;",
+					"variable.selos_tempo = 0.0;",
+					"variable.sopro = 0.0;",
+					"variable.sopro_tempo = 0.0;",
+					"variable.corrida = 0.0;",
+					"variable.corrida_suave = 0.0;",
+					"variable.corrida_tronco = 0.0;",
+					"variable.corrida_pernas = 0.0;",
+					"variable.pernas = 1.0;",
+					"variable.pernas_passo = 1.0;",
+					"variable.passo_pernas = 0.0;",
+					"variable.corrida_chao = 0.0;",
+					"variable.corrida_ritmo = 1.0;",
+					"variable.corrida_ciclo = 0.0;",
+					"variable.corrida_ar = 0.0;",
+					"variable.dash = 0.0;",
+					"variable.dash_forca = 0.0;",
+					"variable.dash_ar = 0.0;",
+					"variable.dash_novo = 0.0;",
+					"variable.dash_tempo = 1.0;",
+					"variable.corrida_lado = 0.0;",
+					"variable.corrida_troca = 0.0;",
+					"variable.pulo = 0.0;",
+					"variable.pulo_vy = 0.0;",
+					"variable.pulo_ref = 0.0;",
+					"variable.pulo_fixo = 0.0;",
+					"variable.pulo_solto = 0.0;",
+					"variable.pulo_voo = 0.0;",
+					"variable.pulo_novo = 0.0;",
+					"variable.pulou = 0.0;",
+					"variable.caiu = 0.0;",
+					"variable.pulo_tempo = 1.0;",
+					"variable.pouso_tempo = 1.0;",
+					"variable.pulo_desce = 0.0;",
+					"variable.pulo_desce_tempo = 0.0;",
+					"variable.pulo_queda = 0.0;",
+					"variable.pulo_suave = 0.0;",
+					"variable.pulo_tronco = 0.0;",
+					"variable.pulo_pernas = 0.0;",
+					"variable.pulo_fase_sobe = 0.0;",
+					"variable.pulo_fase_desce = 0.0;",
+					"variable.pulo_fase_queda = 0.0;",
+					"variable.pulo_extra = 0.0;",
 					"variable.susanoop = 0.0;",
 					"variable.kamui_oculto = 0.0;",
 					"variable.kamui_fase = 0.0;",
@@ -385,6 +469,42 @@
 					"variable.garra = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:attacks')=='garra';",
 					"variable.bijudama = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:attacks')=='bijudama';",
 					"variable.cast_speed = variable.tem_jogador ? query.property('fox:cast_speed') : 1.0;",
+
+
+					//golpe do combo: 0 = nenhum; o número é o estado em controller.animation.ataque_corpo.
+					//não pode depender de is_in_ui nem is_first_person: o jogador também é desenhado no HUD, e o golpe recomeçaria a cada quadro
+					"variable.ataque_corpo = !variable.tem_jogador ? 0 : ((query.property('fox:ataque_corpo')=='soco1') * 1 + (query.property('fox:ataque_corpo')=='soco2') * 2 + (query.property('fox:ataque_corpo')=='chute1') * 3 + (query.property('fox:ataque_corpo')=='chute2') * 4 + (query.property('fox:ataque_corpo')=='chute3') * 5);",
+					//o soco do jogo fica só para as transformações e para usar algo ou quebrar com ferramenta
+					//jutsus (ninja/seals.js): 1 = selos de mão, antes do jutsu; 2 = soltando o jutsu pela boca. Os mantos 4 a 6 têm animações próprias
+					"variable.jutsu_pose = !variable.tem_jogador || query.property('fox:modes')=='kc_cloak4' || query.property('fox:modes')=='kc_cloak5' || query.property('fox:modes')=='kc_cloak6' ? 0 : ((query.property('fox:jutsu')=='selos') * 1 + (query.property('fox:jutsu')=='sopro') * 2);",
+					"variable.soco_padrao = variable.tem_jogador && variable.jutsu_pose == 0 && (query.property('fox:modes')!='none' || query.property('fox:ataque_corpo')=='padrao');",
+					//fora isso, zera o balanço na origem: as animações do jogo que dependem dele ficam paradas
+					"variable.attack_time = variable.tem_jogador && !variable.soco_padrao && !variable.is_first_person && !query.is_in_ui ? 0.0 : variable.attack_time;",
+					//durante o golpe, o balanço de andar e correr some (0) em 0,06 s e volta (1) aos poucos nos últimos 0,25 s da animação.
+					//variable.quadro é a duração do quadro. O HUD também desenha o jogador, e com outro life_time: só o desenho no mundo conta o tempo
+					"variable.quadro = query.is_in_ui ? 0.0 : math.clamp(query.delta_time, 0.0, 0.1);",
+					//força de cada pose do jutsu: uma entra em 0,12 s enquanto a outra sai. O sopro volta ao normal em 0,25 s
+					"variable.selos = math.clamp(variable.selos + (variable.jutsu_pose == 1 ? 1.0 : -1.0) / 0.12 * variable.quadro, 0.0, 1.0);",
+					"variable.sopro = math.clamp(variable.sopro + (variable.jutsu_pose == 2 ? 1.0 / 0.12 : (variable.jutsu_pose == 1 ? -1.0 / 0.12 : -4.0)) * variable.quadro, 0.0, 1.0);",
+					"variable.selos_tempo = variable.selos > 0.0 ? variable.selos_tempo + variable.quadro : 0.0;",
+					"variable.sopro_tempo = variable.sopro > 0.0 ? variable.sopro_tempo + variable.quadro : 0.0;",
+					"variable.jutsu_bracos = math.min(variable.selos + variable.sopro, 1.0);",
+					//a propriedade guarda o último golpe mesmo depois do fim: quem acabou de aparecer na tela não o repete
+					"variable.ataque_inicio = variable.ataque_fase == variable.ataque_corpo ? variable.ataque_inicio : (query.life_time < 0.5 ? -10.0 : query.life_time);",
+					"variable.ataque_fase = variable.ataque_corpo;",
+					//dash (scripts/dash.js): o golpe que estava no meio some em 0,08 s e não volta
+					"variable.dash = variable.tem_jogador && query.property('fox:dash');",
+					"variable.dash_forca = math.clamp(variable.dash_forca + (variable.dash ? 1.0 / 0.08 : -1.0 / 0.08) * variable.quadro, 0.0, 1.0);",
+					"variable.ataque_inicio = variable.dash && variable.dash_forca >= 1.0 ? -10.0 : variable.ataque_inicio;",
+					//duração de cada golpe: a mesma de animation_length em animations/jogador/ataques.animation.json
+					"variable.ataque_duracao = (variable.ataque_corpo == 1) * 0.7083 + (variable.ataque_corpo == 2) * 0.6667 + (variable.ataque_corpo == 3) * 1 + (variable.ataque_corpo == 4) * 0.9167 + (variable.ataque_corpo == 5) * 0.9167;",
+					"variable.ataque_passo = math.clamp(variable.ataque_passo + (variable.jutsu_pose > 0 || !variable.dash && variable.ataque_corpo > 0 && query.life_time - variable.ataque_inicio < variable.ataque_duracao - 0.25 ? -1.0 / 0.06 : (variable.dash ? 1.0 / 0.08 : 4.0)) * variable.quadro, 0.0, 1.0);",
+					//o golpe acaba sozinho: a força da animação vai a 0 nos últimos 0,25 s, sem esperar o servidor
+					"variable.ataque_peso = variable.ataque_corpo > 0 ? math.clamp((variable.ataque_duracao - query.life_time + variable.ataque_inicio) / 0.25, 0.0, 1.0) * (1.0 - variable.jutsu_bracos) * (1.0 - variable.dash_forca) : 0.0;",
+					//de quem são as pernas durante o golpe: 1 = de andar e correr, 0 = do golpe. Só o soco em movimento as deixa livres; o chute usa as duas.
+					//fox:movendo vem do comando do jogador (attackCombo.js), e não da velocidade, porque o impulso do golpe também move quem está parado
+					"variable.pernas = variable.ataque_peso <= 0.0 ? 1.0 : math.clamp(variable.pernas + (variable.jutsu_pose > 0 || variable.dash || variable.ataque_corpo < 3 && query.property('fox:movendo') ? 8.0 : (variable.ataque_corpo > 2 || query.life_time - variable.ataque_inicio < 0.1 ? -1.0 / 0.06 : -5.0)) * variable.quadro, 0.0, 1.0);",
+					"variable.pernas_passo = variable.ataque_passo + (1.0 - variable.ataque_passo) * variable.pernas;",
 
 
 					//modes
@@ -439,11 +559,72 @@
 					"variable.boot_layer_visible = 1.0;",
 					"variable.chest_layer_visible = 1.0;",
 					"variable.attack_body_rot_y = Math.sin(360*Math.sqrt(variable.attack_time)) * 5.0;",
-					"variable.tcos0 = (math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
+					//correr sem transformação (animation.player.running): a força vai de 0 a 1 em 0,2 s ao começar e volta a 0 em 0,5 s ao parar.
+					//o pulo correndo (até 0,8 s fora do chão) continua na corrida; voar e cair, não
+					"variable.corrida_chao = query.is_on_ground ? 0.0 : variable.corrida_chao + variable.quadro;",
+					"variable.corrida = math.clamp(variable.corrida + (variable.tem_jogador && variable.none && !variable.kamui_oculto && (variable.dash_ar && variable.dash_tempo < 0.8 || query.is_sprinting && variable.corrida_chao < 0.8 && !query.is_sneaking) && !query.is_swimming && !query.is_riding && !query.is_gliding && !query.is_sleeping && query.property('fox:attacks') == 'none' && query.property('fox:pose') == 'none' ? (variable.dash_ar ? 10.0 : 5.0) : -2.0) * variable.quadro, 0.0, 1.0);",
+					//passadas na velocidade real do jogador: 5,6 blocos/s, a corrida comum, toca a animação na velocidade original. Ao parar, as pernas desaceleram junto
+					"variable.corrida_ritmo = variable.corrida > 0.0 ? variable.corrida_ritmo + (math.clamp(query.ground_speed / 5.6, query.is_sprinting ? 0.5 : 0.0, 2.0) - variable.corrida_ritmo) * math.min(variable.quadro * 10.0, 1.0) : 1.0;",
+					"variable.corrida_ciclo = variable.corrida > 0.0 ? variable.corrida_ciclo + variable.quadro * variable.corrida_ritmo : 0.0;",
+					//começa e termina devagar. Em primeira pessoa e no retrato do HUD, a corrida não aparece
+					"variable.corrida_suave = variable.is_first_person || query.is_in_ui ? 0.0 : variable.corrida * variable.corrida * (3.0 - 2.0 * variable.corrida);",
+					//pulo e queda. Como o HUD também desenha o jogador, o que é guardado de um quadro para o outro só muda no desenho do mundo
+					"variable.pulo_vy = query.vertical_speed;",
+					"variable.pulo_solto = variable.tem_jogador && !query.is_on_ground && !query.is_in_water && !query.is_swimming && !query.is_riding && !query.is_gliding && !query.is_sleeping;",
+					//dash: usa a pose do pulo correndo, mesmo parado ou de lado, do começo até tocar o chão (no máximo 0,8 s)
+					"variable.dash_novo = !query.is_in_ui && variable.pulo_solto && variable.dash && !variable.dash_ar;",
+					"variable.dash_ar = query.is_in_ui ? variable.dash_ar : variable.pulo_solto && (variable.dash_ar || variable.dash);",
+					"variable.dash_tempo = variable.dash_novo ? 0.0 : math.min(variable.dash_tempo + variable.quadro, 1.0);",
+					//no ar, a gravidade muda a velocidade o tempo todo. Velocidade constante por 0,25 s é voo ou escada: nada de poses até tocar o chão ou cair de verdade
+					"variable.pulo_fixo = !variable.pulo_solto || math.abs(variable.pulo_vy - variable.pulo_ref) > 0.8 && !query.is_in_ui ? 0.0 : variable.pulo_fixo + variable.quadro;",
+					"variable.pulo_ref = math.abs(variable.pulo_vy - variable.pulo_ref) > 0.8 && !query.is_in_ui ? variable.pulo_vy : variable.pulo_ref;",
+					"variable.pulo_voo = query.is_in_ui ? variable.pulo_voo : variable.pulo_solto && variable.pulo_vy > -10.0 && (variable.pulo_voo || variable.pulo_fixo >= 0.25);",
+					//pulo: acabou de sair do chão subindo a mais de 5 blocos/s
+					"variable.pulo_novo = !query.is_in_ui && variable.pulo_solto && !variable.pulou && !variable.dash_ar && variable.corrida_chao < 0.25 && variable.pulo_vy > 5.0;",
+					"variable.pulou = query.is_in_ui ? variable.pulou : variable.pulo_solto && !variable.pulo_voo && (variable.pulou || variable.pulo_novo);",
+					"variable.pulo_tempo = variable.pulo_novo ? 0.0 : math.min(variable.pulo_tempo + variable.quadro, 1.0);",
+					//pouso (animation.player.fall): depois de um pulo ou de cair mais de um bloco; descer degraus não conta
+					"variable.pouso_tempo = !query.is_in_ui && query.is_on_ground && variable.caiu ? 0.0 : math.min(variable.pouso_tempo + variable.quadro, 1.0);",
+					"variable.caiu = query.is_in_ui ? variable.caiu : variable.pulo_solto && (variable.caiu || variable.pulou || variable.dash_ar || variable.pulo_vy < -9.0);",
+					//impulso e pouso só somam, em cima de qualquer animação. Os mantos 4 a 6 têm corpo e animações próprios
+					"variable.pulo_extra = variable.tem_jogador && !variable.is_first_person && !query.is_in_ui && !variable.kamui_oculto && !variable.kc_cloak4 && !variable.susanoop;",
+					//pulo correndo e dash: running_air e running_air2, uma em cada pulo ou dash. corrida_troca passa de uma para a outra se a anterior ainda estiver na tela
+					"variable.corrida_lado = variable.dash_novo || variable.pulo_novo && variable.corrida > 0.0 ? 1.0 - variable.corrida_lado : variable.corrida_lado;",
+					"variable.corrida_troca = variable.corrida_ar <= 0.0 ? variable.corrida_lado : math.clamp(variable.corrida_troca + (variable.corrida_lado > 0.5 ? 10.0 : -10.0) * variable.quadro, 0.0, 1.0);",
+					"variable.corrida_ar = math.clamp(variable.corrida_ar + ((variable.pulou || variable.dash_ar) && variable.corrida > 0.0 ? 1.0 : -1.0) / 0.12 * variable.quadro, 0.0, 1.0);",
+					//sem correr: jumpUp subindo, jumpDown entrando ao começar a descer e, depois da espera, falling entrando por cima. Tempos em segundos:
+					//de jumpUp para jumpDown
+					"variable.pulo_transicao_desce = 1.5;",
+					//de jumpDown para falling
+					"variable.pulo_transicao_queda = 1.5;",
+					//quanto tempo descendo até falling começar a entrar
+					"variable.pulo_espera_queda = 0.35;",
+					"variable.pulo_desce_tempo = variable.pulo_solto && variable.pulo_vy < 0.0 ? variable.pulo_desce_tempo + variable.quadro : 0.0;",
+					"variable.pulo_desce = variable.pulo <= 0.0 ? (variable.pulo_vy < 0.0 ? 1.0 : 0.0) : math.clamp(variable.pulo_desce + (!variable.pulo_solto ? 0.0 : (variable.pulo_vy < 0.0 ? 1.0 / variable.pulo_transicao_desce : -8.0)) * variable.quadro, 0.0, 1.0);",
+					"variable.pulo_queda = variable.pulo <= 0.0 ? 0.0 : math.clamp(variable.pulo_queda + (!variable.pulo_solto ? 0.0 : (variable.pulo_desce_tempo > variable.pulo_espera_queda ? 1.0 / variable.pulo_transicao_queda : (variable.pulo_vy < 0.0 ? 0.0 : -8.0))) * variable.quadro, 0.0, 1.0);",
+					"variable.pulo = math.clamp(variable.pulo + (variable.pulo_solto && !variable.pulo_voo && (variable.pulou || variable.pulo_vy < -5.0 || variable.pulo > 0.0) && variable.none && !variable.kamui_oculto && query.property('fox:attacks') == 'none' && query.property('fox:pose') == 'none' ? 1.0 / 0.12 : -1.0 / 0.18) * variable.quadro, 0.0, 1.0);",
+					//enquanto a corrida está na tela, ela tem a vez: numa queda longa ela some e a queda entra
+					"variable.pulo_suave = variable.is_first_person || query.is_in_ui ? 0.0 : variable.pulo * variable.pulo * (3.0 - 2.0 * variable.pulo) * (1.0 - variable.corrida_suave);",
+					"variable.pulo_fase_desce = variable.pulo_desce * variable.pulo_desce * (3.0 - 2.0 * variable.pulo_desce);",
+					"variable.pulo_fase_sobe = 1.0 - variable.pulo_fase_desce;",
+					"variable.pulo_fase_queda = variable.pulo_fase_desce * variable.pulo_queda * variable.pulo_queda * (3.0 - 2.0 * variable.pulo_queda);",
+					"variable.pulo_fase_desce = variable.pulo_fase_desce - variable.pulo_fase_queda;",
+					//como na corrida, o golpe toma o tronco, e as pernas seguem a mesma regra
+					"variable.pulo_tronco = variable.pulo_suave * variable.ataque_passo;",
+					"variable.pulo_pernas = variable.pulo_suave * variable.pernas_passo;",
+					//os golpes ficam por cima. No chute a corrida some; no soco as pernas seguem correndo e o tronco guarda um terço da inclinação
+					"variable.corrida_pernas = variable.corrida_suave * variable.pernas_passo;",
+					"variable.corrida_tronco = variable.corrida_suave * (variable.ataque_passo + (1.0 - variable.ataque_passo) * variable.pernas * 0.33);",
+					"variable.passo_pernas = (math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3 * (1.0 - variable.corrida_suave) * (1.0 - variable.pulo_suave);",
+					"variable.tcos0 = variable.passo_pernas * variable.ataque_passo;",
+					//o que falta nas pernas quando o soco para os braços da caminhada (animation.player.andar_pernas)
+					"variable.passo_pernas = variable.passo_pernas * (variable.pernas_passo - variable.ataque_passo);",
 					//saia do manto: abre o mesmo ângulo das pernas (graus), para elas não atravessarem o pano
 					"variable.manto_passo = query.is_swimming ? 18.0 : math.clamp(query.modified_move_speed / variable.gliding_speed_value * 80.2, 0.0, 72.0) * (0.3 + 0.7 * math.abs(math.cos(query.modified_distance_moved * 38.17)));",
-					"variable.manto_frente = query.is_riding && !variable.em_pe ? 86.0 : variable.manto_passo;",
-					"variable.manto_tras = query.is_riding && !variable.em_pe ? 4.0 : variable.manto_passo;",
+					"variable.manto_frente = query.is_riding && !variable.em_pe ? 86.0 : variable.manto_passo * (1.0 - variable.corrida_pernas) + (30.0 - 85.0 * variable.corrida_ar) * variable.corrida_pernas + 62.0 * variable.corrida_tronco;",
+					"variable.manto_tras = query.is_riding && !variable.em_pe ? 4.0 : variable.manto_passo * (1.0 - variable.corrida_pernas) + (92.0 - 22.0 * variable.corrida_ar) * variable.corrida_pernas - 62.0 * variable.corrida_tronco;",
+					//as pernas do pulo correndo ficam para trás, na linha do tronco: a saia quase fecha
+					"variable.manto_frente = math.clamp(variable.manto_frente, 0.0, 180.0);",
 					"variable.manto_agachado = query.is_sneaking && !query.is_riding && !query.is_swimming && !query.is_gliding && !variable.is_first_person;",
 					"variable.first_person_rotation_factor = math.sin((1 - variable.attack_time) * 180.0);",
 					"variable.hand_bob = query.life_time < 0.01 ? 0.0 : variable.hand_bob + ((query.is_on_ground && query.is_alive ? math.clamp(math.sqrt(math.pow(query.position_delta(0), 2.0) + math.pow(query.position_delta(2), 2.0)), 0.0, 0.1) : 0.0) - variable.hand_bob) * 0.02;",
@@ -455,6 +636,12 @@
 				],
 				"animate": [
 					"root",
+					"correr_controller",
+					"pulo_controller",
+					{
+						"andar_pernas": "variable.ataque_passo < 1.0 && !variable.is_first_person"
+					},
+					"ataque_corpo",
 					"skills_controller",
 					{
 						"pose_jutsu": "variable.tem_jogador"
@@ -508,6 +695,13 @@
 						"susanoo2_particula": "variable.susanoo || variable.susanooAwak"
 					},
 					"pkc_cloak4_controller",
+					"jutsu_controller",
+					{
+						"pulo_impulso": "variable.pulo_extra && variable.pulo_tempo < 0.375"
+					},
+					{
+						"pulo_pouso": "variable.pulo_extra && variable.pouso_tempo < 0.2917"
+					},
 					{
 						"caudas_nascem": "variable.AnyMantos && variable.manto_tempo < 6.0"
 					},

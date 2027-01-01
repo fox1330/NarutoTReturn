@@ -52,7 +52,7 @@ function inSight(player) {
 register({
     item: "rin_bansho",
     settings: { damage: [PULL, "damage"], range: [PULL, "reach", { min: 3, max: 60 }], target_count: [PULL, "targets", { min: 1, max: 40, integer: true }] },
-    cost: 20, cooldown: 4, gesture: "atrair",
+    cost: 20, cooldown: 4, noSeals: true, gesture: "atrair",
     prepare(player) {
         if (!hasRinnegan(player)) return NO_RINNEGAN
         const targets = inSight(player)
@@ -133,7 +133,7 @@ const DEVASTATION = {
 const lerp = (span, charge) => span[0] + (span[1] - span[0]) * charge
 
 register({
-    item: "rin_shinra", cost: 25, cooldown: 12, // recarga de quando é segurado
+    item: "rin_shinra", cost: 25, cooldown: 12, noSeals: true, // recarga de quando é segurado
     settings: {
         tap_cooldown_seconds: [REPULSION, "cooldown", { max: 3600 }], tap_damage: [REPULSION, "damage"], tap_edge_damage: [REPULSION, "edgeDamage"],
         tap_radius: [REPULSION, "radius", { min: 2, max: 40 }], tap_knockback: [REPULSION, "strength", { max: 30 }],
@@ -376,7 +376,7 @@ function* quickCore(player, ground) {
 }
 
 register({
-    item: "rin_chibaku", cost: 30, cooldown: 40, // recarga de quando é segurado
+    item: "rin_chibaku", cost: 30, cooldown: 40, noSeals: true, // recarga de quando é segurado
     settings: {
         range: [CORE, "reach", { min: 5, max: 60 }],
         tap_cooldown_seconds: [QUICK_CORE, "cooldown", { max: 3600 }], tap_damage: [QUICK_CORE, "damage"], tap_explosion_radius: [QUICK_CORE, "explosion", { min: 2, max: 60 }],
@@ -533,7 +533,7 @@ register({
         duration_seconds: [PRETA, "ticks", { min: 0.5, max: 60, x: 20 }], radius: [PRETA, "radius", { min: 1, max: 20 }],
         chakra_absorbed_percent: [PRETA, "percent", { max: 1000 }], chakra_from_jutsus_without_cost: [PRETA, "free"],
     },
-    cost: 20, cooldown: 15,
+    cost: 20, cooldown: 15, noSeals: true,
     prepare: player => hasRinnegan(player) ? {} : { error: text("needs_rinnegan") },
     *execute(player) {
         const { dimension: dim } = player, chest = () => up(player.location, 1.1)

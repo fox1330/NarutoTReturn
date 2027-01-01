@@ -5,6 +5,7 @@ import { dealDamage, dealLifeShare, expectedDamage } from "../../ninja/combat.js
 import { isHidden, isIntangible } from "../../ninja/intangible.js"
 import { isRising } from "../../ninja/rising.js"
 import { awayFromWave, waveAt } from "../../ninja/repel.js"
+import { blow, isSealing, makeSeals, SEAL_TICKS } from "../../ninja/seals.js"
 import { isShielded } from "../../ninja/shield.js"
 import { isOwnWood } from "../../ninja/woodLife.js"
 import { bodyOf, canBeHeld, extraPercent, launch, mountOn, stopFor } from "../../ninja/strength.js"
@@ -279,6 +280,9 @@ const runningJutsus = new Set() // "id do jogador item" dos jutsus com cooldownA
  * ownCooldown (opcional): true quando o item não tem minecraft:cooldown, porque usar de novo faz outra coisa (a estaca do Mokuton).
  * takeOver (opcional): chamado antes de tudo; true diz que o uso já foi resolvido (o Kamui, com o jogador sumido).
  * tuneAt (opcional): onde fica no balance.js, para o que não é um jutsu da lista de config.js (as chaleiras do selamento).
+ * gesture (opcional): animation.jutsu.* que toca quando o jutsu sai, depois dos selos de mão.
+ * breath (opcional): só para jutsus que saem da boca, no lugar do gesture. Ticks do começo ao fim do sopro, ou uma função que os devolve.
+ * noSeals (opcional): true para o que não usa selos de mão (olhos e mantos) e por isso sai na hora.
  * settings (opcional): o que mais pode ser mudado no balance.js, além do custo e da recarga (ver tune em ninja/loadBalance.js).
  */
 export function register(jutsu) {
@@ -346,6 +350,18 @@ mc.system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
 
 const lastWarnings = new Map() // jogador e item -> tick do último aviso de que não dá para usar
 mc.world.afterEvents.playerLeave.subscribe(({ playerId }) => { for (const key of lastWarnings.keys()) if (key.startsWith(playerId)) lastWarnings.delete(key) })
+// Os selos de mão vêm antes, e só depois o jutsu sai
+function* perform(player, jutsu, context, charge) {
+    if (!jutsu.noSeals) {
+        yield SEAL_TICKS - 1 // o primeiro passo de um jutsu já é no tick seguinte ao uso
+        // a mira pode ter mudado durante os selos; sem um alvo novo, vale o do começo
+        const fresh = jutsu.prepare?.(player)
+        if (fresh && !fresh.error) context = fresh
+    }
+    if (jutsu.breath) blow(player, typeof jutsu.breath === "function" ? jutsu.breath() : jutsu.breath)
+    if (jutsu.gesture) player.playAnimation(`animation.jutsu.${jutsu.gesture}`, { blendOutTime: 0.2 })
+    yield* jutsu.execute(player, context, charge)
+}
 
 function use(player, itemStack) {
     const jutsu = JUTSUS.get(itemStack.typeId)
@@ -356,6 +372,7 @@ function use(player, itemStack) {
         if (inUse.item === jutsu.item) inUse.lastUse = mc.system.currentTick
         return
     }
+    if (isSealing(player)) return // as mãos já estão em outro jutsu
     const missing = hasOwnCooldown(jutsu) ? cooldownOf(player, jutsu.item) : player.getItemCooldown(jutsu.item)
     if (missing > 0) {
         report(player, `on cooldown: ${missing} ticks`)
@@ -377,10 +394,10 @@ function use(player, itemStack) {
         return
     }
     chakraDownRate(player, jutsu.cost)
-    if (jutsu.gesture) player.playAnimation(`animation.jutsu.${jutsu.gesture}`, { blendOutTime: 0.2 })
+    if (!jutsu.noSeals) makeSeals(player)
     if (jutsu.cooldownAtEnd) {
         runningJutsus.add(key)
-        runJutsu(player, jutsu, jutsu.execute(player, context), () => {
+        runJutsu(player, jutsu, perform(player, jutsu, context), () => {
             runningJutsus.delete(key)
             if (player.isValid()) startJutsuCooldown(player, jutsu)
         })
@@ -389,12 +406,12 @@ function use(player, itemStack) {
     if (!jutsu.holdable) {
         if (hasOwnCooldown(jutsu)) startUseCooldown(player, jutsu.item, jutsu.cooldown)
         else startJutsuCooldown(player, jutsu)
-        runJutsu(player, jutsu, jutsu.execute(player, context))
+        runJutsu(player, jutsu, perform(player, jutsu, context))
         return
     }
     const { id } = player, charge = newCharge(player, jutsu.item)
     charges.set(id, charge)
-    runJutsu(player, jutsu, jutsu.execute(player, context, charge), () => {
+    runJutsu(player, jutsu, perform(player, jutsu, context, charge), () => {
         charges.delete(id)
         cooldowns.set(`${id} ${jutsu.item}`, mc.system.currentTick + (charge.cooldown ?? jutsu.cooldown) * 20)
     })

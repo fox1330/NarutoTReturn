@@ -14,6 +14,7 @@
 				"throwables_controller": "controller.animation.throwables",
 				"kc_cloak4": "animation.kc_cloak4",
 				"susanoo_golpe": "controller.animation.susanoo_golpe",
+				"ataque_corpo": "controller.animation.ataque_corpo",
 				"root": "controller.animation.player"
 				
 			},
@@ -21,7 +22,8 @@
 				"animate": [
 					"root",
 					"throwables_controller",
-					"susanoo_golpe"
+					"susanoo_golpe",
+					"ataque_corpo"
 				]
 			},
 			"properties": {
@@ -243,6 +245,40 @@
 						"flutuar",
 						"estourar",
 						"orbe"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:jutsu": {
+					"type": "enum",
+					"values": [
+						"none",
+						"selos",
+						"sopro"
+					],
+					"client_sync": true,
+					"default": "none"
+				},
+				"fox:dash": {
+					"type": "bool",
+					"client_sync": true,
+					"default": false
+				},
+				"fox:movendo": {
+					"type": "bool",
+					"client_sync": true,
+					"default": false
+				},
+				"fox:ataque_corpo": {
+					"type": "enum",
+					"values": [
+						"none",
+						"padrao",
+						"soco1",
+						"soco2",
+						"chute1",
+						"chute2",
+						"chute3"
 					],
 					"client_sync": true,
 					"default": "none"

@@ -292,7 +292,7 @@ register({
         stun_seconds: [CURRENT, "stunTicks", { max: 30, x: 20 }] },
     cost: 35, cooldown: 10, gesture: "chao",
     *execute(player) {
-        yield 6
+        yield 2
         sound(player.dimension, "item.trident.thunder", player.location, 2, 1.4)
         shakeCamera(player, 0.5, 1.5)
         for (let t = 0; t < CURRENT.ticks; t++) {
@@ -329,7 +329,7 @@ register({
     item: "raiton_lanca",
     settings: { damage: [SPEAR, "damage"], chain_damage: [SPEAR, "chainDamage"], chain_count: [SPEAR, "chains", { max: 30, integer: true }],
         range: [SPEAR, "reach", { min: 2, max: 100 }] },
-    cost: 45, cooldown: 8, gesture: "soprar",
+    cost: 45, cooldown: 8, breath: 18,
     *execute(player) {
         const dim = player.dimension
         const mouth = () => addVec(player.getHeadLocation(), player.getViewDirection(), 1.1)

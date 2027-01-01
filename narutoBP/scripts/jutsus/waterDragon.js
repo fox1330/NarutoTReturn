@@ -8,6 +8,7 @@ import { dealDamage } from "../ninja/combat.js"
 import { awayFromWave, waveAt } from "../ninja/repel.js"
 import { msg, t } from "../ninja/text.js"
 import { isIntangible } from "../ninja/intangible.js"
+import { isSealing, makeSeals, SEAL_TICKS } from "../ninja/seals.js"
 
 // Jutsu do Dragão de Água: sai do chão em espiral em volta do jogador
 // e depois é lançado na direção da mira.
@@ -195,12 +196,26 @@ function explode(player, dim, pos, dir) {
 }
 
 //-----------------USO DO ITEM------------------------//
-function summon(player) {
-    const id = player.id
-    const dragon = player.dimension.spawnEntity(ENTITY, player.location)
+// Primeiro os selos de mão, e o dragão sai do chão quando eles acabam
+function cast(player) {
+    const { id } = player
     inUse.add(id)
     chakraDownRate(player, USE.cost)
     startCooldown(player, "dragao_agua", USE.cooldown, USE.cooldown !== 8)
+    makeSeals(player)
+    mc.system.runTimeout(() => {
+        try {
+            if (player.isValid() && player.getComponent("minecraft:health").currentValue > 0) return summon(player)
+        } catch (error) {
+            console.warn(`[water dragon] ${error}`)
+        }
+        inUse.delete(id)
+    }, SEAL_TICKS)
+}
+
+function summon(player) {
+    const id = player.id
+    const dragon = player.dimension.spawnEntity(ENTITY, player.location)
     player.playAnimation("animation.dragao_agua.invocar", { blendOutTime: 0.3 })
     sound(player.dimension, "mob.elderguardian.curse", player.location, 0.6, 1.4)
     effect(player.dimension, "fox:da_jato", player.location, 1.5)
@@ -240,10 +255,10 @@ function summon(player) {
 }
 
 mc.world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
-    if (itemStack.typeId !== ITEM || inUse.has(source.id) || source.getItemCooldown("dragao_agua") > 0) return
+    if (itemStack.typeId !== ITEM || inUse.has(source.id) || isSealing(source) || source.getItemCooldown("dragao_agua") > 0) return
     if (source.getProperty("fox:chakra") < USE.cost) {
         source.sendMessage(msg("§c", t("error.low_chakra", USE.cost)))
         return
     }
-    summon(source)
+    cast(source)
 })

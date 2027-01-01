@@ -1,0 +1,40 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.ataque_corpo": {
+			"initial_state": "livre",
+			"states": {
+				"livre": {
+					"transitions": [
+						{
+							"golpe": "variable.attack_time > 0.0"
+						}
+					]
+				},
+				"golpe": {
+					"on_entry": [
+						"/scriptevent fox:ataque_corpo"
+					],
+					"transitions": [
+						{
+							"livre": "variable.attack_time <= 0.0"
+						},
+						{
+							"fim": "variable.attack_time >= 0.5"
+						}
+					]
+				},
+				"fim": {
+					"transitions": [
+						{
+							"livre": "variable.attack_time <= 0.0"
+						},
+						{
+							"golpe": "variable.attack_time < 0.5"
+						}
+					]
+				}
+			}
+		}
+	}
+}

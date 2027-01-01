@@ -1,0 +1,44 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.correr": {
+			"initial_state": "parado",
+			"states": {
+				"parado": {
+					"transitions": [
+						{
+							"correndo": "variable.corrida > 0.0"
+						}
+					]
+				},
+				"correndo": {
+					"animations": [
+						{
+							"correr": "variable.corrida_tronco * (1.0 - variable.corrida_ar)"
+						},
+						{
+							"correr_ar1": "variable.corrida_tronco * variable.corrida_ar * (1.0 - variable.corrida_troca)"
+						},
+						{
+							"correr_ar2": "variable.corrida_tronco * variable.corrida_ar * variable.corrida_troca"
+						},
+						{
+							"correr_pernas": "variable.corrida_pernas * (1.0 - variable.corrida_ar)"
+						},
+						{
+							"correr_ar1_pernas": "variable.corrida_pernas * variable.corrida_ar * (1.0 - variable.corrida_troca)"
+						},
+						{
+							"correr_ar2_pernas": "variable.corrida_pernas * variable.corrida_ar * variable.corrida_troca"
+						}
+					],
+					"transitions": [
+						{
+							"parado": "variable.corrida <= 0.0"
+						}
+					]
+				}
+			}
+		}
+	}
+}

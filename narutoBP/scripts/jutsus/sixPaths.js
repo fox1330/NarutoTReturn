@@ -53,7 +53,7 @@ register({
         damage_per_rod: [RODS, "damage"], rod_count: [RODS, "count", { min: 1, max: 12, integer: true }], range: [RODS, "reach", { min: 3, max: 100 }], speed: [RODS, "speed", { min: 0.2, max: 5 }],
         pinned_seconds: [RODS, "pin", { max: 30, x: 20 }], chakra_recharge_blocked_seconds: [RODS, "seal", { max: 120, x: 20 }],
     },
-    cost: 25, cooldown: 8, gesture: "estender",
+    cost: 25, cooldown: 8, noSeals: true, gesture: "estender",
     prepare: player => hasRinnegan(player) ? {} : NEEDS_RINNEGAN,
     *execute(player) {
         const dim = player.dimension, rods = new Set(), pinned = new Map() // id do alvo -> { target, spot, until }
@@ -145,7 +145,7 @@ const HUMAN = { damage: 6, weakDamage: 20, weak: 35, reach: 4 }
 register({
     item: "rin_ningendo",
     settings: { damage: [HUMAN, "damage"], damage_on_low_health: [HUMAN, "weakDamage"], low_health_percent: [HUMAN, "weak", { max: 100 }], range: [HUMAN, "reach", { min: 2, max: 20 }] },
-    cost: 35, cooldown: 15, gesture: "alma",
+    cost: 35, cooldown: 15, noSeals: true, gesture: "alma",
     prepare(player) {
         if (!hasRinnegan(player)) return NEEDS_RINNEGAN
         const aimed = aimedAt(player, HUMAN.reach)
@@ -212,7 +212,7 @@ const KING = { scale: 1.5, rise: 12, away: 2.2, close: 0.3, lunge: 5, sink: 14 }
 const BAD_EFFECTS = ["bad_omen", "blindness", "darkness", "fatal_poison", "hunger", "infested", "levitation", "mining_fatigue", "nausea", "oozing", "poison", "slowness", "weakness", "weaving", "wind_charged", "wither"]
 
 register({
-    item: "rin_naraka", cost: 60, cooldown: 120, holdable: true, gesture: "invocar", // recarga de quando é segurado
+    item: "rin_naraka", cost: 60, cooldown: 120, noSeals: true, holdable: true, gesture: "invocar", // recarga de quando é segurado
     settings: {
         tap_cooldown_seconds: [JUDGE, "cooldown", { max: 3600 }], tap_range: [JUDGE, "reach", { min: 2, max: 60 }], tap_current_health_damage_percent: [JUDGE, "percent", { max: 100 }],
         held_extra_chakra_cost: [RESTORE, "extra"], held_range: [RESTORE, "reach", { min: 2, max: 60 }], held_health_restored_percent: [RESTORE, "percent", { max: 100 }],
@@ -368,7 +368,7 @@ register({
         range: [METEOR, "reach", { min: 5, max: 100 }], fall_seconds: [METEOR, "fall", { min: 1, max: 30, x: 20 }],
         crater_radius: [METEOR, "crater", { max: 40 }], crater_depth: [METEOR, "depth", { max: 20 }], ninjutsu_increases_damage: [METEOR, "strengthened", { max: 1, integer: true }],
     },
-    cost: 200, cooldown: 120, gesture: "invocar",
+    cost: 200, cooldown: 120, noSeals: true, gesture: "invocar",
     prepare(player) {
         if (!hasRinnegan(player)) return NEEDS_RINNEGAN
         const dim = player.dimension, aim = aimPoint(player, METEOR.reach), y = groundAt(dim, aim, 1.5, 40)

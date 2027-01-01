@@ -111,6 +111,10 @@ export default {
         "chakra_cost": 5,
         "cooldown_seconds": 1.5
     },
+    "double_jump": {
+        "upward_strength": 0.6,
+        "chakra_cost": 5
+    },
     "super_jump": {
         "height_blocks": 8,
         "forward_strength": 0.8,
@@ -565,7 +569,7 @@ export default {
                 "tap_damage": 15,
                 "tap_explosion_radius": 12,
                 "held_extra_chakra_cost": 20,
-                "held_chakra_cost_per_second": 5,
+                "held_chakra_cost_per_second": 11,
                 "held_trapped_damage_per_second": 5,
                 "held_min_charge_damage": 4,
                 "held_full_charge_damage": 30,

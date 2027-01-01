@@ -1,5 +1,5 @@
 import * as mc from "@minecraft/server"
-import { chakraDownRate } from "../chakra.js"
+import { blockRecharge, chakraDownRate } from "../chakra.js"
 import { digUpBlock, devastate, dustBlast, throwDebris, flyTo } from "./destruction.js"
 import { targetsIn, groundAt, up, distanceBetween, effect, force, shove, hurt, frontOf, normalize, canHurt, aimPoint, register, sound, addVec, shakeCamera, spendMore, overpower } from "./elements/base.js"
 import { jutsuInfo, startAbsorbing, stopAbsorbing } from "../ninja/absorb.js"
@@ -112,8 +112,22 @@ function heldLongEnough(player, pressed, extra, quickCooldown) {
     return false
 }
 const chargeMeter = (player, name, charge) => {
-    const full = Math.round(charge * 20)
-    player.onScreenDisplay.setActionBar(`§d${name} §5${"|".repeat(full)}§8${"|".repeat(20 - full)}`)
+    const full = Math.min(20, Math.round(charge * 20))
+    const beyond = charge > 1 ? ` §d${Math.round(charge * 100)}%` : "" // o Chibaku Tensei passa da barra cheia
+    player.onScreenDisplay.setActionBar(`§d${name} §5${"|".repeat(full)}§8${"|".repeat(20 - full)}${beyond}`)
+}
+
+// Queda lenta só até tocar o chão: o efeito é curto e vai sendo renovado. ready: false enquanto o chão ainda está se abrindo
+const SOFT_LANDING = { every: 5, effect: 15, settle: 10, max: 700 } // ticks
+function softLanding(player, ready = () => true) {
+    let t = 0, since = 0
+    const id = mc.system.runInterval(() => {
+        since = ready() ? since + SOFT_LANDING.every : 0
+        const landed = since > SOFT_LANDING.settle && player.isValid() && (player.isOnGround || player.isInWater || player.isFlying)
+        if (!player.isValid() || landed || (t += SOFT_LANDING.every) > SOFT_LANDING.max) return mc.system.clearRun(id)
+        player.addEffect("slow_falling", SOFT_LANDING.effect, { showParticles: false })
+    }, SOFT_LANDING.every)
+    player.addEffect("slow_falling", SOFT_LANDING.effect, { showParticles: false })
 }
 
 // Sair do mundo no meio não pode deixar o jogador preso ou na pose
@@ -286,7 +300,7 @@ function* devastation(player, pressed) {
         releaseArea(dim)
         if (player.isValid()) {
             walk(player, true)
-            player.addEffect("slow_falling", 700, { showParticles: false }) // ele está acima de uma cratera
+            softLanding(player) // ele está acima de uma cratera
         }
     }
 }
@@ -312,19 +326,39 @@ export function waveFront(dim, ground, radius, t, debris = true) {
 
 //-----------------CHIBAKU TENSEI------------------------//
 // O orbe se forma, sobe e suga enquanto o botão estiver apertado. Cada pedaço de chão que chega aumenta a massa.
+// Ele nunca para de crescer: só o chakra de quem usa (ou soltar o botão) o faz cair.
 const CORE = {
-    reach: 40, height: 40, rise: 36, minValue: 60, maxValue: 320, chakra: 5, extra: 20, // ticks, chakra por segundo e a mais ao segurar
-    mass: 130, flight: 40, every: 2, chunk: 2, // pedaços até ficar cheio, ticks de voo, intervalo entre um e outro, e raio em blocos de cada um
-    suctionRadius: [12, 36], digRadius: [5, 27], trapRadius: [2, 9.5], trappedDamage: 0.6, // [começo, cheio]
-    finalDamage: [4, 12], explosion: [16, 60], crater: [4, 13], craterRadius: [6.4, 24],
+    reach: 40, height: 40, rise: 36, minValue: 30, chakra: 5, extra: 20, // ticks, chakra por segundo e a mais ao segurar
+    mass: 59, flight: 40, every: 2, chunk: 2, // pedaços até o tamanho 1 (a barra cheia), ticks de voo, intervalo entre um e outro, e raio em blocos de cada um
+    suctionRadius: [12, 36], digRadius: [5, 27], trapRadius: [2, 9.5], trappedDamage: 0.6, // [começo, tamanho 1]; acima de 1 continua na mesma conta
+    finalDamage: [4, 12], explosion: [16, 60], crater: [6, 18], craterRadius: [6.4, 24],
+    radius: [3.6, 10.9], climb: 16, // raio do orbe (o do modelo), e quantos blocos ele sobe por tamanho
+    loaded: 115, // o maior raio que loadArea aceita
 }
+// Até 1 cresce igual à massa; daí em diante mais devagar, mas sem fim: 4 vezes a massa dá o dobro do tamanho
+const sizeOf = mass => mass <= CORE.mass ? mass / CORE.mass : Math.sqrt(mass / CORE.mass)
+
+// O orbe dura o quanto o chakra durar, então não tem prazo para sumir: o que sobrou de um mundo fechado no meio some ao carregar
+const orbs = new Set()
+function spawnOrb(dim, pos) {
+    const orbEntity = dim.spawnEntity("fox:chibaku", pos)
+    orbs.add(orbEntity.id)
+    return orbEntity
+}
+function removeOrb(orbEntity) {
+    orbs.delete(orbEntity.id)
+    if (orbEntity.isValid()) orbEntity.remove()
+}
+mc.world.afterEvents.entityLoad.subscribe(({ entity }) => {
+    if (entity.isValid() && entity.typeId === "fox:chibaku" && !orbs.has(entity.id)) entity.remove()
+})
 
 // Toque rápido: um orbe pequeno e baixo, que junta, cai e estoura em uns 2 segundos
 const QUICK_CORE = { height: 12, radius: 13, gather: 30, chunks: 14, flight: 15, damage: 5, explosion: 12, caught: 6, cooldown: 12 }
 
 function* quickCore(player, ground) {
     const dim = player.dimension, high = up(ground, QUICK_CORE.height), flying = new Set()
-    const orbEntity = dim.spawnEntity("fox:chibaku", high)
+    const orbEntity = spawnOrb(dim, high)
     let mass = 0
     try {
         sound(dim, "beacon.activate", high, 2, 1)
@@ -371,7 +405,7 @@ function* quickCore(player, ground) {
         dustBlast(dim, ground, QUICK_CORE.explosion)
     } finally {
         for (const { blockEntity } of flying) if (blockEntity.isValid()) blockEntity.remove()
-        if (orbEntity.isValid()) orbEntity.remove()
+        removeOrb(orbEntity)
     }
 }
 
@@ -391,101 +425,142 @@ register({
         const dim = player.dimension, aim = aimPoint(player, CORE.reach), y = groundAt(dim, aim, 1.5, 30)
         if (y === undefined) return fail("aim_ground")
         const ground = { ...aim, y }
-        const ceiling = dim.getBlockFromRay(up(ground, 1), { x: 0, y: 1, z: 0 }, { maxDistance: CORE.height + 11, includePassableBlocks: false })
+        const ceiling = dim.getBlockFromRay(up(ground, 1), { x: 0, y: 1, z: 0 }, { maxDistance: 250, includePassableBlocks: false })
         const height = ceiling ? Math.min(CORE.height, ceiling.block.location.y - y - 11) : CORE.height
-        return height < 8 ? fail("no_room_orb") : { ground, high: up(ground, height) }
+        if (height < 8) return fail("no_room_orb")
+        blockRecharge(player, 2) // até o primeiro passo do jutsu, no tick seguinte
+        return { ground, high: up(ground, height), roof: ceiling?.block.location.y ?? Infinity }
     },
-    *execute(player, { ground, high }, pressed) {
-        const dim = player.dimension, height = high.y - ground.y
+    *execute(player, { ground, high, roof }, pressed) {
+        const dim = player.dimension, core = { ...high } // o meio do orbe: sobe conforme ele cresce
         const trapped = new Map() // alvo -> direção dentro da esfera
         const flying = new Set() // pedaços a caminho
+        // agachado o chakra volta depressa demais, e o orbe não cairia nunca: nada de recarregar até o jutsu acabar
+        const noRecharge = (ticks = 2) => blockRecharge(player, ticks)
+        noRecharge(10)
         yield 8
         if (!heldLongEnough(player, pressed, CORE.extra, QUICK_CORE.cooldown)) return yield* quickCore(player, ground)
         const start = addVec(up(player.location, 1.5), frontOf(player), 1)
-        const orbEntity = dim.spawnEntity("fox:chibaku", start)
-        let mass = 0
+        const orbEntity = spawnOrb(dim, start)
+        let mass = 0, loaded = false, material = 1, opened = false // opened: a cratera terminou
         try {
             setPose(player, "orbe")
             sound(dim, "beacon.activate", start, 2, 0.5)
             for (let t = 1; t <= CORE.rise; t++) {
+                noRecharge()
                 orbEntity.teleport(addVec(start, addVec(high, start, -1), 1 - (1 - t / CORE.rise) ** 2))
                 yield 1
             }
             sound(dim, "mob.wither.spawn", high, 2.5, 0.5)
 
             for (let t = 0; ; t++) {
-                const holdTicks = pressed.holding() && t < CORE.maxValue && sustain(player, t, CORE.chakra)
+                const holdTicks = pressed.holding() && sustain(player, t, CORE.chakra)
+                noRecharge()
                 if (!holdTicks) pressed.letGo = true
                 const digging = holdTicks || t < CORE.minValue
                 if (!digging && !flying.size) break
-                const charge = mass / CORE.mass
-                if (digging && t % CORE.every === 0 && mass + flying.size < CORE.mass) digUp(charge)
+                const charge = sizeOf(mass)
+                if (digging && t % CORE.every === 0) digUp(charge)
                 pullChunks()
                 sugar(charge, t)
-                if (t % 5 === 0) effect(dim, "fox:rin_rochas", up(ground, 0.3), height)
+                if (t % 5 === 0) effect(dim, "fox:rin_rochas", up(ground, 0.3), core.y - ground.y)
                 if (t % 12 === 0) effect(dim, "fox:rin_poeira", up(ground, 0.2), 6)
                 if (t % 20 === 0) {
-                    sound(dim, "mob.irongolem.crack", high, 3, 0.5 + charge * 0.3)
-                    shakeCamera(player, 0.3 + charge * 0.5, 1.1)
+                    sound(dim, "mob.irongolem.crack", core, 3, 0.5 + Math.min(1, charge) * 0.3)
+                    shakeCamera(player, Math.min(2, 0.3 + charge * 0.5), 1.1)
                 }
                 chargeMeter(player, "Chibaku Tensei", charge)
                 yield 1
             }
-            const charge = mass / CORE.mass
+            const charge = sizeOf(mass), craterRadius = lerp(CORE.craterRadius, charge)
             setPose(player, "none")
+            loaded = true // a cratera pode passar do que está carregado em volta do jogador
+            loadArea(player, ground, Math.min(CORE.loaded, craterRadius))
+            const { x, z } = player.location
+            if (Math.hypot(x - ground.x, z - ground.z) < craterRadius + 4) softLanding(player, () => opened) // o chão dele vai sumir
 
             // a esfera despenca com todo mundo dentro
-            sound(dim, "mob.enderdragon.growl", high, 3, 0.5)
-            const depthY = ground.y + 1.5 + charge * 6
-            for (let y = high.y, fall = 0.25; y > depthY; fall += 0.16) {
-                y = Math.max(depthY, y - fall)
-                orbEntity.teleport({ ...high, y })
-                holdTrapped({ ...high, y }, ground.y + 0.5)
+            sound(dim, "mob.enderdragon.growl", core, 3, 0.5)
+            const orbRadius = lerp(CORE.radius, charge)
+            let fall = 0.25
+            for (; core.y > ground.y + orbRadius; fall += 0.16) {
+                noRecharge()
+                core.y = Math.max(ground.y + orbRadius, core.y - fall)
+                orbEntity.teleport(core)
+                holdTrapped(core, ground.y + 0.5)
                 yield 1
             }
-            yield* explode(charge)
+            impact(charge)
+            // o chão se abre debaixo dela, e ela afunda na cratera até se desfazer no fundo
+            const depth = lerp(CORE.crater, charge), bottom = ground.y - depth + orbRadius * 0.8
+            const sink = (core.y - bottom) / (craterRadius / 2) // chega ao fundo junto com a borda da cratera
+            for (const _ of devastate(dim, ground, craterRadius, depth, 2)) {
+                noRecharge()
+                core.y = Math.max(bottom, core.y - Math.max(sink, fall *= 0.85))
+                orbEntity.teleport(core)
+                yield 1
+            }
+            shatter(orbRadius)
         } finally {
             setPose(player, "none")
             for (const { blockEntity } of flying) if (blockEntity.isValid()) blockEntity.remove()
-            if (orbEntity.isValid()) orbEntity.remove()
+            removeOrb(orbEntity)
+            if (loaded) releaseArea(dim)
+            opened = true
         }
 
+        // Sem chão para arrancar (já foi todo, ou ainda não carregou) o orbe cresce do mesmo jeito
         function digUp(charge) {
-            const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * lerp(CORE.digRadius, charge)
-            const point = { x: ground.x + Math.cos(a) * r, y: ground.y, z: ground.z + Math.sin(a) * r }
+            for (let tries = 0; tries < 3; tries++) if (digAt(lerp(CORE.digRadius, charge))) return
+            grow()
+        }
+
+        function digAt(reach) {
+            const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * reach
+            const point = { x: ground.x + Math.cos(a) * r, y: ground.y, z: ground.z + Math.sin(a) * r }, { x, z } = player.location
+            if (Math.hypot(point.x - x, point.z - z) < CORE.chunk + 2) return false // não abre o chão debaixo de quem usa
             try {
-                const chunk = digUpBlock(dim, point, Math.min(8, height - 6), 20, true, CORE.chunk)
-                if (!chunk) return
+                const chunk = digUpBlock(dim, point, Math.min(8, high.y - ground.y - 6), 20, true, CORE.chunk)
+                if (!chunk) return false
                 flying.add({ ...chunk, t: 0, side: randomBetween(-6, 6) })
-                if (mass === 0 && flying.size === 1) orbEntity.setProperty("fox:bloco", chunk.material)
+                if (mass === 0 && flying.size === 1) orbEntity.setProperty("fox:bloco", material = chunk.material)
                 effect(dim, "fox:te_poeira", up(chunk.pos, 1), 1.2)
                 sound(dim, "dig.stone", chunk.pos, 2, 0.5)
-            } catch { } // chunk não carregado
+                return true
+            } catch { return false } // chunk não carregado
+        }
+
+        function grow() {
+            const size = sizeOf(++mass)
+            orbEntity.setProperty("fox:massa", Math.round(size * 60)) // o modelo tem 60 rochas; depois delas, só aumenta
+            // com teto em cima, sobe só até encostar nele
+            core.y = Math.max(core.y, Math.min(high.y + size * CORE.climb, roof - lerp(CORE.radius, size) - 1))
+            orbEntity.teleport(core)
         }
 
         function pullChunks() {
             for (const chunk of flying) {
                 const f = ++chunk.t / CORE.flight
                 if (f < 1 && chunk.blockEntity.isValid()) {
-                    chunk.blockEntity.teleport(flyTo(chunk.pos, high, f, chunk.side))
+                    chunk.blockEntity.teleport(flyTo(chunk.pos, core, f, chunk.side))
                     continue
                 }
                 flying.delete(chunk)
                 if (chunk.blockEntity.isValid()) chunk.blockEntity.remove()
-                orbEntity.setProperty("fox:massa", Math.round(++mass / CORE.mass * 60)) // o modelo tem 60 rochas e cresce com elas
-                if (mass % 3 === 0) sound(dim, "mob.irongolem.crack", high, 2, 0.8)
+                grow()
+                if (mass % 3 === 0) sound(dim, "mob.irongolem.crack", core, 2, 0.8)
             }
         }
 
         function sugar(charge, t) {
             const trapRadius = lerp(CORE.trapRadius, charge)
-            if (t % 2 === 0) for (const target of targetsIn(player, dim, high, lerp(CORE.suctionRadius, charge) + height * 0.8)) {
+            if (t % 2 === 0) for (const target of targetsIn(player, dim, core, lerp(CORE.suctionRadius, charge) + (core.y - ground.y) * 0.8)) {
                 if (trapped.has(target)) continue
-                if (distanceBetween(chestOf(target), high) > trapRadius + 1) { drag(player, target, up(high, -middleOf(target)), 2.2, 0.09); continue }
+                if (distanceBetween(chestOf(target), core) > trapRadius + 1) { drag(player, target, up(core, -middleOf(target)), 2.2, 0.09); continue }
                 if (bodyOf(target).id !== target.id || !overpower(player, target)) continue // sem chakra para um inimigo forte
-                trapped.set(target, normalize(addVec(chestOf(target), high, -1)))
+                trapped.set(target, normalize(addVec(chestOf(target), core, -1)))
             }
-            holdTrapped(high)
+            holdTrapped(core)
             if (t % 20 === 10) for (const target of trapped.keys()) hurt(player, target, CORE.trappedDamage)
         }
 
@@ -497,20 +572,30 @@ register({
             }
         }
 
-        function* explode(charge) {
-            const radius = lerp(CORE.explosion, charge), impact = up(ground, 1)
-            sound(dim, "random.explode", impact, 6, 0.5)
-            sound(dim, "mob.irongolem.crack", impact, 4, 0.4)
-            shakeCamera(player, 2 + charge * 1.5, 1.4)
+        function impact(charge) {
+            const radius = lerp(CORE.explosion, charge), center = up(ground, 1)
+            sound(dim, "random.explode", center, 6, 0.5)
+            sound(dim, "mob.irongolem.crack", center, 4, 0.4)
+            shakeCamera(player, Math.min(4, 2 + charge * 1.5), 1.4) // 4 é o máximo do jogo
             effect(dim, "fox:rin_anel", up(ground, 0.2), radius * 1.3)
             effect(dim, "fox:rin_poeira", up(ground, 0.3), radius * 1.4)
-            for (const target of targetsIn(player, dim, impact, radius)) {
+            for (const target of targetsIn(player, dim, center, radius)) {
                 hurt(player, target, lerp(CORE.finalDamage, charge))
-                shove(target, awayFrom(player, target, ground, radius).outward, 2.2 + charge * 2, 0.9)
+                shove(target, awayFrom(player, target, ground, radius).outward, 2.2 + Math.min(1.5, charge) * 2, 0.9)
             }
-            orbEntity.remove()
             dustBlast(dim, ground, radius)
-            for (const _ of devastate(dim, ground, lerp(CORE.craterRadius, charge), lerp(CORE.crater, charge), 2)) yield 1
+        }
+
+        // No fundo da cratera a pedra se parte, e os pedaços voam para fora
+        function shatter(orbRadius) {
+            removeOrb(orbEntity)
+            sound(dim, "random.explode", core, 4, 0.7)
+            sound(dim, "mob.irongolem.crack", core, 4, 0.6)
+            effect(dim, "fox:rin_poeira", core, orbRadius * 1.5)
+            for (let i = 0; i < 12; i++) {
+                const a = i / 12 * Math.PI * 2, outward = { x: Math.cos(a), y: 0, z: Math.sin(a) }
+                throwDebris(dim, up(addVec(core, outward, orbRadius * 0.5), orbRadius * 0.5), { x: outward.x * 0.9, y: randomBetween(0.8, 1.3), z: outward.z * 0.9 }, material)
+            }
         }
     },
 })

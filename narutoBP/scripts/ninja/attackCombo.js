@@ -2,7 +2,7 @@ import * as mc from "@minecraft/server"
 import { isUnseen } from "./intangible.js"
 import { isCasting } from "./seals.js"
 
-// Combo de socos e chutes do ataque comum. Cuida da animação e do impulso para a frente: o dano continua em modes.js.
+// Combo de socos e chutes do ataque comum. Só sai ao acertar uma entidade: em blocos e no ar fica o balanço do jogo. Cuida da animação e do impulso para a frente: o dano continua em modes.js.
 // A propriedade fox:ataque_corpo diz qual golpe toca, e o resource pack faz o resto
 // (animation_controllers/jogador/ataques.animation.json e animations/jogador/ataques.animation.json)
 const PROPERTY = "fox:ataque_corpo"
@@ -24,12 +24,12 @@ const PUNCH_1 = 0, PUNCH_2 = 1, KICKS = [2, 3, 4] // posições em COMBO
 const KICK_CHANCE = 0.4 // a cada sorteio: chute ou a dupla de socos. Com 0.4, um em cada quatro golpes é chute
 const LUNGE = 0.35 // força do impulso para a frente em cada golpe; para comparar, o dash usa 5
 const BUFFER = 3 // um ataque até estes ticks antes da hora fica guardado e sai assim que puder
-const DEFAULT_TICKS = 12 // quanto o soco do jogo continua liberado depois de cada balanço com ferramenta ou item
-const BLOCK_REACH = 5 // com uma ferramenta na mão e um bloco até esta distância, o braço está quebrando, não atacando
-const TOOLS = ["minecraft:is_pickaxe", "minecraft:is_axe", "minecraft:is_shovel", "minecraft:is_hoe"]
+const DEFAULT_TICKS = 12 // quanto o soco do jogo continua liberado depois de cada balanço que não acertou ninguém
+const AIM_REACH = 6 // com uma entidade na mira até esta distância, o balanço espera para ver se a acerta
+const HIT_WAIT = 2 // ticks dessa espera
 
 const states = new Map() // id do jogador -> { player, step, since, active, queued }
-const defaults = new Map() // id do jogador -> { player, until }: quebrando ou usando algo, com o soco do jogo
+const defaults = new Map() // id do jogador -> { player, until }: batendo em bloco, no ar ou usando algo, com o soco do jogo
 const lastUse = new Map() // id do jogador -> tick em que usou um item, o que também balança o braço
 
 function canStrike(player) {
@@ -86,28 +86,25 @@ export function interruptCombo(player) {
     if (state) Object.assign(state, { since: -100, active: false, queued: false })
 }
 
-// Quebrar, colocar e arremessar não são ataques: continuam com o balanço do jogo
+// Bater em blocos ou no ar, colocar e arremessar não são ataques: continuam com o balanço do jogo
 function allowDefault(player) {
     if (states.get(player.id)?.active || isCasting(player) || !MODES.includes(String(player.getProperty("fox:modes")))) return
     if (!defaults.has(player.id)) player.setProperty(PROPERTY, "padrao")
     defaults.set(player.id, { player, until: mc.system.currentTick + DEFAULT_TICKS })
 }
 
-function isMining(player) {
-    const hand = player.getComponent("minecraft:inventory")?.container?.getItem(player.selectedSlotIndex)
-    return !!hand && TOOLS.some(tag => hand.hasTag(tag)) && !!player.getBlockFromViewDirection({ maxDistance: BLOCK_REACH })
-}
-
-// Acertou alguém
+// Acertou alguém: o único jeito de sair um golpe do combo
 mc.world.afterEvents.entityHitEntity.subscribe(({ damagingEntity }) => {
     strike(/** @type {mc.Player} */ (damagingEntity))
 }, { entityTypes: ["minecraft:player"] })
 
-// Golpe no ar: enviado pelo animation controller do jogador (ataque_corpo) quando ele balança o braço
+// Todo balanço do braço: enviado pelo animation controller do jogador (ataque_corpo).
+// O aviso pode chegar antes do acerto: com alguém na mira, espera um instante para o soco do jogo não piscar antes do combo
 mc.system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
     if (id !== "fox:ataque_corpo" || !(sourceEntity instanceof mc.Player)) return
-    if (mc.system.currentTick - (lastUse.get(sourceEntity.id) ?? -100) <= 5 || isMining(sourceEntity)) return allowDefault(sourceEntity)
-    strike(sourceEntity)
+    const using = mc.system.currentTick - (lastUse.get(sourceEntity.id) ?? -100) <= 5
+    if (using || !sourceEntity.getEntitiesFromViewDirection({ maxDistance: AIM_REACH }).length) return allowDefault(sourceEntity)
+    mc.system.runTimeout(() => { if (sourceEntity.isValid()) allowDefault(sourceEntity) }, HIT_WAIT)
 })
 mc.world.afterEvents.itemUse.subscribe(({ source }) => { lastUse.set(source.id, mc.system.currentTick) })
 // colocar blocos, abrir portas: antes do evento, para chegar aqui primeiro que o balanço

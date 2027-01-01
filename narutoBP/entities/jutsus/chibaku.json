@@ -11,7 +11,7 @@
 					"type": "int",
 					"range": [
 						0,
-						60
+						100000
 					],
 					"default": 0,
 					"client_sync": true
@@ -54,13 +54,6 @@
 			"minecraft:pushable": {
 				"is_pushable": false,
 				"is_pushable_by_piston": false
-			},
-			"minecraft:timer": {
-				"time": 45,
-				"looping": false,
-				"time_down_event": {
-					"event": "fox:despawn"
-				}
 			}
 		},
 		"events": {

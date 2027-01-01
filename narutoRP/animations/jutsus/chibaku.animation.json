@@ -193,6 +193,225 @@
 				},
 				"rc59": {
 					"scale": "math.clamp(variable.massa - 59, 0, 1)"
+				},
+				"camada0": {
+					"scale": "1 - 0.2 * math.clamp((variable.massa - 70) / 40, 0, 1)"
+				},
+				"camada1": {
+					"scale": "1 - 0.14 * math.clamp((variable.massa - 115) / 50, 0, 1)"
+				},
+				"ra_c1_0": {
+					"scale": "variable.massa <= 60 ? 0 : math.min(1, 0.72 + (variable.massa - 60) * 0.04)"
+				},
+				"rb_c1_1": {
+					"scale": "variable.massa <= 62.6 ? 0 : math.min(1, 0.72 + (variable.massa - 62.6) * 0.04)"
+				},
+				"rc_c1_2": {
+					"scale": "variable.massa <= 65.2 ? 0 : math.min(1, 0.72 + (variable.massa - 65.2) * 0.04)"
+				},
+				"ra_c1_3": {
+					"scale": "variable.massa <= 67.8 ? 0 : math.min(1, 0.72 + (variable.massa - 67.8) * 0.04)"
+				},
+				"rb_c1_4": {
+					"scale": "variable.massa <= 70.4 ? 0 : math.min(1, 0.72 + (variable.massa - 70.4) * 0.04)"
+				},
+				"rc_c1_5": {
+					"scale": "variable.massa <= 73 ? 0 : math.min(1, 0.72 + (variable.massa - 73) * 0.04)"
+				},
+				"ra_c1_6": {
+					"scale": "variable.massa <= 75.6 ? 0 : math.min(1, 0.72 + (variable.massa - 75.6) * 0.04)"
+				},
+				"rb_c1_7": {
+					"scale": "variable.massa <= 78.2 ? 0 : math.min(1, 0.72 + (variable.massa - 78.2) * 0.04)"
+				},
+				"rc_c1_8": {
+					"scale": "variable.massa <= 80.8 ? 0 : math.min(1, 0.72 + (variable.massa - 80.8) * 0.04)"
+				},
+				"ra_c1_9": {
+					"scale": "variable.massa <= 83.4 ? 0 : math.min(1, 0.72 + (variable.massa - 83.4) * 0.04)"
+				},
+				"rb_c1_10": {
+					"scale": "variable.massa <= 86 ? 0 : math.min(1, 0.72 + (variable.massa - 86) * 0.04)"
+				},
+				"rc_c1_11": {
+					"scale": "variable.massa <= 88.6 ? 0 : math.min(1, 0.72 + (variable.massa - 88.6) * 0.04)"
+				},
+				"ra_c1_12": {
+					"scale": "variable.massa <= 91.2 ? 0 : math.min(1, 0.72 + (variable.massa - 91.2) * 0.04)"
+				},
+				"rb_c1_13": {
+					"scale": "variable.massa <= 93.8 ? 0 : math.min(1, 0.72 + (variable.massa - 93.8) * 0.04)"
+				},
+				"rc_c1_14": {
+					"scale": "variable.massa <= 96.4 ? 0 : math.min(1, 0.72 + (variable.massa - 96.4) * 0.04)"
+				},
+				"ra_c1_15": {
+					"scale": "variable.massa <= 99 ? 0 : math.min(1, 0.72 + (variable.massa - 99) * 0.04)"
+				},
+				"rb_c1_16": {
+					"scale": "variable.massa <= 101.6 ? 0 : math.min(1, 0.72 + (variable.massa - 101.6) * 0.04)"
+				},
+				"rc_c1_17": {
+					"scale": "variable.massa <= 104.2 ? 0 : math.min(1, 0.72 + (variable.massa - 104.2) * 0.04)"
+				},
+				"camada2": {
+					"scale": "1 - 0.08 * math.clamp((variable.massa - 170) / 55, 0, 1)"
+				},
+				"ra_c2_0": {
+					"scale": "variable.massa <= 106 ? 0 : math.min(1, 0.72 + (variable.massa - 106) * 0.04)"
+				},
+				"rb_c2_1": {
+					"scale": "variable.massa <= 109 ? 0 : math.min(1, 0.72 + (variable.massa - 109) * 0.04)"
+				},
+				"rc_c2_2": {
+					"scale": "variable.massa <= 112 ? 0 : math.min(1, 0.72 + (variable.massa - 112) * 0.04)"
+				},
+				"ra_c2_3": {
+					"scale": "variable.massa <= 115 ? 0 : math.min(1, 0.72 + (variable.massa - 115) * 0.04)"
+				},
+				"rb_c2_4": {
+					"scale": "variable.massa <= 118 ? 0 : math.min(1, 0.72 + (variable.massa - 118) * 0.04)"
+				},
+				"rc_c2_5": {
+					"scale": "variable.massa <= 121 ? 0 : math.min(1, 0.72 + (variable.massa - 121) * 0.04)"
+				},
+				"ra_c2_6": {
+					"scale": "variable.massa <= 124 ? 0 : math.min(1, 0.72 + (variable.massa - 124) * 0.04)"
+				},
+				"rb_c2_7": {
+					"scale": "variable.massa <= 127 ? 0 : math.min(1, 0.72 + (variable.massa - 127) * 0.04)"
+				},
+				"rc_c2_8": {
+					"scale": "variable.massa <= 130 ? 0 : math.min(1, 0.72 + (variable.massa - 130) * 0.04)"
+				},
+				"ra_c2_9": {
+					"scale": "variable.massa <= 133 ? 0 : math.min(1, 0.72 + (variable.massa - 133) * 0.04)"
+				},
+				"rb_c2_10": {
+					"scale": "variable.massa <= 136 ? 0 : math.min(1, 0.72 + (variable.massa - 136) * 0.04)"
+				},
+				"rc_c2_11": {
+					"scale": "variable.massa <= 139 ? 0 : math.min(1, 0.72 + (variable.massa - 139) * 0.04)"
+				},
+				"ra_c2_12": {
+					"scale": "variable.massa <= 142 ? 0 : math.min(1, 0.72 + (variable.massa - 142) * 0.04)"
+				},
+				"rb_c2_13": {
+					"scale": "variable.massa <= 145 ? 0 : math.min(1, 0.72 + (variable.massa - 145) * 0.04)"
+				},
+				"rc_c2_14": {
+					"scale": "variable.massa <= 148 ? 0 : math.min(1, 0.72 + (variable.massa - 148) * 0.04)"
+				},
+				"ra_c2_15": {
+					"scale": "variable.massa <= 151 ? 0 : math.min(1, 0.72 + (variable.massa - 151) * 0.04)"
+				},
+				"rb_c2_16": {
+					"scale": "variable.massa <= 154 ? 0 : math.min(1, 0.72 + (variable.massa - 154) * 0.04)"
+				},
+				"rc_c2_17": {
+					"scale": "variable.massa <= 157 ? 0 : math.min(1, 0.72 + (variable.massa - 157) * 0.04)"
+				},
+				"ra_c3_0": {
+					"scale": "variable.massa <= 158 ? 0 : math.min(1, 0.72 + (variable.massa - 158) * 0.04)"
+				},
+				"rb_c3_1": {
+					"scale": "variable.massa <= 161.2 ? 0 : math.min(1, 0.72 + (variable.massa - 161.2) * 0.04)"
+				},
+				"rc_c3_2": {
+					"scale": "variable.massa <= 164.4 ? 0 : math.min(1, 0.72 + (variable.massa - 164.4) * 0.04)"
+				},
+				"ra_c3_3": {
+					"scale": "variable.massa <= 167.6 ? 0 : math.min(1, 0.72 + (variable.massa - 167.6) * 0.04)"
+				},
+				"rb_c3_4": {
+					"scale": "variable.massa <= 170.8 ? 0 : math.min(1, 0.72 + (variable.massa - 170.8) * 0.04)"
+				},
+				"rc_c3_5": {
+					"scale": "variable.massa <= 174 ? 0 : math.min(1, 0.72 + (variable.massa - 174) * 0.04)"
+				},
+				"ra_c3_6": {
+					"scale": "variable.massa <= 177.2 ? 0 : math.min(1, 0.72 + (variable.massa - 177.2) * 0.04)"
+				},
+				"rb_c3_7": {
+					"scale": "variable.massa <= 180.4 ? 0 : math.min(1, 0.72 + (variable.massa - 180.4) * 0.04)"
+				},
+				"rc_c3_8": {
+					"scale": "variable.massa <= 183.6 ? 0 : math.min(1, 0.72 + (variable.massa - 183.6) * 0.04)"
+				},
+				"ra_c3_9": {
+					"scale": "variable.massa <= 186.8 ? 0 : math.min(1, 0.72 + (variable.massa - 186.8) * 0.04)"
+				},
+				"rb_c3_10": {
+					"scale": "variable.massa <= 190 ? 0 : math.min(1, 0.72 + (variable.massa - 190) * 0.04)"
+				},
+				"rc_c3_11": {
+					"scale": "variable.massa <= 193.2 ? 0 : math.min(1, 0.72 + (variable.massa - 193.2) * 0.04)"
+				},
+				"ra_c3_12": {
+					"scale": "variable.massa <= 196.4 ? 0 : math.min(1, 0.72 + (variable.massa - 196.4) * 0.04)"
+				},
+				"rb_c3_13": {
+					"scale": "variable.massa <= 199.6 ? 0 : math.min(1, 0.72 + (variable.massa - 199.6) * 0.04)"
+				},
+				"rc_c3_14": {
+					"scale": "variable.massa <= 202.8 ? 0 : math.min(1, 0.72 + (variable.massa - 202.8) * 0.04)"
+				},
+				"ra_c3_15": {
+					"scale": "variable.massa <= 206 ? 0 : math.min(1, 0.72 + (variable.massa - 206) * 0.04)"
+				},
+				"rb_c3_16": {
+					"scale": "variable.massa <= 209.2 ? 0 : math.min(1, 0.72 + (variable.massa - 209.2) * 0.04)"
+				},
+				"rc_c3_17": {
+					"scale": "variable.massa <= 212.4 ? 0 : math.min(1, 0.72 + (variable.massa - 212.4) * 0.04)"
+				},
+				"ra_solto_0": {
+					"rotation": [
+						8,
+						"query.life_time*9",
+						-20
+					],
+					"scale": "variable.massa <= 36 ? 0 : math.min(1, 0.6 + (variable.massa - 36) * 0.02)"
+				},
+				"rb_solto_1": {
+					"rotation": [
+						17,
+						"query.life_time*-11",
+						-12
+					],
+					"scale": "variable.massa <= 58 ? 0 : math.min(1, 0.6 + (variable.massa - 58) * 0.02)"
+				},
+				"rc_solto_2": {
+					"rotation": [
+						26,
+						"query.life_time*13",
+						-4
+					],
+					"scale": "variable.massa <= 80 ? 0 : math.min(1, 0.6 + (variable.massa - 80) * 0.02)"
+				},
+				"ra_solto_3": {
+					"rotation": [
+						35,
+						"query.life_time*-15",
+						4
+					],
+					"scale": "variable.massa <= 102 ? 0 : math.min(1, 0.6 + (variable.massa - 102) * 0.02)"
+				},
+				"rb_solto_4": {
+					"rotation": [
+						44,
+						"query.life_time*17",
+						12
+					],
+					"scale": "variable.massa <= 124 ? 0 : math.min(1, 0.6 + (variable.massa - 124) * 0.02)"
+				},
+				"rc_solto_5": {
+					"rotation": [
+						53,
+						"query.life_time*-19",
+						20
+					],
+					"scale": "variable.massa <= 146 ? 0 : math.min(1, 0.6 + (variable.massa - 146) * 0.02)"
 				}
 			}
 		},

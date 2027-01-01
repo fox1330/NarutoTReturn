@@ -1,6 +1,6 @@
 import * as mc from "@minecraft/server"
 import { effect, sound, startUseCooldown, cooldownOf } from "../jutsus/elements/base.js"
-import { RETURN, leaveBody, removeBody } from "./gateBody.js"
+import { DREAM, RETURN, leaveBody, removeBody } from "./gateBody.js"
 import { lockMovement } from "./inputLock.js"
 import { KURAMA } from "./jinchuuriki.js"
 import { tune } from "./loadBalance.js"
@@ -135,6 +135,7 @@ const black = (player, hold, fadeColor = NIGHT) => { try { player.camera.fade({ 
 /** O botão do pergaminho: entra, ou sai se já estiver lá */
 export function toggleGate(player) {
     if (!canOpenGate(player) || entering.has(player.id)) return
+    if (player.getDynamicProperty(DREAM) !== undefined) return player.onScreenDisplay.setActionBar(msg("§c", t("gate.failed"))) // preso num genjutsu (dreamWorld.js)
     if (insideGate(player)) return leave(player)
     const missing = cooldownOf(player, COOLDOWN)
     if (missing > 0) return player.onScreenDisplay.setActionBar(msg("§7", t("cooldown", Math.ceil(missing / 20))))

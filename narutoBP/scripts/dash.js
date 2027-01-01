@@ -3,7 +3,7 @@ import { chakraDownRate, chakraLeft } from "./chakra.js"
 import { effect, frontOf, sound, up } from "./jutsus/elements/base.js"
 import { interruptCombo } from "./ninja/attackCombo.js"
 import { BEAST_CLOAKS } from "./ninja/config.js"
-import { isHidden } from "./ninja/intangible.js"
+import { isUnseen } from "./ninja/intangible.js"
 import { tune } from "./ninja/loadBalance.js"
 import { isRising } from "./ninja/rising.js"
 import { isCasting } from "./ninja/seals.js"
@@ -50,7 +50,7 @@ function dash(player, state, now) {
     player.applyKnockback(dir.x, dir.z, strength, DASH.height)
     player.setProperty(PROPERTY, true)
     Object.assign(state, { used: true, readyAt: now + DASH.cooldown * 20, until: now + TICKS })
-    if (isHidden(player)) return
+    if (isUnseen(player)) return
     effect(player.dimension, "fox:fx_poeira", up(player.location, 0.2), 0.8)
     effect(player.dimension, "fox:fx_vento", up(player.location, 0.9), 0.4)
     sound(player.dimension, "mob.enderdragon.flap", player.location, 0.8, 1.9)
@@ -63,7 +63,7 @@ function update(player, now) {
         if (now >= state.until) {
             state.until = undefined
             player.setProperty(PROPERTY, false)
-        } else if (!isHidden(player)) effect(player.dimension, "fox:ar_rastro_nuvem", up(player.location, 0.9), 0.9, undefined, { red: 0.9, green: 0.95, blue: 1 })
+        } else if (!isUnseen(player)) effect(player.dimension, "fox:ar_rastro_nuvem", up(player.location, 0.9), 0.9, undefined, { red: 0.9, green: 0.95, blue: 1 })
     }
     if (player.isOnGround || player.isInWater || player.isClimbing) {
         state.air = 0

@@ -21,6 +21,16 @@
 //   hit_distance_from_projectile: a quantos blocos do projétil ele pega fogo nos inimigos. speed: blocos por tick (1 = 20 por segundo).
 // - roulette: mokuton_chance_percent é a chance, em %, de o elemento Madeira (Mokuton) sair na roleta. 16.67 = igual aos outros cinco; 0 = nunca; 100 = sempre.
 // - Mokuton, Houbi: cada golpe no domo custa chakra_per_blocked_hit + chakra_per_blocked_damage por ponto de dano que ele tiraria.
+// - doujutsu: com o Rinnegan num olho e o sharingan ou o mangekyou no outro, os dois valem juntos. sharingan_bonus_kept_with_rinnegan_percent é quanto do
+//   aumento do sharingan (ou do mangekyou) se soma ao do Rinnegan: 100 = tudo; 0 = só o do Rinnegan.
+// - Sharingan, 1 tomoe: chakra_vision_range é até onde se vê o chakra dos inimigos (0 desliga). sharingan_dodge_percent_per_tomoe é a chance de desviar de
+//   flechas e jutsus que voam, para cada tomoe (mangekyou_dodge_percent com o mangekyou), e dodge_wait_seconds, a espera entre um desvio e outro.
+// - Sharingan, 2 tomoes: copy_range é de que distância dá para copiar um jutsu visto (0 desliga), e copied_jutsu_lasts_seconds, quanto tempo ele fica guardado.
+// - Genjutsu: Sharingan (3 tomoes). No toque, crow_body_ready_seconds é quanto tempo ele espera um golpe, e crow_body_invisible_seconds, quanto tempo some.
+// - Genjutsu: Sharingan (3 tomoes). No toque, crow_body_ready_seconds é quanto tempo ele espera um golpe, e crow_body_invisible_seconds, quanto tempo some. Nesse tempo todo ele é invulnerável.
+//   Segurado, illusion_seconds é quanto dura a ilusão, illusion_clones, quantas cópias atacam, e clone_damage (1 a 20) e clone_health (de 10 em 10, até 200),
+//   a força de cada uma. mob_damage_per_second é o dano em bichos, que ficam parados no lugar em vez de ir para a ilusão.
+// - Domu: o corpo fica escuro e duro. resistance_level é a resistência (0 a 4) e taijutsu_bonus_percent, o aumento do soco. Um jutsu de raio quebra o Domu.
 // - Rinnegan, Caminho Preta: chakra_absorbed_percent é quanto do custo do jutsu absorvido vira chakra seu (100 = tudo). Rasengan, bijuudama e o Shukaku
 //   não têm custo: valem chakra_from_jutsus_without_cost.
 // - Rinnegan, Naraka: tap_current_health_damage_percent é a parte da vida ATUAL do alvo que o Rei do Inferno tira. Atributos, olhos, modos e armadura não mudam
@@ -82,7 +92,14 @@ export default {
         "mangekyou_ninjutsu_percent": 40,
         "rinnegan_ninjutsu_percent": 30,
         "rinnegan_taijutsu_percent": 30,
-        "rinnegan_resistance_level": 1
+        "rinnegan_resistance_level": 1,
+        "sharingan_bonus_kept_with_rinnegan_percent": 100,
+        "chakra_vision_range": 24,
+        "sharingan_dodge_percent_per_tomoe": 15,
+        "mangekyou_dodge_percent": 50,
+        "dodge_wait_seconds": 1.5,
+        "copy_range": 32,
+        "copied_jutsu_lasts_seconds": 120
     },
     "roulette": {
         "mokuton_chance_percent": 16.67
@@ -309,6 +326,46 @@ export default {
                 "radius": 5,
                 "duration_seconds": 7,
                 "range": 24
+            },
+            "Doryuudan": {
+                "chakra_cost": 50,
+                "cooldown_seconds": 12,
+                "damage_per_bullet": 2.2,
+                "bullets_on_tap": 5,
+                "bullets_when_held": 18,
+                "range": 45,
+                "speed": 1.35
+            },
+            "Doryou Dango": {
+                "chakra_cost": 60,
+                "cooldown_seconds": 14,
+                "damage": 13,
+                "radius": 2.2,
+                "range": 34,
+                "speed": 0.95
+            },
+            "Shinjuu Zanshu no Jutsu": {
+                "chakra_cost": 40,
+                "cooldown_seconds": 14,
+                "damage": 7,
+                "hold_duration_seconds": 4,
+                "range": 18
+            },
+            "Domu": {
+                "chakra_cost": 45,
+                "cooldown_seconds": 30,
+                "duration_seconds": 15,
+                "resistance_level": 2,
+                "taijutsu_bonus_percent": 30
+            },
+            "Sando no Jutsu": {
+                "chakra_cost": 110,
+                "cooldown_seconds": 30,
+                "damage": 28,
+                "radius": 4,
+                "range": 32,
+                "size": 2.2,
+                "crushed_duration_seconds": 1.3
             }
         },
         "water": {
@@ -666,6 +723,23 @@ export default {
             "Rasengan": {
                 "cooldown_seconds": 20,
                 "damage": 7
+            }
+        },
+        "sharingan": {
+            "Genjutsu: Sharingan": {
+                "chakra_cost": 30,
+                "cooldown_seconds": 20,
+                "crow_body_ready_seconds": 10,
+                "crow_body_invisible_seconds": 5,
+                "illusion_hold_seconds": 1,
+                "illusion_extra_chakra_cost": 70,
+                "illusion_cooldown_seconds": 45,
+                "illusion_range": 18,
+                "illusion_seconds": 15,
+                "illusion_clones": 8,
+                "clone_damage": 3,
+                "clone_health": 30,
+                "mob_damage_per_second": 2
             }
         }
     },

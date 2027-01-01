@@ -35,7 +35,7 @@ export const PER_LEVEL = {
 export const JUTSU_BOOST = { taijutsu: 0, modes: 0 }
 
 // O que os olhos dão enquanto estão ativos, em % (por cima do que veio dos atributos)
-export const DOUJUTSU = { ninjutsuPerTomoe: 10, mangekyouNinjutsu: 40, rinneganNinjutsu: 30, rinneganTaijutsu: 30, rinneganResistance: 1 }
+export const DOUJUTSU = { ninjutsuPerTomoe: 10, mangekyouNinjutsu: 40, rinneganNinjutsu: 30, rinneganTaijutsu: 30, rinneganResistance: 1, hybridShare: 100 }
 
 export const CHAKRA = {
     starting: 100, // chakra máximo no nível 0
@@ -102,6 +102,7 @@ export const CUSTOMIZATIONS = [
     { id: "jonin", category: "clothes", part: "roupa" }, // modelo próprio: geometry.roupa_jonin
     { id: "akatsuki", category: "clothes", part: "manto" }, // vai por cima das roupas; geometry.roupa_akatsuki; a saia se mexe em animations/jogador/manto_akatsuki.animation.json
     { id: "traje_obito", category: "clothes", part: "roupa" }, // geometry.roupa_traje_obito; por baixo do manto Akatsuki só aparecem a calça, os pés e as luvas
+    { id: "traje_madara", category: "clothes", part: "roupa" }, // geometry.roupa_traje_madara; por baixo do manto Akatsuki a armadura some
     { id: "piercings", category: "accessories", part: "rosto" },
     // bandanas: textures/personalizacao/bandanas/<id>.png; a ordem fica em variable.bandana e controller.render.bandana.
     // Com bandana, o cabelo troca para geometry.cabelo_<id>_bandana (cabelos_bandana.geo.json), que fica apertado por ela
@@ -143,6 +144,11 @@ export const JUTSUS = [
     { id: "jutsu_doryuheki", element: "terra", name: "Doryuuheki", icon: "jutsu_doryuheki" },
     { id: "jutsu_doryuso", element: "terra", name: "Doryuusou", icon: "jutsu_doryuso" },
     { id: "jutsu_yominuma", element: "terra", name: "Yomi Numa", icon: "jutsu_yominuma" },
+    { id: "jutsu_doryudan", element: "terra", name: "Doryuudan", icon: "jutsu_doryudan" },
+    { id: "jutsu_doryodango", element: "terra", name: "Doryou Dango", icon: "jutsu_doryodango" },
+    { id: "jutsu_zanshu", element: "terra", name: "Shinjuu Zanshu no Jutsu", icon: "jutsu_zanshu" },
+    { id: "jutsu_domu", element: "terra", name: "Domu", icon: "jutsu_domu" },
+    { id: "jutsu_sando", element: "terra", name: "Sando no Jutsu", icon: "jutsu_sando" },
     { id: "jutsu_teppodama", element: "agua", name: "Teppoudama", icon: "jutsu_teppodama" },
     { id: "jutsu_suiro", element: "agua", name: "Suirou no Jutsu", icon: "jutsu_suiro" },
     { id: "jutsu_suijinheki", element: "agua", name: "Suijinheki", icon: "jutsu_suijinheki" },
@@ -173,7 +179,7 @@ export const JUTSUS = [
 ]
 
 // Entram sozinhos na segunda hotbar, sem escolher no pergaminho, enquanto a forma está ativa (forms: valores de fox:modes)
-// ou enquanto o mangekyou está nos olhos (eyes: um dos MANGEKYOUS, em playerData.js).
+// ou enquanto o olho certo está ativo (eyes: um dos MANGEKYOUS, em playerData.js; tomoes: tantos tomoes, ou qualquer mangekyou).
 export const FORM_JUTSUS = [
     { id: "bijudama_item", forms: BEAST_CLOAKS, name: "Bijuudama", icon: "bijuudama" },
     { id: "manto_garras", forms: BEAST_CLOAKS, name: "Claw Strike", icon: "manto_garras" }, // jutsus/kcCloak.js
@@ -183,6 +189,7 @@ export const FORM_JUTSUS = [
     { id: "manto_agarrao", forms: BEAST_CLOAKS, name: "Grab and Slam", icon: "manto_agarrao" },
     { id: "mk_amaterasu", eyes: "sasuke", name: "Amaterasu", icon: "mk_amaterasu" }, // jutsus/mangekyou.js
     { id: "mk_kamui", eyes: "obito", name: "Kamui", icon: "mk_kamui" },
+    { id: "sh_genjutsu", tomoes: 3, name: "Genjutsu: Sharingan", icon: "sh_genjutsu" }, // jutsus/genjutsu.js
 ]
 
 // O dano é o mesmo para qualquer alvo: a conta está em ninja/combat.js, e o dano base de cada jutsu, no arquivo dele.

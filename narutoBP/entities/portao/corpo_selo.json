@@ -27,6 +27,16 @@
 					"client_sync": true,
 					"default": "none"
 				},
+				"fox:olho_rinnegan": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"fox:domu": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
 				"fox:doujutsu": {
 					"type": "enum",
 					"values": [
@@ -81,7 +91,8 @@
 					"values": [
 						"none",
 						"jonin",
-						"traje_obito"
+						"traje_obito",
+						"traje_madara"
 					],
 					"client_sync": true,
 					"default": "none"

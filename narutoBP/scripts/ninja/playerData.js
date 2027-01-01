@@ -23,11 +23,18 @@ export const maxChakraOf = (player, level = levelOf(player, "chakra")) => Math.r
 
 export const canUseSharingan = player => clanOf(player)?.id === "uchiha"
 
-// O rinnegan é permanente: fica gravado no jogador, e a propriedade só o mostra nos olhos
+// O rinnegan é permanente: fica gravado no jogador, e as propriedades só o mostram nos olhos.
+// Com o sharingan ou o mangekyou ligado (fox:doujutsu), ele fica só no olho esquerdo, e valem os dois: fox:olho_rinnegan
 export const hasRinnegan = player => player.getDynamicProperty("fox:rinnegan") === true
+/** O que fica em fox:doujutsu quando o sharingan está desligado */
+export const restingEyes = player => hasRinnegan(player) ? "rinnegan" : "none"
+export function showRinnegan(player) {
+    player.setProperty("fox:olho_rinnegan", hasRinnegan(player))
+    if (!tomoeOf(player) && !mangekyouOf(player)) player.setProperty("fox:doujutsu", restingEyes(player))
+}
 export function setRinnegan(player, active) {
     player.setDynamicProperty("fox:rinnegan", active ? true : undefined)
-    player.setProperty("fox:doujutsu", active ? "rinnegan" : "none")
+    showRinnegan(player)
 }
 
 export const SHARINGAN_LEVELS = ["none", "sharingan1", "sharingan2", "sharingan3"] // o índice é o número de tomoe
@@ -40,9 +47,9 @@ export const mangekyouName = id => id[0].toUpperCase() + id.slice(1)
 
 // % a mais que os olhos dão agora em cada atributo
 export function eyeBonus(player) {
-    if (hasRinnegan(player)) return { ninjutsu: DOUJUTSU.rinneganNinjutsu, taijutsu: DOUJUTSU.rinneganTaijutsu }
-    if (mangekyouOf(player)) return { ninjutsu: DOUJUTSU.mangekyouNinjutsu, taijutsu: 0 }
-    return { ninjutsu: tomoeOf(player) * DOUJUTSU.ninjutsuPerTomoe, taijutsu: 0 }
+    const sharingan = mangekyouOf(player) ? DOUJUTSU.mangekyouNinjutsu : tomoeOf(player) * DOUJUTSU.ninjutsuPerTomoe
+    if (!hasRinnegan(player)) return { ninjutsu: sharingan, taijutsu: 0 }
+    return { ninjutsu: DOUJUTSU.rinneganNinjutsu + sharingan * DOUJUTSU.hybridShare / 100, taijutsu: DOUJUTSU.rinneganTaijutsu }
 }
 
 // A marca (tag) permite usar o clã e o elemento em comandos: @a[tag=cla_uchiha], @a[tag=elemento_fogo]
@@ -53,7 +60,7 @@ function assign(player, kind, list, id) {
 }
 export function setClan(player, id) {
     assign(player, "cla", CLANS, id)
-    if (!canUseSharingan(player) && !hasRinnegan(player)) player.setProperty("fox:doujutsu", "none")
+    if (!canUseSharingan(player)) player.setProperty("fox:doujutsu", restingEyes(player))
 }
 export const setElement = (player, id) => assign(player, "elemento", ELEMENTS, id)
 

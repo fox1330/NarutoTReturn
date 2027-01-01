@@ -3,7 +3,8 @@ import { ActionFormData } from "@minecraft/server-ui"
 import { KURAMA, canUseKcCloak, canUseShukakuMode, onFreed } from "./jinchuuriki.js"
 import { regenerationPaused } from "./combat.js"
 import { BEAST_CLOAKS, DOUJUTSU, FORMS } from "./config.js"
-import { activeForm, MANGEKYOUS, SHARINGAN_LEVELS, applyHealth, setRinnegan, canUseSharingan, eyeBonus, healthProportion, hasRinnegan, mangekyouName, mangekyouOf, tomoeOf } from "./playerData.js"
+import { domuResistance } from "./domu.js"
+import { activeForm, MANGEKYOUS, SHARINGAN_LEVELS, applyHealth, setRinnegan, canUseSharingan, eyeBonus, healthProportion, hasRinnegan, mangekyouName, mangekyouOf, restingEyes, showRinnegan, tomoeOf } from "./playerData.js"
 import { justLeft, susanooColorOf, endSusanoo, summonSusanoo, switchSusanooColor } from "./perfectSusanoo.js"
 import { isRising } from "./rising.js"
 import { cancelTransformation, transformKcCloak4 } from "../transformation.js"
@@ -63,10 +64,9 @@ function formCard(player, form) {
 }
 
 function sharinganCard(player) {
-    const allowed = canUseSharingan(player) && !hasRinnegan(player), tomoe = tomoeOf(player), mangekyou = mangekyouOf(player)
-    const state = hasRinnegan(player) ? ["§8", t("sharingan.replaced")]
-        : !allowed ? ["§8", t("sharingan.uchiha_only")]
-        : tomoe || mangekyou ? [`§a${mangekyou ? mangekyouName(mangekyou) : `${tomoe} tomoe`}  §d+${eyeBonus(player).ninjutsu}% `, t("attribute.ninjutsu"), "\n§7", t("click_change")] : ["§7", t("disabled"), "\n§7", t("click_awaken")]
+    const allowed = canUseSharingan(player), tomoe = tomoeOf(player), mangekyou = mangekyouOf(player), hybrid = hasRinnegan(player) ? " §d+ Rinnegan" : ""
+    const state = !allowed ? ["§8", t("sharingan.uchiha_only")]
+        : tomoe || mangekyou ? [`§a${mangekyou ? mangekyouName(mangekyou) : `${tomoe} tomoe`}${hybrid || " "} §d+${eyeBonus(player).ninjutsu}% `, t("attribute.ninjutsu"), "\n§7", t("click_change")] : ["§7", t("disabled"), "\n§7", t("click_awaken")]
     return {
         text: msg(allowed ? "§c" : "§8", mangekyou ? "Mangekyou Sharingan\n" : "Sharingan\n", ...state),
         image: mangekyou ? `mangekyou_${mangekyou}` : `sharingan_${allowed ? tomoe || 1 : "bloqueado"}`,
@@ -75,7 +75,7 @@ function sharinganCard(player) {
 }
 
 function mangekyouCard(player, id) {
-    const allowed = canUseSharingan(player) && !hasRinnegan(player), active = mangekyouOf(player) === id
+    const allowed = canUseSharingan(player), active = mangekyouOf(player) === id
     return {
         text: allowed ? msg("§c", mangekyouName(id), `\n§d+${DOUJUTSU.mangekyouNinjutsu}%`) : msg("§8", mangekyouName(id), "\nUchiha"),
         image: `mangekyou_mini_${id}${allowed ? "" : "_bloqueado"}`,
@@ -159,20 +159,21 @@ mc.system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity }) => {
 
 //-----------------DOUJUTSUS------------------------//
 // Cada clique passa ao próximo nível: 1, 2, 3 tomoe e desligado. Com o mangekyou ativo, volta para os 3 tomoe.
+// Quem tem o rinnegan fica com ele no olho esquerdo; desligar o sharingan devolve o rinnegan aos dois
 // Só muda os olhos, então funciona junto com qualquer forma
 function advanceSharingan(player) {
-    if (!canUseSharingan(player) || hasRinnegan(player)) {
+    if (!canUseSharingan(player)) {
         player.playSound("note.bass", { pitch: 0.7 })
         return
     }
     const tomoe = mangekyouOf(player) ? 3 : (tomoeOf(player) + 1) % SHARINGAN_LEVELS.length
-    player.setProperty("fox:doujutsu", SHARINGAN_LEVELS[tomoe])
+    player.setProperty("fox:doujutsu", tomoe ? SHARINGAN_LEVELS[tomoe] : restingEyes(player))
     player.playSound("random.orb", { pitch: tomoe ? 0.5 + tomoe * 0.15 : 1.2 })
 }
 
 // Clicar no que já está ativo volta para os 3 tomoe
 function switchMangekyou(player, id) {
-    if (!canUseSharingan(player) || hasRinnegan(player)) {
+    if (!canUseSharingan(player)) {
         player.playSound("note.bass", { pitch: 0.7 })
         return
     }
@@ -247,7 +248,7 @@ mc.world.afterEvents.playerSpawn.subscribe(({ player }) => {
     // a entidade não volta com o jogador, nem depois de morrer
     if (player.getProperty("fox:modes") === "susanoop") revertForm(player)
     // o rinnegan continua depois de morrer ou sair do mundo
-    if (hasRinnegan(player)) player.setProperty("fox:doujutsu", "rinnegan")
+    showRinnegan(player)
 })
 
 //-----------------EFEITOS DA FORMA------------------------//
@@ -255,7 +256,7 @@ mc.world.afterEvents.playerSpawn.subscribe(({ player }) => {
 const DURATION = 400 // renovada na metade; se algo falhar, o efeito acaba sozinho em 20 s
 const EFFECTS = { // nível de cada um na forma
     // a do rinnegan vale mesmo sem forma; com as duas, fica a maior
-    resistance: (form, player) => Math.max(form?.resistance ?? 0, hasRinnegan(player) ? DOUJUTSU.rinneganResistance : 0),
+    resistance: (form, player) => Math.max(form?.resistance ?? 0, hasRinnegan(player) ? DOUJUTSU.rinneganResistance : 0, domuResistance(player)),
     speed: form => Math.max(0, form?.speed ?? 0),
     slowness: form => Math.max(0, -(form?.speed ?? 0)),
     jump_boost: form => form?.jump ?? 0,

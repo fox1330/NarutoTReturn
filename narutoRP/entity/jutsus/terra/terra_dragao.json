@@ -1,0 +1,33 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:terra_dragao",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/terra/terra_dragao"
+			},
+			"geometry": {
+				"default": "geometry.terra_dragao"
+			},
+			"animations": {
+				"surgir": "animation.terra_dragao.surgir",
+				"vivo": "animation.terra_dragao.vivo",
+				"golpe": "animation.terra_dragao.golpe",
+				"sumir": "animation.terra_dragao.sumir",
+				"controle": "controller.animation.terra"
+			},
+			"scripts": {
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

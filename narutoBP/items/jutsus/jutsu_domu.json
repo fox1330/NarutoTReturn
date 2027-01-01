@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.10",
+	"minecraft:item": {
+		"description": {
+			"identifier": "fox:jutsu_domu",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"minecraft:display_name": {
+				"value": "Doton: Domu"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:icon": "jutsu_domu",
+			"minecraft:cooldown": {
+				"category": "jutsu_domu",
+				"duration": 30
+			},
+			"minecraft:hand_equipped": false
+		}
+	}
+}

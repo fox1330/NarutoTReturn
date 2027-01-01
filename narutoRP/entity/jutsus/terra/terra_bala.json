@@ -1,0 +1,33 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:terra_bala",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/terra/terra_bala"
+			},
+			"geometry": {
+				"default": "geometry.terra_bala"
+			},
+			"animations": {
+				"surgir": "animation.terra_bala.surgir",
+				"vivo": "animation.terra_bala.vivo",
+				"golpe": "animation.terra_bala.golpe",
+				"sumir": "animation.terra_bala.sumir",
+				"controle": "controller.animation.terra"
+			},
+			"scripts": {
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

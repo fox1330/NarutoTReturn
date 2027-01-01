@@ -8,6 +8,12 @@ const active = new Map() // id do jogador -> { player, until, since, hidden }
 export const isIntangible = entity => active.has(entity.id)
 /** Sumido pelo Kamui (jutsus/selfKamui.js): além de intangível, ninguém o vê */
 export const isHidden = entity => !!active.get(entity.id)?.hidden
+// Desfeito em corvos (crowVeil.js): ninguém o vê, e nada o acerta. id do jogador -> { player, until }
+export const veiled = new Map()
+/** Ninguém o vê, pelo Kamui ou pelos corvos */
+export const isUnseen = entity => isHidden(entity) || veiled.has(entity.id)
+/** Nenhum jutsu o acerta nem o prende, pelo Kamui ou pelos corvos */
+export const isUntouchable = entity => isIntangible(entity) || veiled.has(entity.id)
 export const intangiblePlayers = () => [...active.values()]
 
 export function startIntangible(player, ticks, hidden = false) {

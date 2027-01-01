@@ -1,0 +1,33 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:terra_lanca",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/terra/terra_lanca"
+			},
+			"geometry": {
+				"default": "geometry.terra_lanca"
+			},
+			"animations": {
+				"surgir": "animation.terra_lanca.surgir",
+				"vivo": "animation.terra_lanca.vivo",
+				"golpe": "animation.terra_lanca.golpe",
+				"sumir": "animation.terra_lanca.sumir",
+				"controle": "controller.animation.terra"
+			},
+			"scripts": {
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

@@ -222,6 +222,17 @@
 				"texture.rinnegan"
 			]
 		},
+		"controller.render.rinnegan_esquerdo": {
+			"geometry": "geometry.rinnegan_esquerdo",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"texture.rinnegan"
+			]
+		},
 		"controller.render.mangekyou": {
 			"arrays": {
 				"textures": {
@@ -280,6 +291,98 @@
 				},
 				{
 					"leftArm": "v.two_handed_map || (!query.item_is_charged && (v.offhand_map_or_photo || (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)))"
+				}
+			]
+		},
+		"controller.render.roupa_traje_madara": {
+			"geometry": "geometry.roupa_traje_madara",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"texture.roupa_traje_madara"
+			],
+			"part_visibility": [
+				{
+					"*": true
+				},
+				{
+					"madara_cinto": "!variable.roupa_akatsuki"
+				},
+				{
+					"madara_peito": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_saia": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_f": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_t": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_fm": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_tm": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_c": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_abaL": "!variable.roupa_akatsuki"
+				},
+				{
+					"manto_abaR": "!variable.roupa_akatsuki"
+				},
+				{
+					"madara_manga_left": "!variable.roupa_akatsuki"
+				},
+				{
+					"madara_ombro_left": "!variable.roupa_akatsuki"
+				},
+				{
+					"madara_gola_left": "!variable.roupa_akatsuki"
+				},
+				{
+					"madara_manga_right": "!variable.roupa_akatsuki"
+				},
+				{
+					"madara_ombro_right": "!variable.roupa_akatsuki"
+				},
+				{
+					"madara_gola_right": "!variable.roupa_akatsuki"
+				}
+			]
+		},
+		"controller.render.roupa_traje_madara_braco": {
+			"geometry": "geometry.roupa_traje_madara",
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"texture.roupa_traje_madara"
+			],
+			"part_visibility": [
+				{
+					"*": false
+				},
+				{
+					"rightArm": "query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'pergaminho' || variable.segura_jutsu || v.mainhand_map_or_photo"
+				},
+				{
+					"leftArm": "v.two_handed_map || (!query.item_is_charged && (v.offhand_map_or_photo || (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)))"
+				},
+				{
+					"madara_manga_right": "!variable.roupa_akatsuki && (query.get_equipped_item_name(0, 1) == '' || query.get_equipped_item_name(0, 1) == 'pergaminho' || variable.segura_jutsu || v.mainhand_map_or_photo)"
+				},
+				{
+					"madara_manga_left": "!variable.roupa_akatsuki && (v.two_handed_map || (!query.item_is_charged && (v.offhand_map_or_photo || (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0))))"
 				}
 			]
 		},

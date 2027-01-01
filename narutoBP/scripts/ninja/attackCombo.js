@@ -1,5 +1,5 @@
 import * as mc from "@minecraft/server"
-import { isHidden } from "./intangible.js"
+import { isUnseen } from "./intangible.js"
 import { isCasting } from "./seals.js"
 
 // Combo de socos e chutes do ataque comum. Cuida da animação e do impulso para a frente: o dano continua em modes.js.
@@ -36,7 +36,7 @@ function canStrike(player) {
     return MODES.includes(String(player.getProperty("fox:modes")))
         && player.getProperty("fox:attacks") === "none" // rasengan e chidori têm a pose deles
         && player.getProperty("fox:pose") === "none"
-        && !isHidden(player)
+        && !isUnseen(player)
         && !player.isSwimming && !player.isGliding && !player.isSleeping
         && !player.getComponent("minecraft:riding")
         && (player.getComponent("minecraft:health")?.currentValue ?? 0) > 0

@@ -3,6 +3,9 @@
 	"fox:agua_selo": {
 		"sound": "coral"
 	},
+	"fox:muralha_terra": {
+		"sound": "stone"
+	},
 	"fox:portao_selo": {
 		"sound": "wood"
 	}

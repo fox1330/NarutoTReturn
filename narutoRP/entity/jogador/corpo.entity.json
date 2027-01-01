@@ -36,6 +36,7 @@
 				"roupa_jonin": "textures/personalizacao/roupas/jonin",
 				"roupa_akatsuki": "textures/personalizacao/roupas/akatsuki",
 				"roupa_traje_obito": "textures/personalizacao/roupas/traje_obito",
+				"roupa_traje_madara": "textures/personalizacao/roupas/traje_madara",
 				"bandana_konoha": "textures/personalizacao/bandanas/konoha",
 				"bandana_suna": "textures/personalizacao/bandanas/suna",
 				"bandana_kiri": "textures/personalizacao/bandanas/kiri",
@@ -76,6 +77,7 @@
 				"chakra_roupa_akatsuki": "geometry.chakra_roupa_akatsuki",
 				"chakra_roupa_jonin": "geometry.chakra_roupa_jonin",
 				"chakra_roupa_traje_obito": "geometry.chakra_roupa_traje_obito",
+				"chakra_roupa_traje_madara": "geometry.chakra_roupa_traje_madara",
 				"chakra_bandana": "geometry.chakra_bandana",
 				"chakra_bandana_espetado": "geometry.chakra_bandana_espetado",
 				"chakra_bandana_rebelde": "geometry.chakra_bandana_rebelde",
@@ -126,6 +128,7 @@
 				"smode": "geometry.smode1",
 				"headLayer": "geometry.headLayer",
 				"mangekyou": "geometry.mangekyou",
+				"rinnegan_esquerdo": "geometry.rinnegan_esquerdo",
 				"roupa_jonin": "geometry.roupa_jonin",
 				"mascara_guerra": "geometry.mascara_guerra",
 				"mascara_tobi": "geometry.mascara_tobi",
@@ -134,6 +137,7 @@
 				"mascara_pano": "geometry.mascara_pano",
 				"roupa_akatsuki": "geometry.roupa_akatsuki",
 				"roupa_traje_obito": "geometry.roupa_traje_obito",
+				"roupa_traje_madara": "geometry.roupa_traje_madara",
 				"bandana": "geometry.bandana",
 				"bandana_espetado": "geometry.bandana_espetado",
 				"bandana_rebelde": "geometry.bandana_rebelde",
@@ -287,10 +291,14 @@
 					"variable.sharingan2 = variable.tem_jogador && query.property('fox:doujutsu')=='sharingan2';",
 					"variable.sharingan3 = variable.tem_jogador && query.property('fox:doujutsu')=='sharingan3';",
 					"variable.rinnegan = variable.tem_jogador && query.property('fox:doujutsu')=='rinnegan';",
+					"variable.domu = variable.tem_jogador && query.property('fox:domu');",
+					//olho hibrido: o rinnegan no esquerdo, o sharingan ou o mangekyou no direito
+					"variable.olho_rinnegan = variable.tem_jogador && query.property('fox:olho_rinnegan');",
 					"variable.mangekyou = !variable.tem_jogador ? 0 : ((query.property('fox:doujutsu')=='mangekyou_sasuke') * 1 + (query.property('fox:doujutsu')=='mangekyou_obito') * 2 + (query.property('fox:doujutsu')=='mangekyou_madara') * 3);",
 					"variable.piercings = variable.tem_jogador && query.property('fox:rosto')=='piercings';",
 					"variable.roupa_jonin = variable.tem_jogador && query.property('fox:roupa')=='jonin';",
 					"variable.roupa_traje_obito = variable.tem_jogador && query.property('fox:roupa')=='traje_obito';",
+					"variable.roupa_traje_madara = variable.tem_jogador && query.property('fox:roupa')=='traje_madara';",
 					"variable.bandana = !variable.tem_jogador ? 0 : ((query.property('fox:bandana')=='konoha') * 1 + (query.property('fox:bandana')=='suna') * 2 + (query.property('fox:bandana')=='kiri') * 3 + (query.property('fox:bandana')=='kumo') * 4 + (query.property('fox:bandana')=='iwa') * 5);",
 					"variable.roupa_akatsuki = variable.tem_jogador && query.property('fox:manto')=='akatsuki';",
 					"variable.mascara = !variable.tem_jogador ? 0 : ((query.property('fox:mascara')=='guerra') * 1 + (query.property('fox:mascara')=='tobi') * 2 + (query.property('fox:mascara')=='obito') * 3 + (query.property('fox:mascara')=='anbu') * 4);",
@@ -320,7 +328,7 @@
 						"cabelo_balanco": "variable.cabelo > 0"
 					},
 					{
-						"manto_balanco": "(variable.roupa_akatsuki || variable.roupa_traje_obito)"
+						"manto_balanco": "(variable.roupa_akatsuki || variable.roupa_traje_obito || variable.roupa_traje_madara)"
 					},
 					{
 						"smode_base": "variable.smode"
@@ -410,7 +418,10 @@
 			"render_controllers": [
 				"controller.render.locator",
 				{
-					"controller.render.player.third_person": "!v.kc_cloak4"
+					"controller.render.player.third_person": "!variable.domu&&!v.kc_cloak4"
+				},
+				{
+					"controller.render.player.third_person_domu": "variable.domu&&!v.kc_cloak4"
 				},
 				{
 					"controller.render.rinnegan": "variable.rinnegan&&!v.kc_cloak4"
@@ -422,10 +433,16 @@
 					"controller.render.olhos": "(variable.sharingan1||variable.sharingan2||variable.sharingan3)&&!v.kc_cloak4"
 				},
 				{
+					"controller.render.rinnegan_esquerdo": "variable.olho_rinnegan&&(variable.mangekyou > 0||variable.sharingan1||variable.sharingan2||variable.sharingan3)&&!v.kc_cloak4"
+				},
+				{
 					"controller.render.roupa_jonin": "variable.roupa_jonin&&!v.kc_cloak4"
 				},
 				{
 					"controller.render.roupa_traje_obito": "variable.roupa_traje_obito&&!v.kc_cloak4"
+				},
+				{
+					"controller.render.roupa_traje_madara": "variable.roupa_traje_madara&&!v.kc_cloak4"
 				},
 				{
 					"controller.render.roupa_akatsuki": "variable.roupa_akatsuki&&!v.kc_cloak4"
@@ -459,6 +476,9 @@
 				},
 				{
 					"controller.render.chakra_roupa_traje_obito": "variable.roupa_traje_obito&&variable.manto_chakra&&!v.kc_cloak4"
+				},
+				{
+					"controller.render.chakra_roupa_traje_madara": "variable.roupa_traje_madara&&variable.manto_chakra&&!v.kc_cloak4"
 				},
 				{
 					"controller.render.chakra_roupa_akatsuki": "variable.roupa_akatsuki&&variable.manto_chakra&&!v.kc_cloak4"

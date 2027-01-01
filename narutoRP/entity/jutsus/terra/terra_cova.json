@@ -1,0 +1,33 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:terra_cova",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/terra/terra_cova"
+			},
+			"geometry": {
+				"default": "geometry.terra_cova"
+			},
+			"animations": {
+				"surgir": "animation.terra_cova.surgir",
+				"vivo": "animation.terra_cova.vivo",
+				"golpe": "animation.terra_cova.golpe",
+				"sumir": "animation.terra_cova.sumir",
+				"controle": "controller.animation.terra"
+			},
+			"scripts": {
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

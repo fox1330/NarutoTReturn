@@ -17,6 +17,9 @@
 		"mk_amaterasu": {
 			"textures": "textures/items/mk_amaterasu"
 		},
+		"sh_genjutsu": {
+			"textures": "textures/items/sh_genjutsu"
+		},
 		"mk_kamui": {
 			"textures": "textures/items/mk_kamui"
 		},
@@ -79,6 +82,21 @@
 		},
 		"jutsu_yominuma": {
 			"textures": "textures/items/jutsu_yominuma"
+		},
+		"jutsu_doryudan": {
+			"textures": "textures/items/jutsu_doryudan"
+		},
+		"jutsu_doryodango": {
+			"textures": "textures/items/jutsu_doryodango"
+		},
+		"jutsu_zanshu": {
+			"textures": "textures/items/jutsu_zanshu"
+		},
+		"jutsu_domu": {
+			"textures": "textures/items/jutsu_domu"
+		},
+		"jutsu_sando": {
+			"textures": "textures/items/jutsu_sando"
 		},
 		"jutsu_doryuso": {
 			"textures": "textures/items/jutsu_doryuso"

@@ -1,0 +1,53 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "fox:co_corvos_ceu",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particles/co_corvo"
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 4
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.1
+			},
+			"minecraft:emitter_shape_point": {},
+			"minecraft:particle_initial_speed": 0,
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "math.random(6,9)"
+			},
+			"minecraft:particle_motion_parametric": {
+				"relative_position": [
+					"(7+15*v.particle_random_2)*math.cos(v.particle_random_1*360+v.particle_age*(v.particle_random_3>0.3?17:-15))",
+					"9*v.particle_random_4+0.5*math.sin(v.particle_age*80+v.particle_random_2*360)",
+					"(7+15*v.particle_random_2)*math.sin(v.particle_random_1*360+v.particle_age*(v.particle_random_3>0.3?17:-15))"
+				],
+				"rotation": "16*math.sin(v.particle_age*150+v.particle_random_1*360)"
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [
+					"(0.4+0.25*v.particle_random_4)*math.min(1,8*(v.particle_age/v.particle_lifetime))*math.min(1,8*(1-(v.particle_age/v.particle_lifetime)))",
+					"(0.4+0.25*v.particle_random_4)*math.min(1,8*(v.particle_age/v.particle_lifetime))*math.min(1,8*(1-(v.particle_age/v.particle_lifetime)))"
+				],
+				"facing_camera_mode": "lookat_xyz",
+				"uv": {
+					"texture_width": 192,
+					"texture_height": 32,
+					"uv": [
+						"math.mod(math.floor(v.particle_age*11+v.particle_random_2*6),6)*32",
+						0
+					],
+					"uv_size": [
+						32,
+						32
+					]
+				}
+			},
+			"minecraft:particle_appearance_lighting": {}
+		}
+	}
+}

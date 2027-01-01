@@ -1,6 +1,7 @@
 import * as mc from "@minecraft/server"
 import { explodeBijuudama } from "../jutsus/explosion.js"
 import { absorb, absorberNear, absorbHit } from "../ninja/absorb.js"
+import { tryDodge } from "../ninja/dodge.js"
 import { awayFromWave, waveAt } from "../ninja/repel.js"
 import { blockHit } from "../ninja/shield.js"
 import { msg } from "../ninja/text.js"
@@ -86,7 +87,7 @@ export function explosion(boss, pos, radius, damage) {
 export function projectileJutsu(boss, origin, dir, { speed, radius, onFly, onHit, onAbsorb }) {
     const dim = boss.dimension
     let pos = origin, turned
-    const shot = {}
+    const shot = {}, dodged = new Set() // dodged: quem desviou com o sharingan
     repeatEvery(70, t => {
         // passos curtos para não atravessar paredes nem jogadores
         for (let i = 0; i < 2; i++) {
@@ -105,7 +106,7 @@ export function projectileJutsu(boss, origin, dir, { speed, radius, onFly, onHit
             }
             const blockEntity = dim.getBlock(pos)
             if (!blockEntity) return true
-            const hits = victims(boss, pos, radius)
+            const hits = victims(boss, pos, radius).filter(target => !dodged.has(target.id) && (!tryDodge(target, dir) || !dodged.add(target.id)))
             if ((!blockEntity.isAir && !blockEntity.isLiquid) || hits.length > 0) {
                 onHit(pos, hits)
                 return true

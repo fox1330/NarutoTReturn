@@ -4,6 +4,9 @@
 	"padding": 8,
 	"num_mip_levels": 4,
 	"texture_data": {
+		"fox_vazio": {
+			"textures": "textures/blocks/vazio"
+		},
 		"fox_agua_selo": {
 			"textures": "textures/blocks/agua_selo"
 		},

@@ -1,0 +1,33 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "fox:terra_pantano",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jutsus/terra/terra_pantano"
+			},
+			"geometry": {
+				"default": "geometry.terra_pantano"
+			},
+			"animations": {
+				"surgir": "animation.terra_pantano.surgir",
+				"vivo": "animation.terra_pantano.vivo",
+				"golpe": "animation.terra_pantano.golpe",
+				"sumir": "animation.terra_pantano.sumir",
+				"controle": "controller.animation.terra"
+			},
+			"scripts": {
+				"scale": "q.property('fox:tamanho')",
+				"animate": [
+					"controle"
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

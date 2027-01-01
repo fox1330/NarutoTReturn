@@ -5,9 +5,10 @@ import { chakraDownRate } from "../chakra.js"
 import { tuneJutsu } from "../ninja/loadBalance.js"
 import { absorb, absorberNear, absorbHit, hitKey, rememberCost } from "../ninja/absorb.js"
 import { dealDamage } from "../ninja/combat.js"
+import { announceJutsu } from "../ninja/jutsuEvents.js"
 import { awayFromWave, waveAt } from "../ninja/repel.js"
 import { msg, t } from "../ninja/text.js"
-import { isIntangible } from "../ninja/intangible.js"
+import { isUntouchable } from "../ninja/intangible.js"
 import { isSealing, makeSeals, SEAL_TICKS } from "../ninja/seals.js"
 
 // Jutsu do Dragão de Água: sai do chão em espiral em volta do jogador
@@ -61,7 +62,7 @@ function shakeCamera(player, strength, seconds) {
 }
 
 function canHurt(target, player) {
-    return target.isValid() && !isIntangible(target) && target.id !== player.id && target.id !== mountOf(player) && target.hasComponent("minecraft:health")
+    return target.isValid() && !isUntouchable(target) && target.id !== player.id && target.id !== mountOf(player) && target.hasComponent("minecraft:health")
 }
 
 function hurt(player, target, damage, dir, knockback, height) {
@@ -200,6 +201,7 @@ function explode(player, dim, pos, dir) {
 function cast(player) {
     const { id } = player
     inUse.add(id)
+    announceJutsu(player, "dragao_agua_item", "start")
     chakraDownRate(player, USE.cost)
     startCooldown(player, "dragao_agua", USE.cooldown, USE.cooldown !== 8)
     makeSeals(player)

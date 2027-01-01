@@ -1,7 +1,8 @@
 import * as mc from "@minecraft/server"
 import { absorbHit } from "./absorb.js"
-import { COMBAT, JUTSU_BOOST, PER_LEVEL } from "./config.js"
-import { isIntangible } from "./intangible.js"
+import { COMBAT, JUTSU_BOOST, JUTSUS, PER_LEVEL } from "./config.js"
+import { domuTaijutsu, soften } from "./domu.js"
+import { isUntouchable } from "./intangible.js"
 import { currentLife, takeLife } from "./lifeShare.js"
 import { blockHit } from "./shield.js"
 import { activeForm, eyeBonus, levelOf } from "./playerData.js"
@@ -13,6 +14,7 @@ import { activeForm, eyeBonus, levelOf } from "./playerData.js"
 // Depois disso, só a armadura e a resistência do alvo diminuem o que chega nele.
 
 const MELEE = new Set(["punch", "susanoo_sword"]) // o resto é jutsu
+const LIGHTNING = new Set(JUTSUS.filter(({ element }) => element === "raio").map(({ id }) => id)) // quebram a pele do Domu
 const plus = percent => 1 + percent / 100
 const taijutsuOf = player => player.getProperty("fox:statemultiplier") || 1
 
@@ -21,7 +23,7 @@ export const ninjutsuOf = player => plus(levelOf(player, "ninjutsu") * PER_LEVEL
 const formBonus = player => plus(activeForm(player)?.bonus ?? 0)
 const unsealedBonus = player => plus(activeForm(player)?.jutsuBonus ?? 0) // só com o selo solto (unseal.js)
 const multiplierOf = (player, jutsu) => MELEE.has(jutsu)
-    ? taijutsuOf(player) * plus(eyeBonus(player).taijutsu) * formBonus(player)
+    ? taijutsuOf(player) * plus(eyeBonus(player).taijutsu) * formBonus(player) * plus(domuTaijutsu(player))
     : ninjutsuOf(player) * unsealedBonus(player) * (JUTSU_BOOST.taijutsu ? taijutsuOf(player) : 1) * (JUTSU_BOOST.modes ? formBonus(player) : 1)
 
 // O dano sai sempre inteiro, e o que falta fica para o próximo acerto. Arredondar cada um sozinho
@@ -42,8 +44,9 @@ export const expectedDamage = (player, damage, jutsu) => damage * multiplierOf(p
 
 /** Fere o alvo. jutsu: id do que causou o dano. Acertos muito fracos podem não tirar nada, e somam no próximo */
 export function dealDamage(player, target, damage, jutsu) {
-    if (isIntangible(target) || (!MELEE.has(jutsu) && absorbHit(target, jutsu, player)) || blockHit(target, expectedDamage(player, damage, jutsu), player)) return
+    if (isUntouchable(target) || (!MELEE.has(jutsu) && absorbHit(target, jutsu, player)) || blockHit(target, expectedDamage(player, damage, jutsu), player)) return
     if (target.typeId === "fox:boneco_treino") lastStrike.set(target.id, { player, jutsu, tick: mc.system.currentTick })
+    if (LIGHTNING.has(jutsu)) soften(target, true)
     const total = integer(player, target, jutsu, expectedDamage(player, damage, jutsu))
     try { if (total > 0) target.applyDamage(total, { cause: mc.EntityDamageCause.entityAttack, damagingEntity: player }) } catch { }
 }
@@ -53,7 +56,7 @@ export const dealLifeShare = (player, target, percent, jutsu) => dealExact(playe
 
 /** Tira sempre o mesmo tanto de vida: nada de quem usa aumenta, e nada do alvo diminui */
 export function dealExact(player, target, damage, jutsu) {
-    if (isIntangible(target) || absorbHit(target, jutsu, player) || blockHit(target, damage, player)) return
+    if (isUntouchable(target) || absorbHit(target, jutsu, player) || blockHit(target, damage, player)) return
     if (target.typeId === "fox:boneco_treino") lastStrike.set(target.id, { player, jutsu, tick: mc.system.currentTick })
     takeLife(player, target, damage)
 }

@@ -1,4 +1,5 @@
 import { targetsIn, groundAt, up, distanceBetween, effect, shove, hurt, frontOf, normalize, canHurt, aimPoint, projectileJutsu, ignite, register, sound, addVec, shakeCamera } from "./base.js"
+import { tryDodge } from "../../ninja/dodge.js"
 
 const mouthOf = player => addVec(player.getHeadLocation(), player.getViewDirection(), 1.2)
 
@@ -103,7 +104,7 @@ register({
                 const i = t / 2, aim = player.getViewDirection(), side = normalize({ x: -aim.z, y: 0, z: aim.x || 0.001 })
                 const fan = (i - (PHOENIX.fireballs - 1) / 2) * 0.22
                 const pos = mouthOf(player)
-                flames.push({ pos, t: 0, target: targets[i % (targets.length || 1)], dir: normalize(addVec(up(aim, 0.12 + (i % 2) * 0.16), side, fan)) })
+                flames.push({ pos, t: 0, dodged: new Set(), target: targets[i % (targets.length || 1)], dir: normalize(addVec(up(aim, 0.12 + (i % 2) * 0.16), side, fan)) })
                 sound(dim, "mob.blaze.shoot", pos, 1, 1.1 + i * 0.06)
             }
             for (let i = flames.length - 1; i >= 0; i--) if (fly(flames[i])) flames.splice(i, 1)
@@ -128,7 +129,8 @@ register({
             }
             const wall = dim.getBlockFromRay(flame.pos, flame.dir, { maxDistance: PHOENIX.speed, includePassableBlocks: false })
             const onPath = wall ? [] : dim.getEntitiesFromRay(flame.pos, flame.dir, { maxDistance: PHOENIX.speed }).map(r => r.entity).filter(e => canHurt(e, player))
-            const struck = onPath[0] ?? targetsIn(player, dim, flame.pos, PHOENIX.radius)[0]
+            const struck = [...onPath, ...targetsIn(player, dim, flame.pos, PHOENIX.radius)].find(e => !flame.dodged.has(e.id) && (!tryDodge(e, flame.dir) || !flame.dodged.add(e.id)))
+            if (flame.dodged.has(flame.target?.id)) flame.target = undefined // passou direto por quem desviou
             if (struck || wall || ++flame.t > PHOENIX.ticks) {
                 blast(dim, flame.pos, 0.55)
                 sound(dim, "random.explode", flame.pos, 0.6, 1.7)

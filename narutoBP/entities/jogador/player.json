@@ -90,11 +90,22 @@
 					"default": false,
 					"client_sync": true
 				},
+				"fox:domu": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"fox:olho_rinnegan": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
 				"fox:em_pe": {
 					"type": "bool",
 					"default": false,
 					"client_sync": true
 				},
+				"fox:corvos": { "type": "bool", "default": false, "client_sync": false },
 				"fox:protegido": {
 					"type": "bool",
 					"client_sync": false,
@@ -198,7 +209,8 @@
 					"values": [
 						"none",
 						"jonin",
-						"traje_obito"
+						"traje_obito",
+						"traje_madara"
 					],
 					"client_sync": true,
 					"default": "none"
@@ -473,6 +485,18 @@
 					{ "cause": "self_destruct", "deals_damage": "yes" },
 					// intangível pelo Kamui: nada fere (ninja/intangible.js)
 					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:intangivel", "value": true } }, "deals_damage": "no" },
+					// esperando um golpe para virar corvos (ninja/crowVeil.js): queda, fogo e outros danos que não são golpes não ferem nem disparam
+					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:corvos", "value": true } }, "cause": "fall", "deals_damage": "no" },
+					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:corvos", "value": true } }, "cause": "fire", "deals_damage": "no" },
+					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:corvos", "value": true } }, "cause": "fire_tick", "deals_damage": "no" },
+					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:corvos", "value": true } }, "cause": "lava", "deals_damage": "no" },
+					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:corvos", "value": true } }, "cause": "magma", "deals_damage": "no" },
+					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:corvos", "value": true } }, "cause": "contact", "deals_damage": "no" },
+					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:corvos", "value": true } }, "cause": "drowning", "deals_damage": "no" },
+					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:corvos", "value": true } }, "cause": "suffocation", "deals_damage": "no" },
+					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:corvos", "value": true } }, "cause": "starve", "deals_damage": "no" },
+					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:corvos", "value": true } }, "cause": "freezing", "deals_damage": "no" },
+					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:corvos", "value": true } }, "cause": "stalactite", "deals_damage": "no" },
 					// dentro do domo do Mokuton: o golpe custa chakra em vez de vida (ninja/shield.js)
 					{ "on_damage": { "filters": { "test": "bool_property", "subject": "self", "domain": "fox:protegido", "value": true }, "event": "fox:golpe_bloqueado" }, "deals_damage": "no" },
 					// a queda do super pulo não machuca (ninja/superJump.js)

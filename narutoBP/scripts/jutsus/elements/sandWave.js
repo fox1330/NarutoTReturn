@@ -9,8 +9,12 @@ import { awayFromWave, closeWave, openWave } from "../../ninja/repel.js"
 export const STRIKE = 1, GONE = 2
 export const between = (min, max) => min + Math.random() * (max - min)
 
+// Estes três têm o mesmo nome de um item. Se a entidade usasse o nome do item, o jogo desenharia o ícone na mão.
+const SAME_AS_ITEM = ["caixao", "escudo", "onda"]
+export const sandType = name => `fox:areia_${SAME_AS_ITEM.includes(name) ? "modelo_" : ""}${name}`
+
 export function spawnSand(dim, name, pos, size = 1, yaw = 0) {
-    const sand = dim.spawnEntity(`fox:areia_${name}`, pos)
+    const sand = dim.spawnEntity(sandType(name), pos)
     if (size !== 1) sand.setProperty("fox:tamanho", Math.min(30, Math.max(0.1, size)))
     sand.teleport(pos, { rotation: { x: 0, y: yaw } })
     return sand

@@ -1,6 +1,6 @@
 import * as mc from "@minecraft/server"
 import { addVec, aimedTarget, aimPoint, canHurt, damageOf, distanceBetween, effect, force, frontOf, groundAt, hurt, grabStopped, mountOf, normalize, overpower, priceAgainst, register, shakeCamera, sound, spendMore, startUseCooldown, targetsIn, up, yawOf } from "./base.js"
-import { STRIKE, GONE, between, burst, crumble, gatherSand, phase, removeLater, sandRing, spawnSand } from "./sandWave.js"
+import { STRIKE, GONE, between, burst, crumble, gatherSand, phase, removeLater, sandRing, sandType, spawnSand } from "./sandWave.js"
 import { chakraLeft, rechargeBlocked } from "../../chakra.js"
 import { isHidden } from "../../ninja/intangible.js"
 import { inSusanoo } from "../../ninja/perfectSusanoo.js"
@@ -571,5 +571,5 @@ mc.system.runInterval(() => {
 mc.world.afterEvents.playerSpawn.subscribe(({ player }) => { if (player.getProperty("fox:em_pe")) player.setProperty("fox:em_pe", false) })
 
 // Quem saiu do mundo no meio de um jutsu pode deixar areia para trás, salva com o mundo
-const ownTypes = ["caixao", "escudo", "onda", "nuvem", "torrao", "monte", "duna", "chaleira", "selo"].map(name => `fox:areia_${name}`)
+const ownTypes = ["caixao", "escudo", "onda", "nuvem", "torrao", "monte", "duna", "chaleira", "selo"].map(sandType)
 mc.world.afterEvents.entityLoad.subscribe(({ entity }) => { if (entity.isValid() && ownTypes.includes(entity.typeId)) entity.remove() })

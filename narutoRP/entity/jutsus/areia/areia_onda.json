@@ -2,7 +2,7 @@
 	"format_version": "1.10.0",
 	"minecraft:client_entity": {
 		"description": {
-			"identifier": "fox:areia_onda",
+			"identifier": "fox:areia_modelo_onda",
 			"materials": {
 				"default": "entity_alphatest",
 				"corrente": "susanoo_energia"

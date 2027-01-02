@@ -2,7 +2,7 @@
 	"format_version": "1.10.0",
 	"minecraft:client_entity": {
 		"description": {
-			"identifier": "fox:areia_escudo",
+			"identifier": "fox:areia_modelo_escudo",
 			"materials": {
 				"default": "entity_alphatest",
 				"corrente": "susanoo_energia"

@@ -17,7 +17,8 @@ import { msg, t as text } from "./text.js"
 
 // Soltar o selo: no portão do selo (sealGate.js), tocar nas grades arranca o papel, o chakra da Kurama entra no jinchuuriki
 // e ele volta ao mundo já no Kc_cloak 4, bem mais forte (UNSEALED, em config.js).
-// Com o selo solto, o chakra não para de crescer: a cada UNSEALED.climb segundos ele sobe um manto, até o 7. O selo se fecha de novo quando o manto acaba.
+// Com o selo solto, o chakra não para de crescer: a cada UNSEALED.climb segundos ele sobe um manto, até o 7.
+// Zerou o chakra, ele se destransforma. O selo se fecha de novo quando o manto acaba.
 const RULES = { enabled: 1, camera: 1 }
 tune(["modes", "Kc_cloak 4 unsealed"], {
     can_unseal_at_the_gate: [RULES, "enabled", { max: 1, integer: true }],
@@ -150,6 +151,7 @@ mc.world.beforeEvents.playerInteractWithBlock.subscribe(({ player, block, itemSt
 
 //-----------------DE VOLTA AO MUNDO------------------------//
 const arrivedAt = new Map() // id do jogador -> tick em que voltou com o selo solto
+const drained = new Set() // ids de quem zerou o chakra e vai se destransformar assim que puder
 const climbs = new Map() // id do jogador -> { cloak, since }: o manto em que está e desde quando conta o tempo para o próximo
 function arrive(player) {
     const { id } = player
@@ -165,6 +167,7 @@ function unleash(player) {
     markUnsealed(player, true)
     arrivedAt.set(player.id, mc.system.currentTick)
     climbs.delete(player.id)
+    drained.delete(player.id)
     unleashKcCloak4(player, () => {
         if (!UNSEALED.refill) return
         applyHealth(player, true)
@@ -178,13 +181,15 @@ function close(player) { // o manto acabou, por qualquer motivo: o selo se fecha
     markUnsealed(player, false)
     arrivedAt.delete(player.id)
     climbs.delete(player.id)
+    drained.delete(player.id)
     player.onScreenDisplay.setActionBar(msg("§6", text("unseal.closed")))
     sound(player.dimension, "beacon.deactivate", player.location, 1.2, 0.7)
 }
 
-// Espera ele terminar o jutsu em que está, e nunca sobe num lugar à parte (portão do selo, Kamui, genjutsu)
-const canClimb = player => alive(player) && !isRising(player) && !isCasting(player) && player.getProperty("fox:attacks") === "none"
-    && player.inputPermissions.movementEnabled && !player.dimension.id.startsWith("fox:")
+// O jutsu que gastou o resto do chakra, ou a subida de manto, vai até o fim
+const isIdle = player => alive(player) && !isRising(player) && !isCasting(player) && player.getProperty("fox:attacks") === "none"
+// Nunca sobe num lugar à parte (portão do selo, Kamui, genjutsu)
+const canClimb = player => isIdle(player) && player.inputPermissions.movementEnabled && !player.dimension.id.startsWith("fox:")
 
 function climb(player, cloak, now) {
     const state = climbs.get(player.id), next = BEAST_CLOAKS[BEAST_CLOAKS.indexOf(cloak) + 1]
@@ -214,16 +219,25 @@ mc.system.runInterval(() => {
             const passed = now - arrivedAt.get(player.id)
             const cloak = player.getProperty("fox:modes"), inCloak = BEAST_CLOAKS.includes(cloak)
             if (passed > 20 && !inCloak) close(player)
+            else if (drained.has(player.id) && isIdle(player)) revertForm(player)
             else if (UNSEALED.seconds > 0 && passed >= UNSEALED.seconds * 20) revertForm(player)
             else {
                 if (now % 10 === 0) auraKcCloak4(player)
-                if (inCloak) climb(player, cloak, now)
+                if (inCloak && !drained.has(player.id)) climb(player, cloak, now)
             }
         } catch (error) { console.warn(`[unseal] ${error}`) }
     }
 }, 5)
+// Visto a cada tick: agachado, o chakra volta a subir logo depois de zerar. Nos primeiros ticks ele ainda está enchendo (UNSEALED.refill)
+mc.system.runInterval(() => {
+    for (const player of mc.world.getAllPlayers()) {
+        const since = arrivedAt.get(player.id)
+        if (since !== undefined && mc.system.currentTick - since > 20 && player.getProperty("fox:chakra") < 1) drained.add(player.id)
+    }
+})
 mc.world.afterEvents.playerLeave.subscribe(({ playerId }) => {
     arrivedAt.delete(playerId)
     climbs.delete(playerId)
+    drained.delete(playerId)
     releasing.delete(playerId)
 })

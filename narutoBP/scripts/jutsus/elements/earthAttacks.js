@@ -132,10 +132,12 @@ register({
     *execute(player) {
         const dim = player.dimension, { radius } = DUMPLING, front = frontOf(player)
         const spot = addVec(player.location, front, radius + 1.6), ground = groundAt(dim, spot, 3, 6) ?? player.location.y
-        const ball = spawnEarth(dim, "esfera", { ...spot, y: ground - radius * 1.9 }, radius, yawOf(front)), struck = new Set()
+        // ela nasce enterrada, mas nunca abaixo do fundo do mundo: no mundo plano só há 4 blocos de chão
+        const bottom = dim.heightRange.min, inWorld = pos => ({ ...pos, y: Math.max(bottom, pos.y) })
+        const ball = spawnEarth(dim, "esfera", inWorld({ ...spot, y: ground - radius * 1.9 }), radius, yawOf(front)), struck = new Set()
         // center: o meio da bola; o modelo tem o chão dela na origem
         let center = { ...spot, y: ground - radius * 0.9 }
-        const place = dir => { if (ball.isValid()) ball.teleport(up(center, -radius), { rotation: { x: 0, y: yawOf(dir) } }) }
+        const place = dir => { if (ball.isValid()) ball.teleport(inWorld(up(center, -radius)), { rotation: { x: 0, y: yawOf(dir) } }) }
         try {
             // o chão racha, e a bola é arrancada dele até ficar acima de quem usa
             const base = { ...spot, y: ground }, rise = 16
@@ -175,6 +177,7 @@ register({
                     center.y += Math.max(-1, Math.min(0.8, floor + radius - center.y))
                     fallSpeed = 0
                 } else center.y -= fallSpeed
+                if (center.y < bottom + 1) break // caiu no vazio
                 place(dir)
                 const under = up(center, -radius + 0.1)
                 if (rolling) {

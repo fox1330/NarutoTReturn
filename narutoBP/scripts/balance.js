@@ -72,7 +72,7 @@
 // - Jutsus do Shukaku Mode: extra_damage_inside_shukaku_percent é o dano a mais dos jutsus enquanto o Shukaku está no controle (Tanuki Neiri). O Shukaku no Hoko atravessa
 //   escudos, armadura e resistência. Sabaku Soutaisou Fuuin: damage_per_layer sai três vezes, e quem está selado não usa jutsus. Tanuki Neiri: shukaku_health é a vida do corpo
 //   dele, health_lost_per_head_hit é quanto ele perde quando um golpe comum acerta quem dorme, e attacks_on_its_own: 0 = ele só dá garradas quando você clica.
-// - Kc_cloak 4 unsealed: o manto 4 de quem solta o selo no Portão do Selo (tocando no portão). can_unseal_at_the_gate: 0 = não dá para soltar.
+// - Kc_cloak 4 unsealed: o manto 4 de quem solta o selo no Portão do Selo (tocando no portão). can_unseal_at_the_gate: 0 = não dá para soltar. Com o chakra em zero, ele se destransforma.
 //   damage_buff_percent é o corpo a corpo e jutsu_damage_buff_percent, qualquer jutsu. duration_seconds: 0 = dura até você sair do manto.
 //   outside_camera_on_return: 1 = ao voltar do portão, a câmera mostra você de fora enquanto o casulo se abre; 0 = continua nos seus olhos.
 //   starts_with_full_health_and_chakra: 1 = volta ao mundo com a vida e o chakra cheios.
@@ -652,7 +652,7 @@ export default {
                 "chakra_cost": 100,
                 "cooldown_seconds": 25,
                 "bite_damage": 12,
-                "dragon_health": 20,
+                "dragon_health": 200,
                 "hold_duration_seconds": 8,
                 "chase_duration_seconds": 6,
                 "speed": 0.75,
@@ -677,7 +677,7 @@ export default {
             },
             "Sashiki no Jutsu": {
                 "chakra_cost": 35,
-                "cooldown_seconds": 12,
+                "cooldown_seconds": 8,
                 "stake_damage": 3,
                 "explosion_damage": 10,
                 "explosion_radius": 4,
@@ -1133,7 +1133,7 @@ export default {
         "can_be_hurt_while_exhausted": 0
     },
     "dash": {
-        "strength": 5,
+        "strength": 3,
         "beast_cloak_strength": 10,
         "upward_strength": 0.5,
         "chakra_cost": 5,

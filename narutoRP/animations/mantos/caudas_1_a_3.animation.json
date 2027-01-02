@@ -1,0 +1,539 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.mantos.caudas1_idle": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"rotation": [
+						"-14 + 13 * math.sin(variable.cauda_fase + 0) + -4 * variable.cauda_tranco",
+						"1 * math.sin(variable.cauda_fase * 0.57 + 50)",
+						0
+					]
+				},
+				"bone2": {
+					"rotation": [
+						"2 + 22.11 * math.sin(variable.cauda_fase + 266.72) + -7 * variable.cauda_tranco",
+						"0.98 * math.sin(variable.cauda_fase * 0.57 + 10)",
+						0
+					]
+				},
+				"bone3": {
+					"rotation": [
+						"8 + 32.8 * math.sin(variable.cauda_fase + 193.71) + -8 * variable.cauda_tranco",
+						"1.26 * math.sin(variable.cauda_fase * 0.57 + 330)",
+						"0.81 * math.sin(variable.cauda_fase * 0.57 + 330)"
+					]
+				},
+				"bone4": {
+					"rotation": [
+						"10 + 42.43 * math.sin(variable.cauda_fase + 125.48) + -9 * variable.cauda_tranco",
+						"1.08 * math.sin(variable.cauda_fase * 0.57 + 290)",
+						"1.44 * math.sin(variable.cauda_fase * 0.57 + 290)"
+					]
+				},
+				"bone5": {
+					"rotation": [
+						"8 + 50.94 * math.sin(variable.cauda_fase + 60.74) + -10 * variable.cauda_tranco",
+						"0.68 * math.sin(variable.cauda_fase * 0.57 + 250)",
+						"2.09 * math.sin(variable.cauda_fase * 0.57 + 250)"
+					]
+				},
+				"bone6": {
+					"rotation": [
+						"14 + 58.52 * math.sin(variable.cauda_fase + 356.89) + -11 * variable.cauda_tranco",
+						"-0.56 * math.sin(variable.cauda_fase + 356.89) + 2.46 * math.sin(variable.cauda_fase * 0.57 + 210)",
+						"1.39 * math.sin(variable.cauda_fase + 356.89) + 0.85 * math.sin(variable.cauda_fase * 0.57 + 210)"
+					]
+				}
+			}
+		},
+		"animation.mantos.caudas1_corrida": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"rotation": [
+						"-4 + 11.77 * variable.cauda_forca * math.sin(variable.cauda_fase + 0) + -3.92 * variable.cauda_tranco",
+						"-2.32 * variable.cauda_forca * math.sin(variable.cauda_fase + 0) + 0.98 * math.sin(variable.cauda_fase * 0.57 + 50) + 0.77 * variable.cauda_tranco",
+						"0.41 * variable.cauda_forca * math.sin(variable.cauda_fase + 0)"
+					]
+				},
+				"bone2": {
+					"rotation": [
+						"4 + 20.79 * variable.cauda_forca * math.sin(variable.cauda_fase + 268.02) + -6.86 * variable.cauda_tranco",
+						"-4.13 * variable.cauda_forca * math.sin(variable.cauda_fase + 268.02) + 0.97 * math.sin(variable.cauda_fase * 0.57 + 10) + 1.36 * variable.cauda_tranco",
+						"0.44 * variable.cauda_forca * math.sin(variable.cauda_fase + 268.02)"
+					]
+				},
+				"bone3": {
+					"rotation": [
+						"4 + 31.2 * variable.cauda_forca * math.sin(variable.cauda_fase + 194.24) + -7.84 * variable.cauda_tranco",
+						"-6.09 * variable.cauda_forca * math.sin(variable.cauda_fase + 194.24) + 1.32 * math.sin(variable.cauda_fase * 0.57 + 330) + 1.53 * variable.cauda_tranco",
+						"-1.34 * variable.cauda_forca * math.sin(variable.cauda_fase + 194.24) + 0.65 * math.sin(variable.cauda_fase * 0.57 + 330)"
+					]
+				},
+				"bone4": {
+					"rotation": [
+						"4 + 41.27 * variable.cauda_forca * math.sin(variable.cauda_fase + 126.75) + -8.83 * variable.cauda_tranco",
+						"-6.6 * variable.cauda_forca * math.sin(variable.cauda_fase + 126.75) + 1.12 * math.sin(variable.cauda_fase * 0.57 + 290) + 1.41 * variable.cauda_tranco",
+						"-4.95 * variable.cauda_forca * math.sin(variable.cauda_fase + 126.75) + 1.37 * math.sin(variable.cauda_fase * 0.57 + 290) + 1.06 * variable.cauda_tranco"
+					]
+				},
+				"bone5": {
+					"rotation": [
+						"4 + 49.95 * variable.cauda_forca * math.sin(variable.cauda_fase + 60.74) + -9.81 * variable.cauda_tranco",
+						"-4.74 * variable.cauda_forca * math.sin(variable.cauda_fase + 60.74) + 0.93 * variable.cauda_tranco",
+						"-8.79 * variable.cauda_forca * math.sin(variable.cauda_fase + 60.74) + 2.09 * math.sin(variable.cauda_fase * 0.57 + 250) + 1.72 * variable.cauda_tranco"
+					]
+				},
+				"bone6": {
+					"rotation": [
+						"6 + 57.88 * variable.cauda_forca * math.sin(variable.cauda_fase + 357.66) + -10.77 * variable.cauda_tranco",
+						"-11.83 * variable.cauda_forca * math.sin(variable.cauda_fase + 357.66) + 2.28 * math.sin(variable.cauda_fase * 0.57 + 210) + 2.2 * variable.cauda_tranco",
+						"-1.08 * variable.cauda_forca * math.sin(variable.cauda_fase + 357.66) + 1.15 * math.sin(variable.cauda_fase * 0.57 + 210)"
+					]
+				}
+			}
+		},
+		"animation.mantos.caudas2_idle": {
+			"loop": true,
+			"bones": {
+				"cauda": {
+					"rotation": [
+						"-8 + 11.67 * math.sin(variable.cauda_fase + 0) + -3.59 * variable.cauda_tranco",
+						"-5.74 * math.sin(variable.cauda_fase + 0) + 0.9 * math.sin(variable.cauda_fase * 0.57 + 50) + 1.77 * variable.cauda_tranco",
+						0
+					]
+				},
+				"bone2": {
+					"rotation": [
+						"-16 + 19.84 * math.sin(variable.cauda_fase + 266.72) + -6.28 * variable.cauda_tranco",
+						"-9.67 * math.sin(variable.cauda_fase + 266.72) + 0.89 * math.sin(variable.cauda_fase * 0.57 + 10) + 3.06 * variable.cauda_tranco",
+						"-1.35 * math.sin(variable.cauda_fase + 266.72)"
+					]
+				},
+				"bone3": {
+					"rotation": [
+						"-22 + 29.43 * math.sin(variable.cauda_fase + 193.71) + 0.66 * math.sin(variable.cauda_fase * 0.57 + 330) + -7.18 * variable.cauda_tranco",
+						"-13.23 * math.sin(variable.cauda_fase + 193.71) + 1.23 * math.sin(variable.cauda_fase * 0.57 + 330) + 3.23 * variable.cauda_tranco",
+						"-5.88 * math.sin(variable.cauda_fase + 193.71) + 1.43 * variable.cauda_tranco"
+					]
+				},
+				"bone4": {
+					"rotation": [
+						"-20 + 38.07 * math.sin(variable.cauda_fase + 125.48) + 0.79 * math.sin(variable.cauda_fase * 0.57 + 290) + -8.08 * variable.cauda_tranco",
+						"-13.02 * math.sin(variable.cauda_fase + 125.48) + 1.13 * math.sin(variable.cauda_fase * 0.57 + 290) + 2.76 * variable.cauda_tranco",
+						"-13.46 * math.sin(variable.cauda_fase + 125.48) + 1.16 * math.sin(variable.cauda_fase * 0.57 + 290) + 2.86 * variable.cauda_tranco"
+					]
+				},
+				"bone5": {
+					"rotation": [
+						"10 + 45.7 * math.sin(variable.cauda_fase + 60.74) + 0.97 * math.sin(variable.cauda_fase * 0.57 + 250) + -8.97 * variable.cauda_tranco",
+						"-9.16 * math.sin(variable.cauda_fase + 60.74) + 0.81 * math.sin(variable.cauda_fase * 0.57 + 250) + 1.8 * variable.cauda_tranco",
+						"-20.54 * math.sin(variable.cauda_fase + 60.74) + 1.8 * math.sin(variable.cauda_fase * 0.57 + 250) + 4.03 * variable.cauda_tranco"
+					]
+				},
+				"bone6": {
+					"rotation": [
+						"20 + 52.5 * math.sin(variable.cauda_fase + 356.89) + 1.15 * math.sin(variable.cauda_fase * 0.57 + 210) + -9.87 * variable.cauda_tranco",
+						"-14.46 * math.sin(variable.cauda_fase + 356.89) + 1.31 * math.sin(variable.cauda_fase * 0.57 + 210) + 2.72 * variable.cauda_tranco",
+						"-21.4 * math.sin(variable.cauda_fase + 356.89) + 1.93 * math.sin(variable.cauda_fase * 0.57 + 210) + 4.02 * variable.cauda_tranco"
+					]
+				},
+				"cauda2": {
+					"rotation": [
+						"-8 + 10.52 * math.sin(variable.cauda_fase * 0.84 + 205) + -3.6 * variable.cauda_tranco",
+						"5.15 * math.sin(variable.cauda_fase * 0.84 + 205) + 0.9 * math.sin(variable.cauda_fase * 0.49 + 265) + -1.76 * variable.cauda_tranco",
+						0
+					]
+				},
+				"bone7": {
+					"rotation": [
+						"-16 + 19.32 * math.sin(variable.cauda_fase * 0.84 + 104.28) + -6.29 * variable.cauda_tranco",
+						"9.39 * math.sin(variable.cauda_fase * 0.84 + 104.28) + 0.89 * math.sin(variable.cauda_fase * 0.49 + 225) + -3.05 * variable.cauda_tranco",
+						"1.27 * math.sin(variable.cauda_fase * 0.84 + 104.28)"
+					]
+				},
+				"bone8": {
+					"rotation": [
+						"-22 + 29.2 * math.sin(variable.cauda_fase * 0.84 + 24.44) + -0.66 * math.sin(variable.cauda_fase * 0.49 + 185) + -7.18 * variable.cauda_tranco",
+						"13.11 * math.sin(variable.cauda_fase * 0.84 + 24.44) + 1.23 * math.sin(variable.cauda_fase * 0.49 + 185) + -3.23 * variable.cauda_tranco",
+						"5.75 * math.sin(variable.cauda_fase * 0.84 + 24.44) + -1.42 * variable.cauda_tranco"
+					]
+				},
+				"bone9": {
+					"rotation": [
+						"-20 + 38.01 * math.sin(variable.cauda_fase * 0.84 + 309.02) + -0.79 * math.sin(variable.cauda_fase * 0.49 + 145) + -8.08 * variable.cauda_tranco",
+						"13.02 * math.sin(variable.cauda_fase * 0.84 + 309.02) + 1.13 * math.sin(variable.cauda_fase * 0.49 + 145) + -2.77 * variable.cauda_tranco",
+						"13.34 * math.sin(variable.cauda_fase * 0.84 + 309.02) + 1.16 * math.sin(variable.cauda_fase * 0.49 + 145) + -2.84 * variable.cauda_tranco"
+					]
+				},
+				"bone10": {
+					"rotation": [
+						"10 + 45.73 * math.sin(variable.cauda_fase * 0.84 + 236.65) + -0.97 * math.sin(variable.cauda_fase * 0.49 + 105) + -8.98 * variable.cauda_tranco",
+						"9.23 * math.sin(variable.cauda_fase * 0.84 + 236.65) + 0.81 * math.sin(variable.cauda_fase * 0.49 + 105) + -1.81 * variable.cauda_tranco",
+						"20.44 * math.sin(variable.cauda_fase * 0.84 + 236.65) + 1.8 * math.sin(variable.cauda_fase * 0.49 + 105) + -4.01 * variable.cauda_tranco"
+					]
+				},
+				"bone11": {
+					"rotation": [
+						"20 + 52.58 * math.sin(variable.cauda_fase * 0.84 + 165.06) + -1.14 * math.sin(variable.cauda_fase * 0.49 + 65) + -9.88 * variable.cauda_tranco",
+						"14.53 * math.sin(variable.cauda_fase * 0.84 + 165.06) + 1.31 * math.sin(variable.cauda_fase * 0.49 + 65) + -2.73 * variable.cauda_tranco",
+						"21.3 * math.sin(variable.cauda_fase * 0.84 + 165.06) + 1.93 * math.sin(variable.cauda_fase * 0.49 + 65) + -4 * variable.cauda_tranco"
+					]
+				}
+			}
+		},
+		"animation.mantos.caudas2_corrida": {
+			"loop": true,
+			"bones": {
+				"cauda": {
+					"rotation": [
+						"-90 + 12.59 * variable.cauda_forca * math.sin(variable.cauda_fase + 0) + -4.2 * variable.cauda_tranco",
+						"-5.59 * variable.cauda_forca * math.sin(variable.cauda_fase + 0) + 1.86 * variable.cauda_tranco",
+						"6.98 * variable.cauda_forca * math.sin(variable.cauda_fase + 0) + -0.63 * math.sin(variable.cauda_fase * 0.57 + 50) + -2.33 * variable.cauda_tranco"
+					]
+				},
+				"bone2": {
+					"rotation": [
+						"-2 + 15.61 * variable.cauda_forca * math.sin(variable.cauda_fase + 268.02) + 0.68 * math.sin(variable.cauda_fase * 0.57 + 10) + -5.15 * variable.cauda_tranco",
+						"-10.41 * variable.cauda_forca * math.sin(variable.cauda_fase + 268.02) + 3.44 * variable.cauda_tranco",
+						"-9.87 * variable.cauda_forca * math.sin(variable.cauda_fase + 268.02) + 3.26 * variable.cauda_tranco"
+					]
+				},
+				"bone3": {
+					"rotation": [
+						"-2 + 23.43 * variable.cauda_forca * math.sin(variable.cauda_fase + 194.24) + 1.01 * math.sin(variable.cauda_fase * 0.57 + 330) + -5.89 * variable.cauda_tranco",
+						"-15.09 * variable.cauda_forca * math.sin(variable.cauda_fase + 194.24) + 0.78 * math.sin(variable.cauda_fase * 0.57 + 330) + 3.79 * variable.cauda_tranco",
+						"-15.35 * variable.cauda_forca * math.sin(variable.cauda_fase + 194.24) + 0.79 * math.sin(variable.cauda_fase * 0.57 + 330) + 3.86 * variable.cauda_tranco"
+					]
+				},
+				"bone4": {
+					"rotation": [
+						"30.99 * variable.cauda_forca * math.sin(variable.cauda_fase + 126.75) + 1.22 * math.sin(variable.cauda_fase * 0.57 + 290) + -6.63 * variable.cauda_tranco",
+						"-19.24 * variable.cauda_forca * math.sin(variable.cauda_fase + 126.75) + 0.9 * math.sin(variable.cauda_fase * 0.57 + 290) + 4.11 * variable.cauda_tranco",
+						"-20.99 * variable.cauda_forca * math.sin(variable.cauda_fase + 126.75) + 0.98 * math.sin(variable.cauda_fase * 0.57 + 290) + 4.49 * variable.cauda_tranco"
+					]
+				},
+				"bone5": {
+					"rotation": [
+						"6 + 37.51 * variable.cauda_forca * math.sin(variable.cauda_fase + 60.74) + 1.49 * math.sin(variable.cauda_fase * 0.57 + 250) + -7.36 * variable.cauda_tranco",
+						"-23.28 * variable.cauda_forca * math.sin(variable.cauda_fase + 60.74) + 1.1 * math.sin(variable.cauda_fase * 0.57 + 250) + 4.57 * variable.cauda_tranco",
+						"-25.41 * variable.cauda_forca * math.sin(variable.cauda_fase + 60.74) + 1.19 * math.sin(variable.cauda_fase * 0.57 + 250) + 4.99 * variable.cauda_tranco"
+					]
+				},
+				"bone6": {
+					"rotation": [
+						"10 + 43.53 * variable.cauda_forca * math.sin(variable.cauda_fase + 357.66) + 1.76 * math.sin(variable.cauda_fase * 0.57 + 210) + -8.1 * variable.cauda_tranco",
+						"-29.96 * variable.cauda_forca * math.sin(variable.cauda_fase + 357.66) + 1.44 * math.sin(variable.cauda_fase * 0.57 + 210) + 5.57 * variable.cauda_tranco",
+						"-26.5 * variable.cauda_forca * math.sin(variable.cauda_fase + 357.66) + 1.27 * math.sin(variable.cauda_fase * 0.57 + 210) + 4.93 * variable.cauda_tranco"
+					]
+				},
+				"cauda2": {
+					"rotation": [
+						"-90 + 11.63 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 205) + -4.31 * variable.cauda_tranco",
+						"4.48 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 205) + -1.66 * variable.cauda_tranco",
+						"-5.63 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 205) + -0.69 * math.sin(variable.cauda_fase * 0.49 + 265) + 2.08 * variable.cauda_tranco"
+					]
+				},
+				"bone7": {
+					"rotation": [
+						"-2 + 16.41 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 105.46) + -0.6 * math.sin(variable.cauda_fase * 0.49 + 225) + -5.58 * variable.cauda_tranco",
+						"9.04 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 105.46) + -3.08 * variable.cauda_tranco",
+						"8.53 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 105.46) + -2.9 * variable.cauda_tranco"
+					]
+				},
+				"bone8": {
+					"rotation": [
+						"-2 + 25.12 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 24.91) + -0.91 * math.sin(variable.cauda_fase * 0.49 + 185) + -6.38 * variable.cauda_tranco",
+						"13.38 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 24.91) + 0.84 * math.sin(variable.cauda_fase * 0.49 + 185) + -3.4 * variable.cauda_tranco",
+						"13.54 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 24.91) + 0.85 * math.sin(variable.cauda_fase * 0.49 + 185) + -3.44 * variable.cauda_tranco"
+					]
+				},
+				"bone9": {
+					"rotation": [
+						"33.44 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 310.12) + -1.09 * math.sin(variable.cauda_fase * 0.49 + 145) + -7.17 * variable.cauda_tranco",
+						"17.17 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 310.12) + 0.97 * math.sin(variable.cauda_fase * 0.49 + 145) + -3.68 * variable.cauda_tranco",
+						"18.63 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 310.12) + 1.06 * math.sin(variable.cauda_fase * 0.49 + 145) + -4 * variable.cauda_tranco"
+					]
+				},
+				"bone10": {
+					"rotation": [
+						"6 + 40.6 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 236.65) + -1.33 * math.sin(variable.cauda_fase * 0.49 + 105) + -7.97 * variable.cauda_tranco",
+						"20.85 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 236.65) + 1.19 * math.sin(variable.cauda_fase * 0.49 + 105) + -4.09 * variable.cauda_tranco",
+						"22.62 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 236.65) + 1.29 * math.sin(variable.cauda_fase * 0.49 + 105) + -4.44 * variable.cauda_tranco"
+					]
+				},
+				"bone11": {
+					"rotation": [
+						"10 + 47.14 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 165.72) + -1.57 * math.sin(variable.cauda_fase * 0.49 + 65) + -8.77 * variable.cauda_tranco",
+						"26.82 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 165.72) + 1.55 * math.sin(variable.cauda_fase * 0.49 + 65) + -4.99 * variable.cauda_tranco",
+						"23.59 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 165.72) + 1.37 * math.sin(variable.cauda_fase * 0.49 + 65) + -4.39 * variable.cauda_tranco"
+					]
+				}
+			}
+		},
+		"animation.mantos.caudas3_idle": {
+			"loop": true,
+			"bones": {
+				"cauda": {
+					"rotation": [
+						"-8 + 10.31 * math.sin(variable.cauda_fase + 0) + 0.61 * math.sin(variable.cauda_fase * 0.57 + 50) + -3.17 * variable.cauda_tranco",
+						"-7.95 * math.sin(variable.cauda_fase + 0) + 0.79 * math.sin(variable.cauda_fase * 0.57 + 50) + 2.44 * variable.cauda_tranco",
+						0
+					]
+				},
+				"bone2": {
+					"rotation": [
+						"-16 + 17.5 * math.sin(variable.cauda_fase + 266.72) + 0.61 * math.sin(variable.cauda_fase * 0.57 + 10) + -5.54 * variable.cauda_tranco",
+						"-13.38 * math.sin(variable.cauda_fase + 266.72) + 0.78 * math.sin(variable.cauda_fase * 0.57 + 10) + 4.24 * variable.cauda_tranco",
+						"-1.86 * math.sin(variable.cauda_fase + 266.72) + 0.59 * variable.cauda_tranco"
+					]
+				},
+				"bone3": {
+					"rotation": [
+						"-22 + 25.96 * math.sin(variable.cauda_fase + 193.71) + 0.92 * math.sin(variable.cauda_fase * 0.57 + 330) + -6.33 * variable.cauda_tranco",
+						"-18.33 * math.sin(variable.cauda_fase + 193.71) + 1.09 * math.sin(variable.cauda_fase * 0.57 + 330) + 4.47 * variable.cauda_tranco",
+						"-8.13 * math.sin(variable.cauda_fase + 193.71) + 1.98 * variable.cauda_tranco"
+					]
+				},
+				"bone4": {
+					"rotation": [
+						"-20 + 33.58 * math.sin(variable.cauda_fase + 125.48) + 1.1 * math.sin(variable.cauda_fase * 0.57 + 290) + -7.12 * variable.cauda_tranco",
+						"-18.04 * math.sin(variable.cauda_fase + 125.48) + 0.99 * math.sin(variable.cauda_fase * 0.57 + 290) + 3.83 * variable.cauda_tranco",
+						"-18.62 * math.sin(variable.cauda_fase + 125.48) + 1.02 * math.sin(variable.cauda_fase * 0.57 + 290) + 3.95 * variable.cauda_tranco"
+					]
+				},
+				"bone5": {
+					"rotation": [
+						"10 + 40.32 * math.sin(variable.cauda_fase + 60.74) + 1.34 * math.sin(variable.cauda_fase * 0.57 + 250) + -7.91 * variable.cauda_tranco",
+						"-12.71 * math.sin(variable.cauda_fase + 60.74) + 0.71 * math.sin(variable.cauda_fase * 0.57 + 250) + 2.49 * variable.cauda_tranco",
+						"-28.42 * math.sin(variable.cauda_fase + 60.74) + 1.59 * math.sin(variable.cauda_fase * 0.57 + 250) + 5.58 * variable.cauda_tranco"
+					]
+				},
+				"bone6": {
+					"rotation": [
+						"20 + 46.31 * math.sin(variable.cauda_fase + 356.89) + 1.59 * math.sin(variable.cauda_fase * 0.57 + 210) + -8.71 * variable.cauda_tranco",
+						"-20.04 * math.sin(variable.cauda_fase + 356.89) + 1.16 * math.sin(variable.cauda_fase * 0.57 + 210) + 3.77 * variable.cauda_tranco",
+						"-29.61 * math.sin(variable.cauda_fase + 356.89) + 1.7 * math.sin(variable.cauda_fase * 0.57 + 210) + 5.57 * variable.cauda_tranco"
+					]
+				},
+				"cauda2": {
+					"rotation": [
+						"-8 + 11.69 * math.sin(variable.cauda_fase * 0.84 + 205) + -4 * variable.cauda_tranco",
+						"0.45 * math.sin(variable.cauda_fase * 0.84 + 205) + 1 * math.sin(variable.cauda_fase * 0.49 + 265)",
+						0
+					]
+				},
+				"bone7": {
+					"rotation": [
+						"-16 + 21.5 * math.sin(variable.cauda_fase * 0.84 + 104.28) + -6.99 * variable.cauda_tranco",
+						"0.83 * math.sin(variable.cauda_fase * 0.84 + 104.28) + 0.99 * math.sin(variable.cauda_fase * 0.49 + 225)",
+						0
+					]
+				},
+				"bone8": {
+					"rotation": [
+						"-22 + 32.49 * math.sin(variable.cauda_fase * 0.84 + 24.44) + -7.99 * variable.cauda_tranco",
+						"1.17 * math.sin(variable.cauda_fase * 0.84 + 24.44) + 1.37 * math.sin(variable.cauda_fase * 0.49 + 185)",
+						"0.48 * math.sin(variable.cauda_fase * 0.84 + 24.44) + 0.61 * math.sin(variable.cauda_fase * 0.49 + 185)"
+					]
+				},
+				"bone9": {
+					"rotation": [
+						"-20 + 42.3 * math.sin(variable.cauda_fase * 0.84 + 309.02) + -8.99 * variable.cauda_tranco",
+						"1.18 * math.sin(variable.cauda_fase * 0.84 + 309.02) + 1.25 * math.sin(variable.cauda_fase * 0.49 + 145)",
+						"1.15 * math.sin(variable.cauda_fase * 0.84 + 309.02) + 1.29 * math.sin(variable.cauda_fase * 0.49 + 145)"
+					]
+				},
+				"bone10": {
+					"rotation": [
+						"10 + 50.89 * math.sin(variable.cauda_fase * 0.84 + 236.65) + -9.99 * variable.cauda_tranco",
+						"0.86 * math.sin(variable.cauda_fase * 0.84 + 236.65) + 0.9 * math.sin(variable.cauda_fase * 0.49 + 105)",
+						"1.78 * math.sin(variable.cauda_fase * 0.84 + 236.65) + 2.01 * math.sin(variable.cauda_fase * 0.49 + 105)"
+					]
+				},
+				"bone11": {
+					"rotation": [
+						"20 + 58.52 * math.sin(variable.cauda_fase * 0.84 + 165.06) + -10.99 * variable.cauda_tranco",
+						"1.33 * math.sin(variable.cauda_fase * 0.84 + 165.06) + 1.46 * math.sin(variable.cauda_fase * 0.49 + 65)",
+						"1.84 * math.sin(variable.cauda_fase * 0.84 + 165.06) + 2.15 * math.sin(variable.cauda_fase * 0.49 + 65)"
+					]
+				},
+				"cauda3": {
+					"rotation": [
+						"-8 + 11.28 * math.sin(variable.cauda_fase * 1.17 + 95) + -0.62 * math.sin(variable.cauda_fase * 0.66 + 150) + -3.15 * variable.cauda_tranco",
+						"8.88 * math.sin(variable.cauda_fase * 1.17 + 95) + 0.78 * math.sin(variable.cauda_fase * 0.66 + 150) + -2.48 * variable.cauda_tranco",
+						0
+					]
+				},
+				"bone12": {
+					"rotation": [
+						"-16 + 17.7 * math.sin(variable.cauda_fase * 1.17 + 8.74) + -0.62 * math.sin(variable.cauda_fase * 0.66 + 110) + -5.49 * variable.cauda_tranco",
+						"13.89 * math.sin(variable.cauda_fase * 1.17 + 8.74) + 0.78 * math.sin(variable.cauda_fase * 0.66 + 110) + -4.31 * variable.cauda_tranco",
+						"1.89 * math.sin(variable.cauda_fase * 1.17 + 8.74) + -0.59 * variable.cauda_tranco"
+					]
+				},
+				"bone13": {
+					"rotation": [
+						"-22 + 25.7 * math.sin(variable.cauda_fase * 1.17 + 301.61) + -0.93 * math.sin(variable.cauda_fase * 0.66 + 70) + -6.27 * variable.cauda_tranco",
+						"18.63 * math.sin(variable.cauda_fase * 1.17 + 301.61) + 1.08 * math.sin(variable.cauda_fase * 0.66 + 70) + -4.55 * variable.cauda_tranco",
+						"8.2 * math.sin(variable.cauda_fase * 1.17 + 301.61) + -2 * variable.cauda_tranco"
+					]
+				},
+				"bone14": {
+					"rotation": [
+						"-20 + 32.98 * math.sin(variable.cauda_fase * 1.17 + 239.55) + -1.12 * math.sin(variable.cauda_fase * 0.66 + 30) + -7.06 * variable.cauda_tranco",
+						"18.23 * math.sin(variable.cauda_fase * 1.17 + 239.55) + 0.98 * math.sin(variable.cauda_fase * 0.66 + 30) + -3.9 * variable.cauda_tranco",
+						"18.71 * math.sin(variable.cauda_fase * 1.17 + 239.55) + 1.01 * math.sin(variable.cauda_fase * 0.66 + 30) + -4 * variable.cauda_tranco"
+					]
+				},
+				"bone15": {
+					"rotation": [
+						"10 + 39.5 * math.sin(variable.cauda_fase * 1.17 + 181.41) + -1.37 * math.sin(variable.cauda_fase * 0.66 + 350) + -7.84 * variable.cauda_tranco",
+						"12.85 * math.sin(variable.cauda_fase * 1.17 + 181.41) + 0.7 * math.sin(variable.cauda_fase * 0.66 + 350) + -2.55 * variable.cauda_tranco",
+						"28.52 * math.sin(variable.cauda_fase * 1.17 + 181.41) + 1.57 * math.sin(variable.cauda_fase * 0.66 + 350) + -5.66 * variable.cauda_tranco"
+					]
+				},
+				"bone16": {
+					"rotation": [
+						"20 + 45.31 * math.sin(variable.cauda_fase * 1.17 + 124.29) + -1.61 * math.sin(variable.cauda_fase * 0.66 + 310) + -8.62 * variable.cauda_tranco",
+						"20.2 * math.sin(variable.cauda_fase * 1.17 + 124.29) + 1.14 * math.sin(variable.cauda_fase * 0.66 + 310) + -3.84 * variable.cauda_tranco",
+						"29.66 * math.sin(variable.cauda_fase * 1.17 + 124.29) + 1.69 * math.sin(variable.cauda_fase * 0.66 + 310) + -5.64 * variable.cauda_tranco"
+					]
+				}
+			}
+		},
+		"animation.mantos.caudas3_corrida": {
+			"loop": true,
+			"bones": {
+				"cauda": {
+					"rotation": [
+						"-90 + 17.41 * variable.cauda_forca * math.sin(variable.cauda_fase + 0) + -5.8 * variable.cauda_tranco",
+						"-7.52 * variable.cauda_forca * math.sin(variable.cauda_fase + 0) + 2.51 * variable.cauda_tranco",
+						"14.76 * variable.cauda_forca * math.sin(variable.cauda_fase + 0) + -4.92 * variable.cauda_tranco"
+					]
+				},
+				"bone2": {
+					"rotation": [
+						"-2 + 8.76 * variable.cauda_forca * math.sin(variable.cauda_fase + 268.02) + 0.91 * math.sin(variable.cauda_fase * 0.57 + 10) + -2.89 * variable.cauda_tranco",
+						"-14.02 * variable.cauda_forca * math.sin(variable.cauda_fase + 268.02) + 4.63 * variable.cauda_tranco",
+						"-13.28 * variable.cauda_forca * math.sin(variable.cauda_fase + 268.02) + 4.38 * variable.cauda_tranco"
+					]
+				},
+				"bone3": {
+					"rotation": [
+						"-2 + 13.15 * variable.cauda_forca * math.sin(variable.cauda_fase + 194.24) + 1.37 * math.sin(variable.cauda_fase * 0.57 + 330) + -3.31 * variable.cauda_tranco",
+						"-20.32 * variable.cauda_forca * math.sin(variable.cauda_fase + 194.24) + 5.11 * variable.cauda_tranco",
+						"-20.65 * variable.cauda_forca * math.sin(variable.cauda_fase + 194.24) + 5.19 * variable.cauda_tranco"
+					]
+				},
+				"bone4": {
+					"rotation": [
+						"17.39 * variable.cauda_forca * math.sin(variable.cauda_fase + 126.75) + 1.64 * math.sin(variable.cauda_fase * 0.57 + 290) + -3.72 * variable.cauda_tranco",
+						"-25.91 * variable.cauda_forca * math.sin(variable.cauda_fase + 126.75) + 5.54 * variable.cauda_tranco",
+						"-28.23 * variable.cauda_forca * math.sin(variable.cauda_fase + 126.75) + 6.04 * variable.cauda_tranco"
+					]
+				},
+				"bone5": {
+					"rotation": [
+						"6 + 21.05 * variable.cauda_forca * math.sin(variable.cauda_fase + 60.74) + 2 * math.sin(variable.cauda_fase * 0.57 + 250) + -4.13 * variable.cauda_tranco",
+						"-31.36 * variable.cauda_forca * math.sin(variable.cauda_fase + 60.74) + 0.62 * math.sin(variable.cauda_fase * 0.57 + 250) + 6.16 * variable.cauda_tranco",
+						"-34.17 * variable.cauda_forca * math.sin(variable.cauda_fase + 60.74) + 0.67 * math.sin(variable.cauda_fase * 0.57 + 250) + 6.71 * variable.cauda_tranco"
+					]
+				},
+				"bone6": {
+					"rotation": [
+						"10 + 24.43 * variable.cauda_forca * math.sin(variable.cauda_fase + 357.66) + 2.37 * math.sin(variable.cauda_fase * 0.57 + 210) + -4.55 * variable.cauda_tranco",
+						"-40.35 * variable.cauda_forca * math.sin(variable.cauda_fase + 357.66) + 0.81 * math.sin(variable.cauda_fase * 0.57 + 210) + 7.51 * variable.cauda_tranco",
+						"-35.64 * variable.cauda_forca * math.sin(variable.cauda_fase + 357.66) + 0.71 * math.sin(variable.cauda_fase * 0.57 + 210) + 6.63 * variable.cauda_tranco"
+					]
+				},
+				"cauda2": {
+					"rotation": [
+						"-90 + 10.8 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 205) + -4 * variable.cauda_tranco",
+						"0.69 * math.sin(variable.cauda_fase * 0.49 + 265)",
+						"-0.73 * math.sin(variable.cauda_fase * 0.49 + 265)"
+					]
+				},
+				"bone7": {
+					"rotation": [
+						"-2 + 20.58 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 105.46) + -7 * variable.cauda_tranco",
+						"0.73 * math.sin(variable.cauda_fase * 0.49 + 225)",
+						"0.69 * math.sin(variable.cauda_fase * 0.49 + 225)"
+					]
+				},
+				"bone8": {
+					"rotation": [
+						"-2 + 31.52 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 24.91) + -8 * variable.cauda_tranco",
+						"1.05 * math.sin(variable.cauda_fase * 0.49 + 185)",
+						"1.07 * math.sin(variable.cauda_fase * 0.49 + 185)"
+					]
+				},
+				"bone9": {
+					"rotation": [
+						"41.95 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 310.12) + -9 * variable.cauda_tranco",
+						"1.22 * math.sin(variable.cauda_fase * 0.49 + 145)",
+						"1.33 * math.sin(variable.cauda_fase * 0.49 + 145)"
+					]
+				},
+				"bone10": {
+					"rotation": [
+						"6 + 50.93 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 236.65) + -10 * variable.cauda_tranco",
+						"1.49 * math.sin(variable.cauda_fase * 0.49 + 105)",
+						"1.62 * math.sin(variable.cauda_fase * 0.49 + 105)"
+					]
+				},
+				"bone11": {
+					"rotation": [
+						"10 + 59.14 * variable.cauda_forca * math.sin(variable.cauda_fase * 0.84 + 165.72) + -11 * variable.cauda_tranco",
+						"1.95 * math.sin(variable.cauda_fase * 0.49 + 65)",
+						"1.72 * math.sin(variable.cauda_fase * 0.49 + 65)"
+					]
+				},
+				"cauda3": {
+					"rotation": [
+						"-90 + 20.76 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 95) + -6.29 * variable.cauda_tranco",
+						"8.12 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 95) + -2.46 * variable.cauda_tranco",
+						"-17.17 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 95) + -0.65 * math.sin(variable.cauda_fase * 0.66 + 150) + 5.2 * variable.cauda_tranco"
+					]
+				},
+				"bone12": {
+					"rotation": [
+						"-2 + 9.69 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 10.13) + -0.89 * math.sin(variable.cauda_fase * 0.66 + 110) + -3.12 * variable.cauda_tranco",
+						"14.12 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 10.13) + -4.55 * variable.cauda_tranco",
+						"13.35 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 10.13) + -4.3 * variable.cauda_tranco"
+					]
+				},
+				"bone13": {
+					"rotation": [
+						"-2 + 14.2 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 302.2) + -1.34 * math.sin(variable.cauda_fase * 0.66 + 70) + -3.57 * variable.cauda_tranco",
+						"20.01 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 302.2) + -5.03 * variable.cauda_tranco",
+						"20.28 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 302.2) + -5.1 * variable.cauda_tranco"
+					]
+				},
+				"bone14": {
+					"rotation": [
+						"18.64 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 241) + -1.61 * math.sin(variable.cauda_fase * 0.66 + 30) + -4.02 * variable.cauda_tranco",
+						"25.32 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 241) + -5.45 * variable.cauda_tranco",
+						"27.52 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 241) + -5.93 * variable.cauda_tranco"
+					]
+				},
+				"bone15": {
+					"rotation": [
+						"6 + 22.48 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 181.41) + -1.97 * math.sin(variable.cauda_fase * 0.66 + 350) + -4.46 * variable.cauda_tranco",
+						"30.53 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 181.41) + 0.66 * math.sin(variable.cauda_fase * 0.66 + 350) + -6.06 * variable.cauda_tranco",
+						"33.19 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 181.41) + 0.72 * math.sin(variable.cauda_fase * 0.66 + 350) + -6.59 * variable.cauda_tranco"
+					]
+				},
+				"bone16": {
+					"rotation": [
+						"10 + 26.07 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 125.18) + -2.33 * math.sin(variable.cauda_fase * 0.66 + 310) + -4.91 * variable.cauda_tranco",
+						"39.23 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 125.18) + 0.87 * math.sin(variable.cauda_fase * 0.66 + 310) + -7.39 * variable.cauda_tranco",
+						"34.57 * variable.cauda_forca * math.sin(variable.cauda_fase * 1.17 + 125.18) + 0.77 * math.sin(variable.cauda_fase * 0.66 + 310) + -6.51 * variable.cauda_tranco"
+					]
+				}
+			}
+		}
+	}
+}

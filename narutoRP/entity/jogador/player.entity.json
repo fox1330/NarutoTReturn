@@ -274,11 +274,7 @@
 				"susanooPart2": "animation.particula.susanoot1",
 				"susanoo2_particula": "animation.particula.susanoot2",
 				"manto_particula": "animation.particula.bubs",
-				"manto_chakra_particula": "animation.particula.manto_chakra",
 				"manto_bestial_particula": "animation.particula.manto_bestial",
-				"cauda5_particula": "animation.particula.cauda5",
-				"cauda7_particula": "animation.particula.cauda7",
-				"cauda6_particula": "animation.particula.cauda6",
 				"manto_walk": "animation.kc_cloak1.walk",
 
 				//kc_cloak4
@@ -303,6 +299,12 @@
 				"cauda2": "animation.kc_cloak2.cauda",
 				"cauda3": "animation.kc_cloak3.cauda",
 				"cauda4": "animation.kc_cloak4.cauda",
+				"caudas1_idle": "animation.mantos.caudas1_idle",
+				"caudas1_corrida": "animation.mantos.caudas1_corrida",
+				"caudas2_idle": "animation.mantos.caudas2_idle",
+				"caudas2_corrida": "animation.mantos.caudas2_corrida",
+				"caudas3_idle": "animation.mantos.caudas3_idle",
+				"caudas3_corrida": "animation.mantos.caudas3_corrida",
 				//as caudas dos mantos 5 e 6 (o corpo usa as animações do manto 4)
 				"caudas56": "animation.kc_cloak4.caudas56",
 				"corrida56": "animation.kc_cloak4.corrida56",
@@ -322,7 +324,7 @@
 				"cape": "animation.player.cape",
 				"riding.arms": "animation.fox.montado_bracos",
 				"riding.legs": "animation.fox.montado_pernas",
-				"holding": "animation.player.holding",
+				"holding": "animation.player.segurar",
 				"brandish_spear": "animation.humanoid.brandish_spear",
 				"holding_spyglass": "animation.humanoid.holding_spyglass",
 				"charging": "animation.humanoid.charging",
@@ -398,10 +400,19 @@
 					"variable.manto_de = 0.0;",
 					"variable.manto_tempo = 10.0;",
 					"variable.manto_num = 0.0;",
+					"variable.cauda_dt = 0.0;",
+					"variable.cauda_alvo = 0.0;",
+					"variable.cauda_corrida = 0.0;",
+					"variable.cauda_tranco = 0.0;",
+					"variable.cauda_forca = 0.0;",
+					"variable.cauda_ritmo = 560.0;",
+					"variable.cauda_fase = 0.0;",
 					"variable.is_holding_right = 0.0;",
 					"variable.is_blinking = 0.0;",
 					"variable.last_blink_time = 0.0;",
 					"variable.hand_bob = 0.0;",
+					"variable.skill_na_mao = 0.0;",
+					"variable.mao_livre = 0.0;",
 					"variable.segura_jutsu = 0.0;",
 					"variable.ataque_corpo = 0.0;",
 					"variable.soco_padrao = 0.0;",
@@ -492,7 +503,8 @@
 					"variable.kamui_giro = 360.0 * variable.kamui_u * variable.kamui_u;",
 					//variaveis que o Minecraft 1.26 espera do jogador
 					//jutsus são invisíveis na mão: em primeira pessoa aparece o braço
-					"variable.segura_jutsu = query.get_equipped_item_name(0, 1) == 'shukaku_renkuudan' || query.get_equipped_item_name(0, 1) == 'shukaku_hoko' || query.get_equipped_item_name(0, 1) == 'shukaku_fuuin' || query.get_equipped_item_name(0, 1) == 'shukaku_neiri' || query.get_equipped_item_name(0, 1) == 'rin_bastoes' || query.get_equipped_item_name(0, 1) == 'rin_ningendo' || query.get_equipped_item_name(0, 1) == 'rin_tengai' || query.get_equipped_item_name(0, 1) == 'rin_naraka' || query.get_equipped_item_name(0, 1) == 'rin_preta' || query.get_equipped_item_name(0, 1) == 'mokuton_dragao' || query.get_equipped_item_name(0, 1) == 'mk_amaterasu' || query.get_equipped_item_name(0, 1) == 'mk_kamui' || query.get_equipped_item_name(0, 1) == 'manto_barragem' || query.get_equipped_item_name(0, 1) == 'manto_garras' || query.get_equipped_item_name(0, 1) == 'manto_braco' || query.get_equipped_item_name(0, 1) == 'manto_vento' || query.get_equipped_item_name(0, 1) == 'manto_maos' || query.get_equipped_item_name(0, 1) == 'manto_agarrao' || query.get_equipped_item_name(0, 1) == 'kurama_braco' || query.get_equipped_item_name(0, 1) == 'kurama_rasenrangan' || query.get_equipped_item_name(0, 1) == 'kurama_shunshin' || query.get_equipped_item_name(0, 1) == 'bijudama_item' || query.get_equipped_item_name(0, 1) == 'dragao_agua_item' || query.get_equipped_item_name(0, 1) == 'fireball_item' || query.get_equipped_item_name(0, 1) == 'goukamekkyaku_item' || query.get_equipped_item_name(0, 1) == 'hosenka_item' || query.get_equipped_item_name(0, 1) == 'jutsu_daitoppa' || query.get_equipped_item_name(0, 1) == 'jutsu_doryuheki' || query.get_equipped_item_name(0, 1) == 'jutsu_doryuso' || query.get_equipped_item_name(0, 1) == 'jutsu_kamaitachi' || query.get_equipped_item_name(0, 1) == 'jutsu_shinku' || query.get_equipped_item_name(0, 1) == 'jutsu_suijinheki' || query.get_equipped_item_name(0, 1) == 'jutsu_suiro' || query.get_equipped_item_name(0, 1) == 'jutsu_teppodama' || query.get_equipped_item_name(0, 1) == 'jutsu_yominuma' || query.get_equipped_item_name(0, 1) == 'rasengan' || query.get_equipped_item_name(0, 1) == 'rin_bansho' || query.get_equipped_item_name(0, 1) == 'rin_chibaku' || query.get_equipped_item_name(0, 1) == 'rin_shinra' || query.get_equipped_item_name(0, 1) == 'raiton_garra' || query.get_equipped_item_name(0, 1) == 'raiton_mare' || query.get_equipped_item_name(0, 1) == 'raiton_lanca' || query.get_equipped_item_name(0, 1) == 'raiton_serpente' || query.get_equipped_item_name(0, 1) == 'areia_caixao' || query.get_equipped_item_name(0, 1) == 'areia_escudo' || query.get_equipped_item_name(0, 1) == 'areia_chuva' || query.get_equipped_item_name(0, 1) == 'areia_onda' || query.get_equipped_item_name(0, 1) == 'areia_rajada' || query.get_equipped_item_name(0, 1) == 'areia_voo' || query.get_equipped_item_name(0, 1) == 'chaleira_selamento' || query.get_equipped_item_name(0, 1) == 'chaleira_shukaku' || query.get_equipped_item_name(0, 1) == 'kongou_fuusa';",
+					"variable.skill_na_mao = query.get_equipped_item_name(0, 1) == 'shukaku_renkuudan' || query.get_equipped_item_name(0, 1) == 'shukaku_hoko' || query.get_equipped_item_name(0, 1) == 'shukaku_fuuin' || query.get_equipped_item_name(0, 1) == 'shukaku_neiri' || query.get_equipped_item_name(0, 1) == 'rin_bastoes' || query.get_equipped_item_name(0, 1) == 'rin_ningendo' || query.get_equipped_item_name(0, 1) == 'rin_tengai' || query.get_equipped_item_name(0, 1) == 'rin_naraka' || query.get_equipped_item_name(0, 1) == 'rin_preta' || query.get_equipped_item_name(0, 1) == 'mokuton_dragao' || query.get_equipped_item_name(0, 1) == 'mk_amaterasu' || query.get_equipped_item_name(0, 1) == 'mk_kamui' || query.get_equipped_item_name(0, 1) == 'manto_barragem' || query.get_equipped_item_name(0, 1) == 'manto_garras' || query.get_equipped_item_name(0, 1) == 'manto_braco' || query.get_equipped_item_name(0, 1) == 'manto_vento' || query.get_equipped_item_name(0, 1) == 'manto_maos' || query.get_equipped_item_name(0, 1) == 'manto_agarrao' || query.get_equipped_item_name(0, 1) == 'kurama_braco' || query.get_equipped_item_name(0, 1) == 'kurama_rasenrangan' || query.get_equipped_item_name(0, 1) == 'kurama_shunshin' || query.get_equipped_item_name(0, 1) == 'bijudama_item' || query.get_equipped_item_name(0, 1) == 'dragao_agua_item' || query.get_equipped_item_name(0, 1) == 'fireball_item' || query.get_equipped_item_name(0, 1) == 'goukamekkyaku_item' || query.get_equipped_item_name(0, 1) == 'hosenka_item' || query.get_equipped_item_name(0, 1) == 'jutsu_daitoppa' || query.get_equipped_item_name(0, 1) == 'jutsu_doryuheki' || query.get_equipped_item_name(0, 1) == 'jutsu_doryuso' || query.get_equipped_item_name(0, 1) == 'jutsu_kamaitachi' || query.get_equipped_item_name(0, 1) == 'jutsu_shinku' || query.get_equipped_item_name(0, 1) == 'jutsu_suijinheki' || query.get_equipped_item_name(0, 1) == 'jutsu_suiro' || query.get_equipped_item_name(0, 1) == 'jutsu_teppodama' || query.get_equipped_item_name(0, 1) == 'jutsu_yominuma' || query.get_equipped_item_name(0, 1) == 'rasengan' || query.get_equipped_item_name(0, 1) == 'rin_bansho' || query.get_equipped_item_name(0, 1) == 'rin_chibaku' || query.get_equipped_item_name(0, 1) == 'rin_shinra' || query.get_equipped_item_name(0, 1) == 'raiton_garra' || query.get_equipped_item_name(0, 1) == 'raiton_mare' || query.get_equipped_item_name(0, 1) == 'raiton_lanca' || query.get_equipped_item_name(0, 1) == 'raiton_serpente' || query.get_equipped_item_name(0, 1) == 'areia_caixao' || query.get_equipped_item_name(0, 1) == 'areia_escudo' || query.get_equipped_item_name(0, 1) == 'areia_chuva' || query.get_equipped_item_name(0, 1) == 'areia_onda' || query.get_equipped_item_name(0, 1) == 'areia_rajada' || query.get_equipped_item_name(0, 1) == 'areia_voo' || query.get_equipped_item_name(0, 1) == 'jutsu_domu' || query.get_equipped_item_name(0, 1) == 'jutsu_doryodango' || query.get_equipped_item_name(0, 1) == 'jutsu_doryudan' || query.get_equipped_item_name(0, 1) == 'jutsu_sando' || query.get_equipped_item_name(0, 1) == 'jutsu_zanshu' || query.get_equipped_item_name(0, 1) == 'mokuton_domo' || query.get_equipped_item_name(0, 1) == 'mokuton_estaca' || query.get_equipped_item_name(0, 1) == 'mokuton_floresta' || query.get_equipped_item_name(0, 1) == 'sh_genjutsu';",
+					"variable.segura_jutsu = variable.skill_na_mao || query.get_equipped_item_name(0, 1) == 'chaleira_selamento' || query.get_equipped_item_name(0, 1) == 'chaleira_shukaku' || query.get_equipped_item_name(0, 1) == 'kongou_fuusa';",
 					"variable.mainhand_map_or_photo = query.get_equipped_item_name('main_hand') == 'filled_map' || query.get_equipped_item_name('main_hand') == 'photo_item';",
 					"variable.offhand_map_or_photo = query.get_equipped_item_name('off_hand') == 'filled_map' || query.get_equipped_item_name('off_hand') == 'photo_item';",
 					"variable.two_handed_map = variable.mainhand_map_or_photo && query.get_equipped_item_name('off_hand') == '';",
@@ -503,6 +515,8 @@
 
 					"variable.rasengan = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:attacks')=='rasengan';",
 					"variable.garra = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:attacks')=='garra';",
+					//skill na mão: sem a pose de segurar item (animation.player.segurar), a não ser com o rasengan ou o chidori já formado
+					"variable.mao_livre = variable.skill_na_mao && !variable.rasengan && !variable.garra;",
 					"variable.bijudama = variable.tem_jogador && !variable.kamui_oculto && query.property('fox:attacks')=='bijudama';",
 					"variable.cast_speed = variable.tem_jogador ? query.property('fox:cast_speed') : 1.0;",
 
@@ -569,6 +583,14 @@
 					"variable.manto_de = !variable.tem_jogador || variable.manto_ant < 0.0 ? variable.manto_num : (variable.manto_num != variable.manto_ant ? variable.manto_ant : variable.manto_de);",
 					"variable.manto_tempo = variable.manto_num != variable.manto_ant ? 0.0 : variable.manto_tempo + query.delta_time;",
 					"variable.manto_ant = variable.tem_jogador ? variable.manto_num : -1.0;",
+					//caudas dos mantos: a fase anda mais rápido quanto mais rápido o player
+					"variable.cauda_dt = !variable.AnyMantos || query.is_in_ui ? 0.0 : math.clamp(query.delta_time, 0.0, 0.05);",
+					"variable.cauda_alvo = math.clamp(query.ground_speed * 0.12, 0.0, 1.0);",
+					"variable.cauda_corrida = variable.cauda_corrida + (variable.cauda_alvo - variable.cauda_corrida) * variable.cauda_dt * 4.0;",
+					"variable.cauda_tranco = variable.cauda_tranco + (variable.cauda_alvo - variable.cauda_corrida - variable.cauda_tranco) * variable.cauda_dt * 14.0;",
+					"variable.cauda_forca = 0.7 + 0.45 * variable.cauda_corrida;",
+					"variable.cauda_ritmo = 560.0 + 340.0 * variable.cauda_corrida;",
+					"variable.cauda_fase = math.mod(variable.cauda_fase + (query.is_on_ground ? variable.cauda_ritmo : 720.0) * variable.cauda_dt, 36000.0);",
 					"variable.manto_chakra = variable.kc_cloak1 || variable.kc_cloak2 || variable.kc_cloak3 || variable.pm4;",
 					//rasengan nos mantos: vermelho e maior
 					"variable.rasengan_tam = variable.kc_cloak4 ? 1.7 : (variable.AnyMantos ? 1.4 : 1.0);",
@@ -760,19 +782,7 @@
 						"manto_particula": "variable.manto_chakra"
 					},
 					{
-						"manto_chakra_particula": "variable.manto_chakra && !variable.is_first_person"
-					},
-					{
 						"manto_bestial_particula": "variable.kc_cloak4 && !variable.is_first_person"
-					},
-					{
-						"cauda5_particula": "(variable.kc_cloak5 || variable.kc_cloak6 || variable.kc_cloak7) && !variable.is_first_person"
-					},
-					{
-						"cauda6_particula": "(variable.kc_cloak6 || variable.kc_cloak7) && !variable.is_first_person"
-					},
-					{
-						"cauda7_particula": "variable.kc_cloak7 && !variable.is_first_person"
 					},
 					{
 						"gunbai_mao": "variable.gunbai && !variable.is_first_person"
@@ -791,13 +801,7 @@
 				"dk_fogo_tronco": "fox:dk_fogo_tronco",
 				"dk_fogo_membro": "fox:dk_fogo_membro",
 				"dk_fagulha": "fox:dk_fagulha",
-				"mc_lingua": "fox:mc_lingua",
-				"mc_fagulha": "fox:mc_fagulha",
-				"mb_corpo": "fox:mb_corpo",
 				"mb_bolha": "fox:mb_bolha",
-				"mb_pata": "fox:mb_pata",
-				"mb_cauda": "fox:mb_cauda",
-				"mb_fagulha": "fox:mb_fagulha",
 				"ss": "fox:ss",
 				"st1": "fox:st1",
 				"st2": "fox:st2",

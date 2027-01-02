@@ -127,22 +127,6 @@
 				]
 			}
 		},
-		"animation.particula.manto_chakra": {
-			"loop": true,
-			"animation_length": 1,
-			"particle_effects": {
-				"0.0": [
-					{
-						"effect": "mc_lingua",
-						"locator": "bodyLoc"
-					},
-					{
-						"effect": "mc_fagulha",
-						"locator": "bodyLoc"
-					}
-				]
-			}
-		},
 		"animation.particula.kurama": {
 			"loop": true,
 			"animation_length": 1,
@@ -201,116 +185,8 @@
 			"particle_effects": {
 				"0.0": [
 					{
-						"effect": "mb_corpo",
-						"locator": "bodyLoc"
-					},
-					{
 						"effect": "mb_bolha",
 						"locator": "bodyLoc"
-					},
-					{
-						"effect": "mb_fagulha",
-						"locator": "bodyLoc"
-					},
-					{
-						"effect": "mb_corpo",
-						"locator": "headLoc"
-					},
-					{
-						"effect": "mb_pata",
-						"locator": "skillLocL"
-					},
-					{
-						"effect": "mb_pata",
-						"locator": "skilllocr"
-					},
-					{
-						"effect": "mb_pata",
-						"locator": "leftLegLoc"
-					},
-					{
-						"effect": "mb_pata",
-						"locator": "rightLegLoc"
-					},
-					{
-						"effect": "mb_cauda",
-						"locator": "meio_cauda1"
-					},
-					{
-						"effect": "mb_cauda",
-						"locator": "ponta_cauda1"
-					},
-					{
-						"effect": "mb_cauda",
-						"locator": "meio_cauda2"
-					},
-					{
-						"effect": "mb_cauda",
-						"locator": "ponta_cauda2"
-					},
-					{
-						"effect": "mb_cauda",
-						"locator": "meio_cauda3"
-					},
-					{
-						"effect": "mb_cauda",
-						"locator": "ponta_cauda3"
-					},
-					{
-						"effect": "mb_cauda",
-						"locator": "meio_cauda4"
-					},
-					{
-						"effect": "mb_cauda",
-						"locator": "ponta_cauda4"
-					}
-				]
-			}
-		},
-		"animation.particula.cauda5": {
-			"loop": true,
-			"animation_length": 1,
-			"particle_effects": {
-				"0.0": [
-					{
-						"effect": "mb_cauda",
-						"locator": "meio_cauda5"
-					},
-					{
-						"effect": "mb_cauda",
-						"locator": "ponta_cauda5"
-					}
-				]
-			}
-		},
-		"animation.particula.cauda6": {
-			"loop": true,
-			"animation_length": 1,
-			"particle_effects": {
-				"0.0": [
-					{
-						"effect": "mb_cauda",
-						"locator": "meio_cauda6"
-					},
-					{
-						"effect": "mb_cauda",
-						"locator": "ponta_cauda6"
-					}
-				]
-			}
-		},
-		"animation.particula.cauda7": {
-			"loop": true,
-			"animation_length": 1,
-			"particle_effects": {
-				"0.0": [
-					{
-						"effect": "mb_cauda",
-						"locator": "meio_cauda7"
-					},
-					{
-						"effect": "mb_cauda",
-						"locator": "ponta_cauda7"
 					}
 				]
 			}

@@ -103,11 +103,22 @@
 				}
 			}
 		},
+		"animation.player.segurar": {
+			"loop": true,
+			"bones": {
+				"rightArm": {
+					"rotation": ["variable.is_holding_right && !variable.mao_livre ? (-this * 0.5 - 18.0) : 0.0", 0, 0]
+				},
+				"leftArm": {
+					"rotation": ["variable.is_holding_left ? (-this * 0.5 - 18.0) : 0.0", 0, 0]
+				}
+			}
+		},
 		"animation.player.jutsu_maos_livres": {
 			"loop": true,
 			"bones": {
 				"rightArm": {
-					"rotation": ["variable.is_holding_right ? 18.0 : 0.0", 0, 0]
+					"rotation": ["variable.is_holding_right && !variable.mao_livre ? 18.0 : 0.0", 0, 0]
 				},
 				"leftArm": {
 					"rotation": ["variable.is_holding_left ? 18.0 : 0.0", 0, 0]

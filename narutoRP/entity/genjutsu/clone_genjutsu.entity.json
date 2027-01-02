@@ -242,6 +242,12 @@
 				"kc_cloak4_controller": "controller.animation.kc_cloak4",
 				"manto_idle4": "animation.kc_cloak4.idle",
 				"cauda4": "animation.kc_cloak4.cauda",
+				"caudas1_idle": "animation.mantos.caudas1_idle",
+				"caudas1_corrida": "animation.mantos.caudas1_corrida",
+				"caudas2_idle": "animation.mantos.caudas2_idle",
+				"caudas2_corrida": "animation.mantos.caudas2_corrida",
+				"caudas3_idle": "animation.mantos.caudas3_idle",
+				"caudas3_corrida": "animation.mantos.caudas3_corrida",
 				"caudas56": "animation.kc_cloak4.caudas56",
 				"corrida56": "animation.kc_cloak4.corrida56",
 				"manto_walk4": "animation.kc_cloak4.walk",
@@ -263,11 +269,7 @@
 				"pkc_cloak4": "animation.kc_cloak4.startTransform",
 				"caudas_nascem": "animation.mantos.caudas_nascem",
 				"manto_particula": "animation.particula.bubs",
-				"manto_chakra_particula": "animation.particula.manto_chakra",
 				"manto_bestial_particula": "animation.particula.manto_bestial",
-				"cauda5_particula": "animation.particula.cauda5",
-				"cauda7_particula": "animation.particula.cauda7",
-				"cauda6_particula": "animation.particula.cauda6",
 				"gunbai_terceira": "animation.gunbai.mao_terceira"
 			},
 			"scripts": {
@@ -277,6 +279,13 @@
 					"variable.manto_de = 0.0;",
 					"variable.manto_tempo = 10.0;",
 					"variable.manto_num = 0.0;",
+					"variable.cauda_dt = 0.0;",
+					"variable.cauda_alvo = 0.0;",
+					"variable.cauda_corrida = 0.0;",
+					"variable.cauda_tranco = 0.0;",
+					"variable.cauda_forca = 0.0;",
+					"variable.cauda_ritmo = 560.0;",
+					"variable.cauda_fase = 0.0;",
 					"variable.is_first_person = 0.0;",
 					"variable.map_face_icon = 0.0;",
 					"variable.is_paperdoll = 0.0;",
@@ -318,6 +327,14 @@
 					"variable.manto_de = !variable.tem_jogador || variable.manto_ant < 0.0 ? variable.manto_num : (variable.manto_num != variable.manto_ant ? variable.manto_ant : variable.manto_de);",
 					"variable.manto_tempo = variable.manto_num != variable.manto_ant ? 0.0 : variable.manto_tempo + query.delta_time;",
 					"variable.manto_ant = variable.tem_jogador ? variable.manto_num : -1.0;",
+					//caudas dos mantos: a fase anda mais rápido quanto mais rápido o player
+					"variable.cauda_dt = !variable.AnyMantos || query.is_in_ui ? 0.0 : math.clamp(query.delta_time, 0.0, 0.05);",
+					"variable.cauda_alvo = math.clamp(query.ground_speed * 0.12, 0.0, 1.0);",
+					"variable.cauda_corrida = variable.cauda_corrida + (variable.cauda_alvo - variable.cauda_corrida) * variable.cauda_dt * 4.0;",
+					"variable.cauda_tranco = variable.cauda_tranco + (variable.cauda_alvo - variable.cauda_corrida - variable.cauda_tranco) * variable.cauda_dt * 14.0;",
+					"variable.cauda_forca = 0.7 + 0.45 * variable.cauda_corrida;",
+					"variable.cauda_ritmo = 560.0 + 340.0 * variable.cauda_corrida;",
+					"variable.cauda_fase = math.mod(variable.cauda_fase + (query.is_on_ground ? variable.cauda_ritmo : 720.0) * variable.cauda_dt, 36000.0);",
 					"variable.manto_chakra = variable.kc_cloak1 || variable.kc_cloak2 || variable.kc_cloak3 || variable.pm4;",
 					"variable.sharingan1 = variable.tem_jogador && query.property('fox:doujutsu')=='sharingan1';",
 					"variable.sharingan2 = variable.tem_jogador && query.property('fox:doujutsu')=='sharingan2';",
@@ -421,19 +438,7 @@
 						"manto_particula": "variable.manto_chakra"
 					},
 					{
-						"manto_chakra_particula": "variable.manto_chakra"
-					},
-					{
 						"manto_bestial_particula": "variable.kc_cloak4"
-					},
-					{
-						"cauda5_particula": "(variable.kc_cloak5 || variable.kc_cloak6 || variable.kc_cloak7)"
-					},
-					{
-						"cauda6_particula": "(variable.kc_cloak6 || variable.kc_cloak7)"
-					},
-					{
-						"cauda7_particula": "variable.kc_cloak7"
 					}
 				]
 			},
@@ -443,13 +448,7 @@
 				"dk_fogo_tronco": "fox:dk_fogo_tronco",
 				"dk_fogo_membro": "fox:dk_fogo_membro",
 				"dk_fagulha": "fox:dk_fagulha",
-				"mc_lingua": "fox:mc_lingua",
-				"mc_fagulha": "fox:mc_fagulha",
-				"mb_corpo": "fox:mb_corpo",
 				"mb_bolha": "fox:mb_bolha",
-				"mb_pata": "fox:mb_pata",
-				"mb_cauda": "fox:mb_cauda",
-				"mb_fagulha": "fox:mb_fagulha",
 				"ss": "fox:ss",
 				"st1": "fox:st1",
 				"st2": "fox:st2",
